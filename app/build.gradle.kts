@@ -29,9 +29,9 @@ extensions.configure<com.android.build.api.dsl.ApplicationExtension> {
 
     signingConfigs {
         create("releaseKey") {
-            storeFile = file("calendario_keystore.jks")
+            storeFile = file("onso.jks")
             storePassword = providers.gradleProperty("CALENDARIO_SIGNING_STORE_PASSWORD").orElse(providers.environmentVariable("CALENDARIO_SIGNING_STORE_PASSWORD")).orNull ?: ""
-            keyAlias = "calendario_key"
+            keyAlias = "key0"
             keyPassword = providers.gradleProperty("CALENDARIO_SIGNING_KEY_PASSWORD").orElse(providers.environmentVariable("CALENDARIO_SIGNING_KEY_PASSWORD")).orNull ?: ""
         }
     }
