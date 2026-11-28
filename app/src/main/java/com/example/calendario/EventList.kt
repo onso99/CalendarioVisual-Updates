@@ -32,7 +32,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -40,7 +39,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.graphics.ColorUtils
 import com.example.calendario.ui.theme.CalendarioTheme
 import java.time.LocalDate
 
@@ -107,30 +105,13 @@ fun MonthlyEventList(
                                     CalendarioTheme.colors.textSystem
                                 }
 
-                                // Color para el tÃ­tulo (especÃ­fico del evento)
+                                // Color para el título (específico del evento con contraste asegurado)
                                 val titleColor = if (isTodayEvents) {
-                                    val highlightColor = CalendarioTheme.colors.todayHighlightColor
-                                    val opaqueHighlightInt = ColorUtils.setAlphaComponent(highlightColor.toArgb(), 255)
-                                    val opaqueEventColorInt = ColorUtils.setAlphaComponent(eventSpecificColor.toArgb(), 255)
-                                    
-                                    // Aumentamos la tolerancia: si el evento NO es normal (tiene color especial),
-                                    // intentamos mantener su color aunque el contraste sea bajo (umbral 1.2 en lugar de 1.5)
-                                    val isSpecialEvent = eventSpecificColor != CalendarioTheme.colors.textSystem
-                                    val contrastThreshold = if (isSpecialEvent) 1.2 else 1.5
-
-                                    if (ColorUtils.calculateContrast(opaqueEventColorInt, opaqueHighlightInt) > contrastThreshold) {
-                                        eventSpecificColor
-                                    } else {
-                                        // Si realmente no se lee, en lugar de blanco puro, intentamos una variante clara del mismo color
-                                        if (isSpecialEvent) {
-                                            val hsl = FloatArray(3)
-                                            ColorUtils.colorToHSL(eventSpecificColor.toArgb(), hsl)
-                                            hsl[2] = 0.90f // Forzamos mucha luz para que brille sobre el fondo oscuro
-                                            Color(ColorUtils.HSLToColor(hsl))
-                                        } else {
-                                            highlightColor.getContrastColor(MaterialTheme.colorScheme.background)
-                                        }
-                                    }
+                                    eventSpecificColor.adjustForHighlightBackground(
+                                        highlightBackground = CalendarioTheme.colors.todayHighlightColor,
+                                        normalTextColor = CalendarioTheme.colors.textSystem,
+                                        fallbackColor = CalendarioTheme.colors.todayHighlightColor.getContrastColor(MaterialTheme.colorScheme.background)
+                                    )
                                 } else {
                                     eventSpecificColor
                                 }

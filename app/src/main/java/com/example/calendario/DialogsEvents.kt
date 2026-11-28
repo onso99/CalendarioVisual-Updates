@@ -182,7 +182,15 @@ fun DayEventsDialog(
                         val eventSpecificColor = festivo.resolveDisplayColor(eventSettings, CalendarioTheme.colors)
                         
                         val neutralColor = if (isToday) CalendarioTheme.colors.todayHighlightColor.getContrastColor(CalendarioTheme.colors.fondoDialogos) else CalendarioTheme.colors.textSystem
-                        val titleColor = if (isToday) (if (ColorUtils.calculateContrast(ColorUtils.setAlphaComponent(eventSpecificColor.toArgb(), 255), ColorUtils.setAlphaComponent(CalendarioTheme.colors.todayHighlightColor.toArgb(), 255)) > 1.5) eventSpecificColor else neutralColor) else eventSpecificColor
+                        val titleColor = if (isToday) {
+                            eventSpecificColor.adjustForHighlightBackground(
+                                highlightBackground = CalendarioTheme.colors.todayHighlightColor,
+                                normalTextColor = CalendarioTheme.colors.textSystem,
+                                fallbackColor = neutralColor
+                            )
+                        } else {
+                            eventSpecificColor
+                        }
                         
                         // LÓGICA DE HORA INTELIGENTE (v3.1.34):
                         // Primer día -> Hora Inicio | Último día -> Hora Fin | Resto -> Sin hora (Todo el día)

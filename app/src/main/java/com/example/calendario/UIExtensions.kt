@@ -53,3 +53,44 @@ fun Color.getCoherentColor(background: Color, threshold: Double = 1.5): Color {
     val contrast = ColorUtils.calculateContrast(this.toArgb(), background.toArgb())
     return if (contrast >= threshold) this else this.getContrastColor(background)
 }
+
+/**
+ * Calcula el ratio de contraste entre dos colores forzando alpha al 100% (255)
+ * para evaluar el contraste de color real independientemente de transparencias.
+ */
+fun Color.calculateOpaqueContrast(background: Color): Double {
+    val opaqueFg = ColorUtils.setAlphaComponent(this.toArgb(), 255)
+    val opaqueBg = ColorUtils.setAlphaComponent(background.toArgb(), 255)
+    return ColorUtils.calculateContrast(opaqueFg, opaqueBg)
+}
+
+/**
+ * Ajusta el color del texto de un evento para garantizar máxima legibilidad sobre un fondo resaltado
+ * (como todayHighlightColor o fondo de selección).
+ *
+ * - Si es un evento con color especial (distinto de [normalTextColor]), se aplica un umbral más tolerante (1.2)
+ *   para preservar la identidad visual del color. Si aún así no contrasta, se genera una variante clara y luminosa (HSL L=0.90) del mismo color.
+ * - Si es un evento normal, se exige contraste estándar (1.5) y en caso de insuficiencia se devuelve [fallbackColor].
+ */
+fun Color.adjustForHighlightBackground(
+    highlightBackground: Color,
+    normalTextColor: Color,
+    fallbackColor: Color
+): Color {
+    val isSpecial = this != normalTextColor
+    val threshold = if (isSpecial) 1.2 else 1.5
+
+    if (calculateOpaqueContrast(highlightBackground) > threshold) {
+        return this
+    }
+
+    return if (isSpecial) {
+        val hsl = FloatArray(3)
+        ColorUtils.colorToHSL(this.toArgb(), hsl)
+        hsl[2] = 0.90f
+        Color(ColorUtils.HSLToColor(hsl))
+    } else {
+        fallbackColor
+    }
+}
+
