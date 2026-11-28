@@ -79,11 +79,7 @@ fun DayEventsDialog(
     onEventClick: (Festivo) -> Unit
 ) {
     val context = LocalContext.current
-    val event1Keyword = remember { SettingsManager.getEvent1Keyword(context) }
-    val event2Keyword = remember { SettingsManager.getEvent2Keyword(context) }
-    val event3Keyword = remember { SettingsManager.getEvent3Keyword(context) }
-    val event4Keyword = remember { SettingsManager.getEvent4Keyword(context) }
-    val event5Keyword = remember { SettingsManager.getEvent5Keyword(context) }
+    val eventSettings = rememberEventKeywordSettings()
     val locale = LocalConfiguration.current.locales[0]
 
     // Formato: Dia dd/mm/aa (ej: Lun 22/05/26)
@@ -183,25 +179,7 @@ fun DayEventsDialog(
                 }
                 LazyColumn(Modifier.heightIn(max = 320.dp)) {
                     items(sortedEvents, key = { it.adn }) { festivo ->
-                        val esFestivo = festivo.isFromHolidaySource && festivo.title.isNotBlank()
-                        val esCumpleanos = festivo.isBirthday && !esFestivo
-                        val normalizedTitle = festivo.title.unaccent().lowercase()
-                        val esEvento1 = event1Keyword.isNotBlank() && normalizedTitle.contains(event1Keyword.unaccent().lowercase())
-                        val esEvento2 = event2Keyword.isNotBlank() && normalizedTitle.contains(event2Keyword.unaccent().lowercase())
-                        val esEvento3 = event3Keyword.isNotBlank() && normalizedTitle.contains(event3Keyword.unaccent().lowercase())
-                        val esEvento4 = event4Keyword.isNotBlank() && normalizedTitle.contains(event4Keyword.unaccent().lowercase())
-                        val esEvento5 = event5Keyword.isNotBlank() && normalizedTitle.contains(event5Keyword.unaccent().lowercase())
-                        
-                        val eventSpecificColor = when {
-                            esEvento1 -> CalendarioTheme.colors.textEvent1
-                            esEvento2 -> CalendarioTheme.colors.textEvent2
-                            esEvento3 -> CalendarioTheme.colors.textEvent3
-                            esEvento4 -> CalendarioTheme.colors.textEvent4
-                            esEvento5 -> CalendarioTheme.colors.textEvent5
-                            esFestivo -> CalendarioTheme.colors.textSundayHoliday
-                            esCumpleanos -> CalendarioTheme.colors.textBirthday
-                            else -> CalendarioTheme.colors.textSystem
-                        }
+                        val eventSpecificColor = festivo.resolveDisplayColor(eventSettings, CalendarioTheme.colors)
                         
                         val neutralColor = if (isToday) CalendarioTheme.colors.todayHighlightColor.getContrastColor(CalendarioTheme.colors.fondoDialogos) else CalendarioTheme.colors.textSystem
                         val titleColor = if (isToday) (if (ColorUtils.calculateContrast(ColorUtils.setAlphaComponent(eventSpecificColor.toArgb(), 255), ColorUtils.setAlphaComponent(CalendarioTheme.colors.todayHighlightColor.toArgb(), 255)) > 1.5) eventSpecificColor else neutralColor) else eventSpecificColor
@@ -353,37 +331,13 @@ fun ReadOnlyEventDialog(
     onOpenHolidayManager: (Festivo) -> Unit,
     onRemoveFromHistory: (Festivo) -> Unit 
 ) {
-    val context = LocalContext.current
     val locale = LocalConfiguration.current.locales[0]
     val timeFormatter = remember { AppFormats.TimeShort }
     val dateFormatter = remember { AppFormats.dayDateAbbr(locale) }
     
-    // Lógica de color original del evento (v3.1.34)
-    val event1Keyword = remember { SettingsManager.getEvent1Keyword(context) }
-    val event2Keyword = remember { SettingsManager.getEvent2Keyword(context) }
-    val event3Keyword = remember { SettingsManager.getEvent3Keyword(context) }
-    val event4Keyword = remember { SettingsManager.getEvent4Keyword(context) }
-    val event5Keyword = remember { SettingsManager.getEvent5Keyword(context) }
-
-    val normalizedTitle = festivo.title.unaccent().lowercase()
-    val esFestivo = festivo.isFromHolidaySource && festivo.title.isNotBlank()
-    val esCumpleanos = festivo.isBirthday && !esFestivo
-    val esEvento1 = event1Keyword.isNotBlank() && normalizedTitle.contains(event1Keyword.unaccent().lowercase())
-    val esEvento2 = event2Keyword.isNotBlank() && normalizedTitle.contains(event2Keyword.unaccent().lowercase())
-    val esEvento3 = event3Keyword.isNotBlank() && normalizedTitle.contains(event3Keyword.unaccent().lowercase())
-    val esEvento4 = event4Keyword.isNotBlank() && normalizedTitle.contains(event4Keyword.unaccent().lowercase())
-    val esEvento5 = event5Keyword.isNotBlank() && normalizedTitle.contains(event5Keyword.unaccent().lowercase())
-
-    val eventColor = when {
-        esEvento1 -> CalendarioTheme.colors.textEvent1
-        esEvento2 -> CalendarioTheme.colors.textEvent2
-        esEvento3 -> CalendarioTheme.colors.textEvent3
-        esEvento4 -> CalendarioTheme.colors.textEvent4
-        esEvento5 -> CalendarioTheme.colors.textEvent5
-        esFestivo -> CalendarioTheme.colors.textSundayHoliday
-        esCumpleanos -> CalendarioTheme.colors.textBirthday
-        else -> CalendarioTheme.colors.textSystem
-    }
+    // Lógica de color original del evento (centralizada)
+    val eventSettings = rememberEventKeywordSettings()
+    val eventColor = festivo.resolveDisplayColor(eventSettings, CalendarioTheme.colors)
 
     AppDialog(
         onDismissRequest = onDismissRequest,

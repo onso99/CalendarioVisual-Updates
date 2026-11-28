@@ -109,37 +109,6 @@ private object PastDayStyle {
     }
 }
 
-private data class EventKeywordSettings(
-    val norm1: String = "",
-    val norm2: String = "",
-    val norm3: String = "",
-    val norm4: String = "",
-    val norm5: String = "",
-    val pulse1: Boolean = false,
-    val pulse2: Boolean = false,
-    val pulse3: Boolean = false,
-    val pulse4: Boolean = false,
-    val pulse5: Boolean = false,
-) {
-    fun isEventPulsing(color: Color, themeColors: CustomColors): Boolean {
-        return (color == themeColors.textEvent1 && pulse1) ||
-               (color == themeColors.textEvent2 && pulse2) ||
-               (color == themeColors.textEvent3 && pulse3) ||
-               (color == themeColors.textEvent4 && pulse4) ||
-               (color == themeColors.textEvent5 && pulse5)
-    }
-
-    fun isNormalEvent(eventTitle: String, isBirthday: Boolean): Boolean {
-        if (isBirthday) return false
-        val norm = eventTitle.unaccent().lowercase()
-        return (norm1.isBlank() || !norm.contains(norm1)) &&
-               (norm2.isBlank() || !norm.contains(norm2)) &&
-               (norm3.isBlank() || !norm.contains(norm3)) &&
-               (norm4.isBlank() || !norm.contains(norm4)) &&
-               (norm5.isBlank() || !norm.contains(norm5))
-    }
-}
-
 @Composable
 fun MonthlyCalendar(
     currentMonth: YearMonth,
@@ -155,20 +124,7 @@ fun MonthlyCalendar(
     val localCtx = LocalContext.current
     val locale = LocalConfiguration.current.locales[0]
     val themeColors = CalendarioTheme.colors
-    val eventSettings = remember(themeColors) {
-        EventKeywordSettings(
-            norm1 = SettingsManager.getEvent1Keyword(localCtx).unaccent().lowercase(),
-            norm2 = SettingsManager.getEvent2Keyword(localCtx).unaccent().lowercase(),
-            norm3 = SettingsManager.getEvent3Keyword(localCtx).unaccent().lowercase(),
-            norm4 = SettingsManager.getEvent4Keyword(localCtx).unaccent().lowercase(),
-            norm5 = SettingsManager.getEvent5Keyword(localCtx).unaccent().lowercase(),
-            pulse1 = SettingsManager.isEvent1PulseEnabled(localCtx),
-            pulse2 = SettingsManager.isEvent2PulseEnabled(localCtx),
-            pulse3 = SettingsManager.isEvent3PulseEnabled(localCtx),
-            pulse4 = SettingsManager.isEvent4PulseEnabled(localCtx),
-            pulse5 = SettingsManager.isEvent5PulseEnabled(localCtx)
-        )
-    }
+    val eventSettings = rememberEventKeywordSettings()
 
     val effectType = remember(themeColors) { SettingsManager.getMonthlyEffectType(localCtx) }
     val showWeekNumber = remember(themeColors) { SettingsManager.isWeekNumberVisible(localCtx) }
