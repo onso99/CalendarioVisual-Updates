@@ -78,7 +78,7 @@
     <string name="help_calendar_views_1">A aplicación ten dúas vistas principais: Mensual e Anual. Podes cambiar entre elas desde o menú lateral (3 liñas).</string>
     <string name="help_calendar_views_2">Na vista mensual, desliza á esquerda ou dereita para cambiar de mes. A frecha superior esquerda da cabeceira volverá ao mes actual.</string>
     <string name="help_section_event_management">Xestión de eventos</string>
-    <string name="help_event_management_1">Preme nun día do calendario mensual para ver os seus eventos ou engadir un novo. Tamén se poden crear eventos premendo na icona (+) da cabeceira.</string>
+    <string name="help_event_management_1">Preme nun día do calendario mensual para ver os seus eventos ou engadir un novo. Tamén se poden crear eventos premendo na icona flotante (+).</string>
     <string name="help_event_management_2">Os eventos (únicos ou repetidos) pódense editar e borrar en calquera calendario que sexa editable.</string>
     <string name="help_section_event_list">Lista de eventos</string>
     <string name="help_event_list_1">Debaixo do calendario mensual móstrase a lista dos eventos del mes. No mes actual, podes alternar entre ver só os eventos Pendentes ou a lista completa de Todos pulsando o botón central de frechas situado na cabeceira da lista. Cada evento pode ser editado e borrado pulsando sobre el.</string>

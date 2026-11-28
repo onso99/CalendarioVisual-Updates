@@ -1,9 +1,15 @@
-# Walkthrough - Borde de Selección en Tema Importado Completado
+# Walkthrough - Eliminación de Símbolo No Utilizado Completado
 
-Se han aplicado los cambios en BundledThemesScreen.kt.
+Se han aplicado los cambios en [SettingsManager.kt](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/java/com/example/calendario/SettingsManager.kt#L675).
 
 ## Cambios Realizados
 
-1. **Selección activa del tema importado:**
-   - Se actualizó la inicialización de `tempSelectionId` para detectar si el tema activo actual se corresponde con el tema importado.
-   - **Resultado:** Al salir de la pantalla de Temas y volver a entrar con un tema personalizado importado activo, la ficha muestra correctamente su borde de selección.
+1. **Eliminación de símbolo no utilizado (`SettingsManager.kt`):**
+   - Se removió la función no utilizada `clearCustomImportedTheme`.
+   - **Resultado:** Se eliminó la advertencia (*Unused symbol*) reportada por el inspector de código en Android Studio.
+
+---
+
+## Verificación Realizada
+
+- **Compilación de Gradle:** Se ejecutó `gradle_build("app:assembleDebug")` obteniendo `BUILD SUCCESSFUL`.

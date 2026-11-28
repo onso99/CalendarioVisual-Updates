@@ -78,7 +78,7 @@
     <string name="help_calendar_views_1">应用程序有两个主要视图：月视图和年视图。您可以通过侧边菜单（3 条线）在它们之间进行切换。</string>
     <string name="help_calendar_views_2">在月视图中，左右滑动可更改月份。标题左上角的箭头将返回当前月份。</string>
     <string name="help_section_event_management">事件管理</string>
-    <string name="help_event_management_1">点击月历中的某一天以查看其事件或添加新事件。也可以通过点击标题中的 (+) 图标来创建事件。</string>
+    <string name="help_event_management_1">点击月历中的某一天以查看其事件或添加新事件。也可以通过点击悬浮 (+) 图标来创建事件。</string>
     <string name="help_event_management_2">可以在任何可编辑的日历中编辑和删除事件（单个或重复）。</string>
     <string name="help_section_event_list">事件列表</string>
     <string name="help_event_list_1">月历下方显示该月的事件列表。在当前月份中，您可以通过点击列表标题中央的箭头按钮，在仅查看“待办”事件或“全部”完整列表之间切换。点击每个事件即可进行编辑或删除。</string>

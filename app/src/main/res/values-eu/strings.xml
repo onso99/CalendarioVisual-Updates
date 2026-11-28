@@ -78,7 +78,7 @@
     <string name="help_calendar_views_1">Aplikazioak bi ikuspegi nagusi ditu: Hilerokoa eta Urterokoa. Albo-menutik (3 lerro) alda ditzakezu.</string>
     <string name="help_calendar_views_2">Hileko ikuspegian, lerratu hatza ezker-eskubi hilabetez aldatzeko. Goiburuko goiko ezkerreko geziak uneko hilabetera itzuliko zaitu.</string>
     <string name="help_section_event_management">Gertaeren kudeaketa</string>
-    <string name="help_event_management_1">Sakatu hileko egutegiko egun batean bere gertaerak ikusteko edo berri bat gehitzeko. Goiburuko (+) ikonoan sakatuta ere sortu daitezke gertaerak.</string>
+    <string name="help_event_management_1">Sakatu hileko egutegiko egun batean bere gertaerak ikusteko edo berri bat gehitzeko. (+) ikono flotatzailean sakatuta ere sortu daitezke gertaerak.</string>
     <string name="help_event_management_2">Gertaerak (bakarrak edo errepikakorrak) editatu eta ezabatu daitezke editagarria den edozein egutegitan.</string>
     <string name="help_section_event_list">Gertaera zerrenda</string>
     <string name="help_event_list_1">Hileko egutegiaren azpian hilabeteko ekitaldien zerrenda agertzen da. Uneko hilabetean, Zain dauden ekitaldiak soilik edo Guztien zerrenda osoa ikusteko aukera duzu, zerrendaren goiburuko erdiko gezi-botoia sakatuz. Ekitaldi bakoitza editatu eta ezabatu daiteke gainean sakatuta.</string>
