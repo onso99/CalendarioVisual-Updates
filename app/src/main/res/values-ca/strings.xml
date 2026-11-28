@@ -78,7 +78,7 @@
     <string name="help_calendar_views_1">L\'aplicació té dues vistes principals: Mensual i Anual. Pots canviar entre elles des del menú lateral (3 línies).</string>
     <string name="help_calendar_views_2">En la vista mensual, llisca a esquerra o dreta per canviar de mes. La fletxa superior esquerra de la capçalera tornarà al mes actual.</string>
     <string name="help_section_event_management">Gestió d\'esdeveniments</string>
-    <string name="help_event_management_1">Prem en un dia del calendari mensual per veure els seus esdeveniments o afegir-ne un de nou. També es poden crear esdeveniments prement la icona (+) de la capçalera.</string>
+    <string name="help_event_management_1">Prem en un dia del calendari mensual per veure els seus esdeveniments o afegir-ne un de nou. També es poden crear esdeveniments prement la icona flotant (+).</string>
     <string name="help_event_management_2">Els esdeveniments (únics o repetits) es poden editar i esborrar en qualsevol calendari que sigui editable.</string>
     <string name="help_section_event_list">Llista d\'esdeveniments</string>
     <string name="help_event_list_1">A sota del calendari mensual es mostra la llista dels esdeveniments del mes. En el mes actual, pots alternar entre veure només els esdeveniments Pendents o la llista completa de Tots prement el botó central de fletxes situat a la capçalera de la llista. Cada esdeveniment pot ser editat i esborrat prement sobre ell.</string>

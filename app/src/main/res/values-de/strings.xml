@@ -78,7 +78,7 @@
     <string name="help_calendar_views_1">Die Anwendung hat zwei Hauptansichten: Monatlich und Jährlich. Sie können über das Seitenmenü (3 Linien) zwischen ihnen wechseln.</string>
     <string name="help_calendar_views_2">Wischen Sie in der Monatsansicht nach links oder rechts, um den Monat zu wechseln. Der Pfeil oben links in der Kopfzeile führt Sie zum aktuellen Monat zurück.</string>
     <string name="help_section_event_management">Ereignisverwaltung</string>
-    <string name="help_event_management_1">Tippen Sie auf einen Tag im Monatskalender, um dessen Ereignisse anzuzeigen oder ein neues hinzuzufügen. Ereignisse können auch durch Tippen auf das (+)-Symbol in der Kopfzeile erstellt werden.</string>
+    <string name="help_event_management_1">Tippen Sie auf einen Tag im Monatskalender, um dessen Ereignisse anzuzeigen oder ein neues hinzuzufügen. Ereignisse können auch durch Tippen auf das schwebende (+)-Symbol erstellt werden.</string>
     <string name="help_event_management_2">Ereignisse (einzelne oder wiederkehrende) können in jedem bearbeitbaren Kalender bearbeitet und gelöscht werden.</string>
     <string name="help_section_event_list">Ereignisliste</string>
     <string name="help_event_list_1">Unter dem Monatskalender wird die Liste der Ereignisse des Monats angezeigt. Im aktuellen Monat können Sie zwischen der Anzeige nur der anstehenden Ereignisse oder der vollständigen Liste aller Ereignisse wechseln, indem Sie auf die mittlere Pfeilschaltfläche im Listenkopf klicken. Jedes Ereignis kann durch Antippen bearbeitet und gelöscht werden.</string>

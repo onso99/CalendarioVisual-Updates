@@ -681,11 +681,4 @@ object SettingsManager {
             putString(KEY_CUSTOM_IMPORTED_THEME_NAME, fileName)
         }
     }
-
-    fun clearCustomImportedTheme(context: Context) {
-        appPrefs(context).edit {
-            remove(KEY_CUSTOM_IMPORTED_THEME_JSON)
-            remove(KEY_CUSTOM_IMPORTED_THEME_NAME)
-        }
-    }
 }

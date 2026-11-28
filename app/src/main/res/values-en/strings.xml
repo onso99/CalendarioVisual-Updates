@@ -78,7 +78,7 @@
     <string name="help_calendar_views_1">The application has two main views: Monthly and Yearly. You can switch between them from the side menu (3 lines).</string>
     <string name="help_calendar_views_2">In the monthly view, swipe left or right to change the month. The upper left arrow in the header will return to the current month.</string>
     <string name="help_section_event_management">Event Management</string>
-    <string name="help_event_management_1">Tap on a day in the monthly calendar to see its events or add a new one. Events can also be created by tapping on the (+) icon in the header.</string>
+    <string name="help_event_management_1">Tap on a day in the monthly calendar to see its events or add a new one. Events can also be created by tapping on the floating (+) icon.</string>
     <string name="help_event_management_2">Events (single or repeated) can be edited and deleted in any calendar that is editable.</string>
     <string name="help_section_event_list">Event List</string>
     <string name="help_event_list_1">Below the monthly calendar, the list of events for the month is displayed. In the current month, you can toggle between seeing only Pending events or the full list of All by pressing the central arrow button located in the list header. Each event can be edited and deleted by clicking on it.</string>

@@ -78,7 +78,7 @@
     <string name="help_calendar_views_1">このアプリには「月間」と「年間」の2つのメインビューがあります。サイドメニュー（3本線）から切り替えることができます。</string>
     <string name="help_calendar_views_2">月間表示では、左右にスワイプして月を変更できます。ヘッダーの左上の矢印で今月に戻ります。</string>
     <string name="help_section_event_management">イベント管理</string>
-    <string name="help_event_management_1">月間カレンダーの日付をタップして、イベントを表示したり新規追加したりできます。ヘッダーの（＋）アイコンからも作成可能です。</string>
+    <string name="help_event_management_1">月間カレンダーの日付をタップして、イベントを表示したり新規追加したりできます。フローティング（＋）アイコンからも作成可能です。</string>
     <string name="help_event_management_2">イベント（単発または繰り返し）は、編集可能なカレンダーであれば編集・削除が可能です。</string>
     <string name="help_section_event_list">イベントリスト</string>
     <string name="help_event_list_1">月間カレンダーの下に、その月のイベントリストが表示されます。当月では、リストヘッダーにある中央の矢印ボタンを押すことで、「保留中」のイベントのみと「すべて」のリストを切り替えることができます。各イベントは、タップすることで編集や削除が可能です。</string>
