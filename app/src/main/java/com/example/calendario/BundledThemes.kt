@@ -18,7 +18,8 @@ object BundledThemes {
                 AppConstants.ColorKeys.LIGHT_TODAY_HIGHLIGHT_COLOR to "#2B38A391",
                 AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_BACKGROUND to "#FF0077C2",
                 AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_EFFECT to "#FF38A391",
-                AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_DAY_CELL_BACKGROUND to "#FFFFFFFF"
+                AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_DAY_CELL_BACKGROUND to "#FFFFFFFF",
+                AppConstants.ColorKeys.LIGHT_TODAY_BORDER_COLOR to "#FF000000"
             ),
             "darkTheme" to mapOf(
                 AppConstants.ColorKeys.DARK_CABECERA to "#FF01579B",
@@ -46,7 +47,8 @@ object BundledThemes {
                 AppConstants.ColorKeys.LIGHT_TODAY_HIGHLIGHT_COLOR to "#26388E3C",
                 AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_BACKGROUND to "#FF5B9741",
                 AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_EFFECT to "#FFADC672",
-                AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_DAY_CELL_BACKGROUND to "#FFFFFFFF"
+                AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_DAY_CELL_BACKGROUND to "#FFFFFFFF",
+                AppConstants.ColorKeys.LIGHT_TODAY_BORDER_COLOR to "#FF000000"
             ),
             "darkTheme" to mapOf(
                 AppConstants.ColorKeys.DARK_CABECERA to "#FF1B5E20",
@@ -74,7 +76,8 @@ object BundledThemes {
                 AppConstants.ColorKeys.LIGHT_TODAY_HIGHLIGHT_COLOR to "#26E64A19",
                 AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_BACKGROUND to "#FFFFB74D",
                 AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_EFFECT to "#FFCC4317",
-                AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_DAY_CELL_BACKGROUND to "#FFFFFFFF"
+                AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_DAY_CELL_BACKGROUND to "#FFFFFFFF",
+                AppConstants.ColorKeys.LIGHT_TODAY_BORDER_COLOR to "#FF000000"
             ),
             "darkTheme" to mapOf(
                 AppConstants.ColorKeys.DARK_CABECERA to "#FFBF360C",
@@ -102,7 +105,8 @@ object BundledThemes {
                 AppConstants.ColorKeys.LIGHT_TODAY_HIGHLIGHT_COLOR to "#26FF8F00",
                 AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_BACKGROUND to "#FFFFD54F",
                 AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_EFFECT to "#FFD17400",
-                AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_DAY_CELL_BACKGROUND to "#FFFFFFFF"
+                AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_DAY_CELL_BACKGROUND to "#FFFFFFFF",
+                AppConstants.ColorKeys.LIGHT_TODAY_BORDER_COLOR to "#FF000000"
             ),
             "darkTheme" to mapOf(
                 AppConstants.ColorKeys.DARK_CABECERA to "#FFC56000",
@@ -130,7 +134,8 @@ object BundledThemes {
                 AppConstants.ColorKeys.LIGHT_TODAY_HIGHLIGHT_COLOR to "#26827717",
                 AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_BACKGROUND to "#FFB1C021",
                 AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_EFFECT to "#FF827717",
-                AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_DAY_CELL_BACKGROUND to "#FFFFFFFF"
+                AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_DAY_CELL_BACKGROUND to "#FFFFFFFF",
+                AppConstants.ColorKeys.LIGHT_TODAY_BORDER_COLOR to "#FF000000"
             ),
             "darkTheme" to mapOf(
                 AppConstants.ColorKeys.DARK_CABECERA to "#FF696113",
@@ -158,7 +163,8 @@ object BundledThemes {
                 AppConstants.ColorKeys.LIGHT_TODAY_HIGHLIGHT_COLOR to "#26607D8B",
                 AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_BACKGROUND to "#FFB0BEC5",
                 AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_EFFECT to "#FF607D8B",
-                AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_DAY_CELL_BACKGROUND to "#FFFFFFFF"
+                AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_DAY_CELL_BACKGROUND to "#FFFFFFFF",
+                AppConstants.ColorKeys.LIGHT_TODAY_BORDER_COLOR to "#FF000000"
             ),
             "darkTheme" to mapOf(
                 AppConstants.ColorKeys.DARK_CABECERA to "#FF455A64",
@@ -186,7 +192,8 @@ object BundledThemes {
                 AppConstants.ColorKeys.LIGHT_TODAY_HIGHLIGHT_COLOR to "#26795548",
                 AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_BACKGROUND to "#FFB59080",
                 AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_EFFECT to "#FF975548",
-                AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_DAY_CELL_BACKGROUND to "#FFFFFFFF"
+                AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_DAY_CELL_BACKGROUND to "#FFFFFFFF",
+                AppConstants.ColorKeys.LIGHT_TODAY_BORDER_COLOR to "#FF000000"
             ),
             "darkTheme" to mapOf(
                 AppConstants.ColorKeys.DARK_CABECERA to "#FF5D4037",
@@ -214,7 +221,8 @@ object BundledThemes {
                 AppConstants.ColorKeys.LIGHT_TODAY_HIGHLIGHT_COLOR to "#267E57C2",
                 AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_BACKGROUND to "#FF7E57C2",
                 AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_EFFECT to "#FFCFAADE",
-                AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_DAY_CELL_BACKGROUND to "#FFFFFFFF"
+                AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_DAY_CELL_BACKGROUND to "#FFFFFFFF",
+                AppConstants.ColorKeys.LIGHT_TODAY_BORDER_COLOR to "#FF000000"
             ),
             "darkTheme" to mapOf(
                 AppConstants.ColorKeys.DARK_CABECERA to "#FF673AB7",

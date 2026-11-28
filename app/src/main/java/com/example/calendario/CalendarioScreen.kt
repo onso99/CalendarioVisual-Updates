@@ -123,6 +123,7 @@ fun CalendarioScreen(
     var eventsForDialog by remember { mutableStateOf<List<Festivo>>(emptyList()) }
     var showSettingsScreen by remember { mutableStateOf(false) }
     var showColorThemeScreen by remember { mutableStateOf(false) }
+    var showBundledThemesScreen by remember { mutableStateOf(false) }
     var showWidgetStyleScreen by remember { mutableStateOf(false) }
     var showGoToYearDialog by remember { mutableStateOf(false) }
     var showAddEventScreen by remember { mutableStateOf(false) }
@@ -672,6 +673,24 @@ fun CalendarioScreen(
         return
     }
 
+    if (showBundledThemesScreen) {
+        BundledThemesScreen(
+            onBackPress = { showBundledThemesScreen = false },
+            currentThemeId = SettingsManager.getLightThemeName(context),
+            importedThemeData = SettingsManager.getCustomImportedTheme(context),
+            onThemeSelected = { theme, id ->
+                ThemePersistence.applyTheme(context, theme, id)
+                onThemeUpdated()
+                WidgetStateManager.refreshWithCurrentEvents(context)
+            },
+            onThemeImported = {
+                onThemeUpdated()
+                WidgetStateManager.refreshWithCurrentEvents(context)
+            }
+        )
+        return
+    }
+
     if (showWidgetStyleScreen) {
         WidgetStyleScreen(
             onBackPress = { showWidgetStyleScreen = false },
@@ -738,6 +757,7 @@ fun CalendarioScreen(
             themeManager = themeManager,
             viewModel = viewModel,
             onColorThemeClick = { showColorThemeScreen = true },
+            onBundledThemesClick = { showBundledThemesScreen = true },
             onWidgetColorClick = { showWidgetStyleScreen = true },
             onSpecialEventsClick = { showSpecialEventsScreen = true },
             onHistoryClick = { showHistoryScreen = true },

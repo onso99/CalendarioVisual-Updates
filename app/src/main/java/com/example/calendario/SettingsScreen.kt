@@ -88,6 +88,7 @@ fun SettingsScreen(
     themeManager: ThemeManager,
     viewModel: CalendarioViewModel,
     onColorThemeClick: () -> Unit,
+    onBundledThemesClick: () -> Unit,
     onSpecialEventsClick: () -> Unit,
     onWidgetColorClick: () -> Unit,
     onThemeUpdated: () -> Unit,
@@ -345,7 +346,7 @@ fun SettingsScreen(
                 }
                 HorizontalDivider(color = CalendarioTheme.colors.settingsBackground, thickness = 1.dp)
 
-                Row(modifier = Modifier.fillMaxWidth().height(52.dp).clickable { showBundledThemesDialog = true }.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(modifier = Modifier.fillMaxWidth().height(52.dp).clickable { onBundledThemesClick() }.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(stringResource(id = R.string.predefined_themes), color = CalendarioTheme.colors.textSystem, fontSize = 16.sp)
                     Spacer(modifier = Modifier.weight(1f))
                     val currentThemeId = lightThemeName
