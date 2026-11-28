@@ -21,7 +21,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -32,7 +31,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.graphics.ColorUtils
 import com.example.calendario.ui.theme.CalendarioTheme
 
 /**
@@ -56,14 +54,11 @@ internal fun EventRow(
 
     // Si está seleccionado, aseguramos contraste
     val titleColor = if (isSelected) {
-        val highlightColor = CalendarioTheme.colors.todayHighlightColor
-        val opaqueHighlightInt = ColorUtils.setAlphaComponent(highlightColor.toArgb(), 255)
-        val opaqueEventColorInt = ColorUtils.setAlphaComponent(eventSpecificColor.toArgb(), 255)
-        if (ColorUtils.calculateContrast(opaqueEventColorInt, opaqueHighlightInt) > 1.5) {
-            eventSpecificColor
-        } else {
-            highlightColor.getContrastColor(Color.Black)
-        }
+        eventSpecificColor.adjustForHighlightBackground(
+            highlightBackground = CalendarioTheme.colors.todayHighlightColor,
+            normalTextColor = CalendarioTheme.colors.textSystem,
+            fallbackColor = CalendarioTheme.colors.todayHighlightColor.getContrastColor(Color.Black)
+        )
     } else {
         eventSpecificColor
     }
