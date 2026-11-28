@@ -30,7 +30,11 @@ object ThemeImportManager {
             
             when(val validationResult = validateAndParseTheme(context, jsonString)) {
                 is ValidationResult.Success -> {
-                    ImportResult.Success(validationResult.parsedTheme)
+                    val parsed = validationResult.parsedTheme
+                    val fallbackName = uri.lastPathSegment?.substringBeforeLast('.') ?: "CustomTheme"
+                    val themeName = parsed.manifest?.optString("name")?.takeIf { it.isNotBlank() } ?: fallbackName
+                    SettingsManager.saveCustomImportedTheme(context, jsonString, themeName)
+                    ImportResult.Success(parsed)
                 }
                 is ValidationResult.Failure -> ImportResult.Failure(validationResult.errorMessage)
             }

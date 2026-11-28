@@ -11,6 +11,7 @@ import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import org.json.JSONArray
+import org.json.JSONObject
 import java.time.LocalDate
 
 /**
@@ -654,4 +655,37 @@ object SettingsManager {
 
     fun saveLastRestoreStatus(context: Context, status: String) =
         appPrefs(context).edit { putString("last_restore_status", status) }
+
+    // --- Persistencia de Tema Personalizado Importado ---
+    private const val KEY_CUSTOM_IMPORTED_THEME_JSON = "custom_imported_theme_json"
+    private const val KEY_CUSTOM_IMPORTED_THEME_NAME = "custom_imported_theme_name"
+
+    fun getCustomImportedTheme(context: Context): Pair<ParsedTheme, String>? {
+        val prefs = appPrefs(context)
+        val jsonStr = prefs.getString(KEY_CUSTOM_IMPORTED_THEME_JSON, null) ?: return null
+        val name = prefs.getString(KEY_CUSTOM_IMPORTED_THEME_NAME, "CustomTheme") ?: "CustomTheme"
+        return try {
+            val json = JSONObject(jsonStr)
+            val manifest = if (json.has("themeManifest")) json.getJSONObject("themeManifest") else null
+            val light = if (json.has("lightTheme")) json.getJSONObject("lightTheme") else null
+            val dark = if (json.has("darkTheme")) json.getJSONObject("darkTheme") else null
+            ParsedTheme(manifest, light, dark) to name
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    fun saveCustomImportedTheme(context: Context, jsonString: String, fileName: String) {
+        appPrefs(context).edit {
+            putString(KEY_CUSTOM_IMPORTED_THEME_JSON, jsonString)
+            putString(KEY_CUSTOM_IMPORTED_THEME_NAME, fileName)
+        }
+    }
+
+    fun clearCustomImportedTheme(context: Context) {
+        appPrefs(context).edit {
+            remove(KEY_CUSTOM_IMPORTED_THEME_JSON)
+            remove(KEY_CUSTOM_IMPORTED_THEME_NAME)
+        }
+    }
 }
