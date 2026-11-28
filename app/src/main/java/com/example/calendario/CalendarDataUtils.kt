@@ -11,6 +11,7 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
+import java.time.YearMonth
 import java.time.ZoneId
 
 // --- GESTIÓN DE BORRADOS (Tombstones) ---
@@ -561,3 +562,47 @@ fun getSmartInitialStartDate(baseDate: LocalDate? = null): LocalDateTime {
     
     return LocalDateTime.of(targetDate, timeToUse)
 }
+
+/**
+ * Filtra y ordena los eventos para su presentación en la vista mensual,
+ * optimizando el recorrido día a día (máximo 31 días) en lugar de aplanar todo el conjunto.
+ */
+fun processEventsForDisplay(
+    allEvents: Map<LocalDate, List<Festivo>>,
+    currentMonth: LocalDate,
+    showAll: Boolean
+): List<Pair<LocalDate, List<Festivo>>> {
+    val now = LocalDateTime.now()
+    val result = mutableListOf<Pair<LocalDate, List<Festivo>>>()
+
+    val yearMonth = YearMonth.from(currentMonth)
+    for (day in 1..yearMonth.lengthOfMonth()) {
+        val date = yearMonth.atDay(day)
+        val dayEvents = allEvents[date] ?: continue
+        
+        var filteredEvents = dayEvents
+        if (!showAll) {
+            filteredEvents = dayEvents.filter { event ->
+                val eventEndDateTime = if (event.isAllDay) {
+                    event.date.plusDays(1).atStartOfDay()
+                } else {
+                    val endTime = event.endTime ?: event.startTime?.plusHours(1) ?: LocalTime.MAX
+                    LocalDateTime.of(event.date, endTime)
+                }
+                eventEndDateTime.isAfter(now)
+            }
+        }
+
+        if (filteredEvents.isNotEmpty()) {
+            val sortedEvents = filteredEvents.sortedWith(
+                compareBy<Festivo> { !it.isAllDay }
+                    .thenBy { it.startTime }
+                    .thenBy { it.title }
+            )
+            result.add(date to sortedEvents)
+        }
+    }
+
+    return result.sortedBy { it.first }
+}
+

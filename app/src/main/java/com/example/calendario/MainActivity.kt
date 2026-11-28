@@ -26,9 +26,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.IntentCompat
 import com.example.calendario.ui.theme.CalendarioTheme
 import java.time.LocalDate
-import java.time.LocalDateTime
 import java.time.LocalTime
-import java.time.YearMonth
 
 class MainActivity : AppCompatActivity() {
 
@@ -172,45 +170,4 @@ class MainActivity : AppCompatActivity() {
             super.attachBaseContext(newBase)
         }
     }
-}
-
-fun processEventsForDisplay(
-    allEvents: Map<LocalDate, List<Festivo>>,
-    currentMonth: LocalDate,
-    showAll: Boolean
-): List<Pair<LocalDate, List<Festivo>>> {
-    val now = LocalDateTime.now()
-    val result = mutableListOf<Pair<LocalDate, List<Festivo>>>()
-
-    // OPTIMIZACIÓN: En lugar de flatten() y filtrar miles de eventos, 
-    // recorremos solo los días del mes (31 max) y los buscamos en el mapa.
-    val yearMonth = YearMonth.from(currentMonth)
-    for (day in 1..yearMonth.lengthOfMonth()) {
-        val date = yearMonth.atDay(day)
-        val dayEvents = allEvents[date] ?: continue
-        
-        var filteredEvents = dayEvents
-        if (!showAll) {
-            filteredEvents = dayEvents.filter { event ->
-                val eventEndDateTime = if (event.isAllDay) {
-                    event.date.plusDays(1).atStartOfDay()
-                } else {
-                    val endTime = event.endTime ?: event.startTime?.plusHours(1) ?: LocalTime.MAX
-                    LocalDateTime.of(event.date, endTime)
-                }
-                eventEndDateTime.isAfter(now)
-            }
-        }
-
-        if (filteredEvents.isNotEmpty()) {
-            val sortedEvents = filteredEvents.sortedWith(
-                compareBy<Festivo> { !it.isAllDay }
-                    .thenBy { it.startTime }
-                    .thenBy { it.title }
-            )
-            result.add(date to sortedEvents)
-        }
-    }
-
-    return result.sortedBy { it.first }
 }
