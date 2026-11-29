@@ -144,12 +144,10 @@
     <string name="error_saving_event">保存事件出错。请检查所选日历。</string>
     <string name="event_updated_successfully">事件已更新</string>
     <string name="error_deleting_event">删除事件出错</string>
-    <string name="error_canceling_event_instance">取消事件实例出错</string>
     <string name="permission_denied_calendar">错误：拒绝日历写入权限。</string>
     <string name="unexpected_error_create">创建事件时发生意外错误：%1$s</string>
     <string name="unexpected_error_update">更新事件时发生意外错误：%1$s</string>
     <string name="unexpected_error_delete">删除事件时发生意外错误：%1$s</string>
-    <string name="unexpected_error_cancel">取消事件时发生意外错误：%1$s</string>
 
     <string name="edit_recurring_event_dialog_title">编辑循环事件</string>
     <string name="confirm_recurring_deletion_message">系列中的所有元素将被删除</string>

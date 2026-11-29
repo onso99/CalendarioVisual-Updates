@@ -17,21 +17,6 @@ import java.time.ZoneId
 
 // --- GESTIÓN DE BORRADOS (Tombstones) ---
 
-fun removeEventFromHistory(context: Context, eventAdn: String) {
-    // Limpieza ROOM con scope de aplicación estructurado (evita fugas y GlobalScope)
-    val appScope = (context.applicationContext as? CalendarioApplication)?.applicationScope
-    val database = com.example.calendario.database.AppDatabase.getDatabase(context)
-    val block: suspend () -> Unit = {
-        database.calendarDao().markEventAsDeletedByAdn(eventAdn, System.currentTimeMillis())
-    }
-    
-    if (appScope != null) {
-        appScope.launch(Dispatchers.IO) { block() }
-    } else {
-        CoroutineScope(Dispatchers.IO).launch { block() }
-    }
-}
-
 fun removeSeriesFromHistory(context: Context, eventId: Long, exceptionIds: List<Long> = emptyList()) {
     if (eventId <= 0 && exceptionIds.isEmpty()) return 
     

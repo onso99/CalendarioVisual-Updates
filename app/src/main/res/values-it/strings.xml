@@ -144,12 +144,10 @@
     <string name="error_saving_event">Errore durante il salvataggio dell\'evento. Controlla i calendari selezionati.</string>
     <string name="event_updated_successfully">Evento aggiornato</string>
     <string name="error_deleting_event">Errore durante l\'eliminazione dell\'evento</string>
-    <string name="error_canceling_event_instance">Errore durante l\'annullamento dell\'istanza dell\'evento</string>
     <string name="permission_denied_calendar">Errore: Permesso di scrittura nel calendario negato.</string>
     <string name="unexpected_error_create">Errore imprevisto durante la creazione dell\'evento: %1$s</string>
     <string name="unexpected_error_update">Errore imprevisto durante l\'aggiornamento dell\'evento: %1$s</string>
     <string name="unexpected_error_delete">Errore imprevisto durante l\'eliminazione dell\'evento: %1$s</string>
-    <string name="unexpected_error_cancel">Errore imprevisto durante l\'annullamento dell\'evento: %1$s</string>
 
     <string name="edit_recurring_event_dialog_title">Modifica evento ricorrente</string>
     <string name="confirm_recurring_deletion_message">Tutti gli elementi della serie verranno eliminati</string>
