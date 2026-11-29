@@ -144,12 +144,10 @@
     <string name="error_saving_event">Error saving event. Check selected calendars.</string>
     <string name="event_updated_successfully">Event updated</string>
     <string name="error_deleting_event">Error deleting event</string>
-    <string name="error_canceling_event_instance">Error canceling event instance</string>
     <string name="permission_denied_calendar">Error: Permission denied to write to calendar.</string>
     <string name="unexpected_error_create">Unexpected error creating event: %1$s</string>
     <string name="unexpected_error_update">Unexpected error updating event: %1$s</string>
     <string name="unexpected_error_delete">Unexpected error deleting event: %1$s</string>
-    <string name="unexpected_error_cancel">Unexpected error canceling event: %1$s</string>
 
     <string name="edit_recurring_event_dialog_title">Edit recurring event</string>
     <string name="confirm_recurring_deletion_message">All elements of the series will be deleted</string>

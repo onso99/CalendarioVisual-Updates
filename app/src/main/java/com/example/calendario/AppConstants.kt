@@ -94,7 +94,6 @@ object AppConstants {
     object DarkColors {
         val cabecera = Color(0xFF0288D1)
         val settingsBackground = Color(0xFF001F29)
-        val textSundayHoliday = Color(0xFFFF8A80)
         val todayHighlightColor = Color(0x4D4FC3F7) // 30% opacidad
         val monthlyCalendarGridBackground = Color(0xFF006064)
         val monthlyCalendarGridEffect = Color(0xFF01579B)

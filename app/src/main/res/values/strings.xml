@@ -151,12 +151,10 @@
     <string name="error_saving_event">Error al guardar el evento. Comprueba los calendarios seleccionados.</string>
     <string name="event_updated_successfully">Evento actualizado</string>
     <string name="error_deleting_event">Error al eliminar el evento</string>
-    <string name="error_canceling_event_instance">Error al cancelar la instancia del evento</string>
     <string name="permission_denied_calendar">Error: Permiso denegado para escribir en el calendario.</string>
     <string name="unexpected_error_create">Error inesperado al crear el evento: %1$s</string>
     <string name="unexpected_error_update">Error inesperado al actualizar el evento: %1$s</string>
     <string name="unexpected_error_delete">Error inesperado al eliminar el evento: %1$s</string>
-    <string name="unexpected_error_cancel">Error inesperado al cancelar el evento: %1$s</string>
 
     <string name="edit_recurring_event_dialog_title">Editar evento recurrente</string>
     <string name="edit_recurring_event_dialog_single_event">Solo este evento</string>

@@ -144,12 +144,10 @@
     <string name="error_saving_event">Ошибка при сохранении события. Проверьте выбранные календари.</string>
     <string name="event_updated_successfully">Событие обновлено</string>
     <string name="error_deleting_event">Ошибка при удалении события</string>
-    <string name="error_canceling_event_instance">Ошибка при отмене экземпляра события</string>
     <string name="permission_denied_calendar">Ошибка: нет разрешения на запись в календарь.</string>
     <string name="unexpected_error_create">Ошибка при создании события: %1$s</string>
     <string name="unexpected_error_update">Ошибка при обновлении события: %1$s</string>
     <string name="unexpected_error_delete">Ошибка при удалении события: %1$s</string>
-    <string name="unexpected_error_cancel">Ошибка при отмене события: %1$s</string>
 
     <string name="edit_recurring_event_dialog_title">Правка серии событий</string>
     <string name="confirm_recurring_deletion_message">Все элементы серии будут удалены</string>

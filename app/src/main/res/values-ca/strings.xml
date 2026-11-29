@@ -144,12 +144,10 @@
     <string name="error_saving_event">Error en desar l\'esdeveniment. Comprova els calendaris seleccionats.</string>
     <string name="event_updated_successfully">Esdeveniment actualitzat</string>
     <string name="error_deleting_event">Error en eliminar l\'esdeveniment</string>
-    <string name="error_canceling_event_instance">Error en cancel·lar la instància de l\'esdeveniment</string>
     <string name="permission_denied_calendar">Error: Permís denegat per escriure al calendari.</string>
     <string name="unexpected_error_create">Error inesperat en crear l\'esdeveniment: %1$s</string>
     <string name="unexpected_error_update">Error inesperat en actualitzar l\'esdeveniment: %1$s</string>
     <string name="unexpected_error_delete">Error inesperat en eliminar l\'esdeveniment: %1$s</string>
-    <string name="unexpected_error_cancel">Error inesperat en cancel·lar l\'esdeveniment: %1$s</string>
 
     <string name="edit_recurring_event_dialog_title">Editar esdeveniment recurrent</string>
     <string name="confirm_recurring_deletion_message">S\'eliminaran tots els elements de la sèrie</string>

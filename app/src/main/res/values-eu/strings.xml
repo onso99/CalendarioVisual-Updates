@@ -144,12 +144,10 @@
     <string name="error_saving_event">Errorea gertaera gordetzean. Egiaztatu hautatutako egutegiak.</string>
     <string name="event_updated_successfully">Gertaera eguneratu da</string>
     <string name="error_deleting_event">Errorea gertaera ezabatzean</string>
-    <string name="error_canceling_event_instance">Errorea gertaeraren instantzia bertan behera uztean</string>
     <string name="permission_denied_calendar">Errorea: Egutegian idazteko baimena ukatua.</string>
     <string name="unexpected_error_create">Ustekabeko errorea gertaera sortzean: %1$s</string>
     <string name="unexpected_error_update">Ustekabeko errorea gertaera eguneratzean: %1$s</string>
     <string name="unexpected_error_delete">Ustekabeko errorea gertaera ezabatzean: %1$s</string>
-    <string name="unexpected_error_cancel">Ustekabeko errorea gertaera bertan behera uztean: %1$s</string>
 
     <string name="edit_recurring_event_dialog_title">Editatu gertaera errepikakorra</string>
     <string name="confirm_recurring_deletion_message">Serieko elementu guztiak ezabatuko dira</string>
