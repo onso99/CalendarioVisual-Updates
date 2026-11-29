@@ -1,3 +1,4 @@
+2026-11-28 - v3.9.25.1C Optimización: Reubicación de la función a CalendarDataUtils.kt. Limpieza en MainActivity.kt
 2026-11-28 - v3.9.25.1B Optimización: Centralización en UIExtensions.kt. Eliminación de código duplicado: EventList.kt, DialogsEvents.kt, DialogsEvents.kt
 2026-11-28 - v3.9.25.1A Optimización: Creado EventKeywordSettings.kt centralizado. Actualización y eliminación de código duplicado los archivos: MonthlyCalendar.kt, DialogsEvents.kt, DialogsEvents.kt, SearchComponents.kt, CalendarDataUtils.kt
 2026-11-28 - v3.9.24.1 Corrección de la Ayuda y propagación al resto de idiomas
