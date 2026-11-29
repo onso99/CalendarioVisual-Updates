@@ -559,7 +559,6 @@ fun CalendarioScreen(
                 launchAddEditScreen(event.date, event)
             },
             onDelete = {
-                eventForInfoDialog = null
                 eventToDeleteSingle = event
                 showDeleteSingleDialog = true
             },
@@ -581,9 +580,11 @@ fun CalendarioScreen(
             onDismissRequest = {
                 showDeleteSingleDialog = false
                 eventToDeleteSingle = null
+                eventForInfoDialog = null
             },
             onConfirm = {
                 showDeleteSingleDialog = false
+                eventForInfoDialog = null
                 if (isRecurring) {
                     val targetId = event.originalId ?: event.id
                     deleteEvent(context, event.copy(id = targetId))
