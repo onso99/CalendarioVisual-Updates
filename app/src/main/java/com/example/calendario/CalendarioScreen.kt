@@ -143,8 +143,6 @@ fun CalendarioScreen(
     var eventToDeleteOrphan by remember { mutableStateOf<Festivo?>(null) }
     var holidayForManager by remember { mutableStateOf<Festivo?>(null) }
     var eventForInfoDialog by remember { mutableStateOf<Festivo?>(null) }
-    var showDeleteRecurringDialog by remember { mutableStateOf(false) }
-    var eventToDeleteRecurring by remember { mutableStateOf<Festivo?>(null) }
     var showDeleteSingleDialog by remember { mutableStateOf(false) }
     var eventToDeleteSingle by remember { mutableStateOf<Festivo?>(null) }
     var showHistoryScreen by remember { mutableStateOf(false) }
@@ -562,13 +560,8 @@ fun CalendarioScreen(
             },
             onDelete = {
                 eventForInfoDialog = null
-                if (event.rrule != null || event.originalId != null) {
-                    eventToDeleteRecurring = event
-                    showDeleteRecurringDialog = true
-                } else {
-                    eventToDeleteSingle = event
-                    showDeleteSingleDialog = true
-                }
+                eventToDeleteSingle = event
+                showDeleteSingleDialog = true
             },
             onShare = {
                 IcsHelper.shareEvent(context, event)
@@ -582,6 +575,8 @@ fun CalendarioScreen(
     }
 
     if (showDeleteSingleDialog && eventToDeleteSingle != null) {
+        val event = eventToDeleteSingle!!
+        val isRecurring = event.rrule != null || event.originalId != null
         ConfirmDeleteDialog(
             onDismissRequest = {
                 showDeleteSingleDialog = false
@@ -589,36 +584,17 @@ fun CalendarioScreen(
             },
             onConfirm = {
                 showDeleteSingleDialog = false
-                eventToDeleteSingle?.let {
-                    deleteEvent(context, it)
-                    viewModel.refreshData()
+                if (isRecurring) {
+                    val targetId = event.originalId ?: event.id
+                    deleteEvent(context, event.copy(id = targetId))
+                } else {
+                    deleteEvent(context, event)
                 }
+                viewModel.refreshData()
                 eventToDeleteSingle = null
             },
-            title = eventToDeleteSingle!!.title
-        )
-    }
-
-    if (showDeleteRecurringDialog) {
-        DeleteRecurringEventDialog(
-            onDismissRequest = { showDeleteRecurringDialog = false },
-            onConfirm = { option ->
-                showDeleteRecurringDialog = false
-                eventToDeleteRecurring?.let { event ->
-                    when (option) {
-                        DeleteRecurringOption.SINGLE_EVENT -> {
-                            cancelEventInstance(context, event)
-                            viewModel.refreshData()
-                        }
-                        DeleteRecurringOption.ALL_EVENTS -> {
-                            val targetId = event.originalId ?: event.id
-                            val masterEvent = event.copy(id = targetId)
-                            deleteEvent(context, masterEvent)
-                            viewModel.refreshData()
-                        }
-                    }
-                }
-            }
+            title = event.title,
+            isRecurring = isRecurring
         )
     }
 

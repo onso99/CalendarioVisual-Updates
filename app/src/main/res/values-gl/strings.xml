@@ -11,8 +11,6 @@
     <string name="help">Axuda</string>
     <string name="all">Todos</string>
     <string name="pending">Pendentes</string>
-    <string name="delete_recurring_event_title">Eliminar evento recorrente</string>
-    <string name="delete_single_event_option">Eliminar só este evento</string>
     <string name="delete_all_events_option">Eliminar todos os eventos da serie</string>
     <string name="delete">Eliminar</string>
     <string name="cancel">Cancelar</string>
@@ -154,6 +152,7 @@
     <string name="unexpected_error_cancel">Erro inesperado ao cancelar o evento: %1$s</string>
 
     <string name="edit_recurring_event_dialog_title">Editar evento recorrente</string>
+    <string name="confirm_recurring_deletion_message">Eliminaranse todos os elementos da serie</string>
     <string name="edit_recurring_event_dialog_single_event">Só este evento</string>
     <string name="copy_event">Copiar evento</string>
 

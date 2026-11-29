@@ -4,6 +4,7 @@ import android.content.ContentUris
 import android.content.Context
 import android.provider.CalendarContract
 import androidx.core.database.getStringOrNull
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -17,27 +18,39 @@ import java.time.ZoneId
 // --- GESTIÓN DE BORRADOS (Tombstones) ---
 
 fun removeEventFromHistory(context: Context, eventAdn: String) {
-    // Limpieza ROOM (Motor principal)
-    @Suppress("OPT_IN_USAGE")
-    kotlinx.coroutines.GlobalScope.launch(Dispatchers.IO) {
-        val database = com.example.calendario.database.AppDatabase.getDatabase(context)
+    // Limpieza ROOM con scope de aplicación estructurado (evita fugas y GlobalScope)
+    val appScope = (context.applicationContext as? CalendarioApplication)?.applicationScope
+    val database = com.example.calendario.database.AppDatabase.getDatabase(context)
+    val block: suspend () -> Unit = {
         database.calendarDao().markEventAsDeletedByAdn(eventAdn, System.currentTimeMillis())
+    }
+    
+    if (appScope != null) {
+        appScope.launch(Dispatchers.IO) { block() }
+    } else {
+        CoroutineScope(Dispatchers.IO).launch { block() }
     }
 }
 
 fun removeSeriesFromHistory(context: Context, eventId: Long, exceptionIds: List<Long> = emptyList()) {
     if (eventId <= 0 && exceptionIds.isEmpty()) return 
     
-    // Limpieza ROOM (Motor principal)
-    @Suppress("OPT_IN_USAGE")
-    kotlinx.coroutines.GlobalScope.launch(Dispatchers.IO) {
-        val database = com.example.calendario.database.AppDatabase.getDatabase(context)
+    // Limpieza ROOM con scope de aplicación estructurado (evita fugas y GlobalScope)
+    val appScope = (context.applicationContext as? CalendarioApplication)?.applicationScope
+    val database = com.example.calendario.database.AppDatabase.getDatabase(context)
+    val block: suspend () -> Unit = {
         if (eventId > 0) {
             database.calendarDao().markEventAsDeleted(eventId, System.currentTimeMillis())
         }
         exceptionIds.forEach { exId ->
             database.calendarDao().markEventAsDeleted(exId, System.currentTimeMillis())
         }
+    }
+
+    if (appScope != null) {
+        appScope.launch(Dispatchers.IO) { block() }
+    } else {
+        CoroutineScope(Dispatchers.IO).launch { block() }
     }
 }
 

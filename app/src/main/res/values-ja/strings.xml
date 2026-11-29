@@ -11,8 +11,6 @@
     <string name="help">ヘルプ</string>
     <string name="all">すべて</string>
     <string name="pending">予定</string>
-    <string name="delete_recurring_event_title">繰り返しイベントを削除</string>
-    <string name="delete_single_event_option">このイベントのみ削除</string>
     <string name="delete_all_events_option">シリーズのすべてのイベントを削除</string>
     <string name="delete">削除</string>
     <string name="cancel">キャンセル</string>
@@ -154,6 +152,7 @@
     <string name="unexpected_error_cancel">キャンセル中に予期しないエラーが発生しました: %1$s</string>
 
     <string name="edit_recurring_event_dialog_title">繰り返しイベントを編集</string>
+    <string name="confirm_recurring_deletion_message">シリーズのすべての要素が削除されます</string>
     <string name="edit_recurring_event_dialog_single_event">このイベントのみ</string>
     <string name="copy_event">イベントをコピー</string>
 

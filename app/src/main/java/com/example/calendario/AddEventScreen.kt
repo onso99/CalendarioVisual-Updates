@@ -184,7 +184,6 @@ fun AddEventScreen(
     var repeatCount by remember { mutableStateOf<Int?>(null) }
     var selectedDays by remember { mutableStateOf<Set<java.time.DayOfWeek>>(emptySet()) }
     var showDeleteDialog by remember { mutableStateOf(false) }
-    var showDeleteRecurringDialog by remember { mutableStateOf(false) }
     var showDiscardChangesDialog by remember { mutableStateOf(false) }
     var saveError by remember { mutableStateOf<SaveEventError?>(null) }
     var conflictingDate by remember { mutableStateOf<LocalDate?>(null) }
@@ -439,7 +438,7 @@ fun AddEventScreen(
                     }) { Icon(Icons.Default.ContentCopy, stringResource(id = R.string.copy_event)) }
                     
                     IconButton(onClick = {
-                        if (event.rrule != null || event.originalId != null) showDeleteRecurringDialog = true else showDeleteDialog = true
+                        showDeleteDialog = true
                     }) { Icon(painter = painterResource(id = R.drawable.ic_delete_outlined), contentDescription = stringResource(id = R.string.delete_event)) }
                 }
             }
@@ -644,14 +643,19 @@ fun AddEventScreen(
     }
 
     if (showDeleteDialog) {
+        val isRecurring = localEventToEdit?.rrule != null || localEventToEdit?.originalId != null
         ConfirmDeleteDialog(
             onDismissRequest = { showDeleteDialog = false }, 
             onConfirm = { 
                 showDeleteDialog = false
-                localEventToEdit?.let { deleteEvent(context, it) }
+                localEventToEdit?.let { event ->
+                    val targetId = if (isRecurring) event.originalId ?: event.id else event.id
+                    deleteEvent(context, event.copy(id = targetId))
+                }
                 onDelete() 
             }, 
             title = title,
+            isRecurring = isRecurring,
             icon = if (localEventToEdit?.isGhost == true) {
                 {
                     Icon(
@@ -663,23 +667,6 @@ fun AddEventScreen(
                 }
             } else null
         )
-    }
-
-    if (showDeleteRecurringDialog) {
-        DeleteRecurringEventDialog(onDismissRequest = { showDeleteRecurringDialog = false }, onConfirm = { option ->
-            showDeleteRecurringDialog = false
-            localEventToEdit?.let { event ->
-                when (option) {
-                    DeleteRecurringOption.SINGLE_EVENT -> { cancelEventInstance(context, event); onDelete() }
-                    DeleteRecurringOption.ALL_EVENTS -> { 
-                        val targetId = event.originalId ?: event.id
-                        val masterEvent = event.copy(id = targetId)
-                        deleteEvent(context, masterEvent)
-                        onDelete() 
-                    }
-                }
-            }
-        })
     }
 
     if (showDiscardChangesDialog) {

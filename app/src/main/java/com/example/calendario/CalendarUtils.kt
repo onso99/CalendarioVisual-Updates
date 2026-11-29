@@ -10,7 +10,6 @@ import com.example.calendario.database.AppDatabase
 import java.text.Normalizer
 import java.time.LocalDate
 import java.time.LocalDateTime
-import java.time.LocalTime
 import java.time.ZoneId
 import java.util.TimeZone
 
@@ -252,66 +251,6 @@ fun deleteEvent(context: Context, event: Festivo) {
         context.showToast(R.string.permission_denied_calendar, Toast.LENGTH_LONG)
     } catch (e: Exception) {
         context.showToast(context.getString(R.string.unexpected_error_delete, e.message), Toast.LENGTH_LONG)
-    }
-}
-
-fun cancelEventInstance(context: Context, eventToCancel: Festivo) {
-    try {
-        val timezone = if (eventToCancel.isAllDay) "UTC" else TimeZone.getDefault().id
-        
-        // Para cancelar una instancia, necesitamos el momento de inicio ORIGINAL de esa instancia exacta.
-        // En periodos largos, esto está guardado en fullStartMillis.
-        val startMillis = if (eventToCancel.fullStartMillis != null) {
-            eventToCancel.fullStartMillis
-        } else {
-            val instanceStartDateTime = if (eventToCancel.isAllDay) {
-                eventToCancel.date.atStartOfDay()
-            } else {
-                LocalDateTime.of(eventToCancel.date, eventToCancel.startTime ?: LocalTime.now())
-            }
-            
-            if (eventToCancel.isAllDay) {
-                instanceStartDateTime.toLocalDate().atStartOfDay(ZoneId.of(timezone)).toInstant().toEpochMilli()
-            } else {
-                instanceStartDateTime.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
-            }
-        }
-
-        val values = ContentValues().apply {
-            put(CalendarContract.Events.CALENDAR_ID, eventToCancel.calendarId)
-            put(CalendarContract.Events.ORIGINAL_ID, eventToCancel.id)
-            put(CalendarContract.Events.ORIGINAL_INSTANCE_TIME, startMillis)
-            put(CalendarContract.Events.STATUS, CalendarContract.Events.STATUS_CANCELED)
-            // DTSTART y DTEND deben coincidir con ORIGINAL_INSTANCE_TIME para la cancelación técnica
-            put(CalendarContract.Events.DTSTART, startMillis)
-            put(CalendarContract.Events.DTEND, startMillis)
-            put(CalendarContract.Events.EVENT_TIMEZONE, timezone)
-        }
-
-        val uri = context.contentResolver.insert(CalendarContract.Events.CONTENT_URI, values)
-
-        if (uri != null) {
-            // Forzar actualización del widget tras cancelar una instancia
-            WidgetStateManager.refreshWithCurrentEvents(context)
-
-            // Limpiamos también esta instancia específica del historial JSON
-            removeEventFromHistory(context, eventToCancel.adn)
-
-            // PROTECCIÓN (v3.3.06.1): Al cancelar una instancia única, NO borramos el offset de la serie.
-            // Solo cancelamos la alarma física de este día concreto.
-            AlarmUtils.cancelAlarm(context, eventToCancel.id, eventToCancel.date)
-
-            val dateStr = eventToCancel.date.format(AppFormats.DateAbbr)
-            val displayTitle = if (eventToCancel.title.length > 60) eventToCancel.title.take(57) + "..." else eventToCancel.title
-            val message = context.getString(R.string.event_deleted_message, dateStr, displayTitle)
-            context.showToast(message)
-        } else {
-            context.showToast(R.string.error_canceling_event_instance)
-        }
-    } catch (_: SecurityException) {
-        context.showToast(R.string.permission_denied_calendar, Toast.LENGTH_LONG)
-    } catch (e: Exception) {
-        context.showToast(context.getString(R.string.unexpected_error_cancel, e.message), Toast.LENGTH_LONG)
     }
 }
 

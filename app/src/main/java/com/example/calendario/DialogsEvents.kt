@@ -62,7 +62,6 @@ import kotlinx.coroutines.delay
 import java.time.LocalTime
 import kotlin.time.Duration.Companion.milliseconds
 
-enum class DeleteRecurringOption { SINGLE_EVENT, ALL_EVENTS }
 enum class EditRecurringOption { SINGLE_EVENT, ALL_EVENTS }
 
 
@@ -429,37 +428,6 @@ fun ReadOnlyEventDialog(
                         overflow = TextOverflow.Ellipsis
                     )
                 }
-            }
-        }
-    }
-}
-
-@Composable
-fun DeleteRecurringEventDialog(onDismissRequest: () -> Unit, onConfirm: (DeleteRecurringOption) -> Unit) {
-    var selectedOption by remember { mutableStateOf<DeleteRecurringOption?>(null) }
-    AppDialog(
-        onDismissRequest = onDismissRequest,
-        title = stringResource(id = R.string.delete_recurring_event_title),
-        confirmButton = { 
-            DialogConfirmButton(
-                text = stringResource(id = R.string.delete),
-                onClick = { selectedOption?.let(onConfirm) },
-                enabled = selectedOption != null,
-                color = Color.Red
-            )
-        },
-        dismissButton = { DialogDismissButton(onDismiss = onDismissRequest) }
-    ) {
-        Column { 
-            listOf(
-                DeleteRecurringOption.SINGLE_EVENT to stringResource(R.string.delete_single_event_option), 
-                DeleteRecurringOption.ALL_EVENTS to stringResource(R.string.delete_all_events_option)
-            ).forEach { (opt, txt) ->
-                DialogOptionRow(
-                    text = txt,
-                    isSelected = selectedOption == opt,
-                    onClick = { selectedOption = opt }
-                )
             }
         }
     }

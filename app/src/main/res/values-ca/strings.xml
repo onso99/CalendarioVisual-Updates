@@ -11,8 +11,6 @@
     <string name="help">Ajuda</string>
     <string name="all">Tots</string>
     <string name="pending">Pendents</string>
-    <string name="delete_recurring_event_title">Eliminar esdeveniment recurrent</string>
-    <string name="delete_single_event_option">Eliminar només aquest esdeveniment</string>
     <string name="delete_all_events_option">Eliminar tots els esdeveniments de la sèrie</string>
     <string name="delete">Eliminar</string>
     <string name="cancel">Cancel·lar</string>
@@ -154,6 +152,7 @@
     <string name="unexpected_error_cancel">Error inesperat en cancel·lar l\'esdeveniment: %1$s</string>
 
     <string name="edit_recurring_event_dialog_title">Editar esdeveniment recurrent</string>
+    <string name="confirm_recurring_deletion_message">S\'eliminaran tots els elements de la sèrie</string>
     <string name="edit_recurring_event_dialog_single_event">Només aquest esdeveniment</string>
     <string name="copy_event">Copiar esdeveniment</string>
 

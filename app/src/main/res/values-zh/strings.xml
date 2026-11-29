@@ -11,8 +11,6 @@
     <string name="help">帮助</string>
     <string name="all">全部</string>
     <string name="pending">待办</string>
-    <string name="delete_recurring_event_title">删除循环事件</string>
-    <string name="delete_single_event_option">仅删除此事件</string>
     <string name="delete_all_events_option">删除序列中的所有事件</string>
     <string name="delete">删除</string>
     <string name="cancel">取消</string>
@@ -154,6 +152,7 @@
     <string name="unexpected_error_cancel">取消事件时发生意外错误：%1$s</string>
 
     <string name="edit_recurring_event_dialog_title">编辑循环事件</string>
+    <string name="confirm_recurring_deletion_message">系列中的所有元素将被删除</string>
     <string name="edit_recurring_event_dialog_single_event">仅此事件</string>
     <string name="copy_event">复制事件</string>
 

@@ -11,8 +11,6 @@
     <string name="help">Aide</string>
     <string name="all">Tous</string>
     <string name="pending">En attente</string>
-    <string name="delete_recurring_event_title">Supprimer l\'événement récurrent</string>
-    <string name="delete_single_event_option">Seulement cet événement</string>
     <string name="delete_all_events_option">Toute la série</string>
     <string name="delete">Supprimer</string>
     <string name="cancel">Annuler</string>
@@ -154,6 +152,7 @@
     <string name="unexpected_error_cancel">Erreur inattendue lors de l\'annulation de l\'événement : %1$s</string>
 
     <string name="edit_recurring_event_dialog_title">Modifier l\'événement récurrent</string>
+    <string name="confirm_recurring_deletion_message">Tous les éléments de la série seront supprimés</string>
     <string name="edit_recurring_event_dialog_single_event">Seulement cet événement</string>
     <string name="copy_event">Copier l\'événement</string>
 

@@ -11,8 +11,6 @@
     <string name="help">Помощь</string>
     <string name="all">Все</string>
     <string name="pending">Предстоящие</string>
-    <string name="delete_recurring_event_title">Удалить серию</string>
-    <string name="delete_single_event_option">Удалить только это событие</string>
     <string name="delete_all_events_option">Вся серия</string>
     <string name="delete">Удалить</string>
     <string name="cancel">Отмена</string>
@@ -154,6 +152,7 @@
     <string name="unexpected_error_cancel">Ошибка при отмене события: %1$s</string>
 
     <string name="edit_recurring_event_dialog_title">Правка серии событий</string>
+    <string name="confirm_recurring_deletion_message">Все элементы серии будут удалены</string>
     <string name="edit_recurring_event_dialog_single_event">Только это событие</string>
     <string name="copy_event">Копировать событие</string>
 

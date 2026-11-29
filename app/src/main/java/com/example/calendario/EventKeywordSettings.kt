@@ -49,8 +49,7 @@ data class EventKeywordSettings(
     fun isCustomEvent(title: String): Boolean = matchCustomEventIndex(title) != null
 
     fun isNormalEvent(eventTitle: String, isBirthday: Boolean): Boolean {
-        if (isBirthday) return false
-        return matchCustomEventIndex(eventTitle) == null
+        return !isBirthday && matchCustomEventIndex(eventTitle) == null
     }
 
     fun isEventPulsing(color: Color, themeColors: CustomColors): Boolean {
@@ -76,7 +75,6 @@ data class EventKeywordSettings(
         isForcedWorkingDay: Boolean = false
     ): Color {
         val customIndex = matchCustomEventIndex(title)
-        val esCumpleanos = isBirthday
         val esFestivo = isFromHolidaySource && title.isNotBlank() && !isForcedWorkingDay
 
         return when {
@@ -85,7 +83,7 @@ data class EventKeywordSettings(
             customIndex == 3 -> themeColors.textEvent3
             customIndex == 4 -> themeColors.textEvent4
             customIndex == 5 -> themeColors.textEvent5
-            esCumpleanos -> themeColors.textBirthday
+            isBirthday -> themeColors.textBirthday
             esFestivo -> themeColors.textSundayHoliday
             else -> themeColors.textSystem
         }
