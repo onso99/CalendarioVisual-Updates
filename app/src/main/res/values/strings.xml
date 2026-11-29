@@ -11,8 +11,6 @@
     <string name="help">Ayuda</string>
     <string name="all">Todos</string>
     <string name="pending">Pendientes</string>
-    <string name="delete_recurring_event_title">Eliminar evento recurrente</string>
-    <string name="delete_single_event_option">Eliminar solo este evento</string>
     <string name="delete_all_events_option">Eliminar todos los eventos de la serie</string>
     <string name="delete">Eliminar</string>
     <string name="cancel">Cancelar</string>
@@ -162,6 +160,7 @@
 
     <string name="edit_recurring_event_dialog_title">Editar evento recurrente</string>
     <string name="edit_recurring_event_dialog_single_event">Solo este evento</string>
+    <string name="confirm_recurring_deletion_message">Se eliminarán todos los elementos de la serie</string>
     <string name="copy_event">Copiar evento</string>
 
     <string name="holiday_manager_title">Gestor de Festivos</string>

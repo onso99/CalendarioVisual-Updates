@@ -33,7 +33,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.calendario.ui.theme.CalendarioTheme
@@ -205,6 +209,7 @@ fun ConfirmDeleteDialog(
     onDismissRequest: () -> Unit,
     onConfirm: () -> Unit,
     title: String,
+    isRecurring: Boolean = false,
     icon: (@Composable () -> Unit)? = null
 ) {
     AppDialog(
@@ -220,11 +225,44 @@ fun ConfirmDeleteDialog(
             )
         }
     ) {
-        Text(
-            text = stringResource(id = R.string.confirm_deletion_message, title),
+        Column(
             modifier = Modifier.fillMaxWidth(),
-            textAlign = if (icon != null) TextAlign.Center else TextAlign.Start
-        )
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            val displayString = if (isRecurring) {
+                buildAnnotatedString {
+                    withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) {
+                        append("Serie: ")
+                    }
+                    withStyle(style = SpanStyle(fontWeight = FontWeight.Normal)) {
+                        append(title)
+                    }
+                }
+            } else {
+                buildAnnotatedString {
+                    withStyle(style = SpanStyle(fontWeight = FontWeight.Normal)) {
+                        append(title)
+                    }
+                }
+            }
+            Text(
+                text = displayString,
+                modifier = Modifier.fillMaxWidth(),
+                fontSize = 16.sp,
+                textAlign = if (icon != null) TextAlign.Center else TextAlign.Start,
+                color = CalendarioTheme.colors.textSystem
+            )
+            if (isRecurring) {
+                Text(
+                    text = stringResource(id = R.string.confirm_recurring_deletion_message),
+                    color = Color.Red.copy(alpha = 0.85f),
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Medium,
+                    modifier = Modifier.fillMaxWidth(),
+                    textAlign = if (icon != null) TextAlign.Center else TextAlign.Start
+                )
+            }
+        }
     }
 }
 

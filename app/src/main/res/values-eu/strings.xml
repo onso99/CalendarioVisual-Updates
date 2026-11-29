@@ -11,8 +11,6 @@
     <string name="help">Laguntza</string>
     <string name="all">Guztiak</string>
     <string name="pending">Zain</string>
-    <string name="delete_recurring_event_title">Ezabatu gertaera errepikakorra</string>
-    <string name="delete_single_event_option">Ezabatu gertaera hau bakarrik</string>
     <string name="delete_all_events_option">Ezabatu saileko gertaera guztiak</string>
     <string name="delete">Ezabatu</string>
     <string name="cancel">Utzi</string>
@@ -154,6 +152,7 @@
     <string name="unexpected_error_cancel">Ustekabeko errorea gertaera bertan behera uztean: %1$s</string>
 
     <string name="edit_recurring_event_dialog_title">Editatu gertaera errepikakorra</string>
+    <string name="confirm_recurring_deletion_message">Serieko elementu guztiak ezabatuko dira</string>
     <string name="edit_recurring_event_dialog_single_event">Gertaera hau bakarrik</string>
     <string name="copy_event">Kopiatu gertaera</string>
 

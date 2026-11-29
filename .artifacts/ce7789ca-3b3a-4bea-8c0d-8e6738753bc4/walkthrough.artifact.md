@@ -1,12 +1,12 @@
-# Walkthrough - Eliminación de Símbolo No Utilizado Completado
+# Walkthrough - Corrección de Warning de If Redundante Completado
 
-Se han aplicado los cambios en [SettingsManager.kt](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/java/com/example/calendario/SettingsManager.kt#L675).
+Se han aplicado los cambios en [EventKeywordSettings.kt](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/java/com/example/calendario/EventKeywordSettings.kt#L50).
 
 ## Cambios Realizados
 
-1. **Eliminación de símbolo no utilizado (`SettingsManager.kt`):**
-   - Se removió la función no utilizada `clearCustomImportedTheme`.
-   - **Resultado:** Se eliminó la advertencia (*Unused symbol*) reportada por el inspector de código en Android Studio.
+1. **Simplificación de la función `isNormalEvent` (`EventKeywordSettings.kt`):**
+   - Se refactorizó la función `isNormalEvent` para devolver directamente la expresión booleana combinada `return !isBirthday && matchCustomEventIndex(eventTitle) == null`, eliminando la sentencia `if` redundante.
+   - **Resultado:** Código más idiomático y libre de advertencias de linter.
 
 ---
 
