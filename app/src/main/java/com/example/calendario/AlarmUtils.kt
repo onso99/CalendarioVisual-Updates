@@ -314,7 +314,11 @@ object AlarmUtils {
         
         val prefs = SettingsManager.getPrefs(context, AppConstants.ALARM_PREFS_NAME)
         val now = LocalDateTime.now()
+        val sevenDaysOutDate = now.toLocalDate().plusDays(8) // Ventana máxima de 7 días (+1 de margen de seguridad)
         var purgedCount = 0
+
+        // Agrupamos previamente los eventos por ID: O(1) en búsquedas en vez de allEvents.filter O(N*M)
+        val eventsById = allEvents.groupBy { it.id }
 
         // 1. LIMPIEZA DE HISTORIAL Y AUTO-APAGADO
         LogCollector.addLog("ALARMA: Sincronizando ventana...")
@@ -322,7 +326,7 @@ object AlarmUtils {
             val keysInPrefs = prefs.all.keys.toList()
             keysInPrefs.forEach { eventIdStr ->
                 val eventId = eventIdStr.toLongOrNull() ?: return@forEach
-                val eventInstances = allEvents.filter { it.id == eventId }
+                val eventInstances = eventsById[eventId] ?: emptyList()
                 
                 if (eventInstances.isEmpty()) {
                     // Verificar si el evento aún existe en el calendario del sistema antes de purgar la alarma
@@ -355,23 +359,27 @@ object AlarmUtils {
         }
 
         // 2. SINCRONIZACIÓN DE VENTANA (7 DÍAS para lógica, 2h para Icono)
+        // Optimización: evaluamos offsets solo en la ventana activa [hoy..hoy+7 días]
+        // evitando leer SharedPreferences para cientos de eventos del pasado o del futuro lejano.
         LogCollector.addLog("ALARMA: Sincronizando ventana...")
         var count = 0
         allEvents.forEach { event ->
-            if (SettingsManager.getEventAlarmOffset(context, event.id, event.adn) != null) {
-                val referenceDateTime = if (event.isAllDay || event.startTime == null) {
-                    event.date.atStartOfDay()
+            if (event.date >= now.toLocalDate() && event.date <= sevenDaysOutDate) {
+                if (SettingsManager.getEventAlarmOffset(context, event.id, event.adn) != null) {
+                    val referenceDateTime = if (event.isAllDay || event.startTime == null) {
+                        event.date.atStartOfDay()
+                    } else {
+                        LocalDateTime.of(event.date, event.startTime)
+                    }
+                    
+                    // Solo programamos si es futuro (scheduleAlarm actualizará los temporizadores sin parpadear la notificación)
+                    if (referenceDateTime.isAfter(now)) {
+                        scheduleAlarm(context, event)
+                        count++
+                    }
                 } else {
-                    LocalDateTime.of(event.date, event.startTime)
+                    cancelAlarm(context, event.id, event.date)
                 }
-                
-                // Solo programamos si es futuro (scheduleAlarm actualizará los temporizadores sin parpadear la notificación)
-                if (referenceDateTime.isAfter(now)) {
-                    scheduleAlarm(context, event)
-                    count++
-                }
-            } else {
-                cancelAlarm(context, event.id, event.date)
             }
         }
         LogCollector.addLog("ALARMA: Fin sincronización ($count activas)")
