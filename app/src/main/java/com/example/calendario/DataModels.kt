@@ -34,16 +34,16 @@ data class Festivo(
     val repeatIndex: Int? = null, // Índice ordinal para eventos repetidos (v3.1.64)
     val hasIncident: Boolean = false, // Marca para eventos con datos extra/complejos (v3.2.06)
     val originalId: Long? = null,
-    
-    // --- Campos de Optimización Punto 1 ---
-    val cleanTitle: String = title.unaccent().trim().lowercase(),
-    val fuzzyAdn: String = "${date}_${cleanTitle}",
 
     // --- Campos para Sincronización Segura ---
     val lastModified: Long = System.currentTimeMillis(),
     val isDeleted: Boolean = false,
     val isGhost: Boolean = false
 ) {
+    // --- Campos de Optimización Punto 2 (Evaluación Perezosa / On-Demand) ---
+    val cleanTitle: String by lazy(LazyThreadSafetyMode.NONE) { title.unaccent().trim().lowercase() }
+    val fuzzyAdn: String by lazy(LazyThreadSafetyMode.NONE) { "${date}_${cleanTitle}" }
+
     val displayAge: String
         get() = if (age != null && age > 0) " ($age)" else ""
 
