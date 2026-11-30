@@ -819,10 +819,10 @@ fun AddEventScreen(
 
     if (showRepetitionDialog) {
         RepetitionSelectionDialog(
-            currentRule = repetitionRule,
-            currentUntil = repeatUntilDate,
-            currentCount = repeatCount,
-            currentDays = selectedDays.ifEmpty { setOf(startDate.dayOfWeek) }, // Garantizar siempre un dÃ­a (v3.2.08)
+            initialRule = repetitionRule,
+            initialUntilDate = repeatUntilDate,
+            initialRepeatCount = repeatCount,
+            initialSelectedDays = selectedDays.ifEmpty { setOf(startDate.dayOfWeek) },
             onConfirm = { rule, until, count, days ->
                 repetitionRule = rule
                 if (rule == RepetitionRule.NONE) {

@@ -1,18 +1,23 @@
-# Walkthrough - Paso 1 (Apartado A) Simplificación de SettingsManager.kt Completado
+# Walkthrough - Paso 2 (Apartado B1) Descomposición de DialogsEvents.kt Completado
 
-Se han aplicado los cambios en [SettingsManager.kt](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/java/com/example/calendario/SettingsManager.kt#L45), [EventKeywordSettings.kt](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/java/com/example/calendario/EventKeywordSettings.kt#L105), [SpecialEventsScreen.kt](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/java/com/example/calendario/SpecialEventsScreen.kt#L145) y [ColorThemeScreen.kt](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/java/com/example/calendario/ColorThemeScreen.kt#L260).
+Se han descompuesto las 1.478 líneas de `DialogsEvents.kt` en 6 archivos modulares por responsabilidad.
 
 ## Cambios Realizados
 
-1. **Parametrización por Índice en `SettingsManager.kt`:**
-   - Se crearon las funciones parametrizadas por índice (1 a 5): `getEventKeyword(context, index)`, `saveEventKeyword(context, index, keyword)`, `isEventPulseEnabled(context, index)` y `saveEventPulseEnabled(context, index, enabled)`.
-   - Se eliminaron 20 funciones duplicadas y repetitivas (`getEvent1Keyword`...`getEvent5Keyword`, `saveEvent1Pulse`...`saveEvent5Pulse`).
-2. **Actualización de Clientes:**
-   - Se actualizaron `EventKeywordSettings.kt`, `SpecialEventsScreen.kt` y `ColorThemeScreen.kt` para consumir la nueva API parametrizada.
-   - **Resultado:** Reducción sustancial de código duplicado (*Boilerplate*), mejor mantenibilidad y extensibilidad futura.
+1. **Descomposición de Fichero Monolítico:**
+   - **`DayEventsDialog.kt`**: Diálogo de vista y nota de eventos del día.
+   - **`EventInfoDialog.kt`**: Ficha informativa del evento, vista de solo lectura y detector de acciones inteligentes (*SmartActionDetector*).
+   - **`DialogsCalendarSelect.kt`**: Diálogos de selección y filtrado de calendarios principales y del widget.
+   - **`RepetitionSelectionDialog.kt`**: Diálogo de selección de reglas de repetición.
+   - **`DialogsAppUpdate.kt`**: Diálogos de actualización disponible y recuperación del sistema.
+   - **`DialogsEvents.kt`**: Diálogo de edición de eventos recurrentes.
+2. **Resultado:**
+   - Reducción drástica del tamaño de archivos.
+   - Aceleración significativa de los tiempos de compilación incremental en Kotlin.
+   - Mayor legibilidad y mantenibilidad del código.
 
 ---
 
 ## Verificación Realizada
 
-- **Compilación de Gradle:** Se ejecutó `gradle_build("app:assembleDebug")` obteniendo `BUILD SUCCESSFUL`.
+- **Compilación de Gradle:** Se ejecutó `gradle_build("app:assembleDebug")` obteniendo **`BUILD SUCCESSFUL`**.

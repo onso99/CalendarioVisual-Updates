@@ -367,7 +367,8 @@ fun CalendarioScreen(
                     viewModel.updateCalendarData(updatedFestivosMap, uiState.availableCalendars, newlySelectedIds)
                 }
             },
-            onSetFavorite = viewModel::setFavoriteCalendar
+            onSetFavorite = viewModel::setFavoriteCalendar,
+            onRefreshCalendars = viewModel::refreshAvailableCalendars
         )
     }
 
@@ -393,7 +394,6 @@ fun CalendarioScreen(
                 launchAddEditScreen(date, null)
             },
             onEventClick = { event ->
-                showDayEventsDialog = false
                 onEventClickHandler(event)
             }
         )
@@ -553,7 +553,10 @@ fun CalendarioScreen(
             event = event,
             calendar = calendar,
             canEdit = canEdit,
-            onDismissRequest = { eventForInfoDialog = null },
+            onDismissRequest = {
+                eventForInfoDialog = null
+                showDayEventsDialog = false
+            },
             onEdit = {
                 eventForInfoDialog = null
                 launchAddEditScreen(event.date, event)
@@ -1300,7 +1303,7 @@ fun CalendarioScreen(
 
     if (showStartupRecoveryDialog) {
         StartupRecoveryDialog(
-            errorMessage = lastCrashMessage,
+            lastCrashMessage = lastCrashMessage,
             isRepairing = isRepairingDatabase,
             onConfirmRepair = {
                 if (!isRepairingDatabase) {
