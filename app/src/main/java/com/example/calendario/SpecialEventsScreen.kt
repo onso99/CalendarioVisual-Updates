@@ -145,12 +145,16 @@ fun SpecialEventsScreen(
                             }
                         } else null,
                         onPulseClick = if (pulseKey != null) { {
-                            when (pulseKey) {
-                                AppConstants.KEY_EVENT_1_PULSE -> SettingsManager.saveEvent1Pulse(context, !isPulsing)
-                                AppConstants.KEY_EVENT_2_PULSE -> SettingsManager.saveEvent2Pulse(context, !isPulsing)
-                                AppConstants.KEY_EVENT_3_PULSE -> SettingsManager.saveEvent3Pulse(context, !isPulsing)
-                                AppConstants.KEY_EVENT_4_PULSE -> SettingsManager.saveEvent4Pulse(context, !isPulsing)
-                                AppConstants.KEY_EVENT_5_PULSE -> SettingsManager.saveEvent5Pulse(context, !isPulsing)
+                            val pulseIndex = when (pulseKey) {
+                                AppConstants.KEY_EVENT_1_PULSE -> 1
+                                AppConstants.KEY_EVENT_2_PULSE -> 2
+                                AppConstants.KEY_EVENT_3_PULSE -> 3
+                                AppConstants.KEY_EVENT_4_PULSE -> 4
+                                AppConstants.KEY_EVENT_5_PULSE -> 5
+                                else -> 0
+                            }
+                            if (pulseIndex > 0) {
+                                SettingsManager.saveEventPulseEnabled(context, pulseIndex, !isPulsing)
                             }
                             updateTrigger++
                         } } else null,
@@ -197,12 +201,16 @@ fun SpecialEventsScreen(
             initialName = currentVal,
             onDismissRequest = { showRenameDialog = false },
             onConfirm = { newName ->
-                when (keywordKey) {
-                    AppConstants.KEY_EVENT_1_KEYWORD -> SettingsManager.saveEvent1Keyword(context, newName)
-                    AppConstants.KEY_EVENT_2_KEYWORD -> SettingsManager.saveEvent2Keyword(context, newName)
-                    AppConstants.KEY_EVENT_3_KEYWORD -> SettingsManager.saveEvent3Keyword(context, newName)
-                    AppConstants.KEY_EVENT_4_KEYWORD -> SettingsManager.saveEvent4Keyword(context, newName)
-                    AppConstants.KEY_EVENT_5_KEYWORD -> SettingsManager.saveEvent5Keyword(context, newName)
+                val kwIndex = when (keywordKey) {
+                    AppConstants.KEY_EVENT_1_KEYWORD -> 1
+                    AppConstants.KEY_EVENT_2_KEYWORD -> 2
+                    AppConstants.KEY_EVENT_3_KEYWORD -> 3
+                    AppConstants.KEY_EVENT_4_KEYWORD -> 4
+                    AppConstants.KEY_EVENT_5_KEYWORD -> 5
+                    else -> 0
+                }
+                if (kwIndex > 0) {
+                    SettingsManager.saveEventKeyword(context, kwIndex, newName)
                 }
                 ThemePersistence.markThemeAsModified(prefs)
                 onThemeModified()

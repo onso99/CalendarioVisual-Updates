@@ -103,11 +103,11 @@ data class EventKeywordSettings(
 
     companion object {
         fun fromContext(context: Context): EventKeywordSettings {
-            val r1 = SettingsManager.getEvent1Keyword(context)
-            val r2 = SettingsManager.getEvent2Keyword(context)
-            val r3 = SettingsManager.getEvent3Keyword(context)
-            val r4 = SettingsManager.getEvent4Keyword(context)
-            val r5 = SettingsManager.getEvent5Keyword(context)
+            val r1 = SettingsManager.getEventKeyword(context, 1)
+            val r2 = SettingsManager.getEventKeyword(context, 2)
+            val r3 = SettingsManager.getEventKeyword(context, 3)
+            val r4 = SettingsManager.getEventKeyword(context, 4)
+            val r5 = SettingsManager.getEventKeyword(context, 5)
             return EventKeywordSettings(
                 raw1 = r1,
                 raw2 = r2,
@@ -119,11 +119,11 @@ data class EventKeywordSettings(
                 norm3 = r3.unaccent().trim().lowercase(),
                 norm4 = r4.unaccent().trim().lowercase(),
                 norm5 = r5.unaccent().trim().lowercase(),
-                pulse1 = SettingsManager.isEvent1PulseEnabled(context),
-                pulse2 = SettingsManager.isEvent2PulseEnabled(context),
-                pulse3 = SettingsManager.isEvent3PulseEnabled(context),
-                pulse4 = SettingsManager.isEvent4PulseEnabled(context),
-                pulse5 = SettingsManager.isEvent5PulseEnabled(context)
+                pulse1 = SettingsManager.isEventPulseEnabled(context, 1),
+                pulse2 = SettingsManager.isEventPulseEnabled(context, 2),
+                pulse3 = SettingsManager.isEventPulseEnabled(context, 3),
+                pulse4 = SettingsManager.isEventPulseEnabled(context, 4),
+                pulse5 = SettingsManager.isEventPulseEnabled(context, 5)
             )
         }
     }

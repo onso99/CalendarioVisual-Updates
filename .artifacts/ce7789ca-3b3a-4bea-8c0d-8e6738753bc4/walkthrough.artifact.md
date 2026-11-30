@@ -1,13 +1,15 @@
-# Walkthrough - Eliminación de Símbolos No Utilizados Completado
+# Walkthrough - Paso 1 (Apartado A) Simplificación de SettingsManager.kt Completado
 
-Se han aplicado los cambios en [AppConstants.kt](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/java/com/example/calendario/AppConstants.kt#L93) y [CalendarDataUtils.kt](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/java/com/example/calendario/CalendarDataUtils.kt#L18).
+Se han aplicado los cambios en [SettingsManager.kt](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/java/com/example/calendario/SettingsManager.kt#L45), [EventKeywordSettings.kt](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/java/com/example/calendario/EventKeywordSettings.kt#L105), [SpecialEventsScreen.kt](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/java/com/example/calendario/SpecialEventsScreen.kt#L145) y [ColorThemeScreen.kt](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/java/com/example/calendario/ColorThemeScreen.kt#L260).
 
 ## Cambios Realizados
 
-1. **Eliminación de Símbolos No Utilizados:**
-   - Se removió la propiedad no utilizada `textSundayHoliday` de `DarkColors` en `AppConstants.kt`.
-   - Se removió la función huérfana `removeEventFromHistory` en `CalendarDataUtils.kt`.
-   - **Resultado:** Se eliminaron las dos advertencias (*Unused symbol*) reportadas por el inspector de código en Android Studio.
+1. **Parametrización por Índice en `SettingsManager.kt`:**
+   - Se crearon las funciones parametrizadas por índice (1 a 5): `getEventKeyword(context, index)`, `saveEventKeyword(context, index, keyword)`, `isEventPulseEnabled(context, index)` y `saveEventPulseEnabled(context, index, enabled)`.
+   - Se eliminaron 20 funciones duplicadas y repetitivas (`getEvent1Keyword`...`getEvent5Keyword`, `saveEvent1Pulse`...`saveEvent5Pulse`).
+2. **Actualización de Clientes:**
+   - Se actualizaron `EventKeywordSettings.kt`, `SpecialEventsScreen.kt` y `ColorThemeScreen.kt` para consumir la nueva API parametrizada.
+   - **Resultado:** Reducción sustancial de código duplicado (*Boilerplate*), mejor mantenibilidad y extensibilidad futura.
 
 ---
 
