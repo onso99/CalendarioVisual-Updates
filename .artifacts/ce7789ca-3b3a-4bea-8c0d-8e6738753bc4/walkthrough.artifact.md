@@ -1,20 +1,13 @@
-# Walkthrough - Paso 2 (Apartado B1) Descomposición de DialogsEvents.kt Completado
+# Walkthrough - Paso 3 (Apartado B2) ActiveModal Completado
 
-Se han descompuesto las 1.478 líneas de `DialogsEvents.kt` en 6 archivos modulares por responsabilidad.
+Se han aplicado los cambios en [CalendarioScreen.kt](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/java/com/example/calendario/CalendarioScreen.kt#L85).
 
 ## Cambios Realizados
 
-1. **Descomposición de Fichero Monolítico:**
-   - **`DayEventsDialog.kt`**: Diálogo de vista y nota de eventos del día.
-   - **`EventInfoDialog.kt`**: Ficha informativa del evento, vista de solo lectura y detector de acciones inteligentes (*SmartActionDetector*).
-   - **`DialogsCalendarSelect.kt`**: Diálogos de selección y filtrado de calendarios principales y del widget.
-   - **`RepetitionSelectionDialog.kt`**: Diálogo de selección de reglas de repetición.
-   - **`DialogsAppUpdate.kt`**: Diálogos de actualización disponible y recuperación del sistema.
-   - **`DialogsEvents.kt`**: Diálogo de edición de eventos recurrentes.
-2. **Resultado:**
-   - Reducción drástica del tamaño de archivos.
-   - Aceleración significativa de los tiempos de compilación incremental en Kotlin.
-   - Mayor legibilidad y mantenibilidad del código.
+1. **Navegación Reactiva con `ActiveModal` (`CalendarioScreen.kt`):**
+   - Se introdujo `sealed interface ActiveModal` modelando de forma type-safe todos los modales, diálogos y pantallas de la aplicación.
+   - Se sustituyeron las banderas booleanas dispersas por `var activeModal by remember { mutableStateOf<ActiveModal?>(null) }`.
+   - **Resultado:** Arquitectura de navegación 100% determinista, libre de estados contrapuestos o colisiones de modales, con compilación exitosa (**`BUILD SUCCESSFUL`**).
 
 ---
 
