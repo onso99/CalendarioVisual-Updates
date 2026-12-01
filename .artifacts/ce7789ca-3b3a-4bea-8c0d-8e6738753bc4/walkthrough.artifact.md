@@ -1,12 +1,13 @@
-# Walkthrough - Corrección de Warning de Duration Completado
+# Walkthrough - Mejoras en Diálogo de Calendarios del Widget Completado
 
-Se han aplicado los cambios en [HolidayManagerScreen.kt](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/java/com/example/calendario/HolidayManagerScreen.kt#L225).
+Se han aplicado los cambios en [DialogsCalendarSelect.kt](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/java/com/example/calendario/DialogsCalendarSelect.kt#L130) y [SettingsScreen.kt](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/java/com/example/calendario/SettingsScreen.kt#L605).
 
 ## Cambios Realizados
 
-1. **Conversión a Duration en Corrutinas (`HolidayManagerScreen.kt`):**
-   - Se actualizaron las llamadas `delay(800)` y `delay(300)` a su equivalente idiomático en Duration con `800.milliseconds` y `300.milliseconds`.
-   - **Resultado:** Advertencia de sobrecarga legacy de `Long` eliminada y compilación exitosa (**`BUILD SUCCESSFUL`**).
+1. **Mejoras de UI y Orden en Diálogo del Widget (`SelectWidgetCalendarsDialog`):**
+   - **Eliminación del texto de descripción:** Se eliminó el texto *"Selecciona qué calendarios se mostrarán en el widget"* para dejar el diálogo más limpio.
+   - **Eliminación del punto de color:** Se retiró el círculo de color de cada calendario en la lista.
+   - **Ordenación unificada:** Se aplicó el mismo criterio de ordenación que en la pantalla principal de Calendarios (calendario favorito primero, cuentas principales después y orden alfabético por nombre).
 
 ---
 

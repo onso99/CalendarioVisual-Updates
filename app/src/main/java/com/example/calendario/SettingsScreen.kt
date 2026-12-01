@@ -607,7 +607,13 @@ fun SettingsScreen(
             ) 
         }
         if (showWidgetCalendarDialog) { 
-            val appActiveCalendars = uiState.availableCalendars.filter { uiState.selectedCalendarIds.contains(it.id) }
+            val appActiveCalendars = uiState.availableCalendars
+                .filter { uiState.selectedCalendarIds.contains(it.id) }
+                .sortedWith(
+                    compareByDescending<CalendarInfo> { it.id == uiState.favoriteCalendarId }
+                        .thenByDescending { it.isPrimary }
+                        .thenBy { it.displayName }
+                )
             val sanitizedInitialIds = pendingWidgetCalendarIds.filter { id -> appActiveCalendars.any { it.id == id } }.toSet()
             
             SelectWidgetCalendarsDialog(

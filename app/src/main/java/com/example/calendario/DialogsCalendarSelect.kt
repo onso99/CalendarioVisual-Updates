@@ -151,13 +151,6 @@ fun SelectWidgetCalendarsDialog(
         dismissButton = { DialogDismissButton(onDismiss = onDismissRequest) }
     ) {
         Column {
-            Text(
-                text = stringResource(id = R.string.widget_calendars_description),
-                fontSize = 13.sp,
-                color = CalendarioTheme.colors.textSystem.copy(alpha = 0.7f),
-                modifier = Modifier.padding(bottom = 12.dp)
-            )
-
             LazyColumn(modifier = Modifier.heightIn(max = 260.dp)) {
                 items(appActiveCalendars) { cal ->
                     val isChecked = tempSelectedIds.contains(cal.id)
@@ -183,14 +176,7 @@ fun SelectWidgetCalendarsDialog(
                             )
                         )
 
-                        Box(
-                            modifier = Modifier
-                                .size(12.dp)
-                                .clip(CircleShape)
-                                .background(Color(cal.color))
-                        )
-
-                        Spacer(modifier = Modifier.width(8.dp))
+                        Spacer(modifier = Modifier.width(4.dp))
 
                         Text(
                             text = cal.displayName,
