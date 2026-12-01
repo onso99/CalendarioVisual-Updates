@@ -11,6 +11,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -49,6 +50,13 @@ fun BundledThemesScreen(
     onThemeImported: () -> Unit
 ) {
     val context = LocalContext.current
+    val themeSetting = SettingsManager.getThemeSetting(context)
+    val systemDark = isSystemInDarkTheme()
+    val isDark = when (themeSetting) {
+        ThemeSetting.DARK -> true
+        ThemeSetting.LIGHT -> false
+        ThemeSetting.SYSTEM -> systemDark
+    }
     var importedTheme by remember { mutableStateOf(importedThemeData) }
     var showExportDialog by remember { mutableStateOf(false) }
 
@@ -191,13 +199,25 @@ fun BundledThemesScreen(
                     val themeResId = themeManifest["nameRes"] as Int
                     val isSelected = tempSelectionId == themeId
 
-                    val lightMap = theme["lightTheme"] as Map<*, *>
-                    val cabeceraHex = lightMap[AppConstants.ColorKeys.LIGHT_CABECERA] as? String ?: "#0288D1"
-                    val todayHex = lightMap[AppConstants.ColorKeys.LIGHT_TODAY_HIGHLIGHT_COLOR] as? String ?: "#260288D1"
-                    val gridBgHex = lightMap[AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_BACKGROUND] as? String ?: "#0288D1"
-                    val gridEffHex = lightMap[AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_EFFECT] as? String ?: "#38A391"
-                    val todayCellHex = lightMap[AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_TODAY_CELL_BACKGROUND] as? String ?: "#FFFFFFFF"
-                    val todayBorderHex = lightMap[AppConstants.ColorKeys.LIGHT_TODAY_BORDER_COLOR] as? String ?: "#FF000000"
+                    val mapKey = if (isDark && theme.containsKey("darkTheme")) "darkTheme" else "lightTheme"
+                    val colorMap = (theme[mapKey] as? Map<*, *>) ?: (theme["lightTheme"] as Map<*, *>)
+
+                    val cabeceraKey = if (mapKey == "darkTheme") AppConstants.ColorKeys.DARK_CABECERA else AppConstants.ColorKeys.LIGHT_CABECERA
+                    val todayKey = if (mapKey == "darkTheme") AppConstants.ColorKeys.DARK_TODAY_HIGHLIGHT_COLOR else AppConstants.ColorKeys.LIGHT_TODAY_HIGHLIGHT_COLOR
+                    val gridBgKey = if (mapKey == "darkTheme") AppConstants.ColorKeys.DARK_MONTHLY_CALENDAR_GRID_BACKGROUND else AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_BACKGROUND
+                    val gridEffKey = if (mapKey == "darkTheme") AppConstants.ColorKeys.DARK_MONTHLY_CALENDAR_GRID_EFFECT else AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_EFFECT
+                    val todayCellKey = if (mapKey == "darkTheme") AppConstants.ColorKeys.DARK_MONTHLY_CALENDAR_TODAY_CELL_BACKGROUND else AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_TODAY_CELL_BACKGROUND
+                    val todayBorderKey = if (mapKey == "darkTheme") AppConstants.ColorKeys.DARK_TODAY_BORDER_COLOR else AppConstants.ColorKeys.LIGHT_TODAY_BORDER_COLOR
+
+                    val cabeceraHex = colorMap[cabeceraKey] as? String ?: (colorMap[AppConstants.ColorKeys.LIGHT_CABECERA] as? String ?: "#0288D1")
+                    val todayHex = colorMap[todayKey] as? String ?: (colorMap[AppConstants.ColorKeys.LIGHT_TODAY_HIGHLIGHT_COLOR] as? String ?: "#260288D1")
+                    val gridBgHex = colorMap[gridBgKey] as? String ?: (colorMap[AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_BACKGROUND] as? String ?: "#0288D1")
+                    val gridEffHex = colorMap[gridEffKey] as? String ?: (colorMap[AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_EFFECT] as? String ?: "#38A391")
+                    val todayCellHex = colorMap[todayCellKey] as? String ?: (colorMap[AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_TODAY_CELL_BACKGROUND] as? String ?: (if (isDark) "#FF003341" else "#FFFFFFFF"))
+                    val todayBorderHex = colorMap[todayBorderKey] as? String ?: (colorMap[AppConstants.ColorKeys.LIGHT_TODAY_BORDER_COLOR] as? String ?: (if (isDark) "#FFFFFFFF" else "#FF000000"))
+
+                    val parsedBorder = parseHexColor(todayBorderHex, Color.Black)
+                    val finalBorderColor = if (parsedBorder == Color.White) parsedBorder.copy(alpha = 0.6f) else parsedBorder
 
                     ThemeCardItem(
                         name = stringResource(id = themeResId),
@@ -208,7 +228,7 @@ fun BundledThemesScreen(
                             parseHexColor(gridBgHex, Color(0xFF0288D1)),
                             parseHexColor(gridEffHex, Color(0xFF38A391)),
                             parseHexColor(todayCellHex, Color.White),
-                            parseHexColor(todayBorderHex, Color.Black)
+                            finalBorderColor
                         ),
                         onClick = {
                             applyThemeAction(themeId)
@@ -225,24 +245,40 @@ fun BundledThemesScreen(
                         }
                         val targetId = if (importedTheme != null) "imported_temp" else cleanId
 
-                        val impLight = importedTheme?.first?.lightTheme
-                        val customColors = if (impLight != null) {
+                        val impThemeObj = if (isDark && importedTheme?.first?.darkTheme != null) {
+                            importedTheme?.first?.darkTheme
+                        } else {
+                            importedTheme?.first?.lightTheme
+                        }
+                        val customColors = if (impThemeObj != null) {
+                            val cCabecera = if (isDark) AppConstants.ColorKeys.DARK_CABECERA else AppConstants.ColorKeys.LIGHT_CABECERA
+                            val cToday = if (isDark) AppConstants.ColorKeys.DARK_TODAY_HIGHLIGHT_COLOR else AppConstants.ColorKeys.LIGHT_TODAY_HIGHLIGHT_COLOR
+                            val cGridBg = if (isDark) AppConstants.ColorKeys.DARK_MONTHLY_CALENDAR_GRID_BACKGROUND else AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_BACKGROUND
+                            val cGridEff = if (isDark) AppConstants.ColorKeys.DARK_MONTHLY_CALENDAR_GRID_EFFECT else AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_EFFECT
+                            val cCellBg = if (isDark) AppConstants.ColorKeys.DARK_MONTHLY_CALENDAR_TODAY_CELL_BACKGROUND else AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_TODAY_CELL_BACKGROUND
+                            val cBorder = if (isDark) AppConstants.ColorKeys.DARK_TODAY_BORDER_COLOR else AppConstants.ColorKeys.LIGHT_TODAY_BORDER_COLOR
+
+                            val rawBorder = parseHexColor(impThemeObj.optString(cBorder).takeIf { it.isNotBlank() } ?: impThemeObj.optString(AppConstants.ColorKeys.LIGHT_TODAY_BORDER_COLOR), CalendarioTheme.colors.todayBorderColor)
+                            val finalCustomBorder = if (rawBorder == Color.White) rawBorder.copy(alpha = 0.6f) else rawBorder
+
                             listOf(
-                                parseHexColor(impLight.optString(AppConstants.ColorKeys.LIGHT_CABECERA), CalendarioTheme.colors.cabecera),
-                                parseHexColor(impLight.optString(AppConstants.ColorKeys.LIGHT_TODAY_HIGHLIGHT_COLOR), CalendarioTheme.colors.todayHighlightColor),
-                                parseHexColor(impLight.optString(AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_BACKGROUND), CalendarioTheme.colors.monthlyCalendarGridBackground),
-                                parseHexColor(impLight.optString(AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_EFFECT), CalendarioTheme.colors.monthlyCalendarGridEffect),
-                                parseHexColor(impLight.optString(AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_TODAY_CELL_BACKGROUND), CalendarioTheme.colors.monthlyCalendarTodayCellBackground),
-                                parseHexColor(impLight.optString(AppConstants.ColorKeys.LIGHT_TODAY_BORDER_COLOR), CalendarioTheme.colors.todayBorderColor)
+                                parseHexColor(impThemeObj.optString(cCabecera).takeIf { it.isNotBlank() } ?: impThemeObj.optString(AppConstants.ColorKeys.LIGHT_CABECERA), CalendarioTheme.colors.cabecera),
+                                parseHexColor(impThemeObj.optString(cToday).takeIf { it.isNotBlank() } ?: impThemeObj.optString(AppConstants.ColorKeys.LIGHT_TODAY_HIGHLIGHT_COLOR), CalendarioTheme.colors.todayHighlightColor),
+                                parseHexColor(impThemeObj.optString(cGridBg).takeIf { it.isNotBlank() } ?: impThemeObj.optString(AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_BACKGROUND), CalendarioTheme.colors.monthlyCalendarGridBackground),
+                                parseHexColor(impThemeObj.optString(cGridEff).takeIf { it.isNotBlank() } ?: impThemeObj.optString(AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_EFFECT), CalendarioTheme.colors.monthlyCalendarGridEffect),
+                                parseHexColor(impThemeObj.optString(cCellBg).takeIf { it.isNotBlank() } ?: impThemeObj.optString(AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_TODAY_CELL_BACKGROUND), CalendarioTheme.colors.monthlyCalendarTodayCellBackground),
+                                finalCustomBorder
                             )
                         } else {
+                            val rawBorder = CalendarioTheme.colors.todayBorderColor
+                            val finalCustomBorder = if (rawBorder == Color.White) rawBorder.copy(alpha = 0.6f) else rawBorder
                             listOf(
                                 CalendarioTheme.colors.cabecera,
                                 CalendarioTheme.colors.todayHighlightColor,
                                 CalendarioTheme.colors.monthlyCalendarGridBackground,
                                 CalendarioTheme.colors.monthlyCalendarGridEffect,
                                 CalendarioTheme.colors.monthlyCalendarTodayCellBackground,
-                                CalendarioTheme.colors.todayBorderColor
+                                finalCustomBorder
                             )
                         }
 
