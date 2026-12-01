@@ -1,3 +1,4 @@
+2026-12-01 - v3.9.26.3 Mejorado el Diálogo Calendarios en ajustes del widget
 2026-12-01 - v3.9.26.2 Gestor de festivos: listado con Scroll Hint basado en pixeles
 2026-12-01 - v3.9.26.1 Adaptación Dinámica a Modo Oscuro/Claro en Tarjetas de Temas
 2026-12-01 - v3.9.25.4 Optimización completada: Centralización de Código Duplicado, Rendimiento y Eficiencia en Tiempo de Ejecución, Reducción de Boilerplate y Mantenibilidad
