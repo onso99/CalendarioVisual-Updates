@@ -1,5 +1,6 @@
 package com.example.calendario
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -15,6 +16,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.StickyNote2
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
@@ -52,12 +54,20 @@ fun DayEventsDialog(
     date: LocalDate,
     events: List<Festivo>,
     note: DailyNote?,
+    selectedEvent: Festivo?,
+    selectedEventCalendar: CalendarInfo?,
+    selectedEventCanEdit: Boolean,
     onSaveNote: (String) -> Unit,
     onDeleteNote: () -> Unit,
     availableCalendars: List<CalendarInfo>,
     onDismissRequest: () -> Unit,
     onAddEventClick: (LocalDate) -> Unit,
-    onEventClick: (Festivo) -> Unit
+    onEventClick: (Festivo) -> Unit,
+    onBackFromEvent: () -> Unit,
+    onEditEvent: (Festivo) -> Unit,
+    onDeleteEvent: (Festivo) -> Unit,
+    onShareEvent: (Festivo) -> Unit,
+    onOpenHolidayManager: (Festivo) -> Unit
 ) {
     val context = LocalContext.current
     val eventSettings = rememberEventKeywordSettings()
@@ -73,6 +83,8 @@ fun DayEventsDialog(
     var showDeleteConfirmation by remember { mutableStateOf(false) }
     val charLimit = 200
 
+    BackHandler(enabled = selectedEvent != null, onBack = onBackFromEvent)
+
     LaunchedEffect(noteText) {
         if (noteText != (note?.content ?: "") && noteText.isNotBlank()) {
             delay(800.milliseconds)
@@ -86,48 +98,91 @@ fun DayEventsDialog(
 
     AppDialog(
         onDismissRequest = onDismissRequest,
-        title = formattedDate,
-        titleFontWeight = FontWeight.Normal,
-        titleTrailingContent = {
-            val circleColor = CalendarioTheme.colors.cabecera.copy(alpha = effectiveAlpha)
-            val contentColor = CalendarioTheme.colors.textSystem
-            Box(
-                modifier = Modifier
-                    .size(36.dp)
-                    .clip(CircleShape)
-                    .background(circleColor)
-                    .clickable { onAddEventClick(date) },
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Add,
-                    contentDescription = stringResource(id = R.string.new_event),
-                    tint = contentColor,
-                    modifier = Modifier.size(22.dp)
-                )
-            }
-        },
-        confirmButton = {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                val hasNote = note != null || noteText.isNotBlank()
-                val noteIconAlpha = if (showNoteField || hasNote) 1f else 0.4f
-
+        title = if (selectedEvent == null) formattedDate else "",
+        icon = if (selectedEvent != null) {
+            {
                 IconButton(
-                    onClick = { showNoteField = !showNoteField },
-                    modifier = Modifier.size(40.dp)
+                    onClick = onBackFromEvent,
+                    modifier = Modifier.offset(x = (-12).dp)
                 ) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Outlined.StickyNote2,
-                        contentDescription = stringResource(id = R.string.note_label),
-                        tint = CalendarioTheme.colors.cabecera.copy(alpha = noteIconAlpha),
-                        modifier = Modifier.size(28.dp)
+                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        contentDescription = stringResource(id = R.string.back),
+                        tint = CalendarioTheme.colors.textSystem
                     )
                 }
+            }
+        } else null,
+        titleTrailingContent = if (selectedEvent != null) {
+            {
+                EventInfoInlineActions(
+                    event = selectedEvent,
+                    canEdit = selectedEventCanEdit,
+                    onEdit = { onEditEvent(selectedEvent) },
+                    onDelete = { onDeleteEvent(selectedEvent) },
+                    onShare = { onShareEvent(selectedEvent) },
+                    onOpenHolidayManager = { onOpenHolidayManager(selectedEvent) }
+                )
+            }
+        } else null,
+        titleFontWeight = FontWeight.Normal,
+        confirmButton = {
+            if (selectedEvent == null) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    val hasNote = note != null || noteText.isNotBlank()
+                    val noteIconAlpha = if (showNoteField || hasNote) 1f else 0.4f
 
+                    IconButton(
+                        onClick = { showNoteField = !showNoteField },
+                        modifier = Modifier.size(48.dp)
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(36.dp)
+                                .clip(CircleShape)
+                                .background(CalendarioTheme.colors.cabecera.copy(alpha = effectiveAlpha)),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Outlined.StickyNote2,
+                                contentDescription = stringResource(id = R.string.note_label),
+                                tint = CalendarioTheme.colors.textSystem.copy(alpha = noteIconAlpha),
+                                modifier = Modifier.size(24.dp)
+                            )
+                        }
+                    }
+
+                    IconButton(
+                        onClick = { onAddEventClick(date) },
+                        modifier = Modifier.size(48.dp)
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(36.dp)
+                                .clip(CircleShape)
+                                .background(CalendarioTheme.colors.cabecera.copy(alpha = effectiveAlpha)),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Add,
+                                contentDescription = stringResource(id = R.string.new_event),
+                                tint = CalendarioTheme.colors.textSystem,
+                                modifier = Modifier.size(22.dp)
+                            )
+                        }
+                    }
+
+                    Spacer(Modifier.weight(1f))
+                    DialogConfirmButton(
+                        text = stringResource(id = R.string.accept),
+                        onClick = onDismissRequest,
+                        isTonal = false
+                    )
+                }
+            } else {
                 DialogConfirmButton(
                     text = stringResource(id = R.string.accept),
                     onClick = onDismissRequest,
@@ -136,7 +191,12 @@ fun DayEventsDialog(
             }
         }
     ) {
-        Column {
+        if (selectedEvent != null) {
+            EventInfoInlineContent(
+                event = selectedEvent,
+                calendar = selectedEventCalendar
+            )
+        } else Column {
             val workingDayDates = remember(date) {
                 SettingsManager.getHolidayAdjustments(context)
                     .filter { it.type == HolidayAdjustmentType.WORKING_DAY }
@@ -278,6 +338,7 @@ fun DayEventsDialog(
                 }
             }
         }
+
     }
 
     if (showDeleteConfirmation) {
