@@ -341,7 +341,6 @@
     <string name="widget_color_today_event" tools:ignore="MissingTranslation">Evento Hoy</string>
     <string name="widget_color_event" tools:ignore="MissingTranslation">Evento</string>
     <string name="widget_color_background" tools:ignore="MissingTranslation">Fondo</string>
-    <string name="widget_calendars_description" tools:ignore="MissingTranslation">Selecciona qué calendarios se mostrarán en el widget.</string>
     <string name="repeat_on_days" tools:ignore="MissingTranslation">Repetir los días</string>
     <string name="repair_database_title" tools:ignore="MissingTranslation">Reparar base de datos</string>
     <string name="repair_database_message" tools:ignore="MissingTranslation">Se ha detectado una inconsistencia de inicio. ¿Deseas intentar reparar la base de datos?</string>

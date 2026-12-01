@@ -1,15 +1,15 @@
-# Walkthrough - Unificación de Títulos de Diálogos Completado
+# Walkthrough - Eliminación de Recurso widget_calendars_description Completado
 
-Se han aplicado los cambios en [CommonComponents.kt](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/java/com/example/calendario/CommonComponents.kt#L223).
+Se han aplicado los cambios en [strings.xml](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/res/values/strings.xml#L344).
 
 ## Cambios Realizados
 
-1. **Unificación de Títulos de Diálogos (`AppDialog` en `CommonComponents.kt`):**
-   - Se cambió el parámetro por defecto `titleFontWeight` en el componente base `AppDialog` de `FontWeight.Bold` a `FontWeight.Normal`.
-   - **Resultado:** Todos los diálogos de la aplicación adoptan ahora de forma unificada el estándar tipográfico de **Material Design 3** (`headlineSmall` en peso normal / regular), logrando una coherencia estética impecable.
+1. **Eliminación de Recurso No Utilizado (`strings.xml`):**
+   - Se removió la cadena `widget_calendars_description` de `strings.xml` tras haberse eliminado su uso del diálogo de selección de calendarios del widget.
+   - **Resultado:** Recurso huérfano eliminado y advertencia solucionada.
 
 ---
 
 ## Verificación Realizada
 
-- **Compilación de Gradle:** Se ejecutó `gradle_build("app:assembleDebug")` obteniendo **`BUILD SUCCESSFUL`**.
+- **Compilación de Gradle:** Se ejecutó `gradle_build("app:assembleDebug")` obteniendo **`BUILD SUCCESSFUL`** con 0 errores.

@@ -179,6 +179,16 @@ fun CalendarioScreen(
     var lastCrashMessage by remember { mutableStateOf(SettingsManager.getLastCrashMessage(context)) }
     var isRepairingDatabase by remember { mutableStateOf(false) }
     var selectedMainEvents by remember { mutableStateOf(setOf<Festivo>()) }
+    
+    LaunchedEffect(uiState.eventsByDate) {
+        if (selectedMainEvents.isNotEmpty()) {
+            val allCurrentEvents = uiState.eventsByDate.values.flatten()
+            selectedMainEvents = selectedMainEvents.filter { sel ->
+                allCurrentEvents.any { it.adn == sel.adn }
+            }.toSet()
+        }
+    }
+
     var showDeleteSelectionDialog by remember { mutableStateOf(false) }
     val isMainSelectionMode = selectedMainEvents.isNotEmpty()
     
