@@ -87,6 +87,31 @@ private fun getActualFirstDayOfWeek(context: Context): DayOfWeek {
     }
 }
 
+sealed interface ActiveModal {
+    data object Settings : ActiveModal
+    data object ColorTheme : ActiveModal
+    data object BundledThemes : ActiveModal
+    data object WidgetStyle : ActiveModal
+    data class HolidayManager(val initialFestivo: Festivo? = null) : ActiveModal
+    data object SpecialEvents : ActiveModal
+    data object History : ActiveModal
+    data object ManageCalendars : ActiveModal
+    data object PdfExport : ActiveModal
+    data object Backup : ActiveModal
+    data object WidgetLog : ActiveModal
+    data object BackupHistory : ActiveModal
+    data object Help : ActiveModal
+    data object Search : ActiveModal
+    data class AddEditEvent(val date: LocalDate?, val eventToEdit: Festivo? = null) : ActiveModal
+    data class DayEvents(val date: LocalDate, val events: List<Festivo>) : ActiveModal
+    data class EventInfo(val event: Festivo) : ActiveModal
+    data class ReadOnlyEvent(val event: Festivo) : ActiveModal
+    data class DeleteConfirm(val event: Festivo, val isRecurring: Boolean) : ActiveModal
+    data class DeleteOrphan(val event: Festivo) : ActiveModal
+    data object SelectCalendars : ActiveModal
+    data object GoToYear : ActiveModal
+}
+
 @Composable
 fun CalendarioScreen(
     themeManager: ThemeManager,
@@ -321,6 +346,48 @@ fun CalendarioScreen(
         }
     }
 
+
+    @Suppress("UNUSED_VARIABLE")
+    val activeModal: ActiveModal? by remember(
+        showSettingsScreen, showColorThemeScreen, showBundledThemesScreen, showWidgetStyleScreen,
+        showHolidayManagerScreen, showSpecialEventsScreen, showHistoryScreen, showManageCalendarsScreen,
+        showPdfExportScreen, showBackupScreen, showWidgetLogScreen, showBackupHistoryScreen,
+        showHelpScreen, isSearchActive, showAddEventScreen, showSelectCalendarsDialog,
+        showDayEventsDialog, selectedDateForDialog, eventsForDialog, showReadOnlyDialog,
+        eventForReadOnlyDialog, showDeleteOrphanDialog, eventToDeleteOrphan, holidayForManager,
+        eventForInfoDialog, showDeleteSingleDialog, eventToDeleteSingle, showGoToYearDialog
+    ) {
+        derivedStateOf {
+            when {
+                showSettingsScreen -> ActiveModal.Settings
+                showColorThemeScreen -> ActiveModal.ColorTheme
+                showBundledThemesScreen -> ActiveModal.BundledThemes
+                showWidgetStyleScreen -> ActiveModal.WidgetStyle
+                showHolidayManagerScreen -> ActiveModal.HolidayManager(holidayForManager)
+                showSpecialEventsScreen -> ActiveModal.SpecialEvents
+                showHistoryScreen -> ActiveModal.History
+                showManageCalendarsScreen -> ActiveModal.ManageCalendars
+                showPdfExportScreen -> ActiveModal.PdfExport
+                showBackupScreen -> ActiveModal.Backup
+                showWidgetLogScreen -> ActiveModal.WidgetLog
+                showBackupHistoryScreen -> ActiveModal.BackupHistory
+                showHelpScreen -> ActiveModal.Help
+                isSearchActive -> ActiveModal.Search
+                showAddEventScreen -> ActiveModal.AddEditEvent(dateForNewEvent, eventToEdit)
+                showSelectCalendarsDialog -> ActiveModal.SelectCalendars
+                showDayEventsDialog && selectedDateForDialog != null -> ActiveModal.DayEvents(selectedDateForDialog!!, eventsForDialog)
+                showReadOnlyDialog && eventForReadOnlyDialog != null -> ActiveModal.ReadOnlyEvent(eventForReadOnlyDialog!!)
+                showDeleteOrphanDialog && eventToDeleteOrphan != null -> ActiveModal.DeleteOrphan(eventToDeleteOrphan!!)
+                eventForInfoDialog != null -> ActiveModal.EventInfo(eventForInfoDialog!!)
+                showDeleteSingleDialog && eventToDeleteSingle != null -> {
+                    val ev = eventToDeleteSingle!!
+                    ActiveModal.DeleteConfirm(ev, ev.rrule != null || ev.originalId != null)
+                }
+                showGoToYearDialog -> ActiveModal.GoToYear
+                else -> null
+            }
+        }
+    }
 
     LaunchedEffect(uiState.hasCalendarPermission) {
         if (uiState.hasCalendarPermission) {

@@ -15,7 +15,6 @@
     <string name="delete">Ezabatu</string>
     <string name="cancel">Utzi</string>
     <string name="read_only">(Irakurtzeko soilik)</string>
-    <string name="apply">Aplikatu</string>
     <string name="gestor_label">Kudeatzailea</string>
     <string name="no_title">(Izenbururik gabe)</string>
     <string name="close">Itxi</string>
@@ -29,7 +28,6 @@
     <string name="repeat_event_title">Errepikapena</string>
     <string name="repeat_indefinite">Mugagabe</string>
     <string name="repeat_on_date">Data arte</string>
-    <string name="repeat_after">Errepikapenak</string>
 
 
     <string name="long_period_switch">Aldi luzea</string>
@@ -63,7 +61,6 @@
     <string name="customize_colors">Pertsonalizatu koloreak</string>
     <string name="widget_event_count">Gertaera kopurua</string>
     <string name="widget_selected_calendars_label">Egutegiak</string>
-    <string name="widget_min_calendar_error">Egutegi bat behar da</string>
     <string name="widget_text_adjustment">Testuaren doitzea</string>
     <string name="about">Honi buruz</string>
     <string name="discard_changes_title">Baztertu aldaketak</string>
@@ -245,15 +242,10 @@
     <string name="app_up_to_date">Aplikazioa azken bertsiora eguneratuta dago.</string>
     <string name="update_available_title">Bertsio berria eskuragarri (%1$s)</string>
     <string name="update_action">Eguneratu orain</string>
-    <string name="remind_later_action">Orain ez</string>
     <string name="update_error">Ezin izan dira eguneratzeak egiaztatu</string>
-    <string name="downloading_update">Eguneratzea deskargatzen…</string>
     <string name="permission_install_packages_label">Aplikazioak instalatu</string>
     <string name="local_calendars_label">Mugikorreko kalendarioak</string>
     <string name="pdf_print_title">PDF / Inprimatu</string>
-    <string name="startup_error_dialog_title">⚠️ Arazoa detektatu da hastean</string>
-    <string name="startup_error_dialog_message">Aurreko abiaraztean datuak kargatzean arazo bat detektatu da:</string>
-    <string name="repair_data_action">Tokiko datuak konpondu</string>
     <string name="repair_data_success">Tokiko datu-basea ondo konpondu da</string>
     <string name="color_alpha_label">A</string>
     <string name="color_red_label">R</string>

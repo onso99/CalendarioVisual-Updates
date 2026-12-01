@@ -15,7 +15,6 @@
     <string name="delete">Eliminar</string>
     <string name="cancel">Cancel·lar</string>
     <string name="read_only">(Només lectura)</string>
-    <string name="apply">Aplicar</string>
     <string name="gestor_label">Gestor</string>
     <string name="no_title">(Sense títol)</string>
     <string name="close">Tancar</string>
@@ -29,7 +28,6 @@
     <string name="repeat_event_title">Repetició</string>
     <string name="repeat_indefinite">Indefinidament</string>
     <string name="repeat_on_date">Fins a la data</string>
-    <string name="repeat_after">Repeticions</string>
 
 
     <string name="long_period_switch">Període llarg</string>
@@ -63,7 +61,6 @@
     <string name="customize_colors">Personalitzar colors</string>
     <string name="widget_event_count">Nombre d\'esdeveniments</string>
     <string name="widget_selected_calendars_label">Calendaris</string>
-    <string name="widget_min_calendar_error">És necessari un calendari</string>
     <string name="widget_text_adjustment">Ajust de text</string>
     <string name="about">Quant a</string>
     <string name="discard_changes_title">Descartar canvis</string>
@@ -248,14 +245,9 @@
     <string name="app_up_to_date">Aplicació actualitzada a la darrera versió.</string>
     <string name="update_available_title">Nova versió disponible (%1$s)</string>
     <string name="update_action">Actualitzar ara</string>
-    <string name="remind_later_action">Ara no</string>
     <string name="update_error">No s\'ha pogut comprovar l\'actualització</string>
-    <string name="downloading_update">Descarregant actualització…</string>
     <string name="permission_install_packages_label">Instal·lar aplicacions</string>
     <string name="local_calendars_label">Calendaris locals / dispositiu</string>
-    <string name="startup_error_dialog_title">⚠️ Problema detectat en iniciar</string>
-    <string name="startup_error_dialog_message">S\'ha detectat un inconvenient en carregar les dades a l\'inici anterior:</string>
-    <string name="repair_data_action">Reparar dades locals</string>
     <string name="repair_data_success">Base de dades local reparada amb èxit</string>
     <string name="color_alpha_label">A</string>
     <string name="color_red_label">R</string>

@@ -15,7 +15,6 @@
     <string name="delete">Delete</string>
     <string name="cancel">Cancel</string>
     <string name="read_only">(Read-only)</string>
-    <string name="apply">Apply</string>
     <string name="gestor_label">Manager</string>
     <string name="no_title">(No title)</string>
     <string name="close">Close</string>
@@ -29,7 +28,6 @@
     <string name="repeat_event_title">Repetition</string>
     <string name="repeat_indefinite">Indefinitely</string>
     <string name="repeat_on_date">Until date</string>
-    <string name="repeat_after">Repetitions</string>
 
 
     <string name="long_period_switch">Long period</string>
@@ -63,7 +61,6 @@
     <string name="customize_colors">Customize colors</string>
     <string name="widget_event_count">Number of events</string>
     <string name="widget_selected_calendars_label">Calendars</string>
-    <string name="widget_min_calendar_error">A calendar is required</string>
     <string name="widget_text_adjustment">Text adjustment</string>
     <string name="about">About</string>
     <string name="discard_changes_title">Discard changes</string>
@@ -247,15 +244,10 @@
     <string name="app_up_to_date">App is up to date.</string>
     <string name="update_available_title">New version available (%1$s)</string>
     <string name="update_action">Update now</string>
-    <string name="remind_later_action">Not now</string>
     <string name="update_error">Could not check for updates</string>
-    <string name="downloading_update">Downloading update…</string>
     <string name="permission_install_packages_label">Install apps</string>
     <string name="local_calendars_label">Local / Device calendars</string>
     <string name="pdf_print_title">PDF / Print</string>
-    <string name="startup_error_dialog_title">⚠️ Issue detected on startup</string>
-    <string name="startup_error_dialog_message">An issue was detected while loading data on the previous startup:</string>
-    <string name="repair_data_action">Repair local data</string>
     <string name="repair_data_success">Local database successfully repaired</string>
     <string name="color_alpha_label">A</string>
     <string name="color_red_label">R</string>

@@ -15,7 +15,6 @@
     <string name="delete">Elimina</string>
     <string name="cancel">Annulla</string>
     <string name="read_only">(Sola lettura)</string>
-    <string name="apply">Applica</string>
     <string name="gestor_label">Gestore</string>
     <string name="no_title">(Senza titolo)</string>
     <string name="close">Chiudi</string>
@@ -29,7 +28,6 @@
     <string name="repeat_event_title">Ripetizione</string>
     <string name="repeat_indefinite">Indefinitamente</string>
     <string name="repeat_on_date">Fino alla data</string>
-    <string name="repeat_after">Ripetizioni</string>
 
 
     <string name="long_period_switch">Lungo periodo</string>
@@ -63,7 +61,6 @@
     <string name="customize_colors">Personalizza colori</string>
     <string name="widget_event_count">Numero di eventi</string>
     <string name="widget_selected_calendars_label">Calendari</string>
-    <string name="widget_min_calendar_error">È necessario un calendario</string>
     <string name="widget_text_adjustment">Regolazione testo</string>
     <string name="about">Info</string>
     <string name="discard_changes_title">Abbandona modifiche</string>
@@ -247,15 +244,10 @@
     <string name="app_up_to_date">Applicazione aggiornata all\'ultima versione.</string>
     <string name="update_available_title">Nuova versione disponibile (%1$s)</string>
     <string name="update_action">Aggiorna ora</string>
-    <string name="remind_later_action">Non ora</string>
     <string name="update_error">Impossibile verificare gli aggiornamenti</string>
-    <string name="downloading_update">Download dell\'aggiornamento…</string>
     <string name="permission_install_packages_label">Installa applicazioni</string>
     <string name="local_calendars_label">Calendari locali / dispositivo</string>
     <string name="pdf_print_title">PDF / Stampa</string>
-    <string name="startup_error_dialog_title">⚠️ Problema rilevato all\'avvio</string>
-    <string name="startup_error_dialog_message">È stato rilevato un problema durante il caricamento dei dati all\'avvio precedente:</string>
-    <string name="repair_data_action">Ripara dati locali</string>
     <string name="repair_data_success">Database locale riparato con successo</string>
     <string name="color_alpha_label">A</string>
     <string name="color_red_label">R</string>

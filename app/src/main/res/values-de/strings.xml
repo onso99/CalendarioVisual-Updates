@@ -15,7 +15,6 @@
     <string name="delete">Löschen</string>
     <string name="cancel">Abbrechen</string>
     <string name="read_only">(Nur Lesen)</string>
-    <string name="apply">Anwenden</string>
     <string name="gestor_label">Manager</string>
     <string name="no_title">(Kein Titel)</string>
     <string name="close">Schließen</string>
@@ -29,7 +28,6 @@
     <string name="repeat_event_title">Wiederholung</string>
     <string name="repeat_indefinite">Unbefristet</string>
     <string name="repeat_on_date">Bis zum Datum</string>
-    <string name="repeat_after">Wiederholungen</string>
 
 
     <string name="long_period_switch">Langer Zeitraum</string>
@@ -63,7 +61,6 @@
     <string name="customize_colors">Farben anpassen</string>
     <string name="widget_event_count">Anzahl der Ereignisse</string>
     <string name="widget_selected_calendars_label">Kalender</string>
-    <string name="widget_min_calendar_error">Kalender ist erforderlich</string>
     <string name="widget_text_adjustment">Textanpassung</string>
     <string name="about">Info</string>
     <string name="discard_changes_title">Änderungen verwerfen</string>
@@ -247,14 +244,9 @@
     <string name="app_up_to_date">App ist auf dem neuesten Stand.</string>
     <string name="update_available_title">Neue Version verfügbar (%1$s)</string>
     <string name="update_action">Jetzt aktualisieren</string>
-    <string name="remind_later_action">Jetzt nicht</string>
     <string name="update_error">Update konnte nicht geprüft werden</string>
-    <string name="downloading_update">Update wird heruntergeladen…</string>
     <string name="permission_install_packages_label">Apps installieren</string>
     <string name="local_calendars_label">Lokale / Geräte-Kalender</string>
-    <string name="startup_error_dialog_title">⚠️ Problem beim Starten erkannt</string>
-    <string name="startup_error_dialog_message">Beim vorherigen Start ist ein Problem beim Laden der Daten aufgetreten:</string>
-    <string name="repair_data_action">Lokale Daten reparieren</string>
     <string name="repair_data_success">Lokale Datenbank erfolgreich repariert</string>
     <string name="color_alpha_label">A</string>
     <string name="color_red_label">R</string>

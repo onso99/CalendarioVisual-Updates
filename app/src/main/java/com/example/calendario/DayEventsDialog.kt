@@ -46,7 +46,6 @@ import java.time.LocalDate
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
 import java.time.LocalTime
-import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
 fun DayEventsDialog(
