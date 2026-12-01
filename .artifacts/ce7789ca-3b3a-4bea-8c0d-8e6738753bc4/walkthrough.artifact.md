@@ -1,12 +1,12 @@
-# Walkthrough - Eliminación de 8 Cadenas Sin Uso Completado
+# Walkthrough - Ajuste de Alpha en Borde Blanco de Tarjetas Completado
 
-Se han aplicado los cambios en los 12 archivos `strings.xml`.
+Se han aplicado los cambios en [BundledThemesScreen.kt](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/java/com/example/calendario/BundledThemesScreen.kt#L225).
 
 ## Cambios Realizados
 
-1. **Eliminación de 8 Cadenas Sin Uso (`strings.xml` en 12 idiomas):**
-   - Se eliminaron los recursos obsoletos `apply`, `repeat_after`, `widget_min_calendar_error`, `remind_later_action`, `downloading_update`, `startup_error_dialog_title`, `startup_error_dialog_message`, `repair_data_action` de los 12 ficheros de internacionalización de la aplicación.
-   - **Resultado:** Archivos de recursos 100% limpios y sin advertencias de *Unused resources*.
+1. **Ajuste de Transparencia al Borde Blanco (`BundledThemesScreen.kt`):**
+   - Se añadió la regla que aplica `.copy(alpha = 0.6f)` si el color analizado del borde de hoy es blanco (`Color.White`), replicando exactamente el comportamiento visual de renderizado de celdas en el calendario (`MonthlyCalendar.kt`).
+   - **Resultado:** En modo oscuro, el cuadradito de previsualización del borde muestra la transparencia correcta del 60% en lugar de un blanco opaco perfecto, logrando una coherencia visual absoluta.
 
 ---
 
