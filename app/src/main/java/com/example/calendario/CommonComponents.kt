@@ -220,7 +220,7 @@ fun AppDialog(
     bannerIcon: ImageVector? = null,
     bannerIconColor: Color = Color.Unspecified,
     bannerTextAlign: TextAlign = TextAlign.Center, 
-    titleFontWeight: FontWeight = FontWeight.Bold,
+    titleFontWeight: FontWeight = FontWeight.Normal,
     content: @Composable () -> Unit
 ) {
     AlertDialog(
