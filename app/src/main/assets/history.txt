@@ -1,3 +1,5 @@
+2026-12-01 - v3.9.26.2 Gestor de festivos: listado con Scroll Hint basado en pixeles
+2026-12-01 - v3.9.26.1 Adaptación Dinámica a Modo Oscuro/Claro en Tarjetas de Temas
 2026-12-01 - v3.9.25.4 Optimización completada: Centralización de Código Duplicado, Rendimiento y Eficiencia en Tiempo de Ejecución, Reducción de Boilerplate y Mantenibilidad
 2026-12-01 - v3.9.25.3B33A33B Optimización: Pantallas completa y Diálogos flotantes con ActiveModel
 2026-11-30 - v3.9.25.3B2 Optimización: Creación de la arquitectura reactiva ActiveModal

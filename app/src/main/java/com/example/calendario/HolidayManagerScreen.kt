@@ -1,5 +1,8 @@
 package com.example.calendario
 
+import kotlinx.coroutines.delay
+import kotlin.time.Duration.Companion.milliseconds
+import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -55,8 +58,6 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.calendario.ui.theme.CalendarioTheme
-import kotlinx.coroutines.delay
-import kotlin.time.Duration.Companion.milliseconds
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset
@@ -213,6 +214,18 @@ fun HolidayManagerScreen(
             if (targetIndex >= 0 && targetIndex < sortedAdjustments.size) {
                 listState.scrollToItem(targetIndex)
             }
+        }
+    }
+
+    // Efecto de rebote sutil en píxeles (scroll hint) si la lista es larga
+    LaunchedEffect(Unit) {
+        if (sortedAdjustments.size > 2) {
+            delay(800.milliseconds)
+            try {
+                listState.animateScrollBy(50f)
+                delay(300.milliseconds)
+                listState.animateScrollBy(-50f)
+            } catch (_: Exception) {}
         }
     }
 
