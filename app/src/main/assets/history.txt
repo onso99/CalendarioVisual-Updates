@@ -1,3 +1,4 @@
+2026-12-01 - v3.9.26.6.1 Diálogos encadenados: Eventos del día
 2026-12-01 - v3.9.26.5 Sincronización Reactiva de selectedMainEvents: El contador numérico situado en la cabecera durante el modo de multiselección se actualiza de forma instantánea
 2026-12-01 - v3.9.26.4 Unificación Tipográfica de Títulos en Diálogos
 2026-12-01 - v3.9.26.3 Mejorado el Diálogo Calendarios en ajustes del widget

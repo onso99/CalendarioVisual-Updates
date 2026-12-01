@@ -146,6 +146,7 @@ fun CalendarioScreen(
     var showDayEventsDialog by remember { mutableStateOf(false) }
     var selectedDateForDialog by remember { mutableStateOf<LocalDate?>(null) }
     var eventsForDialog by remember { mutableStateOf<List<Festivo>>(emptyList()) }
+    var eventInDayDialog by remember { mutableStateOf<Festivo?>(null) }
     var showSettingsScreen by remember { mutableStateOf(false) }
     var showColorThemeScreen by remember { mutableStateOf(false) }
     var showBundledThemesScreen by remember { mutableStateOf(false) }
@@ -450,10 +451,21 @@ fun CalendarioScreen(
     }
 
     if (showDayEventsDialog && selectedDateForDialog != null) {
+        val selectedEvent = eventInDayDialog
+        val selectedCalendar = selectedEvent?.let { event ->
+            uiState.availableCalendars.find { it.id == event.calendarId }
+        }
+        val selectedEventCanEdit = selectedEvent?.let { event ->
+            selectedCalendar?.canModify == true && !event.isGhost
+        } == true
+
         DayEventsDialog(
             date = selectedDateForDialog!!,
             events = eventsForDialog,
             note = uiState.dailyNotes[selectedDateForDialog.toString()],
+            selectedEvent = selectedEvent,
+            selectedEventCalendar = selectedCalendar,
+            selectedEventCanEdit = selectedEventCanEdit,
             onSaveNote = { content ->
                 viewModel.saveDailyNote(selectedDateForDialog!!, content)
             },
@@ -465,13 +477,50 @@ fun CalendarioScreen(
                 showDayEventsDialog = false
                 selectedDateForDialog = null
                 eventsForDialog = emptyList()
+                eventInDayDialog = null
             },
             onAddEventClick = { date ->
                 showDayEventsDialog = false
+                selectedDateForDialog = null
+                eventsForDialog = emptyList()
+                eventInDayDialog = null
                 launchAddEditScreen(date, null)
             },
             onEventClick = { event ->
-                onEventClickHandler(event)
+                if (event.isFromHolidaySource) {
+                    showDayEventsDialog = false
+                    selectedDateForDialog = null
+                    eventsForDialog = emptyList()
+                    eventInDayDialog = null
+                    onEventClickHandler(event)
+                } else {
+                    eventInDayDialog = event
+                }
+            },
+            onBackFromEvent = { eventInDayDialog = null },
+            onEditEvent = { event ->
+                showDayEventsDialog = false
+                selectedDateForDialog = null
+                eventsForDialog = emptyList()
+                eventInDayDialog = null
+                launchAddEditScreen(event.date, event)
+            },
+            onDeleteEvent = { event ->
+                showDayEventsDialog = false
+                selectedDateForDialog = null
+                eventsForDialog = emptyList()
+                eventInDayDialog = null
+                eventToDeleteSingle = event
+                showDeleteSingleDialog = true
+            },
+            onShareEvent = { event -> IcsHelper.shareEvent(context, event) },
+            onOpenHolidayManager = { event ->
+                showDayEventsDialog = false
+                selectedDateForDialog = null
+                eventsForDialog = emptyList()
+                eventInDayDialog = null
+                holidayForManager = event
+                showHolidayManagerScreen = true
             }
         )
     }
@@ -843,8 +892,11 @@ fun CalendarioScreen(
                 isSearchActive = false
                 onEventClickHandler(clicked)
             },
-            onNoteClick = { note -> 
-                selectedDateForDialog = LocalDate.parse(note.dateStr)
+            onNoteClick = { note ->
+                val noteDate = LocalDate.parse(note.dateStr)
+                selectedDateForDialog = noteDate
+                eventsForDialog = uiState.eventsByDate[noteDate].orEmpty()
+                eventInDayDialog = null
                 showDayEventsDialog = true
             },
             onDeleteNote = viewModel::deleteDailyNote,
@@ -1243,12 +1295,14 @@ fun CalendarioScreen(
                                         viewModel.checkAndRefreshForAnchorDate(date)
                                         selectedDateForDialog = date
                                         eventsForDialog = events
+                                        eventInDayDialog = null
                                         showDayEventsDialog = true
                                     },
                                     onEmptyDayClick = { date ->
                                         viewModel.checkAndRefreshForAnchorDate(date)
                                         selectedDateForDialog = date
                                         eventsForDialog = emptyList()
+                                        eventInDayDialog = null
                                         showDayEventsDialog = true
                                     },
                                     startOfWeek = startOfWeek,

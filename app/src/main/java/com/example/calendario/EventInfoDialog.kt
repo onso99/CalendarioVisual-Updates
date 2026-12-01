@@ -6,6 +6,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
@@ -383,6 +385,140 @@ fun EventInfoDialog(
                                 }
                             )
                         }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun EventInfoInlineActions(
+    event: Festivo,
+    canEdit: Boolean,
+    onEdit: () -> Unit,
+    onDelete: () -> Unit,
+    onShare: () -> Unit,
+    onOpenHolidayManager: () -> Unit
+) {
+    val isAppDark = ColorUtils.calculateLuminance(CalendarioTheme.colors.fondoDialogos.toArgb()) < 0.5
+    val circleColor = CalendarioTheme.colors.cabecera.copy(alpha = if (isAppDark) 0.40f else 0.20f)
+    val contentColor = CalendarioTheme.colors.textSystem
+
+    Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+        IconButton(onClick = onShare, modifier = Modifier.size(48.dp)) {
+            Box(Modifier.size(36.dp).clip(CircleShape).background(circleColor), contentAlignment = Alignment.Center) {
+                Icon(Icons.Default.Share, stringResource(id = R.string.share_event), tint = contentColor, modifier = Modifier.size(20.dp))
+            }
+        }
+        if (event.isFromHolidaySource) {
+            IconButton(onClick = onOpenHolidayManager, modifier = Modifier.size(48.dp)) {
+                Box(Modifier.size(36.dp).clip(CircleShape).background(circleColor), contentAlignment = Alignment.Center) {
+                    Icon(Icons.Default.Celebration, stringResource(id = R.string.holiday_manager_title), tint = contentColor, modifier = Modifier.size(20.dp))
+                }
+            }
+        } else if (canEdit) {
+            IconButton(onClick = onEdit, modifier = Modifier.size(48.dp)) {
+                Box(Modifier.size(36.dp).clip(CircleShape).background(circleColor), contentAlignment = Alignment.Center) {
+                    Icon(Icons.Default.Edit, stringResource(id = R.string.edit_event), tint = contentColor, modifier = Modifier.size(20.dp))
+                }
+            }
+            IconButton(onClick = onDelete, modifier = Modifier.size(48.dp)) {
+                Box(
+                    Modifier.size(36.dp).clip(CircleShape).background(Color.Red.copy(alpha = if (isAppDark) 0.15f else 0.10f)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        painter = painterResource(id = R.drawable.ic_delete_outlined),
+                        contentDescription = stringResource(id = R.string.delete_event),
+                        tint = if (isAppDark) contentColor else Color(0xFFD32F2F),
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun EventInfoInlineContent(
+    event: Festivo,
+    calendar: CalendarInfo?
+) {
+    val context = LocalContext.current
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(max = 360.dp)
+            .verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Text(
+            text = event.title,
+            color = CalendarioTheme.colors.textSystem,
+            fontSize = 17.sp,
+            fontWeight = FontWeight.Normal
+        )
+
+        val dateStr = event.date.format(AppFormats.DateFull)
+        val timeStr = if (event.isAllDay) {
+            stringResource(id = R.string.all_day_switch)
+        } else if (event.startTime != null && event.endTime != null) {
+            "${event.startTime} - ${event.endTime}"
+        } else event.startTime?.toString().orEmpty()
+
+        Text(
+            text = "$dateStr${if (timeStr.isNotBlank()) " • $timeStr" else ""}",
+            color = CalendarioTheme.colors.textSystem.copy(alpha = 0.7f),
+            fontSize = 14.sp
+        )
+
+        if (!event.isFromHolidaySource) {
+            val alarmTime = remember(event) { AlarmUtils.getAlarmTimeString(context, event) }
+            val repetitionRule = remember(event.rrule) {
+                event.rrule?.let { rule ->
+                    RepetitionRule.entries.find { it.rrule != null && rule.startsWith(it.rrule) }
+                }
+            }
+            alarmTime?.let {
+                Text(
+                    text = stringResource(id = R.string.alarm) + ": $it",
+                    color = CalendarioTheme.colors.textSystem.copy(alpha = 0.7f),
+                    fontSize = 14.sp
+                )
+            }
+            if (repetitionRule != null && repetitionRule != RepetitionRule.NONE) {
+                Text(
+                    text = stringResource(id = repetitionRule.displayNameRes),
+                    color = CalendarioTheme.colors.textSystem.copy(alpha = 0.7f),
+                    fontSize = 14.sp
+                )
+            }
+        }
+
+        calendar?.let {
+            val calendarInfoText = if (!it.canModify && !event.isFromHolidaySource) {
+                it.displayName + " " + stringResource(id = R.string.read_only).lowercase()
+            } else it.displayName
+            Text(calendarInfoText, color = CalendarioTheme.colors.textSystem.copy(alpha = 0.5f), fontSize = 12.sp)
+        }
+
+        val cleanedDescription = if (event.isFromHolidaySource) cleanHolidayDescription(event.description) else event.description
+        if (!cleanedDescription.isNullOrBlank()) {
+            Text(cleanedDescription, color = CalendarioTheme.colors.textSystem, fontSize = 15.sp, lineHeight = 22.sp)
+        }
+
+        if (!event.isFromHolidaySource) {
+            val detectedActions = remember(event.title, event.description) {
+                SmartActionDetector.detectActions(event.title, event.description)
+            }
+            detectedActions.forEach { action ->
+                SmartActionChipRow(action = action) {
+                    try {
+                        context.startActivity(Intent(Intent.ACTION_VIEW, action.value.toUri()))
+                    } catch (_: Exception) {
+                        context.showToast(R.string.permission_denied_calendar)
                     }
                 }
             }
