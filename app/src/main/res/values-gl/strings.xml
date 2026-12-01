@@ -15,7 +15,6 @@
     <string name="delete">Eliminar</string>
     <string name="cancel">Cancelar</string>
     <string name="read_only">(Só lectura)</string>
-    <string name="apply">Aplicar</string>
     <string name="gestor_label">Xestor</string>
     <string name="no_title">(Sen título)</string>
     <string name="close">Pechar</string>
@@ -29,7 +28,6 @@
     <string name="repeat_event_title">Repetición</string>
     <string name="repeat_indefinite">Indefinidamente</string>
     <string name="repeat_on_date">Ata a data</string>
-    <string name="repeat_after">Repeticións</string>
 
 
     <string name="long_period_switch">Período longo</string>
@@ -63,7 +61,6 @@
     <string name="customize_colors">Personalizar cores</string>
     <string name="widget_event_count">Número de eventos</string>
     <string name="widget_selected_calendars_label">Calendarios</string>
-    <string name="widget_min_calendar_error">É necesario un calendario</string>
     <string name="widget_text_adjustment">Axuste de texto</string>
     <string name="about">Acerca de</string>
     <string name="discard_changes_title">Descartar cambios</string>
@@ -247,15 +244,10 @@
     <string name="app_up_to_date">Aplicación actualizada á última versión.</string>
     <string name="update_available_title">Nova versión dispoñible (%1$s)</string>
     <string name="update_action">Actualizar agora</string>
-    <string name="remind_later_action">Agora non</string>
     <string name="update_error">Non se puido comprobar a actualización</string>
-    <string name="downloading_update">Descargando actualización…</string>
     <string name="permission_install_packages_label">Instalar aplicacións</string>
     <string name="local_calendars_label">Calendarios locais / dispositivo</string>
     <string name="pdf_print_title">PDF / Imprimir</string>
-    <string name="startup_error_dialog_title">⚠️ Problema detectado ao iniciar</string>
-    <string name="startup_error_dialog_message">Detectouse un inconveniente ao cargar os datos no inicio anterior:</string>
-    <string name="repair_data_action">Reparar datos locais</string>
     <string name="repair_data_success">Base de datos local reparada con éxito</string>
     <string name="color_alpha_label">A</string>
     <string name="color_red_label">R</string>

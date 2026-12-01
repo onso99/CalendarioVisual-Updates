@@ -150,12 +150,9 @@ fun SpecialEventsScreen(
                                 AppConstants.KEY_EVENT_2_PULSE -> 2
                                 AppConstants.KEY_EVENT_3_PULSE -> 3
                                 AppConstants.KEY_EVENT_4_PULSE -> 4
-                                AppConstants.KEY_EVENT_5_PULSE -> 5
-                                else -> 0
+                                else -> 5
                             }
-                            if (pulseIndex > 0) {
-                                SettingsManager.saveEventPulseEnabled(context, pulseIndex, !isPulsing)
-                            }
+                            SettingsManager.saveEventPulseEnabled(context, pulseIndex, !isPulsing)
                             updateTrigger++
                         } } else null,
                         onLabelClick = if (keywordKey != null) { {
@@ -206,12 +203,9 @@ fun SpecialEventsScreen(
                     AppConstants.KEY_EVENT_2_KEYWORD -> 2
                     AppConstants.KEY_EVENT_3_KEYWORD -> 3
                     AppConstants.KEY_EVENT_4_KEYWORD -> 4
-                    AppConstants.KEY_EVENT_5_KEYWORD -> 5
-                    else -> 0
+                    else -> 5
                 }
-                if (kwIndex > 0) {
-                    SettingsManager.saveEventKeyword(context, kwIndex, newName)
-                }
+                SettingsManager.saveEventKeyword(context, kwIndex, newName)
                 ThemePersistence.markThemeAsModified(prefs)
                 onThemeModified()
                 updateTrigger++

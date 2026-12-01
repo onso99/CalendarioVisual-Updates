@@ -15,7 +15,6 @@
     <string name="delete">削除</string>
     <string name="cancel">キャンセル</string>
     <string name="read_only">(読み取り専用)</string>
-    <string name="apply">適用</string>
     <string name="gestor_label">マネージャー</string>
     <string name="no_title">(タイトルなし)</string>
     <string name="close">閉じる</string>
@@ -29,7 +28,6 @@
     <string name="repeat_event_title">繰り返し</string>
     <string name="repeat_indefinite">期限なし</string>
     <string name="repeat_on_date">指定日まで</string>
-    <string name="repeat_after">回数</string>
 
 
     <string name="long_period_switch">長期期間</string>
@@ -63,7 +61,6 @@
     <string name="customize_colors">カラーのカスタマイズ</string>
     <string name="widget_event_count">表示イベント数</string>
     <string name="widget_selected_calendars_label">カレンダー</string>
-    <string name="widget_min_calendar_error">カレンダーが必要です</string>
     <string name="widget_text_adjustment">テキスト調整</string>
     <string name="about">アプリ情報</string>
     <string name="discard_changes_title">変更を破棄</string>
@@ -246,15 +243,10 @@
     <string name="app_up_to_date">アプリは最新バージョンです。</string>
     <string name="update_available_title">新しいバージョンが利用可能です (%1$s)</string>
     <string name="update_action">今すぐ更新</string>
-    <string name="remind_later_action">後で</string>
     <string name="update_error">更新を確認できませんでした</string>
-    <string name="downloading_update">更新をダウンロード中…</string>
     <string name="permission_install_packages_label">アプリのインストール</string>
     <string name="local_calendars_label">ローカル/デバイスのカレンダー</string>
     <string name="pdf_print_title">PDF / 印刷</string>
-    <string name="startup_error_dialog_title">⚠️ 起動時に問題が検出されました</string>
-    <string name="startup_error_dialog_message">前回の起動時にデータの読み込みで問題が検出されました:</string>
-    <string name="repair_data_action">ローカルデータを修復</string>
     <string name="repair_data_success">ローカルデータベースが正常に修復されました</string>
     <string name="color_alpha_label">A</string>
     <string name="color_red_label">R</string>
