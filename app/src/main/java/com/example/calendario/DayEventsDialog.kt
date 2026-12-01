@@ -38,6 +38,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
@@ -80,10 +81,18 @@ fun DayEventsDialog(
 
     var showNoteField by remember(note) { mutableStateOf(note != null) }
     var noteText by remember(note) { mutableStateOf(note?.content ?: "") }
-    var showDeleteConfirmation by remember { mutableStateOf(false) }
+    var showDeleteNoteConfirmation by remember { mutableStateOf(false) }
+    var showDeleteEventConfirmation by remember { mutableStateOf(false) }
     val charLimit = 200
 
-    BackHandler(enabled = selectedEvent != null, onBack = onBackFromEvent)
+    BackHandler(
+        enabled = selectedEvent != null && showDeleteEventConfirmation,
+        onBack = { showDeleteEventConfirmation = false }
+    )
+    BackHandler(
+        enabled = selectedEvent != null && !showDeleteEventConfirmation,
+        onBack = onBackFromEvent
+    )
 
     LaunchedEffect(noteText) {
         if (noteText != (note?.content ?: "") && noteText.isNotBlank()) {
@@ -98,11 +107,21 @@ fun DayEventsDialog(
 
     AppDialog(
         onDismissRequest = onDismissRequest,
-        title = if (selectedEvent == null) formattedDate else "",
+        title = when {
+            selectedEvent == null -> formattedDate
+            showDeleteEventConfirmation -> stringResource(id = R.string.delete_event_title)
+            else -> ""
+        },
+        titleTextAlign = if (showDeleteEventConfirmation) TextAlign.Start else null,
+        titleSingleLine = showDeleteEventConfirmation,
+        titleOffsetX = if (showDeleteEventConfirmation) (-24).dp else 0.dp,
         icon = if (selectedEvent != null) {
             {
                 IconButton(
-                    onClick = onBackFromEvent,
+                    onClick = {
+                        if (showDeleteEventConfirmation) showDeleteEventConfirmation = false
+                        else onBackFromEvent()
+                    },
                     modifier = Modifier.offset(x = (-12).dp)
                 ) {
                     Icon(
@@ -113,13 +132,13 @@ fun DayEventsDialog(
                 }
             }
         } else null,
-        titleTrailingContent = if (selectedEvent != null) {
+        titleTrailingContent = if (selectedEvent != null && !showDeleteEventConfirmation) {
             {
                 EventInfoInlineActions(
                     event = selectedEvent,
                     canEdit = selectedEventCanEdit,
                     onEdit = { onEditEvent(selectedEvent) },
-                    onDelete = { onDeleteEvent(selectedEvent) },
+                    onDelete = { showDeleteEventConfirmation = true },
                     onShare = { onShareEvent(selectedEvent) },
                     onOpenHolidayManager = { onOpenHolidayManager(selectedEvent) }
                 )
@@ -182,6 +201,15 @@ fun DayEventsDialog(
                         isTonal = false
                     )
                 }
+            } else if (showDeleteEventConfirmation && selectedEvent != null) {
+                DialogConfirmButton(
+                    text = stringResource(id = R.string.delete),
+                    onClick = {
+                        showDeleteEventConfirmation = false
+                        onDeleteEvent(selectedEvent)
+                    },
+                    color = Color.Red
+                )
             } else {
                 DialogConfirmButton(
                     text = stringResource(id = R.string.accept),
@@ -191,7 +219,36 @@ fun DayEventsDialog(
             }
         }
     ) {
-        if (selectedEvent != null) {
+        if (showDeleteEventConfirmation && selectedEvent != null) {
+            val isRecurring = selectedEvent.rrule != null || selectedEvent.originalId != null
+            val displayString = if (isRecurring) {
+                buildAnnotatedString {
+                    withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) { append("Serie: ") }
+                    withStyle(style = SpanStyle(fontWeight = FontWeight.Normal)) { append(selectedEvent.title) }
+                }
+            } else {
+                buildAnnotatedString {
+                    withStyle(style = SpanStyle(fontWeight = FontWeight.Normal)) { append(selectedEvent.title) }
+                }
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    text = displayString,
+                    modifier = Modifier.fillMaxWidth(),
+                    fontSize = 16.sp,
+                    color = CalendarioTheme.colors.textSystem
+                )
+                if (isRecurring) {
+                    Text(
+                        text = stringResource(id = R.string.confirm_recurring_deletion_message),
+                        color = Color.Red.copy(alpha = 0.85f),
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Medium,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+            }
+        } else if (selectedEvent != null) {
             EventInfoInlineContent(
                 event = selectedEvent,
                 calendar = selectedEventCalendar
@@ -322,7 +379,7 @@ fun DayEventsDialog(
                         IconButton(
                             onClick = {
                                 if (noteText.isBlank()) showNoteField = false
-                                else showDeleteConfirmation = true
+                                else showDeleteNoteConfirmation = true
                             },
                             modifier = Modifier.size(24.dp)
                         ) {
@@ -341,9 +398,9 @@ fun DayEventsDialog(
 
     }
 
-    if (showDeleteConfirmation) {
+    if (showDeleteNoteConfirmation) {
         AppDialog(
-            onDismissRequest = { showDeleteConfirmation = false },
+            onDismissRequest = { showDeleteNoteConfirmation = false },
             title = stringResource(id = R.string.delete_note),
             confirmButton = {
                 DialogConfirmButton(
@@ -352,12 +409,12 @@ fun DayEventsDialog(
                         onDeleteNote()
                         noteText = ""
                         showNoteField = false
-                        showDeleteConfirmation = false
+                        showDeleteNoteConfirmation = false
                     },
                     color = Color.Red
                 )
             },
-            dismissButton = { DialogDismissButton(onDismiss = { showDeleteConfirmation = false }) }
+            dismissButton = { DialogDismissButton(onDismiss = { showDeleteNoteConfirmation = false }) }
         ) {
             Text(stringResource(id = R.string.confirm_delete_note))
         }

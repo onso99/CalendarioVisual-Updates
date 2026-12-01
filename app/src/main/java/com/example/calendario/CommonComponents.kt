@@ -40,6 +40,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -219,8 +220,11 @@ fun AppDialog(
     isBannerVisible: Boolean = false,
     bannerIcon: ImageVector? = null,
     bannerIconColor: Color = Color.Unspecified,
-    bannerTextAlign: TextAlign = TextAlign.Center, 
+    bannerTextAlign: TextAlign = TextAlign.Center,
     titleFontWeight: FontWeight = FontWeight.Normal,
+    titleTextAlign: TextAlign? = null,
+    titleSingleLine: Boolean = false,
+    titleOffsetX: Dp = 0.dp,
     content: @Composable () -> Unit
 ) {
     AlertDialog(
@@ -248,8 +252,11 @@ fun AppDialog(
                         fontWeight = titleFontWeight,
                         fontSize = 20.sp,
                         color = CalendarioTheme.colors.cabecera,
-                        modifier = Modifier.weight(1f),
-                        textAlign = if (icon != null && titleTrailingContent == null) TextAlign.Center else TextAlign.Start
+                        modifier = Modifier.weight(1f).offset(x = titleOffsetX),
+                        textAlign = titleTextAlign ?: if (icon != null && titleTrailingContent == null) TextAlign.Center else TextAlign.Start,
+                        maxLines = if (titleSingleLine) 1 else Int.MAX_VALUE,
+                        softWrap = !titleSingleLine,
+                        overflow = if (titleSingleLine) TextOverflow.Ellipsis else TextOverflow.Clip
                     )
                     if (titleTrailingContent != null) {
                         Box(modifier = Modifier.padding(start = 8.dp)) { titleTrailingContent() }

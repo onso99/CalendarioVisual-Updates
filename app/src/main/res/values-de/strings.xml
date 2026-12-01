@@ -24,6 +24,7 @@
     <string name="accept">Akzeptieren</string>
     <string name="select_mode_title">Modus</string>
     <string name="confirm_deletion_title">Löschen bestätigen</string>
+    <string name="delete_event_title">Termin löschen</string>
     <string name="confirm_deletion_message">Sind Sie sicher, dass Sie dieses Ereignis löschen möchten: \"%1$s\"?</string>
     <string name="repeat_event_title">Wiederholung</string>
     <string name="repeat_indefinite">Unbefristet</string>
