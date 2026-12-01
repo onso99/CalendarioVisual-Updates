@@ -506,12 +506,14 @@ fun CalendarioScreen(
                 launchAddEditScreen(event.date, event)
             },
             onDeleteEvent = { event ->
-                showDayEventsDialog = false
-                selectedDateForDialog = null
-                eventsForDialog = emptyList()
+                val targetId = event.originalId ?: event.id
+                val isRecurring = event.rrule != null || event.originalId != null
+                deleteEvent(context, if (isRecurring) event.copy(id = targetId) else event)
+                eventsForDialog = eventsForDialog.filterNot { candidate ->
+                    candidate.adn == event.adn || candidate.id == targetId || candidate.originalId == targetId
+                }
                 eventInDayDialog = null
-                eventToDeleteSingle = event
-                showDeleteSingleDialog = true
+                viewModel.refreshData()
             },
             onShareEvent = { event -> IcsHelper.shareEvent(context, event) },
             onOpenHolidayManager = { event ->
