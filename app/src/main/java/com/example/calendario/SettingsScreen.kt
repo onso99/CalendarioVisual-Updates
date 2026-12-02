@@ -884,7 +884,7 @@ private fun BundledThemesDialog(
     val cleanId = effectiveId.removeSuffix("***")
     
     val isCurrentBundled = remember(cleanId) {
-        BundledThemes.themes.any { (it["themeManifest"] as Map<*, *>)["id"] == cleanId }
+        cleanId in listOf("theme_1", "theme_2", "theme_3", "theme_4", "theme_5", "theme_6", "theme_7", "theme_8")
     }
     
     var tempSelectionId by remember(cleanId) { mutableStateOf(cleanId) }
