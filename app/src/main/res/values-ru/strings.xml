@@ -28,7 +28,9 @@
     <string name="confirm_deletion_message">Вы уверены, что хотите удалить это событие: \"%1$s\"?</string>
     <string name="repeat_event_title">Повторение</string>
     <string name="repeat_indefinite">Бессрочно</string>
+    <string name="repeat_indefinite_short">(Бесср.)</string>
     <string name="repeat_on_date">До даты</string>
+    <string name="repeat_after">Повторы</string>
 
 
     <string name="long_period_switch">Длительный период</string>
