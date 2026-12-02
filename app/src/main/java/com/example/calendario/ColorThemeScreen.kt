@@ -136,7 +136,6 @@ fun ColorThemeScreen(
                 val monthCellItem = ColorThemeConfig.colorThemeItems.find { it.labelRes == R.string.current_month_cell }
                 val todayCellItem = ColorThemeConfig.colorThemeItems.find { it.labelRes == R.string.today_cell_background }
                 val todayBorderItem = ColorThemeConfig.colorThemeItems.find { it.labelRes == R.string.today_border_color }
-                val noteIconItem = ColorThemeConfig.colorThemeItems.find { it.labelRes == R.string.note_icon_color }
 
                 val renderCellItem: @Composable (ColorThemeItem) -> Unit = { item ->
                     val key = if (darkTheme) item.darkThemeKey else item.lightThemeKey
@@ -234,12 +233,6 @@ fun ColorThemeScreen(
                 // 4. Borde de Hoy
                 if (todayBorderItem != null) {
                     renderCellItem(todayBorderItem)
-                    HorizontalDivider(color = dividerColor, thickness = dividerThickness)
-                }
-
-                // 5. Icono Nota
-                if (noteIconItem != null) {
-                    renderCellItem(noteIconItem)
                 }
             }
         }

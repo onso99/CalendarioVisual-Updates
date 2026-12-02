@@ -126,7 +126,6 @@
     <string name="calendar_background">Egutegiaren atzeko planoa</string>
     <string name="effect">Efektua</string>
     <string name="current_month_cell">Hilabetea</string>
-    <string name="note_icon_color">Oharraren ikonoa</string>
     <string name="calendar_source">Egutegia: %1$s</string>
     <string name="predefined_themes">Gaiak</string>
     <string name="themes_v6">Gaiak</string>

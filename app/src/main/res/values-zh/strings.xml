@@ -126,7 +126,6 @@
     <string name="calendar_background">日历背景</string>
     <string name="effect">效果</string>
     <string name="current_month_cell">月</string>
-    <string name="note_icon_color">备注图标</string>
     <string name="calendar_source">日历：%1$s</string>
     <string name="predefined_themes">主题</string>
     <string name="themes_v6">主题</string>

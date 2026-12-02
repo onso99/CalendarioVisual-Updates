@@ -126,7 +126,6 @@
     <string name="calendar_background">Фон календаря</string>
     <string name="effect">Эффект</string>
     <string name="current_month_cell">Месяц</string>
-    <string name="note_icon_color">Иконка заметки</string>
     <string name="calendar_source">Календарь: %1$s</string>
     <string name="predefined_themes">Темы</string>
     <string name="themes_v6">Темы</string>
