@@ -161,7 +161,7 @@ fun InfoBanner(
     icon: ImageVector? = null,
     iconColor: Color = Color.Unspecified,
     textAlign: TextAlign = TextAlign.Center,
-    horizontalPadding: androidx.compose.ui.unit.Dp = 16.dp 
+    horizontalPadding: Dp = 16.dp 
 ) {
     val messageAlpha by animateFloatAsState(
         targetValue = if (isVisible) 1f else 0f,
@@ -482,7 +482,7 @@ fun appSliderColors(): SliderColors = SliderDefaults.colors(
 fun SectionTitle(
     text: String, 
     modifier: Modifier = Modifier, 
-    topPadding: androidx.compose.ui.unit.Dp = 32.dp, 
+    topPadding: Dp = 32.dp, 
     isFirst: Boolean = false 
 ) {
     val titleColor = lerp(

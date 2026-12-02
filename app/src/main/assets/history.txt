@@ -1,3 +1,4 @@
+2026-12-02 - v3.9.26.6.6 Corrección de warnings
 2026-12-02 - v3.9.26.6.5 Diálogos encadenados: Recuperación del diálogo Repeticiones
 2026-12-02 - v3.9.26.6.4 Diálogos encadenados: Borrado de Notas del día
 2026-12-02 - v3.9.26.6.3 Diálogos encadenados: Eventos de Lista de eventos

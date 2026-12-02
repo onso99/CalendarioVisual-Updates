@@ -308,7 +308,6 @@
     <!-- Notas Diarias -->
     <string name="note_label">Nota</string>
     <string name="note_hint">Escribe un recordatorio rápido…</string>
-    <string name="delete_note">Eliminar nota</string>
     <string name="confirm_delete_note">Confirma que quieres eliminar la nota</string>
     <string name="hint_long_press_favorite">Mantén pulsado para hacer favorito</string>
     <string name="favorite_updated">Favorito actualizado</string>
@@ -344,7 +343,6 @@
     <string name="widget_color_today_event" tools:ignore="MissingTranslation">Evento Hoy</string>
     <string name="widget_color_event" tools:ignore="MissingTranslation">Evento</string>
     <string name="widget_color_background" tools:ignore="MissingTranslation">Fondo</string>
-    <string name="repeat_on_days" tools:ignore="MissingTranslation">Repetir los días</string>
     <string name="repair_database_title" tools:ignore="MissingTranslation">Reparar base de datos</string>
     <string name="repair_database_message" tools:ignore="MissingTranslation">Se ha detectado una inconsistencia de inicio. ¿Deseas intentar reparar la base de datos?</string>
 </resources>

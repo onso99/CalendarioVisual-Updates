@@ -20,6 +20,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -65,7 +67,10 @@ fun RepetitionSelectionDialog(
     }
 
     val isRepetitionActive = selectedRule != RepetitionRule.NONE
-    val maxDialogContentHeight = (LocalConfiguration.current.screenHeightDp - 220).coerceAtLeast(320).dp
+    val density = LocalDensity.current
+    val containerSize = LocalWindowInfo.current.containerSize
+    val screenHeight = with(density) { containerSize.height.toDp() }
+    val maxDialogContentHeight = (screenHeight - 220.dp).coerceAtLeast(320.dp)
 
     AppDialog(
         onDismissRequest = onDismissRequest,
