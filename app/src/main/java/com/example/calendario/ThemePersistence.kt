@@ -1,6 +1,7 @@
 package com.example.calendario
 
 import android.content.Context
+import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
 import androidx.compose.ui.graphics.toArgb
@@ -80,45 +81,42 @@ object ThemePersistence {
         }
     }
 
+    fun generateThemeJsonObject(context: Context, newName: String): JSONObject {
+        val prefs = SettingsManager.getPrefs(context, AppConstants.APP_SETTINGS_PREFS_NAME)
+        val themeJson = JSONObject()
+
+        val manifest = JSONObject()
+        manifest.put("version", AppConstants.CURRENT_THEME_VERSION)
+        manifest.put("appName", AppConstants.APP_SIGNATURE)
+        manifest.put("name", newName)
+        prefs.getString(AppConstants.KEY_MONTHLY_CALENDAR_EFFECT_TYPE, "gradient")?.let {
+            manifest.put(AppConstants.KEY_MONTHLY_CALENDAR_EFFECT_TYPE, it)
+        }
+        themeJson.put("themeManifest", manifest)
+
+        val lightTheme = JSONObject()
+        val darkTheme = JSONObject()
+        val themeItems = ColorThemeConfig.colorThemeItems.filterNot { (_, _, _, _, _, _, _, isIndependent) -> isIndependent }
+
+        themeItems.forEach { (_, lightKey, darkKey, defaultLight, defaultDark) ->
+            if (lightKey.isNotBlank()) {
+                val lightColor = prefs.getInt(lightKey, defaultLight.toArgb())
+                lightTheme.put(lightKey, String.format(java.util.Locale.US, "#%08X", lightColor))
+            }
+            if (darkKey.isNotBlank()) {
+                val darkColor = prefs.getInt(darkKey, defaultDark.toArgb())
+                darkTheme.put(darkKey, String.format(java.util.Locale.US, "#%08X", darkColor))
+            }
+        }
+
+        themeJson.put("lightTheme", lightTheme)
+        themeJson.put("darkTheme", darkTheme)
+        return themeJson
+    }
+
     fun exportThemeToJson(context: Context, uri: Uri, newName: String): Boolean {
         try {
-            val prefs = SettingsManager.getPrefs(context, AppConstants.APP_SETTINGS_PREFS_NAME)
-            val themeJson = JSONObject()
-
-            // Manifest
-            val manifest = JSONObject()
-            manifest.put("version", AppConstants.CURRENT_THEME_VERSION)
-            manifest.put("appName", AppConstants.APP_SIGNATURE)
-            manifest.put("name", newName)
-            prefs.getString(AppConstants.KEY_MONTHLY_CALENDAR_EFFECT_TYPE, "gradient")?.let {
-                manifest.put(AppConstants.KEY_MONTHLY_CALENDAR_EFFECT_TYPE, it)
-            }
-            themeJson.put("themeManifest", manifest)
-
-            // Light & Dark Themes
-            val lightTheme = JSONObject()
-            val darkTheme = JSONObject()
-
-            // Filtramos la lista para que SOLO exporte los colores vinculados al tema
-            // (Ignoramos Cumpleaños, Evento-1 y Evento-2 ya que son ajustes globales)
-            val themeItems = ColorThemeConfig.colorThemeItems.filterNot { (_, _, _, _, _, _, _, isIndependent) -> isIndependent }
-
-            themeItems.forEach { (_, lightKey, darkKey, defaultLight, defaultDark) ->
-                // Light
-                if (lightKey.isNotBlank()) {
-                    val lightColor = prefs.getInt(lightKey, defaultLight.toArgb())
-                    lightTheme.put(lightKey, String.format(java.util.Locale.US, "#%08X", lightColor))
-                }
-                // Dark
-                if (darkKey.isNotBlank()) {
-                    val darkColor = prefs.getInt(darkKey, defaultDark.toArgb())
-                    darkTheme.put(darkKey, String.format(java.util.Locale.US, "#%08X", darkColor))
-                }
-            }
-
-            themeJson.put("lightTheme", lightTheme)
-            themeJson.put("darkTheme", darkTheme)
-
+            val themeJson = generateThemeJsonObject(context, newName)
             context.contentResolver.openOutputStream(uri)?.use {
                 it.write(themeJson.toString(4).toByteArray())
             }
@@ -127,6 +125,32 @@ object ThemePersistence {
         } catch (e: Exception) {
             context.showToast(context.getString(R.string.error_exporting_theme, e.message), Toast.LENGTH_LONG)
             return false
+        }
+    }
+
+    fun shareCustomThemeFile(context: Context, themeName: String) {
+        try {
+            val jsonObject = generateThemeJsonObject(context, themeName)
+            val jsonString = jsonObject.toString(4)
+            val cleanFileName = themeName.replace(Regex("[^a-zA-Z0-9_-]"), "_").ifBlank { "TemaPersonalizado" }
+            val file = java.io.File(context.cacheDir, "$cleanFileName.cvo")
+            file.writeText(jsonString)
+
+            val contentUri = androidx.core.content.FileProvider.getUriForFile(
+                context,
+                "${context.packageName}.fileprovider",
+                file
+            )
+
+            val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                type = "application/octet-stream"
+                putExtra(Intent.EXTRA_STREAM, contentUri)
+                putExtra(Intent.EXTRA_SUBJECT, themeName)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            context.startActivity(Intent.createChooser(shareIntent, themeName))
+        } catch (_: Exception) {
+            context.showToast(R.string.error)
         }
     }
 }
