@@ -4,6 +4,7 @@ import android.content.ContentProviderOperation
 import android.content.ContentUris
 import android.content.ContentValues
 import android.content.Context
+import android.content.OperationApplicationException
 import android.provider.CalendarContract
 import android.widget.Toast
 import com.example.calendario.database.AppDatabase
@@ -90,7 +91,8 @@ fun updateEvent(
     customColor: Int? = null,
     isLongPeriod: Boolean = false,
     selectedDays: Set<java.time.DayOfWeek> = emptySet(),
-    description: String? = null
+    description: String? = null,
+    previousIsAllDay: Boolean? = null
 ): Long? {
      if (calendarId == null) {
         context.showToast(R.string.no_calendar_selected_error, Toast.LENGTH_LONG)
@@ -106,22 +108,42 @@ fun updateEvent(
         val operations = ArrayList<ContentProviderOperation>()
         val values = createEventValues(startDate, endDate, isAllDay, title, calendarId, repetitionRule, repeatUntil, repeatCount, customColor, isLongPeriod, selectedDays, description)
         val updateUri = ContentUris.withAppendedId(CalendarContract.Events.CONTENT_URI, eventId)
-        operations.add(ContentProviderOperation.newUpdate(updateUri).withValues(values).build())
+        operations.add(
+            ContentProviderOperation.newUpdate(updateUri)
+                .withValues(values)
+                .withExpectedCount(1)
+                .build()
+        )
 
-        // First, delete any existing reminders for the event
-        val reminderSelection = "${CalendarContract.Reminders.EVENT_ID} = ?"
-        val reminderArgs = arrayOf(eventId.toString())
-        operations.add(ContentProviderOperation.newDelete(CalendarContract.Reminders.CONTENT_URI).withSelection(reminderSelection, reminderArgs).build())
+        val preserveAllDayReminder = previousIsAllDay == true && isAllDay
+        if (!preserveAllDayReminder) {
+            val reminderSelection = "${CalendarContract.Reminders.EVENT_ID} = ?"
+            val reminderArgs = arrayOf(eventId.toString())
+            operations.add(
+                ContentProviderOperation.newDelete(CalendarContract.Reminders.CONTENT_URI)
+                    .withSelection(reminderSelection, reminderArgs)
+                    .build()
+            )
 
-        // If the event is now an all-day event, add our smart reminder
-        if (isAllDay) {
-            operations.add(ContentProviderOperation.newInsert(CalendarContract.Reminders.CONTENT_URI)
-                .withValue(CalendarContract.Reminders.EVENT_ID, eventId)
-                .withValue(CalendarContract.Reminders.MINUTES, 15 * 60) // 9 AM the day before (15 hours)
-                .withValue(CalendarContract.Reminders.METHOD, CalendarContract.Reminders.METHOD_DEFAULT)
-                .build())
+            if (isAllDay) {
+                operations.add(
+                    ContentProviderOperation.newInsert(CalendarContract.Reminders.CONTENT_URI)
+                        .withValue(CalendarContract.Reminders.EVENT_ID, eventId)
+                        .withValue(CalendarContract.Reminders.MINUTES, 15 * 60)
+                        .withValue(CalendarContract.Reminders.METHOD, CalendarContract.Reminders.METHOD_DEFAULT)
+                        .build()
+                )
+            }
         }
-        
+
+        val reminderOperationDescription = when {
+            preserveAllDayReminder -> "preserve reminder"
+            isAllDay -> "replace reminder"
+            else -> "remove reminders"
+        }
+        LogCollector.addLog(
+            "EVENT UPDATE id=$eventId calendar=$calendarId allDay=$isAllDay start=$startDate end=$endDate ops=${operations.size} reminder=$reminderOperationDescription"
+        )
         context.contentResolver.applyBatch(CalendarContract.AUTHORITY, operations)
         
         if (customColor != null) {
@@ -135,10 +157,53 @@ fun updateEvent(
         context.showToast(R.string.event_updated_successfully)
         eventId
 
-    } catch (_: SecurityException) {
+    } catch (e: OperationApplicationException) {
+        val eventStillExists = try {
+            context.contentResolver.query(
+                ContentUris.withAppendedId(CalendarContract.Events.CONTENT_URI, eventId),
+                arrayOf(CalendarContract.Events._ID),
+                null,
+                null,
+                null
+            )?.use { it.moveToFirst() } == true
+        } catch (_: Exception) {
+            false
+        }
+
+        if (!eventStillExists) {
+            LogCollector.addLog("EVENT UPDATE id=$eventId missing; recreating")
+            val recreatedId = createEvent(
+                context = context,
+                title = title,
+                calendarId = calendarId,
+                startDate = startDate,
+                endDate = endDate,
+                isAllDay = isAllDay,
+                repetitionRule = repetitionRule,
+                repeatUntil = repeatUntil,
+                repeatCount = repeatCount,
+                customColor = customColor,
+                isLongPeriod = isLongPeriod,
+                selectedDays = selectedDays,
+                description = description,
+                showToast = false
+            )
+            if (recreatedId != null) {
+                LogCollector.addLog("EVENT UPDATE recovered old=$eventId new=$recreatedId")
+                context.showToast(R.string.event_updated_successfully)
+                return recreatedId
+            }
+        }
+
+        LogCollector.addLog("EVENT UPDATE ERROR id=$eventId [OperationApplicationException]: ${e.message}")
+        context.showToast(context.getString(R.string.unexpected_error_update, e.message), Toast.LENGTH_LONG)
+        null
+    } catch (e: SecurityException) {
+        LogCollector.addLog("EVENT UPDATE PERMISSION ERROR id=$eventId: ${e.message}")
         context.showToast(R.string.permission_denied_calendar, Toast.LENGTH_LONG)
         null
     } catch (e: Exception) {
+        LogCollector.addLog("EVENT UPDATE ERROR id=$eventId [${e.javaClass.simpleName}]: ${e.message}")
         context.showToast(context.getString(R.string.unexpected_error_update, e.message), Toast.LENGTH_LONG)
         null
     }

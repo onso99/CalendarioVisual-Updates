@@ -106,7 +106,6 @@ sealed interface ActiveModal {
     data class DayEvents(val date: LocalDate, val events: List<Festivo>) : ActiveModal
     data class EventInfo(val event: Festivo) : ActiveModal
     data class ReadOnlyEvent(val event: Festivo) : ActiveModal
-    data class DeleteConfirm(val event: Festivo, val isRecurring: Boolean) : ActiveModal
     data class DeleteOrphan(val event: Festivo) : ActiveModal
     data object SelectCalendars : ActiveModal
     data object GoToYear : ActiveModal
@@ -169,8 +168,6 @@ fun CalendarioScreen(
     var eventToDeleteOrphan by remember { mutableStateOf<Festivo?>(null) }
     var holidayForManager by remember { mutableStateOf<Festivo?>(null) }
     var eventForInfoDialog by remember { mutableStateOf<Festivo?>(null) }
-    var showDeleteSingleDialog by remember { mutableStateOf(false) }
-    var eventToDeleteSingle by remember { mutableStateOf<Festivo?>(null) }
     var showHistoryScreen by remember { mutableStateOf(false) }
     var showManageCalendarsScreen by remember { mutableStateOf(false) }
     var showPdfExportScreen by remember { mutableStateOf(false) }
@@ -366,7 +363,7 @@ fun CalendarioScreen(
         showHelpScreen, isSearchActive, showAddEventScreen, showSelectCalendarsDialog,
         showDayEventsDialog, selectedDateForDialog, eventsForDialog, showReadOnlyDialog,
         eventForReadOnlyDialog, showDeleteOrphanDialog, eventToDeleteOrphan, holidayForManager,
-        eventForInfoDialog, showDeleteSingleDialog, eventToDeleteSingle, showGoToYearDialog
+        eventForInfoDialog, showGoToYearDialog
     ) {
         derivedStateOf {
             when {
@@ -390,10 +387,6 @@ fun CalendarioScreen(
                 showReadOnlyDialog && eventForReadOnlyDialog != null -> ActiveModal.ReadOnlyEvent(eventForReadOnlyDialog!!)
                 showDeleteOrphanDialog && eventToDeleteOrphan != null -> ActiveModal.DeleteOrphan(eventToDeleteOrphan!!)
                 eventForInfoDialog != null -> ActiveModal.EventInfo(eventForInfoDialog!!)
-                showDeleteSingleDialog && eventToDeleteSingle != null -> {
-                    val ev = eventToDeleteSingle!!
-                    ActiveModal.DeleteConfirm(ev, ev.rrule != null || ev.originalId != null)
-                }
                 showGoToYearDialog -> ActiveModal.GoToYear
                 else -> null
             }
@@ -681,17 +674,21 @@ fun CalendarioScreen(
             event = event,
             calendar = calendar,
             canEdit = canEdit,
-            onDismissRequest = {
-                eventForInfoDialog = null
-                showDayEventsDialog = false
-            },
+            onDismissRequest = { eventForInfoDialog = null },
             onEdit = {
                 eventForInfoDialog = null
                 launchAddEditScreen(event.date, event)
             },
-            onDelete = {
-                eventToDeleteSingle = event
-                showDeleteSingleDialog = true
+            onConfirmDelete = {
+                eventForInfoDialog = null
+                val isRecurring = event.rrule != null || event.originalId != null
+                if (isRecurring) {
+                    val targetId = event.originalId ?: event.id
+                    deleteEvent(context, event.copy(id = targetId))
+                } else {
+                    deleteEvent(context, event)
+                }
+                viewModel.refreshData()
             },
             onShare = {
                 IcsHelper.shareEvent(context, event)
@@ -701,32 +698,6 @@ fun CalendarioScreen(
                 holidayForManager = event
                 showHolidayManagerScreen = true
             }
-        )
-    }
-
-    if (showDeleteSingleDialog && eventToDeleteSingle != null) {
-        val event = eventToDeleteSingle!!
-        val isRecurring = event.rrule != null || event.originalId != null
-        ConfirmDeleteDialog(
-            onDismissRequest = {
-                showDeleteSingleDialog = false
-                eventToDeleteSingle = null
-                eventForInfoDialog = null
-            },
-            onConfirm = {
-                showDeleteSingleDialog = false
-                eventForInfoDialog = null
-                if (isRecurring) {
-                    val targetId = event.originalId ?: event.id
-                    deleteEvent(context, event.copy(id = targetId))
-                } else {
-                    deleteEvent(context, event)
-                }
-                viewModel.refreshData()
-                eventToDeleteSingle = null
-            },
-            title = event.title,
-            isRecurring = isRecurring
         )
     }
 

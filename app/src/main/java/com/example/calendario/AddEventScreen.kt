@@ -373,7 +373,7 @@ fun AddEventScreen(
                 saveError = SaveEventError.LANES_FULL
             } else {
                 val createdEventId = if (localEventToEdit != null && localEventToEdit!!.id != 0L) {
-                    updateEvent(context, localEventToEdit!!.id, title, selectedCalendar?.id, startDate, endDate, isAllDay, repetitionRule, null, repeatCount, selectedColorInt, isLongPeriod, emptySet(), description)
+                    updateEvent(context, localEventToEdit!!.id, title, selectedCalendar?.id, startDate, endDate, isAllDay, repetitionRule, null, repeatCount, selectedColorInt, isLongPeriod, emptySet(), description, localEventToEdit?.isAllDay)
                 } else {
                     createEvent(context, title, selectedCalendar?.id, startDate, endDate, isAllDay, repetitionRule, null, repeatCount, selectedColorInt, isLongPeriod, emptySet(), description)
                 }
@@ -598,7 +598,7 @@ fun AddEventScreen(
                     }
                     EditRecurringOption.ALL_EVENTS -> {
                         val targetId = localEventToEdit?.originalId ?: localEventToEdit!!.id
-                        val success = updateEvent(context, targetId, title, selectedCalendar?.id, startDate, endDate, isAllDay, repetitionRule, repeatUntilDate, repeatCount, selectedColorInt, selectedDays = selectedDays)
+                        val success = updateEvent(context, targetId, title, selectedCalendar?.id, startDate, endDate, isAllDay, repetitionRule, repeatUntilDate, repeatCount, selectedColorInt, selectedDays = selectedDays, previousIsAllDay = localEventToEdit?.isAllDay)
                         if (success != null) {
                             processAlarmForEvent(context, targetId, hasAlarm, alarmTime, startDate, title, isAllDay, selectedCalendar?.id, repetitionRule, repeatUntilDate)
                             onSave()
