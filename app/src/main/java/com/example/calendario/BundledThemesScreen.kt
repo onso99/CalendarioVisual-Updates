@@ -143,23 +143,6 @@ fun BundledThemesScreen(
         }
     }
 
-    val shareThemeAction = {
-        importedTheme?.let { (parsed, name) ->
-            try {
-                val jsonStr = parsed.manifest?.toString() ?: "{}"
-                val sendIntent = Intent().apply {
-                    action = Intent.ACTION_SEND
-                    putExtra(Intent.EXTRA_SUBJECT, "Tema: $name")
-                    putExtra(Intent.EXTRA_TEXT, jsonStr)
-                    type = "application/json"
-                }
-                context.startActivity(Intent.createChooser(sendIntent, "Compartir tema"))
-            } catch (_: Exception) {
-                context.showToast(R.string.error)
-            }
-        } ?: context.showToast(R.string.error)
-    }
-
     // Determinar nombre y colores del tema activo para el chip principal
     val activeThemeName: String
     val activeThemeColors: List<Color>
@@ -235,6 +218,10 @@ fun BundledThemesScreen(
                 finalCustomBorder
             )
         }
+    }
+
+    val shareThemeAction = {
+        ThemePersistence.shareCustomThemeFile(context, activeThemeName)
     }
 
     AppScreen(
@@ -355,7 +342,8 @@ private fun ActiveThemeChipButton(
             fontWeight = FontWeight.Medium,
             color = CalendarioTheme.colors.textSystem,
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f).padding(end = 8.dp)
         )
 
         Row(
