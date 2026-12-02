@@ -22,9 +22,11 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.outlined.NotificationsActive
 import androidx.compose.material.icons.outlined.NotificationsOff
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -92,6 +94,10 @@ fun DayEventsDialog(
     BackHandler(
         enabled = selectedEvent != null && !showDeleteEventConfirmation,
         onBack = onBackFromEvent
+    )
+    BackHandler(
+        enabled = selectedEvent == null && showDeleteNoteConfirmation,
+        onBack = { showDeleteNoteConfirmation = false }
     )
 
     LaunchedEffect(noteText) {
@@ -358,39 +364,68 @@ fun DayEventsDialog(
                         .border(1.dp, CalendarioTheme.colors.textSystem.copy(alpha = 0.3f), RoundedCornerShape(12.dp))
                         .padding(horizontal = 8.dp, vertical = 6.dp)
                 ) {
-                    BasicTextField(
-                        value = noteText,
-                        onValueChange = { if (it.length <= charLimit) noteText = it },
-                        modifier = Modifier.fillMaxWidth(),
-                        textStyle = TextStyle(fontSize = 13.sp, color = CalendarioTheme.colors.textSystem),
-                        maxLines = 4,
-                        decorationBox = { innerTextField ->
-                            if (noteText.isEmpty()) {
-                                Text(stringResource(id = R.string.note_hint), fontSize = 13.sp, color = CalendarioTheme.colors.textSystem.copy(alpha = 0.5f))
-                            }
-                            innerTextField()
-                        }
-                    )
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(top = 2.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        IconButton(
-                            onClick = {
-                                if (noteText.isBlank()) showNoteField = false
-                                else showDeleteNoteConfirmation = true
-                            },
-                            modifier = Modifier.size(24.dp)
-                        ) {
-                            Icon(Icons.Default.Delete, stringResource(id = R.string.delete), tint = Color.Red, modifier = Modifier.size(20.dp))
-                        }
-
+                    if (showDeleteNoteConfirmation) {
                         Text(
-                            text = "${noteText.length}/$charLimit",
-                            fontSize = 11.sp,
-                            color = CalendarioTheme.colors.textSystem.copy(alpha = 0.6f)
+                            text = stringResource(id = R.string.confirm_delete_note),
+                            modifier = Modifier.fillMaxWidth(),
+                            fontSize = 13.sp,
+                            color = CalendarioTheme.colors.textSystem
                         )
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.End,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            TextButton(onClick = { showDeleteNoteConfirmation = false }) {
+                                Text(stringResource(id = R.string.cancel))
+                            }
+                            TextButton(
+                                onClick = {
+                                    onDeleteNote()
+                                    noteText = ""
+                                    showDeleteNoteConfirmation = false
+                                    showNoteField = false
+                                },
+                                colors = ButtonDefaults.textButtonColors(contentColor = Color.Red)
+                            ) {
+                                Text(stringResource(id = R.string.delete))
+                            }
+                        }
+                    } else {
+                        BasicTextField(
+                            value = noteText,
+                            onValueChange = { if (it.length <= charLimit) noteText = it },
+                            modifier = Modifier.fillMaxWidth(),
+                            textStyle = TextStyle(fontSize = 13.sp, color = CalendarioTheme.colors.textSystem),
+                            maxLines = 4,
+                            decorationBox = { innerTextField ->
+                                if (noteText.isEmpty()) {
+                                    Text(stringResource(id = R.string.note_hint), fontSize = 13.sp, color = CalendarioTheme.colors.textSystem.copy(alpha = 0.5f))
+                                }
+                                innerTextField()
+                            }
+                        )
+                        Row(
+                            modifier = Modifier.fillMaxWidth().padding(top = 2.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            IconButton(
+                                onClick = {
+                                    if (noteText.isBlank()) showNoteField = false
+                                    else showDeleteNoteConfirmation = true
+                                },
+                                modifier = Modifier.size(24.dp)
+                            ) {
+                                Icon(Icons.Default.Delete, stringResource(id = R.string.delete), tint = Color.Red, modifier = Modifier.size(20.dp))
+                            }
+
+                            Text(
+                                text = "${noteText.length}/$charLimit",
+                                fontSize = 11.sp,
+                                color = CalendarioTheme.colors.textSystem.copy(alpha = 0.6f)
+                            )
+                        }
                     }
                 }
             }
@@ -398,25 +433,4 @@ fun DayEventsDialog(
 
     }
 
-    if (showDeleteNoteConfirmation) {
-        AppDialog(
-            onDismissRequest = { showDeleteNoteConfirmation = false },
-            title = stringResource(id = R.string.delete_note),
-            confirmButton = {
-                DialogConfirmButton(
-                    text = stringResource(id = R.string.delete),
-                    onClick = {
-                        onDeleteNote()
-                        noteText = ""
-                        showNoteField = false
-                        showDeleteNoteConfirmation = false
-                    },
-                    color = Color.Red
-                )
-            },
-            dismissButton = { DialogDismissButton(onDismiss = { showDeleteNoteConfirmation = false }) }
-        ) {
-            Text(stringResource(id = R.string.confirm_delete_note))
-        }
-    }
 }
