@@ -487,6 +487,7 @@ fun AddEventScreen(
                     repeatCount = null
                 },
                 repeatCount = repeatCount,
+                repeatUntilDate = repeatUntilDate,
                 isLongPeriod = isLongPeriod,
                 onLongPeriodChange = { 
                     isLongPeriod = it 

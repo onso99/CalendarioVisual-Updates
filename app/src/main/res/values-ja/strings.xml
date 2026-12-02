@@ -28,7 +28,9 @@
     <string name="confirm_deletion_message">このイベントを削除してもよろしいですか：\"%1$s\"？</string>
     <string name="repeat_event_title">繰り返し</string>
     <string name="repeat_indefinite">期限なし</string>
+    <string name="repeat_indefinite_short">(期限なし)</string>
     <string name="repeat_on_date">指定日まで</string>
+    <string name="repeat_after">回数</string>
 
 
     <string name="long_period_switch">長期期間</string>

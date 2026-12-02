@@ -28,7 +28,9 @@
     <string name="confirm_deletion_message">您确定要删除此事件吗：\"%1$s\"？</string>
     <string name="repeat_event_title">重复</string>
     <string name="repeat_indefinite">无限期</string>
+    <string name="repeat_indefinite_short">(无限期)</string>
     <string name="repeat_on_date">直到日期</string>
+    <string name="repeat_after">重复次数</string>
 
 
     <string name="long_period_switch">长期</string>

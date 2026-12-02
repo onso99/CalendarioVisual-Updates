@@ -28,7 +28,9 @@
     <string name="confirm_deletion_message">Tem a certeza que deseja eliminar este evento: \"%1$s\"?</string>
     <string name="repeat_event_title">Repetição</string>
     <string name="repeat_indefinite">Indefinidamente</string>
+    <string name="repeat_indefinite_short">(Indef.)</string>
     <string name="repeat_on_date">Até à data</string>
+    <string name="repeat_after">Repetições</string>
 
 
     <string name="long_period_switch">Período longo</string>

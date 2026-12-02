@@ -28,7 +28,9 @@
     <string name="confirm_deletion_message">Ziur al zaude gertaera hau ezabatu nahi duzula: \"%1$s\"?</string>
     <string name="repeat_event_title">Errepikapena</string>
     <string name="repeat_indefinite">Mugagabe</string>
+    <string name="repeat_indefinite_short">(Mugagabe)</string>
     <string name="repeat_on_date">Data arte</string>
+    <string name="repeat_after">Errepikapenak</string>
 
 
     <string name="long_period_switch">Aldi luzea</string>

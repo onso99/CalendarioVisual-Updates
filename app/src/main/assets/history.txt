@@ -1,3 +1,5 @@
+2026-12-02 - v3.9.26.6.5 Diálogos encadenados: Recuperación del diálogo Repeticiones
+2026-12-02 - v3.9.26.6.4 Diálogos encadenados: Borrado de Notas del día
 2026-12-02 - v3.9.26.6.3 Diálogos encadenados: Eventos de Lista de eventos
 2026-12-01 - v3.9.26.6.2 Diálogos encadenados: Eventos del día > Eliminar evento
 2026-12-01 - v3.9.26.6.1 Diálogos encadenados: Eventos del día

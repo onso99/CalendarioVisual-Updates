@@ -50,6 +50,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.calendario.ui.theme.CalendarioTheme
+import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
@@ -74,6 +75,7 @@ fun AddEventForm(
     repetitionRule: RepetitionRule,
     onRepetitionClick: () -> Unit,
     repeatCount: Int?,
+    repeatUntilDate: LocalDate?,
     isLongPeriod: Boolean,
     onLongPeriodChange: (Boolean) -> Unit,
     selectedColorInt: Int?,
@@ -269,7 +271,11 @@ fun AddEventForm(
 
                     if (repetitionRule != RepetitionRule.NONE) {
                         val repetitionText = stringResource(id = repetitionRule.displayNameRes)
-                        val countSuffix = if (repeatCount != null && repeatCount > 0) " ($repeatCount)" else ""
+                        val recurrenceEndSuffix = when {
+                            repeatCount != null && repeatCount > 0 -> " ($repeatCount)"
+                            repeatUntilDate != null -> " ${repeatUntilDate.format(AppFormats.DateAbbr)}"
+                            else -> " ${stringResource(id = R.string.repeat_indefinite_short)}"
+                        }
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.End
@@ -287,7 +293,7 @@ fun AddEventForm(
                             }
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
-                                text = "$repetitionText$countSuffix",
+                                text = "$repetitionText$recurrenceEndSuffix",
                                 color = CalendarioTheme.colors.textSystem,
                                 fontWeight = FontWeight.Medium,
                                 fontSize = 15.sp,
