@@ -1,5 +1,6 @@
 package com.example.calendario
 
+import androidx.activity.compose.BackHandler
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.background
@@ -12,6 +13,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -24,8 +26,12 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.graphics.ColorUtils
@@ -154,108 +160,96 @@ fun EventInfoDialog(
     canEdit: Boolean,
     onDismissRequest: () -> Unit,
     onEdit: () -> Unit,
-    onDelete: () -> Unit,
+    onConfirmDelete: () -> Unit,
     onShare: () -> Unit,
     onOpenHolidayManager: () -> Unit
 ) {
     val context = LocalContext.current
-    val isAppDark = ColorUtils.calculateLuminance(CalendarioTheme.colors.fondoDialogos.toArgb()) < 0.5
-    val baseAlpha = 0.20f
-    val effectiveAlpha = if (isAppDark) (baseAlpha + 0.20f).coerceAtMost(0.80f) else baseAlpha
+    var showDeleteConfirmation by remember(event) { mutableStateOf(false) }
+    val isRecurring = event.rrule != null || event.originalId != null
 
-    val deleteBg = if (isAppDark) Color.Red.copy(alpha = 0.15f) else Color.Red.copy(alpha = 0.10f)
-    val deleteTint = if (isAppDark) CalendarioTheme.colors.textSystem else Color(0xFFD32F2F)
-
-    val circleColor = CalendarioTheme.colors.cabecera.copy(alpha = effectiveAlpha)
-    val contentColor = CalendarioTheme.colors.textSystem
+    BackHandler(enabled = showDeleteConfirmation) {
+        showDeleteConfirmation = false
+    }
 
     AppDialog(
         onDismissRequest = onDismissRequest,
-        title = "",
-        icon = if (!event.isFromHolidaySource && canEdit) {
+        title = if (showDeleteConfirmation) stringResource(id = R.string.delete_event_title) else "",
+        titleTextAlign = if (showDeleteConfirmation) TextAlign.Start else null,
+        titleSingleLine = showDeleteConfirmation,
+        titleOffsetX = if (showDeleteConfirmation) (-24).dp else 0.dp,
+        icon = if (showDeleteConfirmation) {
             {
-                Box(
-                    modifier = Modifier
-                        .size(36.dp)
-                        .clip(CircleShape)
-                        .background(deleteBg)
-                        .clickable(onClick = onDelete),
-                    contentAlignment = Alignment.Center
+                IconButton(
+                    onClick = { showDeleteConfirmation = false },
+                    modifier = Modifier.offset(x = (-12).dp)
                 ) {
                     Icon(
-                        painter = painterResource(id = R.drawable.ic_delete_outlined),
-                        contentDescription = stringResource(id = R.string.delete_event),
-                        tint = deleteTint,
-                        modifier = Modifier.size(20.dp)
+                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        contentDescription = stringResource(id = R.string.back),
+                        tint = CalendarioTheme.colors.textSystem
                     )
                 }
             }
         } else null,
-        titleTrailingContent = {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(36.dp)
-                        .clip(CircleShape)
-                        .background(circleColor)
-                        .clickable(onClick = onShare),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Share,
-                        contentDescription = stringResource(id = R.string.share_event),
-                        tint = contentColor,
-                        modifier = Modifier.size(20.dp)
-                    )
-                }
-
-                if (event.isFromHolidaySource) {
-                    Box(
-                        modifier = Modifier
-                            .size(36.dp)
-                            .clip(CircleShape)
-                            .background(circleColor)
-                            .clickable(onClick = onOpenHolidayManager),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Celebration,
-                            contentDescription = stringResource(id = R.string.holiday_manager_title),
-                            tint = contentColor,
-                            modifier = Modifier.size(20.dp)
-                        )
-                    }
-                } else if (canEdit) {
-                    Box(
-                        modifier = Modifier
-                            .size(36.dp)
-                            .clip(CircleShape)
-                            .background(circleColor)
-                            .clickable(onClick = onEdit),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Edit,
-                            contentDescription = stringResource(id = R.string.edit_event),
-                            tint = contentColor,
-                            modifier = Modifier.size(20.dp)
-                        )
-                    }
-                }
+        titleTrailingContent = if (!showDeleteConfirmation) {
+            {
+                EventInfoInlineActions(
+                    event = event,
+                    canEdit = canEdit,
+                    onEdit = onEdit,
+                    onDelete = { showDeleteConfirmation = true },
+                    onShare = onShare,
+                    onOpenHolidayManager = onOpenHolidayManager
+                )
             }
-        },
+        } else null,
         confirmButton = {
-            DialogConfirmButton(
-                text = stringResource(id = R.string.accept),
-                onClick = onDismissRequest,
-                isTonal = false
-            )
+            if (showDeleteConfirmation) {
+                DialogConfirmButton(
+                    text = stringResource(id = R.string.delete),
+                    onClick = onConfirmDelete,
+                    color = Color.Red
+                )
+            } else {
+                DialogConfirmButton(
+                    text = stringResource(id = R.string.accept),
+                    onClick = onDismissRequest,
+                    isTonal = false
+                )
+            }
         },
         dismissButton = {}
     ) {
+        if (showDeleteConfirmation) {
+            val displayString = if (isRecurring) {
+                buildAnnotatedString {
+                    withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) { append("Serie: ") }
+                    withStyle(style = SpanStyle(fontWeight = FontWeight.Normal)) { append(event.title) }
+                }
+            } else {
+                buildAnnotatedString {
+                    withStyle(style = SpanStyle(fontWeight = FontWeight.Normal)) { append(event.title) }
+                }
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    text = displayString,
+                    modifier = Modifier.fillMaxWidth(),
+                    fontSize = 16.sp,
+                    color = CalendarioTheme.colors.textSystem
+                )
+                if (isRecurring) {
+                    Text(
+                        text = stringResource(id = R.string.confirm_recurring_deletion_message),
+                        color = Color.Red.copy(alpha = 0.85f),
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Medium,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+            }
+        } else {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -266,7 +260,7 @@ fun EventInfoDialog(
                 text = event.title,
                 color = CalendarioTheme.colors.textSystem,
                 fontSize = 17.sp,
-                fontWeight = FontWeight.Medium
+                fontWeight = FontWeight.Normal
             )
 
             val dateStr = event.date.format(AppFormats.DateFull)
@@ -339,9 +333,9 @@ fun EventInfoDialog(
                 val isReadOnly = !calendar.canModify
                 val calendarName = calendar.displayName
                 val calendarInfoText = if (isReadOnly && !event.isFromHolidaySource) {
-                    stringResource(id = R.string.calendar_source, calendarName) + " " + stringResource(id = R.string.read_only).lowercase()
+                    calendarName + " " + stringResource(id = R.string.read_only).lowercase()
                 } else {
-                    stringResource(id = R.string.calendar_source, calendarName)
+                    calendarName
                 }
                 Text(
                     text = calendarInfoText,
@@ -388,6 +382,7 @@ fun EventInfoDialog(
                     }
                 }
             }
+        }
         }
     }
 }
