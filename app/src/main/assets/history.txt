@@ -1,3 +1,4 @@
+2026-12-03 - v3.9.27.8 Propagación al resto de idiomas de los strings modificados/eliminados
 2026-12-03 - v3.9.27.7 Personalizar colores eliminado
 2026-12-03 - v3.9.27.6 Temas: Fondo Global Unificado para Tarjetas de Ajustes
 2026-12-03 - v3.9.27.5 Temas: Retoques del dialogo Temas

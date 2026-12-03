@@ -331,11 +331,8 @@
     <string name="special_events">特别事件</string>
     <string name="festivities_section_title">节庆</string>
     <string name="highlights_section_title">亮点</string>
-    <string name="backgrounds_section_title">背景</string>
-    <string name="cells_section_title">单元格</string>
     <string name="today_cell_background">今天</string>
     <string name="others_cell_label">其他透明度</string>
-    <string name="gradient_label">渐变</string>
     <string name="hint_long_press_multiselect">长按进行多选</string>
     <string name="show_series_counter">系列计数器 (1/8)</string>
     <string name="widget_style_screen_title">小部件样式</string>

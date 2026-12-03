@@ -8,6 +8,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 
+@Suppress("Unused")
 class CalendarioApplication : Application(), Configuration.Provider {
 
     val applicationScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)

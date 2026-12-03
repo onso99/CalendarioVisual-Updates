@@ -114,8 +114,7 @@ sealed interface ActiveModal {
 fun CalendarioScreen(
     themeManager: ThemeManager,
     onThemeUpdated: () -> Unit,
-    viewModel: CalendarioViewModel,
-    darkTheme: Boolean
+    viewModel: CalendarioViewModel
 ) {
     val context = LocalContext.current
     val locale = LocalConfiguration.current.locales[0]

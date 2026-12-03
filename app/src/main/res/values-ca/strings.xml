@@ -332,11 +332,8 @@
     <string name="special_events">Esdeveniments especials</string>
     <string name="festivities_section_title">Festivitats</string>
     <string name="highlights_section_title">Destacats</string>
-    <string name="backgrounds_section_title">Fons</string>
-    <string name="cells_section_title">Cel·lules</string>
     <string name="today_cell_background">Avui</string>
     <string name="others_cell_label">Transparència d\'altres</string>
-    <string name="gradient_label">Degradat</string>
     <string name="hint_long_press_multiselect">Manté premut per a selecció múltiple</string>
     <string name="show_series_counter">Comptador sèries (1/8)</string>
     <string name="widget_style_screen_title">Estil del widget</string>
