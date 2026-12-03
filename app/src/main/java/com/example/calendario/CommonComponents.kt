@@ -957,6 +957,7 @@ fun SingleColorThemeRow(
     }
 }
 
+@Suppress("UNUSED_PARAMETER")
 @Composable
 fun CompactGradientEffectRow(
     label: String,
@@ -1031,33 +1032,18 @@ fun CompactGradientEffectRow(
                 }
             }
 
-            // B) Previsualización con icono SwapVert fusionado en el centro
-            val previewBrush = when (effectType) {
-                "gradient" -> androidx.compose.ui.graphics.Brush.verticalGradient(listOf(color1, color2))
-                "sweep" -> androidx.compose.ui.graphics.Brush.verticalGradient(listOf(color1, color2, color1))
-                else -> androidx.compose.ui.graphics.SolidColor(color1)
-            }
-
-            val avgLum = (ColorUtils.calculateLuminance(color1.toArgb()) + ColorUtils.calculateLuminance(color2.toArgb())) / 2.0
-            val swapTint = if (avgLum < 0.5) Color.White.copy(alpha = 0.85f) else Color.Black.copy(alpha = 0.85f)
-
-            Box(
-                modifier = Modifier
-                    .size(28.dp)
-                    .clip(RoundedCornerShape(6.dp))
-                    .background(previewBrush)
-                    .border(1.dp, CalendarioTheme.colors.textSystem.copy(alpha = 0.25f), RoundedCornerShape(6.dp))
-                    .clickable(enabled = effectType != "none", onClick = onExchange),
-                contentAlignment = Alignment.Center
+            // B) Botón con flechas inversoras SwapVert
+            IconButton(
+                onClick = onExchange,
+                enabled = effectType != "none",
+                modifier = Modifier.size(32.dp)
             ) {
-                if (effectType != "none") {
-                    Icon(
-                        imageVector = Icons.Default.SwapVert,
-                        contentDescription = "Invertir colores",
-                        tint = swapTint,
-                        modifier = Modifier.size(18.dp)
-                    )
-                }
+                Icon(
+                    imageVector = Icons.Default.SwapVert,
+                    contentDescription = "Invertir colores",
+                    tint = if (effectType != "none") CalendarioTheme.colors.textSystem else CalendarioTheme.colors.textSystem.copy(alpha = 0.3f),
+                    modifier = Modifier.size(22.dp)
+                )
             }
 
             // C) Círculo/Box del 2º color
