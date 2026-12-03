@@ -266,7 +266,7 @@ fun SettingsScreen(
     ) {
         Column(modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp)) {
             SectionTitle(text = stringResource(id = R.string.general), isFirst = true)
-            Column(modifier = Modifier.clip(RoundedCornerShape(16.dp)).background(CalendarioTheme.colors.fondoSecciones)) {
+            Column(modifier = Modifier.clip(RoundedCornerShape(16.dp)).background(getThemeCardBackground())) {
                 Row(modifier = Modifier.fillMaxWidth().height(52.dp).clickable { showPermissionsDialog = true }.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(stringResource(id = R.string.system_permissions), color = CalendarioTheme.colors.textSystem, fontSize = 16.sp)
                     Spacer(modifier = Modifier.weight(1f))
@@ -338,7 +338,7 @@ fun SettingsScreen(
             }
 
             SectionTitle(text = stringResource(id = R.string.appearance))
-            Column(modifier = Modifier.clip(RoundedCornerShape(16.dp)).background(CalendarioTheme.colors.fondoSecciones)) {
+            Column(modifier = Modifier.clip(RoundedCornerShape(16.dp)).background(getThemeCardBackground())) {
                 Row(modifier = Modifier.fillMaxWidth().height(52.dp).clickable { showThemeDialog = true }.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(stringResource(id = R.string.mode), color = CalendarioTheme.colors.textSystem, fontSize = 16.sp)
                     Spacer(modifier = Modifier.weight(1f))
@@ -362,7 +362,7 @@ fun SettingsScreen(
 
             // --- BLOQUE WIDGET ---
             WidgetSectionTitle()
-            Column(modifier = Modifier.clip(RoundedCornerShape(16.dp)).background(CalendarioTheme.colors.fondoSecciones)) {
+            Column(modifier = Modifier.clip(RoundedCornerShape(16.dp)).background(getThemeCardBackground())) {
                 Row(modifier = Modifier.fillMaxWidth().height(52.dp).clickable { showWidgetCalendarDialog = true }.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(stringResource(id = R.string.widget_selected_calendars_label), color = CalendarioTheme.colors.textSystem, fontSize = 16.sp)
                     Spacer(modifier = Modifier.weight(1f))
@@ -409,7 +409,7 @@ fun SettingsScreen(
 
             // --- BLOQUE ACERCA DE (Rediseñado 3 Filas) ---
             SectionTitle(text = stringResource(id = R.string.about))
-            Column(modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(CalendarioTheme.colors.fondoSecciones)) {
+            Column(modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(getThemeCardBackground())) {
                 // Fila 1: Versión e Historial (con símbolo >)
                 Row(
                     modifier = Modifier

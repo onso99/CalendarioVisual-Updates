@@ -295,7 +295,7 @@ fun HolidayManagerScreen(
             Column(
                 modifier = Modifier
                     .clip(RoundedCornerShape(16.dp))
-                    .background(CalendarioTheme.colors.fondoSecciones)
+                    .background(getThemeCardBackground())
             ) {
                 TextField(
                     value = title,

@@ -72,7 +72,7 @@ fun ColorThemeScreen(
         ) {
             // --- BLOQUE 1: FONDOS ---
             SectionTitle(stringResource(id = R.string.backgrounds_section_title), isFirst = true)
-            Column(modifier = Modifier.clip(RoundedCornerShape(16.dp)).background(CalendarioTheme.colors.fondoSecciones)) {
+            Column(modifier = Modifier.clip(RoundedCornerShape(16.dp)).background(getThemeCardBackground())) {
                 val themeItems = ColorThemeConfig.colorThemeItems.filter { it.category == "Fondos" && it.labelRes != R.string.calendar_background }
                 themeItems.forEachIndexed { index, item ->
                     val currentColor = getThemeColor(prefs, if (darkTheme) item.darkThemeKey else item.lightThemeKey, if (darkTheme) item.defaultDark else item.defaultLight)
@@ -132,7 +132,7 @@ fun ColorThemeScreen(
 
             // --- BLOQUE 2: CELDAS ---
             SectionTitle(stringResource(id = R.string.cells_section_title))
-            Column(modifier = Modifier.clip(RoundedCornerShape(16.dp)).background(CalendarioTheme.colors.fondoSecciones)) {
+            Column(modifier = Modifier.clip(RoundedCornerShape(16.dp)).background(getThemeCardBackground())) {
                 val monthCellItem = ColorThemeConfig.colorThemeItems.find { it.labelRes == R.string.current_month_cell }
                 val todayCellItem = ColorThemeConfig.colorThemeItems.find { it.labelRes == R.string.today_cell_background }
                 val todayBorderItem = ColorThemeConfig.colorThemeItems.find { it.labelRes == R.string.today_border_color }

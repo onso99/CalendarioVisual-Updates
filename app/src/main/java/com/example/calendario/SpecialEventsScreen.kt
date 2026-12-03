@@ -67,7 +67,7 @@ fun SpecialEventsScreen(
         ) {
             // --- SECCIÓN 1: FESTIVIDADES ---
             SectionTitle(stringResource(id = R.string.festivities_section_title), isFirst = true)
-            Column(modifier = Modifier.clip(RoundedCornerShape(16.dp)).background(CalendarioTheme.colors.fondoSecciones)) {
+            Column(modifier = Modifier.clip(RoundedCornerShape(16.dp)).background(getThemeCardBackground())) {
                 festivitiesItems.forEachIndexed { index, item ->
                     val key = item.lightThemeKey
                     val defaultColor = item.defaultLight
@@ -98,7 +98,7 @@ fun SpecialEventsScreen(
 
             // --- SECCIÓN 2: DESTACADOS ---
             SectionTitle(stringResource(id = R.string.highlights_section_title))
-            Column(modifier = Modifier.clip(RoundedCornerShape(16.dp)).background(CalendarioTheme.colors.fondoSecciones)) {
+            Column(modifier = Modifier.clip(RoundedCornerShape(16.dp)).background(getThemeCardBackground())) {
                 highlightsItems.forEachIndexed { index, item ->
                     val key = item.lightThemeKey
                     val defaultColor = item.defaultLight

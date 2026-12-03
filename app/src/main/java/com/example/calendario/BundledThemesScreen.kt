@@ -276,15 +276,12 @@ fun BundledThemesScreen(
 
             Spacer(modifier = Modifier.height(36.dp))
 
-            val isBgDark = ColorUtils.calculateLuminance(CalendarioTheme.colors.fondoSecciones.toArgb()) < 0.5
-            val optionsCardBg = if (isBgDark) Color.White.copy(alpha = 0.08f) else Color.Black.copy(alpha = 0.08f)
-
             // --- LOTE 1 DE OPCIONES DE COLOR (Cabecera, Fondo calendario, Efecto) ---
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(16.dp))
-                    .background(optionsCardBg)
+                    .background(getThemeCardBackground())
             ) {
                 // 1. Cabecera
                 val headerItem = remember { ColorThemeConfig.colorThemeItems.find { it.labelRes == R.string.header_background }!! }
@@ -560,8 +557,7 @@ private fun ActiveThemeChipButton(
     colors: List<Color>,
     onClick: () -> Unit
 ) {
-    val isBgDark = ColorUtils.calculateLuminance(CalendarioTheme.colors.fondoSecciones.toArgb()) < 0.5
-    val cardBg = if (isBgDark) Color.White.copy(alpha = 0.08f) else Color.Black.copy(alpha = 0.04f)
+    val cardBg = getThemeCardBackground()
     val borderColor = CalendarioTheme.colors.textSystem.copy(alpha = 0.2f)
 
     Row(

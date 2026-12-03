@@ -130,7 +130,7 @@ fun WidgetStyleScreen(
             Column(
                 modifier = Modifier
                     .clip(RoundedCornerShape(16.dp))
-                    .background(CalendarioTheme.colors.fondoSecciones)
+                    .background(getThemeCardBackground())
             ) {
                 // Colores: Evento Hoy (Sin flecha >)
                 ColorOptionRow(
