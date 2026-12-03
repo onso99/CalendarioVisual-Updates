@@ -157,65 +157,14 @@ fun BundledThemesScreen(
         }
     }
 
-    // Determinar nombre y colores del tema activo para el chip principal
-    val activeThemeName: String
-    val activeThemeColors: List<Color>
-
-    val currentBundledTheme = BundledThemes.themes.find { (it["themeManifest"] as Map<*, *>)["id"] == cleanId }
-    if (currentBundledTheme != null) {
-        val manifest = currentBundledTheme["themeManifest"] as Map<*, *>
-        activeThemeName = stringResource(id = manifest["nameRes"] as Int)
-
-        val mapKey = if (isDark && currentBundledTheme.containsKey("darkTheme")) "darkTheme" else "lightTheme"
-        val colorMap = (currentBundledTheme[mapKey] as? Map<*, *>) ?: (currentBundledTheme["lightTheme"] as Map<*, *>)
-
-        val cCabecera = if (mapKey == "darkTheme") AppConstants.ColorKeys.DARK_CABECERA else AppConstants.ColorKeys.LIGHT_CABECERA
-        val cToday = if (mapKey == "darkTheme") AppConstants.ColorKeys.DARK_TODAY_HIGHLIGHT_COLOR else AppConstants.ColorKeys.LIGHT_TODAY_HIGHLIGHT_COLOR
-        val cGridBg = if (mapKey == "darkTheme") AppConstants.ColorKeys.DARK_MONTHLY_CALENDAR_GRID_BACKGROUND else AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_BACKGROUND
-        val cGridEff = if (mapKey == "darkTheme") AppConstants.ColorKeys.DARK_MONTHLY_CALENDAR_GRID_EFFECT else AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_EFFECT
-        val cCellBg = if (mapKey == "darkTheme") AppConstants.ColorKeys.DARK_MONTHLY_CALENDAR_TODAY_CELL_BACKGROUND else AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_TODAY_CELL_BACKGROUND
-        val cabeceraHex = colorMap[cCabecera] as? String ?: (colorMap[AppConstants.ColorKeys.LIGHT_CABECERA] as? String ?: "#0288D1")
-        val todayHex = colorMap[cToday] as? String ?: (colorMap[AppConstants.ColorKeys.LIGHT_TODAY_HIGHLIGHT_COLOR] as? String ?: "#260288D1")
-        val gridBgHex = colorMap[cGridBg] as? String ?: (colorMap[AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_BACKGROUND] as? String ?: "#0288D1")
-        val gridEffHex = colorMap[cGridEff] as? String ?: (colorMap[AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_EFFECT] as? String ?: "#38A391")
-        val todayCellHex = colorMap[cCellBg] as? String ?: (colorMap[AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_TODAY_CELL_BACKGROUND] as? String ?: (if (isDark) "#FF003341" else "#FFFFFFFF"))
-
-        activeThemeColors = listOf(
-            parseHexColor(cabeceraHex, Color(0xFF0288D1)),
-            parseHexColor(todayHex, Color(0x260288D1)),
-            parseHexColor(gridBgHex, Color(0xFF0288D1)),
-            parseHexColor(gridEffHex, Color(0xFF38A391)),
-            parseHexColor(todayCellHex, Color.White)
-        )
-    } else {
-        activeThemeName = importedTheme?.second ?: cleanId
-        val impThemeObj = if (isDark && importedTheme?.first?.darkTheme != null) {
-            importedTheme?.first?.darkTheme
+    // Determinar nombre del tema activo para el chip principal
+    val activeThemeName: String = remember(cleanId, importedTheme) {
+        val currentBundledTheme = BundledThemes.themes.find { (it["themeManifest"] as Map<*, *>)["id"] == cleanId }
+        if (currentBundledTheme != null) {
+            val manifest = currentBundledTheme["themeManifest"] as Map<*, *>
+            context.applicationContext.getString(manifest["nameRes"] as Int)
         } else {
-            importedTheme?.first?.lightTheme
-        }
-        activeThemeColors = if (impThemeObj != null) {
-            val cCabecera = if (isDark) AppConstants.ColorKeys.DARK_CABECERA else AppConstants.ColorKeys.LIGHT_CABECERA
-            val cToday = if (isDark) AppConstants.ColorKeys.DARK_TODAY_HIGHLIGHT_COLOR else AppConstants.ColorKeys.LIGHT_TODAY_HIGHLIGHT_COLOR
-            val cGridBg = if (isDark) AppConstants.ColorKeys.DARK_MONTHLY_CALENDAR_GRID_BACKGROUND else AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_BACKGROUND
-            val cGridEff = if (isDark) AppConstants.ColorKeys.DARK_MONTHLY_CALENDAR_GRID_EFFECT else AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_EFFECT
-            val cCellBg = if (isDark) AppConstants.ColorKeys.DARK_MONTHLY_CALENDAR_TODAY_CELL_BACKGROUND else AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_TODAY_CELL_BACKGROUND
-
-            listOf(
-                parseHexColor(impThemeObj.optString(cCabecera).takeIf { it.isNotBlank() } ?: impThemeObj.optString(AppConstants.ColorKeys.LIGHT_CABECERA), CalendarioTheme.colors.cabecera),
-                parseHexColor(impThemeObj.optString(cToday).takeIf { it.isNotBlank() } ?: impThemeObj.optString(AppConstants.ColorKeys.LIGHT_TODAY_HIGHLIGHT_COLOR), CalendarioTheme.colors.todayHighlightColor),
-                parseHexColor(impThemeObj.optString(cGridBg).takeIf { it.isNotBlank() } ?: impThemeObj.optString(AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_BACKGROUND), CalendarioTheme.colors.monthlyCalendarGridBackground),
-                parseHexColor(impThemeObj.optString(cGridEff).takeIf { it.isNotBlank() } ?: impThemeObj.optString(AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_EFFECT), CalendarioTheme.colors.monthlyCalendarGridEffect),
-                parseHexColor(impThemeObj.optString(cCellBg).takeIf { it.isNotBlank() } ?: impThemeObj.optString(AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_TODAY_CELL_BACKGROUND), CalendarioTheme.colors.monthlyCalendarTodayCellBackground)
-            )
-        } else {
-            listOf(
-                CalendarioTheme.colors.cabecera,
-                CalendarioTheme.colors.todayHighlightColor,
-                CalendarioTheme.colors.monthlyCalendarGridBackground,
-                CalendarioTheme.colors.monthlyCalendarGridEffect,
-                CalendarioTheme.colors.monthlyCalendarTodayCellBackground
-            )
+            importedTheme?.second ?: cleanId
         }
     }
 
@@ -267,10 +216,28 @@ fun BundledThemesScreen(
             verticalArrangement = Arrangement.Top,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+            val chipBgItem = remember { ColorThemeConfig.colorThemeItems.find { it.labelRes == R.string.calendar_background }!! }
+            val chipBgKey = if (isDark) chipBgItem.darkThemeKey else chipBgItem.lightThemeKey
+            val chipBgDefault = if (isDark) chipBgItem.defaultDark else chipBgItem.defaultLight
+            val chipBgColor = getThemeColor(chipBgKey, chipBgDefault)
+
+            val chipEffectItem = remember { ColorThemeConfig.colorThemeItems.find { it.labelRes == R.string.effect }!! }
+            val chipEffectKey = if (isDark) chipEffectItem.darkThemeKey else chipEffectItem.lightThemeKey
+            val chipEffectDefault = if (isDark) chipEffectItem.defaultDark else chipEffectItem.defaultLight
+            val chipEffectColor = getThemeColor(chipEffectKey, chipEffectDefault)
+
+            val activeGradientBrush = remember(chipBgColor, chipEffectColor, effectType) {
+                when (effectType) {
+                    "gradient" -> androidx.compose.ui.graphics.Brush.verticalGradient(listOf(chipBgColor, chipEffectColor))
+                    "sweep" -> androidx.compose.ui.graphics.Brush.verticalGradient(listOf(chipBgColor, chipEffectColor, chipBgColor))
+                    else -> androidx.compose.ui.graphics.SolidColor(chipBgColor)
+                }
+            }
+
             // Botón Chip Alargado para seleccionar tema preestablecido
             ActiveThemeChipButton(
                 themeName = activeThemeName,
-                colors = activeThemeColors,
+                gradientBrush = activeGradientBrush,
                 onClick = { showPresetDialog = true }
             )
 
@@ -554,7 +521,7 @@ fun BundledThemesScreen(
 @Composable
 private fun ActiveThemeChipButton(
     themeName: String,
-    colors: List<Color>,
+    gradientBrush: androidx.compose.ui.graphics.Brush,
     onClick: () -> Unit
 ) {
     val cardBg = getThemeCardBackground()
@@ -579,22 +546,16 @@ private fun ActiveThemeChipButton(
             color = CalendarioTheme.colors.textSystem,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f).padding(end = 8.dp)
+            modifier = Modifier.weight(1f).padding(end = 12.dp)
         )
 
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            colors.forEach { color ->
-                Box(
-                    modifier = Modifier
-                        .size(16.dp)
-                        .clip(RoundedCornerShape(3.dp))
-                        .background(color)
-                )
-            }
-        }
+        Box(
+            modifier = Modifier
+                .size(32.dp)
+                .clip(RoundedCornerShape(6.dp))
+                .background(gradientBrush)
+                .border(1.dp, CalendarioTheme.colors.textSystem.copy(alpha = 0.25f), RoundedCornerShape(6.dp))
+        )
     }
 }
 
