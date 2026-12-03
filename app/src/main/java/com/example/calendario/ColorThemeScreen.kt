@@ -305,7 +305,7 @@ private fun getThemeColor(prefs: SharedPreferences, key: String, default: Color)
 }
 
 @Composable
-private fun SingleColorThemeRow(
+fun SingleColorThemeRow(
     label: String,
     color: Color,
     isPulsing: Boolean = false,
@@ -369,7 +369,116 @@ private fun SingleColorThemeRow(
 }
 
 @Composable
-private fun UnifiedGradientEffectRow(
+fun CompactGradientEffectRow(
+    label: String,
+    color1: Color,
+    color2: Color,
+    effectType: String,
+    onEffectChange: (String) -> Unit,
+    onColor2Click: () -> Unit,
+    onExchange: () -> Unit
+) {
+    val innerHeight = 28.dp
+    val options = listOf("none" to "0", "gradient" to "1", "sweep" to "2")
+    val baseColor = CalendarioTheme.colors.fondoSecciones
+    val activeColor = CalendarioTheme.colors.cabecera
+    var labelFontSize by remember { mutableStateOf(16.sp) }
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(52.dp)
+            .padding(horizontal = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Text(
+            text = label,
+            color = CalendarioTheme.colors.textSystem,
+            fontSize = labelFontSize,
+            maxLines = 1,
+            softWrap = false,
+            overflow = TextOverflow.Ellipsis,
+            onTextLayout = { textLayoutResult ->
+                if (textLayoutResult.hasVisualOverflow && labelFontSize > 12.sp) {
+                    labelFontSize = (labelFontSize.value - 1f).sp
+                }
+            },
+            modifier = Modifier.weight(1f).padding(end = 8.dp)
+        )
+
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(28.dp)
+        ) {
+            // A) Selector [0 1 2]
+            Row(
+                modifier = Modifier
+                    .height(innerHeight)
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(baseColor.copy(alpha = 0.5f))
+                    .border(1.dp, CalendarioTheme.colors.textSystem.copy(alpha = 0.2f), RoundedCornerShape(8.dp))
+            ) {
+                options.forEach { (type, text) ->
+                    val isSelected = effectType == type
+                    val containerColor = if (isSelected) activeColor else Color.Transparent
+                    val textColor = if (isSelected) {
+                        activeColor.getContrastColor(baseColor)
+                    } else {
+                        CalendarioTheme.colors.textSystem.copy(alpha = 0.6f)
+                    }
+
+                    Box(
+                        modifier = Modifier
+                            .height(innerHeight)
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(containerColor)
+                            .clickable { onEffectChange(type) }
+                            .padding(horizontal = 8.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(text, color = textColor, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                    }
+                }
+            }
+
+            // B) Previsualización con icono SwapVert fusionado en el centro
+            val previewBrush = when (effectType) {
+                "gradient" -> Brush.verticalGradient(listOf(color1, color2))
+                "sweep" -> Brush.verticalGradient(listOf(color1, color2, color1))
+                else -> androidx.compose.ui.graphics.SolidColor(color1)
+            }
+
+            val avgLum = (ColorUtils.calculateLuminance(color1.toArgb()) + ColorUtils.calculateLuminance(color2.toArgb())) / 2.0
+            val swapTint = if (avgLum < 0.5) Color.White.copy(alpha = 0.85f) else Color.Black.copy(alpha = 0.85f)
+
+            Box(
+                modifier = Modifier
+                    .size(28.dp)
+                    .clip(RoundedCornerShape(6.dp))
+                    .background(previewBrush)
+                    .border(1.dp, CalendarioTheme.colors.textSystem.copy(alpha = 0.25f), RoundedCornerShape(6.dp))
+                    .clickable(enabled = effectType != "none", onClick = onExchange),
+                contentAlignment = Alignment.Center
+            ) {
+                if (effectType != "none") {
+                    Icon(
+                        imageVector = Icons.Default.SwapVert,
+                        contentDescription = "Invertir colores",
+                        tint = swapTint,
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
+            }
+
+            // C) Círculo/Box del 2º color
+            ColorBox(color = color2, onClick = onColor2Click)
+        }
+    }
+}
+
+@Composable
+fun UnifiedGradientEffectRow(
     label: String,
     color1: Color,
     color2: Color,

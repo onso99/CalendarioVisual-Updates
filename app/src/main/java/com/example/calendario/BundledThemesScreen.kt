@@ -17,8 +17,11 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.outlined.Save
 import androidx.compose.material.icons.outlined.Share
+import kotlin.math.roundToInt
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -60,6 +63,17 @@ fun BundledThemesScreen(
     var importedTheme by remember { mutableStateOf(importedThemeData) }
     var showExportDialog by remember { mutableStateOf(false) }
     var showPresetDialog by remember { mutableStateOf(false) }
+    var updateTrigger by remember { mutableIntStateOf(0) }
+    var pendingItem by remember { mutableStateOf<ColorThemeItem?>(null) }
+    var showColorPicker by remember { mutableStateOf(false) }
+
+    val prefs = remember { SettingsManager.getPrefs(context, AppConstants.APP_SETTINGS_PREFS_NAME) }
+    val effectType = remember(updateTrigger) { prefs.getString(AppConstants.KEY_MONTHLY_CALENDAR_EFFECT_TYPE, "gradient") ?: "gradient" }
+
+    val getThemeColor = { prefKey: String, default: Color ->
+        val colorInt = prefs.getInt(prefKey, default.toArgb())
+        Color(colorInt)
+    }
 
     val effectiveId = currentThemeId ?: "theme_1"
     val cleanId = effectiveId.removeSuffix("***")
@@ -227,7 +241,7 @@ fun BundledThemesScreen(
     AppScreen(
         title = stringResource(id = R.string.themes_v6),
         onBackClick = onBackPress,
-        scrollable = false,
+        scrollable = true,
         actions = {
             if (!isCurrentBundled) {
                 IconButton(onClick = shareThemeAction) {
@@ -274,7 +288,245 @@ fun BundledThemesScreen(
                 colors = activeThemeColors,
                 onClick = { showPresetDialog = true }
             )
+
+            Spacer(modifier = Modifier.height(36.dp))
+
+            // --- LOTE 1 DE OPCIONES DE COLOR (Cabecera, Fondo calendario, Efecto) ---
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(CalendarioTheme.colors.fondoSecciones)
+            ) {
+                // 1. Cabecera
+                val headerItem = remember { ColorThemeConfig.colorThemeItems.find { it.labelRes == R.string.header_background }!! }
+                val headerKey = if (isDark) headerItem.darkThemeKey else headerItem.lightThemeKey
+                val headerDefault = if (isDark) headerItem.defaultDark else headerItem.defaultLight
+                val headerColor = getThemeColor(headerKey, headerDefault)
+
+                SingleColorThemeRow(
+                    label = stringResource(id = headerItem.labelRes),
+                    color = headerColor,
+                    onClick = {
+                        pendingItem = headerItem
+                        showColorPicker = true
+                    }
+                )
+
+                HorizontalDivider(color = CalendarioTheme.colors.settingsBackground, thickness = 1.dp)
+
+                // 2. Fondo calendario
+                val bgItem = remember { ColorThemeConfig.colorThemeItems.find { it.labelRes == R.string.calendar_background }!! }
+                val bgKey = if (isDark) bgItem.darkThemeKey else bgItem.lightThemeKey
+                val bgDefault = if (isDark) bgItem.defaultDark else bgItem.defaultLight
+                val bgColor = getThemeColor(bgKey, bgDefault)
+
+                SingleColorThemeRow(
+                    label = stringResource(id = bgItem.labelRes),
+                    color = bgColor,
+                    onClick = {
+                        pendingItem = bgItem
+                        showColorPicker = true
+                    }
+                )
+
+                HorizontalDivider(color = CalendarioTheme.colors.settingsBackground, thickness = 1.dp)
+
+                // 3. Efecto
+                val effectItem = remember { ColorThemeConfig.colorThemeItems.find { it.labelRes == R.string.effect }!! }
+                val effectKey = if (isDark) effectItem.darkThemeKey else effectItem.lightThemeKey
+                val effectDefault = if (isDark) effectItem.defaultDark else effectItem.defaultLight
+                val effectColor = getThemeColor(effectKey, effectDefault)
+
+                CompactGradientEffectRow(
+                    label = stringResource(id = R.string.effect),
+                    color1 = bgColor,
+                    color2 = effectColor,
+                    effectType = effectType,
+                    onEffectChange = { newType ->
+                        prefs.edit { putString(AppConstants.KEY_MONTHLY_CALENDAR_EFFECT_TYPE, newType) }
+                        ThemePersistence.markThemeAsModified(prefs)
+                        onThemeImported()
+                        updateTrigger++
+                    },
+                    onColor2Click = {
+                        pendingItem = effectItem
+                        showColorPicker = true
+                    },
+                    onExchange = {
+                        val c1 = bgColor.toArgb()
+                        val c2 = effectColor.toArgb()
+                        prefs.edit {
+                            putInt(bgKey, c2)
+                            putInt(effectKey, c1)
+                        }
+                        ThemePersistence.markThemeAsModified(prefs)
+                        onThemeImported()
+                        updateTrigger++
+                    }
+                )
+
+                // 4. Fondo de pantalla
+                HorizontalDivider(color = CalendarioTheme.colors.settingsBackground, thickness = 1.dp)
+
+                val screenBgItem = remember { ColorThemeConfig.colorThemeItems.find { it.labelRes == R.string.screen_background }!! }
+                val screenBgKey = if (isDark) screenBgItem.darkThemeKey else screenBgItem.lightThemeKey
+                val screenBgDefault = if (isDark) screenBgItem.defaultDark else screenBgItem.defaultLight
+                val screenBgColor = getThemeColor(screenBgKey, screenBgDefault)
+
+                SingleColorThemeRow(
+                    label = stringResource(id = screenBgItem.labelRes),
+                    color = screenBgColor,
+                    onClick = {
+                        pendingItem = screenBgItem
+                        showColorPicker = true
+                    }
+                )
+
+                // 5. Eventos de hoy
+                HorizontalDivider(color = CalendarioTheme.colors.settingsBackground, thickness = 1.dp)
+
+                val todayListItem = remember { ColorThemeConfig.colorThemeItems.find { it.labelRes == R.string.today_highlight_list }!! }
+                val todayListKey = if (isDark) todayListItem.darkThemeKey else todayListItem.lightThemeKey
+                val todayListDefault = if (isDark) todayListItem.defaultDark else todayListItem.defaultLight
+                val todayListColor = getThemeColor(todayListKey, todayListDefault)
+
+                SingleColorThemeRow(
+                    label = stringResource(id = todayListItem.labelRes),
+                    color = todayListColor,
+                    onClick = {
+                        pendingItem = todayListItem
+                        showColorPicker = true
+                    }
+                )
+
+                // 6. Celda de mes
+                HorizontalDivider(color = CalendarioTheme.colors.settingsBackground, thickness = 1.dp)
+
+                val monthCellItem = remember { ColorThemeConfig.colorThemeItems.find { it.labelRes == R.string.current_month_cell }!! }
+                val monthCellKey = if (isDark) monthCellItem.darkThemeKey else monthCellItem.lightThemeKey
+                val monthCellDefault = if (isDark) monthCellItem.defaultDark else monthCellItem.defaultLight
+                val monthCellColor = getThemeColor(monthCellKey, monthCellDefault)
+
+                SingleColorThemeRow(
+                    label = stringResource(id = monthCellItem.labelRes),
+                    color = monthCellColor,
+                    onClick = {
+                        pendingItem = monthCellItem
+                        showColorPicker = true
+                    }
+                )
+
+                // 7. Celda de hoy
+                HorizontalDivider(color = CalendarioTheme.colors.settingsBackground, thickness = 1.dp)
+
+                val todayCellItem = remember { ColorThemeConfig.colorThemeItems.find { it.labelRes == R.string.today_cell_background }!! }
+                val todayCellKey = if (isDark) todayCellItem.darkThemeKey else todayCellItem.lightThemeKey
+                val todayCellDefault = if (isDark) todayCellItem.defaultDark else todayCellItem.defaultLight
+                val todayCellColor = getThemeColor(todayCellKey, todayCellDefault)
+
+                SingleColorThemeRow(
+                    label = stringResource(id = todayCellItem.labelRes),
+                    color = todayCellColor,
+                    onClick = {
+                        pendingItem = todayCellItem
+                        showColorPicker = true
+                    }
+                )
+
+                // 8. Borde de hoy
+                HorizontalDivider(color = CalendarioTheme.colors.settingsBackground, thickness = 1.dp)
+
+                val todayBorderItem = remember { ColorThemeConfig.colorThemeItems.find { it.labelRes == R.string.today_border_color }!! }
+                val todayBorderKey = if (isDark) todayBorderItem.darkThemeKey else todayBorderItem.lightThemeKey
+                val todayBorderDefault = if (isDark) todayBorderItem.defaultDark else todayBorderItem.defaultLight
+                val todayBorderColor = getThemeColor(todayBorderKey, todayBorderDefault)
+                val displayBorderColor = if (todayBorderColor == Color.White) todayBorderColor.copy(alpha = 0.6f) else todayBorderColor
+
+                SingleColorThemeRow(
+                    label = stringResource(id = todayBorderItem.labelRes),
+                    color = displayBorderColor,
+                    onClick = {
+                        pendingItem = todayBorderItem
+                        showColorPicker = true
+                    }
+                )
+
+                // 9. Opacidad otros meses
+                HorizontalDivider(color = CalendarioTheme.colors.settingsBackground, thickness = 1.dp)
+
+                var showOthersExpand by remember { mutableStateOf(false) }
+                var pendingOthersStep by remember { mutableFloatStateOf(SettingsManager.getOutOfMonthOpacityStep(context).toFloat()) }
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(52.dp)
+                        .clickable { showOthersExpand = !showOthersExpand }
+                        .padding(horizontal = 16.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = stringResource(id = R.string.others_cell_label),
+                        color = CalendarioTheme.colors.textSystem,
+                        fontSize = 16.sp,
+                        modifier = Modifier.weight(1f)
+                    )
+                    Icon(
+                        imageVector = if (showOthersExpand) Icons.Default.KeyboardArrowDown else Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                        contentDescription = null,
+                        tint = CalendarioTheme.colors.textSystem.copy(alpha = 0.3f),
+                        modifier = Modifier.size(24.dp)
+                    )
+                }
+                if (showOthersExpand) {
+                    Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Slider(
+                                value = pendingOthersStep,
+                                onValueChange = { 
+                                    pendingOthersStep = it
+                                    SettingsManager.saveOutOfMonthOpacityStep(context, it.roundToInt())
+                                    ThemePersistence.markThemeAsModified(prefs)
+                                    onThemeImported()
+                                    updateTrigger++
+                                },
+                                valueRange = 0f..5f,
+                                steps = 4,
+                                modifier = Modifier.weight(1f),
+                                colors = appSliderColors()
+                            )
+                            Text(
+                                text = pendingOthersStep.roundToInt().toString(),
+                                modifier = Modifier.width(40.dp).padding(start = 8.dp),
+                                color = CalendarioTheme.colors.textSystem,
+                                textAlign = TextAlign.End,
+                                fontSize = 16.sp
+                            )
+                        }
+                    }
+                }
+            }
         }
+    }
+
+    if (showColorPicker && pendingItem != null) {
+        val item = pendingItem!!
+        val key = if (isDark) item.darkThemeKey else item.lightThemeKey
+        val defaultColor = if (isDark) item.defaultDark else item.defaultLight
+        val currentColor = getThemeColor(key, defaultColor)
+
+        AdvancedColorPickerDialog(
+            initialColor = currentColor,
+            onDismissRequest = { showColorPicker = false },
+            onColorConfirm = { newColor ->
+                prefs.edit { putInt(key, newColor.toArgb()) }
+                ThemePersistence.markThemeAsModified(prefs)
+                onThemeImported()
+                updateTrigger++
+                showColorPicker = false
+            }
+        )
     }
 
     if (showPresetDialog) {
