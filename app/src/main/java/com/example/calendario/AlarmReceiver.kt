@@ -12,6 +12,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.graphics.toColorInt
 import com.example.calendario.database.AppDatabase
 
+@Suppress("Unused")
 class AlarmReceiver : BroadcastReceiver() {
     companion object {
         const val ACTION_STOP = "com.example.calendario.ACTION_STOP_ALARM"

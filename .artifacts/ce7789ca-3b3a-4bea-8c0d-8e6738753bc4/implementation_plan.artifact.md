@@ -1,19 +1,23 @@
-# Plan de Implementación: Sincronización del Contador de Multiselección
+# Plan de Implementación: Supresión de Avisos Unused Declaration
 
-Este plan actualiza [CalendarioScreen.kt](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/java/com/example/calendario/CalendarioScreen.kt) para asegurar que el conjunto `selectedMainEvents` mantenga sincronizado el contador de la cabecera cuando se elimine un elemento seleccionado.
+Este plan actualiza las clases de tipo Entry Point y Test para añadir `@Suppress("Unused")`, eliminando los falsos positivos del inspector de código de Android Studio.
 
 ---
 
 ## Cambios Propuestos
 
-### 1. Actualizar `CalendarioScreen.kt`
-- Añadir `LaunchedEffect(uiState.eventsByDate)` para purgar elementos borrados de `selectedMainEvents`.
-- Filtrar `selectedMainEvents` al confirmar el borrado de un evento individual u huérfano.
+### 1. Actualizar Ficheros
+- `AlarmActivity.kt`
+- `AlarmReceiver.kt`
+- `CalendarioApplication.kt`
+- `MainActivity.kt`
+- `ModernCalendarWidgetReceiver.kt`
+- `ExampleInstrumentedTest.kt`
+- `ExampleUnitTest.kt`
 
 ---
 
 ## Plan de Verificación
 
-- Inspeccionar con `analyze_file`.
 - Compilar con `gradle_build("app:assembleDebug")`.
 - Verificar compilación exitosa (`BUILD SUCCESSFUL`).

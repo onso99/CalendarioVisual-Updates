@@ -12,6 +12,7 @@ import org.junit.Assert.*
  * Prueba instrumentada, que se ejecutará en un dispositivo Android.
  * Ver [documentación de pruebas](http://d.android.com/tools/testing).
  */
+@Suppress("Unused")
 @RunWith(AndroidJUnit4::class)
 class ExampleInstrumentedTest {
     @Test

@@ -6,13 +6,11 @@ import androidx.compose.runtime.Composable
 fun CalendarioApp(
     themeManager: ThemeManager,
     onThemeUpdated: () -> Unit,
-    viewModel: CalendarioViewModel,
-    darkTheme: Boolean
+    viewModel: CalendarioViewModel
 ) {
     CalendarioScreen(
         themeManager = themeManager,
         onThemeUpdated = onThemeUpdated,
-        viewModel = viewModel,
-        darkTheme = darkTheme
+        viewModel = viewModel
     )
 }

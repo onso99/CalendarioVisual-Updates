@@ -28,6 +28,7 @@ import com.example.calendario.ui.theme.CalendarioTheme
 import java.time.LocalDate
 import java.time.LocalTime
 
+@Suppress("Unused")
 class MainActivity : AppCompatActivity() {
 
     private val calendarioViewModel: CalendarioViewModel by viewModels()
@@ -68,8 +69,7 @@ class MainActivity : AppCompatActivity() {
                 CalendarioApp(
                     themeManager = themeManager,
                     onThemeUpdated = onThemeUpdated,
-                    viewModel = calendarioViewModel,
-                    darkTheme = useDarkTheme
+                    viewModel = calendarioViewModel
                 )
             }
         }
