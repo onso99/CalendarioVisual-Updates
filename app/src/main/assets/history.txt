@@ -1,3 +1,5 @@
+2026-12-03 - v3.9.27.12 Optimización de código y corrección de warnings
+2026-12-03 - v3.9.27.11 Botón chip de tema activo en la pantalla Temas: Degradado Vertical Real en el Cuadrado del Chip
 2026-12-03 - v3.9.27.10 Diálogo de información del día: icono de alarma en color de texto de sistema
 2026-12-03 - v3.9.27.9 Corrección de warnings
 2026-12-03 - v3.9.27.8 Propagación al resto de idiomas de los strings modificados/eliminados

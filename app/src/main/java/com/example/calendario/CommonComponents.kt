@@ -957,11 +957,9 @@ fun SingleColorThemeRow(
     }
 }
 
-@Suppress("UNUSED_PARAMETER")
 @Composable
 fun CompactGradientEffectRow(
     label: String,
-    color1: Color,
     color2: Color,
     effectType: String,
     onEffectChange: (String) -> Unit,
