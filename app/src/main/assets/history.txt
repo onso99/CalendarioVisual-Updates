@@ -1,3 +1,5 @@
+2026-12-03 - v3.9.27.4 Temas: Opciones de Personalizar colores transferidas
+2026-12-02 - v3.9.27.3 Temas: Diálogo Temas predefinidos. Chip único en pantalla con nombre de tema seleccionado
 2026-12-02 - v3.9.27.2 Temas: Eliminado icono Nota en Personalizar colores
 2026-12-02 - v3.9.27.1 Temas: Diálogo con tarjetas de temas predefinidos. Icono compartir sólo para tema personalizado
 2026-12-02 - v3.9.26.6.6 Corrección de warnings
