@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -890,4 +891,190 @@ fun AppActionChip(
 fun getThemeCardBackground(): Color {
     val isBgDark = ColorUtils.calculateLuminance(CalendarioTheme.colors.fondoSecciones.toArgb()) < 0.5
     return (if (isBgDark) Color.White else Color.Black).copy(alpha = 0.08f)
+}
+
+@Composable
+fun SingleColorThemeRow(
+    label: String,
+    color: Color,
+    isPulsing: Boolean = false,
+    onPulseClick: (() -> Unit)? = null,
+    onLabelClick: (() -> Unit)? = null,
+    onReset: (() -> Unit)? = null,
+    onClick: () -> Unit
+) {
+    var labelFontSize by remember { mutableStateOf(16.sp) }
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(52.dp)
+            .clickable(onClick = onLabelClick ?: onClick)
+            .padding(horizontal = 16.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = label,
+            color = CalendarioTheme.colors.textSystem,
+            fontSize = labelFontSize,
+            modifier = Modifier.weight(1f),
+            maxLines = 1,
+            softWrap = false,
+            overflow = TextOverflow.Ellipsis,
+            onTextLayout = { textLayoutResult ->
+                if (textLayoutResult.hasVisualOverflow && labelFontSize > 12.sp) {
+                    labelFontSize = (labelFontSize.value - 1f).sp
+                }
+            }
+        )
+        
+        if (onPulseClick != null) {
+            IconButton(onClick = onPulseClick, modifier = Modifier.size(32.dp)) {
+                Icon(
+                    imageVector = Icons.Default.WbSunny, 
+                    contentDescription = "Activar parpadeo",
+                    tint = if (isPulsing) CalendarioTheme.colors.cabecera else Color.Gray.copy(alpha = 0.4f),
+                    modifier = Modifier.size(20.dp)
+                )
+            }
+        }
+
+        if (onReset != null) {
+            IconButton(onClick = onReset, modifier = Modifier.size(32.dp)) {
+                Icon(
+                    Icons.Default.Refresh, 
+                    stringResource(id = R.string.reset_color), 
+                    tint = CalendarioTheme.colors.textSystem.copy(alpha = 0.4f),
+                    modifier = Modifier.size(18.dp)
+                )
+            }
+            Spacer(modifier = Modifier.width(8.dp))
+        } else {
+            Spacer(modifier = Modifier.width(12.dp))
+        }
+        
+        ColorBox(color = color, onClick = onClick)
+    }
+}
+
+@Composable
+fun CompactGradientEffectRow(
+    label: String,
+    color1: Color,
+    color2: Color,
+    effectType: String,
+    onEffectChange: (String) -> Unit,
+    onColor2Click: () -> Unit,
+    onExchange: () -> Unit
+) {
+    val innerHeight = 28.dp
+    val options = listOf("none" to "0", "gradient" to "1", "sweep" to "2")
+    val baseColor = CalendarioTheme.colors.fondoSecciones
+    val activeColor = CalendarioTheme.colors.cabecera
+    var labelFontSize by remember { mutableStateOf(16.sp) }
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(52.dp)
+            .padding(horizontal = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Text(
+            text = label,
+            color = CalendarioTheme.colors.textSystem,
+            fontSize = labelFontSize,
+            maxLines = 1,
+            softWrap = false,
+            overflow = TextOverflow.Ellipsis,
+            onTextLayout = { textLayoutResult ->
+                if (textLayoutResult.hasVisualOverflow && labelFontSize > 12.sp) {
+                    labelFontSize = (labelFontSize.value - 1f).sp
+                }
+            },
+            modifier = Modifier.weight(1f).padding(end = 8.dp)
+        )
+
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            // A) Selector [0 1 2]
+            Row(
+                modifier = Modifier
+                    .height(innerHeight)
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(baseColor.copy(alpha = 0.5f))
+                    .border(1.dp, CalendarioTheme.colors.textSystem.copy(alpha = 0.2f), RoundedCornerShape(8.dp))
+            ) {
+                options.forEach { (type, text) ->
+                    val isSelected = effectType == type
+                    val containerColor = if (isSelected) activeColor else Color.Transparent
+                    val textColor = if (isSelected) {
+                        activeColor.getContrastColor(baseColor)
+                    } else {
+                        CalendarioTheme.colors.textSystem.copy(alpha = 0.6f)
+                    }
+
+                    Box(
+                        modifier = Modifier
+                            .height(innerHeight)
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(containerColor)
+                            .clickable { onEffectChange(type) }
+                            .padding(horizontal = 8.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(text, color = textColor, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                    }
+                }
+            }
+
+            // B) Previsualización con icono SwapVert fusionado en el centro
+            val previewBrush = when (effectType) {
+                "gradient" -> androidx.compose.ui.graphics.Brush.verticalGradient(listOf(color1, color2))
+                "sweep" -> androidx.compose.ui.graphics.Brush.verticalGradient(listOf(color1, color2, color1))
+                else -> androidx.compose.ui.graphics.SolidColor(color1)
+            }
+
+            val avgLum = (ColorUtils.calculateLuminance(color1.toArgb()) + ColorUtils.calculateLuminance(color2.toArgb())) / 2.0
+            val swapTint = if (avgLum < 0.5) Color.White.copy(alpha = 0.85f) else Color.Black.copy(alpha = 0.85f)
+
+            Box(
+                modifier = Modifier
+                    .size(28.dp)
+                    .clip(RoundedCornerShape(6.dp))
+                    .background(previewBrush)
+                    .border(1.dp, CalendarioTheme.colors.textSystem.copy(alpha = 0.25f), RoundedCornerShape(6.dp))
+                    .clickable(enabled = effectType != "none", onClick = onExchange),
+                contentAlignment = Alignment.Center
+            ) {
+                if (effectType != "none") {
+                    Icon(
+                        imageVector = Icons.Default.SwapVert,
+                        contentDescription = "Invertir colores",
+                        tint = swapTint,
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
+            }
+
+            // C) Círculo/Box del 2º color
+            ColorBox(color = color2, onClick = onColor2Click)
+        }
+    }
+}
+
+@Composable
+fun ColorBox(color: Color, onClick: () -> Unit) {
+    val borderColor = CalendarioTheme.colors.fondoSecciones.getContrastColor(Color.White).copy(alpha = 0.2f)
+    Box(
+        modifier = Modifier
+            .size(24.dp)
+            .clip(CircleShape)
+            .background(color)
+            .border(0.5.dp, borderColor, CircleShape)
+            .clickable(onClick = onClick)
+    )
 }

@@ -61,7 +61,6 @@
     <string name="language">Langue</string>
     <string name="mode">Mode</string>
     <string name="week_in_year_view">Nº semaine</string>
-    <string name="customize_colors">Personnaliser les couleurs</string>
     <string name="widget_event_count">Nombre d\'événements</string>
     <string name="widget_selected_calendars_label">Calendriers</string>
     <string name="widget_text_adjustment">Ajustement du texte</string>

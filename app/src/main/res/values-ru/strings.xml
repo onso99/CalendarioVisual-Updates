@@ -61,7 +61,6 @@
     <string name="language">Язык</string>
     <string name="mode">Режим</string>
     <string name="week_in_year_view">№ недели</string>
-    <string name="customize_colors">Настроить цвета</string>
     <string name="widget_event_count">Количество событий</string>
     <string name="widget_selected_calendars_label">Календари</string>
     <string name="widget_text_adjustment">Настройка текста</string>
