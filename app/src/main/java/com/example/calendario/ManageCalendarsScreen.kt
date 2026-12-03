@@ -177,7 +177,7 @@ fun ManageCalendarsScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(16.dp))
-                            .background(CalendarioTheme.colors.fondoSecciones)
+                            .background(getThemeCardBackground())
                     ) {
                         // CABECERA DE CUENTA (16.sp Bold)
                         Row(

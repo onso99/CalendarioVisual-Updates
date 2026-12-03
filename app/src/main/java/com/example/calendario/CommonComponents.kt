@@ -885,3 +885,9 @@ fun AppActionChip(
         }
     }
 }
+
+@Composable
+fun getThemeCardBackground(): Color {
+    val isBgDark = ColorUtils.calculateLuminance(CalendarioTheme.colors.fondoSecciones.toArgb()) < 0.5
+    return (if (isBgDark) Color.White else Color.Black).copy(alpha = 0.08f)
+}

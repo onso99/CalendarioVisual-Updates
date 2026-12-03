@@ -141,7 +141,7 @@ fun BackupScreen(
         Column(modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp)) {
             // --- SECCIÓN 1: COPIA DE SEGURIDAD ---
             SectionTitle(text = stringResource(id = R.string.backup_section_title_label), isFirst = true)
-            Column(modifier = Modifier.clip(RoundedCornerShape(16.dp)).background(CalendarioTheme.colors.fondoSecciones)) {
+            Column(modifier = Modifier.clip(RoundedCornerShape(16.dp)).background(getThemeCardBackground())) {
                 val email = remember(permissionsUpdateTrigger) { SettingsManager.getGoogleAccountEmail(context) }
                 if (email == null) {
                     ActionRow(text = stringResource(id = R.string.link_google_account)) {
@@ -247,7 +247,7 @@ fun BackupScreen(
 
             // --- SECCIÓN 2: BASE DE DATOS ---
             SectionTitle(text = stringResource(id = R.string.database_section_label))
-            Column(modifier = Modifier.clip(RoundedCornerShape(16.dp)).background(CalendarioTheme.colors.fondoSecciones)) {
+            Column(modifier = Modifier.clip(RoundedCornerShape(16.dp)).background(getThemeCardBackground())) {
                 BackupActionRow(
                     text = stringResource(id = R.string.import_cvo_option_label),
                     onClick = { importCvoLauncher.launch(arrayOf("*/*")) }
