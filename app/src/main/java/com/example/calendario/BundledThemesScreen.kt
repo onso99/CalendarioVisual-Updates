@@ -174,25 +174,18 @@ fun BundledThemesScreen(
         val cGridBg = if (mapKey == "darkTheme") AppConstants.ColorKeys.DARK_MONTHLY_CALENDAR_GRID_BACKGROUND else AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_BACKGROUND
         val cGridEff = if (mapKey == "darkTheme") AppConstants.ColorKeys.DARK_MONTHLY_CALENDAR_GRID_EFFECT else AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_EFFECT
         val cCellBg = if (mapKey == "darkTheme") AppConstants.ColorKeys.DARK_MONTHLY_CALENDAR_TODAY_CELL_BACKGROUND else AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_TODAY_CELL_BACKGROUND
-        val cBorder = if (mapKey == "darkTheme") AppConstants.ColorKeys.DARK_TODAY_BORDER_COLOR else AppConstants.ColorKeys.LIGHT_TODAY_BORDER_COLOR
-
         val cabeceraHex = colorMap[cCabecera] as? String ?: (colorMap[AppConstants.ColorKeys.LIGHT_CABECERA] as? String ?: "#0288D1")
         val todayHex = colorMap[cToday] as? String ?: (colorMap[AppConstants.ColorKeys.LIGHT_TODAY_HIGHLIGHT_COLOR] as? String ?: "#260288D1")
         val gridBgHex = colorMap[cGridBg] as? String ?: (colorMap[AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_BACKGROUND] as? String ?: "#0288D1")
         val gridEffHex = colorMap[cGridEff] as? String ?: (colorMap[AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_EFFECT] as? String ?: "#38A391")
         val todayCellHex = colorMap[cCellBg] as? String ?: (colorMap[AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_TODAY_CELL_BACKGROUND] as? String ?: (if (isDark) "#FF003341" else "#FFFFFFFF"))
-        val todayBorderHex = colorMap[cBorder] as? String ?: (colorMap[AppConstants.ColorKeys.LIGHT_TODAY_BORDER_COLOR] as? String ?: (if (isDark) "#FFFFFFFF" else "#FF000000"))
-
-        val parsedBorder = parseHexColor(todayBorderHex, Color.Black)
-        val finalBorder = if (parsedBorder == Color.White) parsedBorder.copy(alpha = 0.6f) else parsedBorder
 
         activeThemeColors = listOf(
             parseHexColor(cabeceraHex, Color(0xFF0288D1)),
             parseHexColor(todayHex, Color(0x260288D1)),
             parseHexColor(gridBgHex, Color(0xFF0288D1)),
             parseHexColor(gridEffHex, Color(0xFF38A391)),
-            parseHexColor(todayCellHex, Color.White),
-            finalBorder
+            parseHexColor(todayCellHex, Color.White)
         )
     } else {
         activeThemeName = importedTheme?.second ?: cleanId
@@ -207,29 +200,21 @@ fun BundledThemesScreen(
             val cGridBg = if (isDark) AppConstants.ColorKeys.DARK_MONTHLY_CALENDAR_GRID_BACKGROUND else AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_BACKGROUND
             val cGridEff = if (isDark) AppConstants.ColorKeys.DARK_MONTHLY_CALENDAR_GRID_EFFECT else AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_EFFECT
             val cCellBg = if (isDark) AppConstants.ColorKeys.DARK_MONTHLY_CALENDAR_TODAY_CELL_BACKGROUND else AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_TODAY_CELL_BACKGROUND
-            val cBorder = if (isDark) AppConstants.ColorKeys.DARK_TODAY_BORDER_COLOR else AppConstants.ColorKeys.LIGHT_TODAY_BORDER_COLOR
-
-            val rawBorder = parseHexColor(impThemeObj.optString(cBorder).takeIf { it.isNotBlank() } ?: impThemeObj.optString(AppConstants.ColorKeys.LIGHT_TODAY_BORDER_COLOR), CalendarioTheme.colors.todayBorderColor)
-            val finalCustomBorder = if (rawBorder == Color.White) rawBorder.copy(alpha = 0.6f) else rawBorder
 
             listOf(
                 parseHexColor(impThemeObj.optString(cCabecera).takeIf { it.isNotBlank() } ?: impThemeObj.optString(AppConstants.ColorKeys.LIGHT_CABECERA), CalendarioTheme.colors.cabecera),
                 parseHexColor(impThemeObj.optString(cToday).takeIf { it.isNotBlank() } ?: impThemeObj.optString(AppConstants.ColorKeys.LIGHT_TODAY_HIGHLIGHT_COLOR), CalendarioTheme.colors.todayHighlightColor),
                 parseHexColor(impThemeObj.optString(cGridBg).takeIf { it.isNotBlank() } ?: impThemeObj.optString(AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_BACKGROUND), CalendarioTheme.colors.monthlyCalendarGridBackground),
                 parseHexColor(impThemeObj.optString(cGridEff).takeIf { it.isNotBlank() } ?: impThemeObj.optString(AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_EFFECT), CalendarioTheme.colors.monthlyCalendarGridEffect),
-                parseHexColor(impThemeObj.optString(cCellBg).takeIf { it.isNotBlank() } ?: impThemeObj.optString(AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_TODAY_CELL_BACKGROUND), CalendarioTheme.colors.monthlyCalendarTodayCellBackground),
-                finalCustomBorder
+                parseHexColor(impThemeObj.optString(cCellBg).takeIf { it.isNotBlank() } ?: impThemeObj.optString(AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_TODAY_CELL_BACKGROUND), CalendarioTheme.colors.monthlyCalendarTodayCellBackground)
             )
         } else {
-            val rawBorder = CalendarioTheme.colors.todayBorderColor
-            val finalCustomBorder = if (rawBorder == Color.White) rawBorder.copy(alpha = 0.6f) else rawBorder
             listOf(
                 CalendarioTheme.colors.cabecera,
                 CalendarioTheme.colors.todayHighlightColor,
                 CalendarioTheme.colors.monthlyCalendarGridBackground,
                 CalendarioTheme.colors.monthlyCalendarGridEffect,
-                CalendarioTheme.colors.monthlyCalendarTodayCellBackground,
-                finalCustomBorder
+                CalendarioTheme.colors.monthlyCalendarTodayCellBackground
             )
         }
     }
@@ -291,12 +276,15 @@ fun BundledThemesScreen(
 
             Spacer(modifier = Modifier.height(36.dp))
 
+            val isBgDark = ColorUtils.calculateLuminance(CalendarioTheme.colors.fondoSecciones.toArgb()) < 0.5
+            val optionsCardBg = if (isBgDark) Color.White.copy(alpha = 0.08f) else Color.Black.copy(alpha = 0.08f)
+
             // --- LOTE 1 DE OPCIONES DE COLOR (Cabecera, Fondo calendario, Efecto) ---
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(16.dp))
-                    .background(CalendarioTheme.colors.fondoSecciones)
+                    .background(optionsCardBg)
             ) {
                 // 1. Cabecera
                 val headerItem = remember { ColorThemeConfig.colorThemeItems.find { it.labelRes == R.string.header_background }!! }
@@ -657,17 +645,12 @@ private fun PresetThemesDialog(
                 val gridBgKey = if (mapKey == "darkTheme") AppConstants.ColorKeys.DARK_MONTHLY_CALENDAR_GRID_BACKGROUND else AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_BACKGROUND
                 val gridEffKey = if (mapKey == "darkTheme") AppConstants.ColorKeys.DARK_MONTHLY_CALENDAR_GRID_EFFECT else AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_EFFECT
                 val todayCellKey = if (mapKey == "darkTheme") AppConstants.ColorKeys.DARK_MONTHLY_CALENDAR_TODAY_CELL_BACKGROUND else AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_TODAY_CELL_BACKGROUND
-                val todayBorderKey = if (mapKey == "darkTheme") AppConstants.ColorKeys.DARK_TODAY_BORDER_COLOR else AppConstants.ColorKeys.LIGHT_TODAY_BORDER_COLOR
 
                 val cabeceraHex = colorMap[cabeceraKey] as? String ?: (colorMap[AppConstants.ColorKeys.LIGHT_CABECERA] as? String ?: "#0288D1")
                 val todayHex = colorMap[todayKey] as? String ?: (colorMap[AppConstants.ColorKeys.LIGHT_TODAY_HIGHLIGHT_COLOR] as? String ?: "#260288D1")
                 val gridBgHex = colorMap[gridBgKey] as? String ?: (colorMap[AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_BACKGROUND] as? String ?: "#0288D1")
                 val gridEffHex = colorMap[gridEffKey] as? String ?: (colorMap[AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_GRID_EFFECT] as? String ?: "#38A391")
                 val todayCellHex = colorMap[todayCellKey] as? String ?: (colorMap[AppConstants.ColorKeys.LIGHT_MONTHLY_CALENDAR_TODAY_CELL_BACKGROUND] as? String ?: (if (isDark) "#FF003341" else "#FFFFFFFF"))
-                val todayBorderHex = colorMap[todayBorderKey] as? String ?: (colorMap[AppConstants.ColorKeys.LIGHT_TODAY_BORDER_COLOR] as? String ?: (if (isDark) "#FFFFFFFF" else "#FF000000"))
-
-                val parsedBorder = parseHexColor(todayBorderHex, Color.Black)
-                val finalBorderColor = if (parsedBorder == Color.White) parsedBorder.copy(alpha = 0.6f) else parsedBorder
 
                 ThemeCardItem(
                     name = stringResource(id = themeResId),
@@ -677,8 +660,7 @@ private fun PresetThemesDialog(
                         parseHexColor(todayHex, Color(0x260288D1)),
                         parseHexColor(gridBgHex, Color(0xFF0288D1)),
                         parseHexColor(gridEffHex, Color(0xFF38A391)),
-                        parseHexColor(todayCellHex, Color.White),
-                        finalBorderColor
+                        parseHexColor(todayCellHex, Color.White)
                     ),
                     onClick = { tempId = themeId }
                 )
