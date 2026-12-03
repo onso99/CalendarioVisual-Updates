@@ -292,7 +292,6 @@ fun BundledThemesScreen(
 
                 CompactGradientEffectRow(
                     label = stringResource(id = R.string.effect),
-                    color1 = bgColor,
                     color2 = effectColor,
                     effectType = effectType,
                     onEffectChange = { newType ->

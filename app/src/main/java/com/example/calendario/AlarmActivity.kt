@@ -34,7 +34,6 @@ import androidx.core.content.ContextCompat
 import com.example.calendario.ui.theme.CalendarioTheme
 import java.time.LocalTime
 
-@Suppress("Unused")
 class AlarmActivity : ComponentActivity() {
     private var ringtone: Ringtone? = null
     private var vibrator: Vibrator? = null
