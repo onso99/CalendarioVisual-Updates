@@ -87,7 +87,6 @@ fun SettingsScreen(
     onBackPress: () -> Unit,
     themeManager: ThemeManager,
     viewModel: CalendarioViewModel,
-    onColorThemeClick: () -> Unit,
     onBundledThemesClick: () -> Unit,
     onSpecialEventsClick: () -> Unit,
     onWidgetColorClick: () -> Unit,
@@ -354,8 +353,6 @@ fun SettingsScreen(
                     val finalName = if (bundledTheme != null) stringResource(id = (bundledTheme["themeManifest"] as Map<*,*>)["nameRes"] as Int) + (if (currentThemeId.endsWith("***")) "***" else "") else currentThemeId
                     Text(text = truncateThemeName(finalName, 20), color = CalendarioTheme.colors.textSystem, fontSize = 15.sp, fontWeight = FontWeight.Medium, textAlign = TextAlign.End)
                 }
-                HorizontalDivider(color = CalendarioTheme.colors.settingsBackground, thickness = 1.dp)
-                ActionRow(text = stringResource(id = R.string.customize_colors), onClick = onColorThemeClick)
                 HorizontalDivider(color = CalendarioTheme.colors.settingsBackground, thickness = 1.dp)
                 ActionRow(text = stringResource(id = R.string.special_events), onClick = onSpecialEventsClick)
             }

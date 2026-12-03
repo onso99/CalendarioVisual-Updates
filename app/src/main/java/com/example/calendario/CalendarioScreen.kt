@@ -835,7 +835,6 @@ fun CalendarioScreen(
             },
             themeManager = themeManager,
             viewModel = viewModel,
-            onColorThemeClick = { showColorThemeScreen = true },
             onBundledThemesClick = { showBundledThemesScreen = true },
             onWidgetColorClick = { showWidgetStyleScreen = true },
             onSpecialEventsClick = { showSpecialEventsScreen = true },

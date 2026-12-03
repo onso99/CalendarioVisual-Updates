@@ -1,3 +1,4 @@
+2026-12-03 - v3.9.27.6 Temas: Fondo Global Unificado para Tarjetas de Ajustes
 2026-12-03 - v3.9.27.5 Temas: Retoques del dialogo Temas
 2026-12-03 - v3.9.27.4 Temas: Opciones de Personalizar colores transferidas
 2026-12-02 - v3.9.27.3 Temas: Diálogo Temas predefinidos. Chip único en pantalla con nombre de tema seleccionado
