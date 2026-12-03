@@ -330,7 +330,7 @@ fun DayEventsDialog(
                                     Icon(
                                         imageVector = Icons.Outlined.NotificationsActive,
                                         contentDescription = null,
-                                        tint = titleColor.copy(alpha = 0.6f),
+                                        tint = CalendarioTheme.colors.textSystem.copy(alpha = 0.6f),
                                         modifier = Modifier.size(20.dp).padding(top = 2.dp)
                                     )
                                 }
