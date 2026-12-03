@@ -61,7 +61,6 @@
     <string name="language">言語</string>
     <string name="mode">モード</string>
     <string name="week_in_year_view">週番号</string>
-    <string name="customize_colors">カラーのカスタマイズ</string>
     <string name="widget_event_count">表示イベント数</string>
     <string name="widget_selected_calendars_label">カレンダー</string>
     <string name="widget_text_adjustment">テキスト調整</string>

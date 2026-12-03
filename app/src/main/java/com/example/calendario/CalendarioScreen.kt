@@ -89,7 +89,6 @@ private fun getActualFirstDayOfWeek(context: Context): DayOfWeek {
 
 sealed interface ActiveModal {
     data object Settings : ActiveModal
-    data object ColorTheme : ActiveModal
     data object BundledThemes : ActiveModal
     data object WidgetStyle : ActiveModal
     data class HolidayManager(val initialFestivo: Festivo? = null) : ActiveModal
@@ -147,7 +146,6 @@ fun CalendarioScreen(
     var eventsForDialog by remember { mutableStateOf<List<Festivo>>(emptyList()) }
     var eventInDayDialog by remember { mutableStateOf<Festivo?>(null) }
     var showSettingsScreen by remember { mutableStateOf(false) }
-    var showColorThemeScreen by remember { mutableStateOf(false) }
     var showBundledThemesScreen by remember { mutableStateOf(false) }
     var showWidgetStyleScreen by remember { mutableStateOf(false) }
     var showGoToYearDialog by remember { mutableStateOf(false) }
@@ -357,7 +355,7 @@ fun CalendarioScreen(
 
     @Suppress("UNUSED_VARIABLE")
     val activeModal: ActiveModal? by remember(
-        showSettingsScreen, showColorThemeScreen, showBundledThemesScreen, showWidgetStyleScreen,
+        showSettingsScreen, showBundledThemesScreen, showWidgetStyleScreen,
         showHolidayManagerScreen, showSpecialEventsScreen, showHistoryScreen, showManageCalendarsScreen,
         showPdfExportScreen, showBackupScreen, showWidgetLogScreen, showBackupHistoryScreen,
         showHelpScreen, isSearchActive, showAddEventScreen, showSelectCalendarsDialog,
@@ -368,7 +366,6 @@ fun CalendarioScreen(
         derivedStateOf {
             when {
                 showSettingsScreen -> ActiveModal.Settings
-                showColorThemeScreen -> ActiveModal.ColorTheme
                 showBundledThemesScreen -> ActiveModal.BundledThemes
                 showWidgetStyleScreen -> ActiveModal.WidgetStyle
                 showHolidayManagerScreen -> ActiveModal.HolidayManager(holidayForManager)
@@ -739,15 +736,6 @@ fun CalendarioScreen(
             eventToEdit = eventToEdit,
             initialCalendar = initialCalendar,
             eventsByDate = uiState.eventsByDate
-        )
-        return
-    }
-
-    if (showColorThemeScreen) {
-        ColorThemeScreen(
-            onBackPress = { showColorThemeScreen = false },
-            onThemeModified = onThemeUpdated,
-            darkTheme = darkTheme
         )
         return
     }
