@@ -215,6 +215,13 @@ class AlarmReceiver : BroadcastReceiver() {
             .build()
 
         val notificationId = eventId.toInt()
+        val preAlarmId = ((eventId.toInt() % 10000) * 1000) + 777
+
+        // Cancelar de inmediato el aviso previo si estaba presente
+        try {
+            notificationManager.cancel(preAlarmId)
+        } catch (_: Exception) {}
+
         val isAlreadyActive = try {
             notificationManager.activeNotifications?.any { it.id == notificationId } == true
         } catch (_: Exception) { false }
@@ -226,11 +233,11 @@ class AlarmReceiver : BroadcastReceiver() {
 
     private fun showPreAlarmNotification(context: Context, eventId: Long, title: String, dateStr: String, timeStr: String) {
         val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        val channelId = "upcoming_alarm_channel_v7"
+        val channelId = "upcoming_alarm_channel_v8"
         val channel = NotificationChannel(
             channelId,
             "Avisos de Alarma Próxima",
-            NotificationManager.IMPORTANCE_DEFAULT
+            NotificationManager.IMPORTANCE_HIGH
         ).apply {
             setSound(null, null)
             enableVibration(false)
@@ -273,7 +280,7 @@ class AlarmReceiver : BroadcastReceiver() {
             .setContentTitle(contentTitle)
             .setContentText(title)
             .setContentIntent(contentPendingIntent)
-            .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setCategory(NotificationCompat.CATEGORY_ALARM)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setAutoCancel(true)
@@ -283,7 +290,7 @@ class AlarmReceiver : BroadcastReceiver() {
 
         val preAlarmId = ((eventId.toInt() % 10000) * 1000) + 777
         val isAlreadyActive = try {
-            notificationManager.activeNotifications?.any { it.id == preAlarmId } == true
+            notificationManager.activeNotifications?.any { it.id == preAlarmId || it.id == eventId.toInt() } == true
         } catch (_: Exception) { false }
 
         if (isAlreadyActive) return
