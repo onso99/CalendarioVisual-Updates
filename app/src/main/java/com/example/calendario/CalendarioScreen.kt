@@ -1195,7 +1195,7 @@ fun CalendarioScreen(
                                     } else {
                                         IconButton(onClick = { showCarteraScreen = true }) {
                                             Icon(
-                                                imageVector = Icons.Outlined.AccountBalanceWallet,
+                                                painter = painterResource(id = R.drawable.ic_wallet_custom),
                                                 contentDescription = "Cartera",
                                                 tint = Color.White
                                             )

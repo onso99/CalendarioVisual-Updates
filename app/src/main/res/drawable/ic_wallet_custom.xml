@@ -1,0 +1,24 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+    <!-- Rectángulo principal del billetero (Borde) -->
+    <path
+        android:pathData="M96,144h320c26.5,0 48,21.5 48,48v192c0,26.5 -21.5,48 -48,48H96c-26.5,0 -48,-21.5 -48,-48V192c0,-26.5 21.5,-48 48,-48z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="32"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000"/>
+    <!-- Solapa superior plegada -->
+    <path
+        android:pathData="M411.36,144V114A50,50 0,0 0,352 64.9L88.64,109.85A50,50 0,0 0,48 159v49"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="32"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000"/>
+    <!-- Broche / Cierre circular -->
+    <path
+        android:pathData="M368,288m-32,0a32,32 0,1 0,64 0a32,32 0,1 0,-64 0"
+        android:fillColor="#FFFFFFFF"/>
+</vector>

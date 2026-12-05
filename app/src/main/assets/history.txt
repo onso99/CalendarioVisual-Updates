@@ -1,4 +1,5 @@
-2026-12-05 - v3.10.01 Cartera: Fase-1 Creación de pantalla e icono en la cabecera
+2026-12-05 - v3.10.01.1 Cartera  Fase-1: Nuevo icono wallet
+2026-12-05 - v3.10.01 Cartera Fase-1: Creación de pantalla e icono en la cabecera
 2026-12-05 - v3.9.30 Corrección de commit y publicación
 2026-12-05 - v3.9.29 Ajustes del widget: mejora en la simulación
 2026-12-04 - v3.9.28 Alarmas: Cancelación Atómica del Aviso Previo, Unificación de Canales y Evitar Duplicidad Si la Alarma Principal ya Estaba Activa

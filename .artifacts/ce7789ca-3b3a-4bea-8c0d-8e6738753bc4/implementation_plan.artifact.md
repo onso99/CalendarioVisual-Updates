@@ -1,13 +1,13 @@
-# Plan de Implementación: Corrección de Operador Unario Ambiguo en WidgetStyleScreen
+# Plan de Implementación: Eliminación de insertEvents en CalendarDao
 
-Este plan actualiza [WidgetStyleScreen.kt](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/java/com/example/calendario/WidgetStyleScreen.kt#L107) para envolver el número negativo en paréntesis `(-6).dp`, solucionando el aviso del linter de Kotlin.
+Este plan actualiza [CalendarDao.kt](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/java/com/example/calendario/database/CalendarDao.kt) para eliminar el método no utilizado `insertEvents`.
 
 ---
 
 ## Cambios Propuestos
 
-### 1. Actualizar `WidgetStyleScreen.kt`
-- Cambiar `Arrangement.spacedBy(-6.dp)` a `Arrangement.spacedBy((-6).dp)`.
+### 1. Actualizar `CalendarDao.kt`
+- Remover la función suspendida `insertEvents`.
 
 ---
 

@@ -3,9 +3,7 @@ package com.example.calendario
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.AccountBalanceWallet
-import androidx.compose.material.icons.outlined.FolderOpen
+import androidx.compose.ui.res.painterResource
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -34,7 +32,7 @@ fun CarteraScreen(
                 context.showToast("Importación de pases disponible en Fase 2")
             }) {
                 Icon(
-                    imageVector = Icons.Outlined.FolderOpen,
+                    painter = painterResource(id = R.drawable.ic_folder_open_custom),
                     contentDescription = "Importar pase",
                     tint = Color.White
                 )
@@ -61,7 +59,7 @@ fun CarteraScreen(
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.AccountBalanceWallet,
+                        painter = painterResource(id = R.drawable.ic_wallet_custom),
                         contentDescription = null,
                         tint = CalendarioTheme.colors.cabecera,
                         modifier = Modifier.size(64.dp)
@@ -96,9 +94,10 @@ fun CarteraScreen(
                         shape = RoundedCornerShape(12.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.FolderOpen,
+                            painter = painterResource(id = R.drawable.ic_folder_open_custom),
                             contentDescription = null,
-                            modifier = Modifier.size(18.dp)
+                            modifier = Modifier.size(18.dp),
+                            tint = Color.White
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text("Importar pase (.pkpass / .cvo)")
