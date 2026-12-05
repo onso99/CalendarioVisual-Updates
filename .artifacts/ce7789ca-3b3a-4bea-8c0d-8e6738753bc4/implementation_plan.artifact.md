@@ -1,18 +1,18 @@
-# Plan de Implementación: Eliminación de insertEvents en CalendarDao
+# Plan de Implementación: Actualización de Texto en DeletePassDialog
 
-Este plan actualiza [CalendarDao.kt](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/java/com/example/calendario/database/CalendarDao.kt) para eliminar el método no utilizado `insertEvents`.
+Este plan actualiza [CarteraScreen.kt](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/java/com/example/calendario/CarteraScreen.kt#L198) para cambiar la pregunta del diálogo de eliminación de pases a `¿Eliminar el pase "$passTitle"?`.
 
 ---
 
 ## Cambios Propuestos
 
-### 1. Actualizar `CalendarDao.kt`
-- Remover la función suspendida `insertEvents`.
+### 1. Actualizar `CarteraScreen.kt`
+- Cambiar el texto del `Text` en `DeletePassDialog`.
 
 ---
 
 ## Plan de Verificación
 
-- Inspeccionar con `analyze_file`.
+- Inspeccionarกับ `analyze_file`.
 - Compilar con `gradle_build("app:assembleDebug")`.
 - Verificar compilación exitosa (`BUILD SUCCESSFUL`).
