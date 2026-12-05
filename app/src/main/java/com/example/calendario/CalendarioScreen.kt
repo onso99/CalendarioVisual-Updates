@@ -101,6 +101,7 @@ sealed interface ActiveModal {
     data object BackupHistory : ActiveModal
     data object Help : ActiveModal
     data object Search : ActiveModal
+    data object Cartera : ActiveModal
     data class AddEditEvent(val date: LocalDate?, val eventToEdit: Festivo? = null) : ActiveModal
     data class DayEvents(val date: LocalDate, val events: List<Festivo>) : ActiveModal
     data class EventInfo(val event: Festivo) : ActiveModal
@@ -154,6 +155,7 @@ fun CalendarioScreen(
     var showAllEvents by remember { mutableStateOf(false) }
     val lazyListState = rememberLazyListState()
     var isSearchActive by remember { mutableStateOf(false) }
+    var showCarteraScreen by remember { mutableStateOf(false) }
     var openedFromSearch by remember { mutableStateOf(false) }
     var showReadOnlyDialog by remember { mutableStateOf(false) }
     var eventForReadOnlyDialog by remember { mutableStateOf<Festivo?>(null) }
@@ -357,7 +359,7 @@ fun CalendarioScreen(
         showSettingsScreen, showBundledThemesScreen, showWidgetStyleScreen,
         showHolidayManagerScreen, showSpecialEventsScreen, showHistoryScreen, showManageCalendarsScreen,
         showPdfExportScreen, showBackupScreen, showWidgetLogScreen, showBackupHistoryScreen,
-        showHelpScreen, isSearchActive, showAddEventScreen, showSelectCalendarsDialog,
+        showHelpScreen, isSearchActive, showCarteraScreen, showAddEventScreen, showSelectCalendarsDialog,
         showDayEventsDialog, selectedDateForDialog, eventsForDialog, showReadOnlyDialog,
         eventForReadOnlyDialog, showDeleteOrphanDialog, eventToDeleteOrphan, holidayForManager,
         eventForInfoDialog, showGoToYearDialog
@@ -376,6 +378,7 @@ fun CalendarioScreen(
                 showWidgetLogScreen -> ActiveModal.WidgetLog
                 showBackupHistoryScreen -> ActiveModal.BackupHistory
                 showHelpScreen -> ActiveModal.Help
+                showCarteraScreen -> ActiveModal.Cartera
                 isSearchActive -> ActiveModal.Search
                 showAddEventScreen -> ActiveModal.AddEditEvent(dateForNewEvent, eventToEdit)
                 showSelectCalendarsDialog -> ActiveModal.SelectCalendars
@@ -735,6 +738,13 @@ fun CalendarioScreen(
             eventToEdit = eventToEdit,
             initialCalendar = initialCalendar,
             eventsByDate = uiState.eventsByDate
+        )
+        return
+    }
+
+    if (showCarteraScreen) {
+        CarteraScreen(
+            onBackPress = { showCarteraScreen = false }
         )
         return
     }
@@ -1183,6 +1193,13 @@ fun CalendarioScreen(
                                             Icon(painter = painterResource(id = R.drawable.ic_delete_outlined), contentDescription = stringResource(id = R.string.delete), tint = Color.White)
                                         }
                                     } else {
+                                        IconButton(onClick = { showCarteraScreen = true }) {
+                                            Icon(
+                                                imageVector = Icons.Outlined.AccountBalanceWallet,
+                                                contentDescription = "Cartera",
+                                                tint = Color.White
+                                            )
+                                        }
                                         IconButton(onClick = { isSearchActive = true }) {
                                             Icon(
                                                 imageVector = Icons.Default.Search,
