@@ -30,13 +30,17 @@ object PassManager {
                         description = obj.optString("description").takeIf { it.isNotBlank() },
                         barcodeMessage = obj.optString("barcodeMessage").takeIf { it.isNotBlank() },
                         barcodeFormat = obj.optString("barcodeFormat").takeIf { it.isNotBlank() },
+                        headerLabel = obj.optString("headerLabel").takeIf { it.isNotBlank() },
+                        headerValue = obj.optString("headerValue").takeIf { it.isNotBlank() },
                         primaryFieldLabel = obj.optString("primaryFieldLabel").takeIf { it.isNotBlank() },
                         primaryFieldValue = obj.optString("primaryFieldValue").takeIf { it.isNotBlank() },
                         secondaryFieldLabel = obj.optString("secondaryFieldLabel").takeIf { it.isNotBlank() },
                         secondaryFieldValue = obj.optString("secondaryFieldValue").takeIf { it.isNotBlank() },
                         auxiliaryFieldLabel = obj.optString("auxiliaryFieldLabel").takeIf { it.isNotBlank() },
                         auxiliaryFieldValue = obj.optString("auxiliaryFieldValue").takeIf { it.isNotBlank() },
+                        logoPath = obj.optString("logoPath").takeIf { it.isNotBlank() },
                         backgroundColorHex = obj.optString("backgroundColorHex").takeIf { it.isNotBlank() },
+                        labelColorHex = obj.optString("labelColorHex").takeIf { it.isNotBlank() },
                         rawJsonData = obj.optString("rawJsonData", "{}")
                     )
                 )
@@ -70,13 +74,17 @@ object PassManager {
                 put("description", pass.description ?: "")
                 put("barcodeMessage", pass.barcodeMessage ?: "")
                 put("barcodeFormat", pass.barcodeFormat ?: "")
+                put("headerLabel", pass.headerLabel ?: "")
+                put("headerValue", pass.headerValue ?: "")
                 put("primaryFieldLabel", pass.primaryFieldLabel ?: "")
                 put("primaryFieldValue", pass.primaryFieldValue ?: "")
                 put("secondaryFieldLabel", pass.secondaryFieldLabel ?: "")
                 put("secondaryFieldValue", pass.secondaryFieldValue ?: "")
                 put("auxiliaryFieldLabel", pass.auxiliaryFieldLabel ?: "")
                 put("auxiliaryFieldValue", pass.auxiliaryFieldValue ?: "")
+                put("logoPath", pass.logoPath ?: "")
                 put("backgroundColorHex", pass.backgroundColorHex ?: "")
+                put("labelColorHex", pass.labelColorHex ?: "")
                 put("rawJsonData", pass.rawJsonData)
             }
             jsonArray.put(obj)

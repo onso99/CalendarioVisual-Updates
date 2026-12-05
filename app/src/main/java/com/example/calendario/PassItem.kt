@@ -7,12 +7,16 @@ data class PassItem(
     val description: String?,
     val barcodeMessage: String?,
     val barcodeFormat: String?,
+    val headerLabel: String?,
+    val headerValue: String?,
     val primaryFieldLabel: String?,
     val primaryFieldValue: String?,
     val secondaryFieldLabel: String?,
     val secondaryFieldValue: String?,
     val auxiliaryFieldLabel: String?,
     val auxiliaryFieldValue: String?,
+    val logoPath: String?,
     val backgroundColorHex: String?,
+    val labelColorHex: String?,
     val rawJsonData: String
 )

@@ -4,14 +4,13 @@ import android.app.Activity
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Delete
 import androidx.compose.ui.res.painterResource
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -19,6 +18,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -153,9 +153,6 @@ fun CarteraScreen(
                         pass = pass,
                         onClick = {
                             selectedPassToView = pass
-                        },
-                        onDelete = {
-                            passToDelete = pass
                         }
                     )
                 }
@@ -166,6 +163,10 @@ fun CarteraScreen(
     if (selectedPassToView != null) {
         PassDetailDialog(
             pass = selectedPassToView!!,
+            onDelete = {
+                passToDelete = selectedPassToView
+                selectedPassToView = null
+            },
             onDismissRequest = { selectedPassToView = null }
         )
     }
@@ -215,63 +216,96 @@ private fun DeletePassDialog(
 @Composable
 private fun PassCardItem(
     pass: PassItem,
-    onClick: () -> Unit,
-    onDelete: () -> Unit
+    onClick: () -> Unit
 ) {
     val cardBg = getThemeCardBackground()
+    val bitmap = remember(pass.logoPath) {
+        pass.logoPath?.let { path ->
+            try {
+                android.graphics.BitmapFactory.decodeFile(path)
+            } catch (_: Exception) { null }
+        }
+    }
 
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(12.dp))
             .clickable(onClick = onClick),
         colors = CardDefaults.cardColors(containerColor = cardBg),
-        shape = RoundedCornerShape(16.dp)
+        shape = RoundedCornerShape(12.dp)
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp),
+                .padding(horizontal = 12.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
-                if (!pass.organizationName.isNullOrBlank()) {
-                    Text(
-                        text = pass.organizationName,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = CalendarioTheme.colors.cabecera
-                    )
-                }
-                Text(
-                    text = pass.title,
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = CalendarioTheme.colors.textSystem,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+            // Logo izquierdo
+            if (bitmap != null) {
+                Image(
+                    bitmap = bitmap.asImageBitmap(),
+                    contentDescription = null,
+                    modifier = Modifier.size(36.dp).clip(RoundedCornerShape(6.dp))
                 )
-                if (!pass.primaryFieldValue.isNullOrBlank()) {
-                    Text(
-                        text = pass.primaryFieldValue,
-                        fontSize = 14.sp,
-                        color = CalendarioTheme.colors.textSystem.copy(alpha = 0.7f),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+            } else {
+                Box(
+                    modifier = Modifier.size(36.dp).clip(RoundedCornerShape(6.dp)).background(CalendarioTheme.colors.cabecera),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        painter = painterResource(id = R.drawable.ic_wallet_custom),
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(18.dp)
                     )
                 }
             }
 
-            IconButton(onClick = onDelete) {
-                Icon(
-                    imageVector = Icons.Default.Delete,
-                    contentDescription = "Eliminar pase",
-                    tint = Color.Red.copy(alpha = 0.7f)
-                )
+            Spacer(modifier = Modifier.width(12.dp))
+
+            // Textos derechos (Header label arriba en fucsia/magenta, Header value abajo)
+            Column(
+                modifier = Modifier.weight(1f),
+                horizontalAlignment = Alignment.End,
+                verticalArrangement = Arrangement.spacedBy((-2).dp)
+            ) {
+                if (!pass.headerLabel.isNullOrBlank()) {
+                    Text(
+                        text = pass.headerLabel.uppercase(),
+                        fontSize = 11.sp,
+                        lineHeight = 11.sp,
+                        fontWeight = FontWeight.Normal,
+                        color = Color(0xFFD81B60), // Fucsia/Magenta inspirado en Renfe
+                        textAlign = TextAlign.End,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+                if (!pass.headerValue.isNullOrBlank()) {
+                    Text(
+                        text = pass.headerValue,
+                        fontSize = 13.sp,
+                        lineHeight = 13.sp,
+                        fontWeight = FontWeight.Normal,
+                        color = CalendarioTheme.colors.textSystem,
+                        textAlign = TextAlign.End,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                } else if (pass.primaryFieldValue != null) {
+                    Text(
+                        text = pass.primaryFieldValue,
+                        fontSize = 13.sp,
+                        lineHeight = 13.sp,
+                        fontWeight = FontWeight.Normal,
+                        color = CalendarioTheme.colors.textSystem,
+                        textAlign = TextAlign.End,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
             }
         }
     }
