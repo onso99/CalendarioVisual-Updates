@@ -68,6 +68,21 @@
                 <data android:pathPattern=".*\\.ics" />
             </intent-filter>
 
+            <!-- Filtro para archivos .pkpass (Pases de transporte, Wallet, Passbook) -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:host="*" />
+                <data android:pathPattern=".*\\.pkpass" />
+                <data android:pathSuffix=".pkpass" />
+                <data android:mimeType="*/*" />
+                <data android:mimeType="application/vnd.apple.pkpass" />
+            </intent-filter>
+
             <!-- Filtro 1: Captura por EXTENSIÓN (El más fiable para exploradores de archivos) v3.1.34 -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />

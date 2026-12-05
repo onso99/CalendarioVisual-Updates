@@ -12,9 +12,6 @@ interface CalendarDao {
     @Query("SELECT * FROM events WHERE isDeleted = 0")
     fun getAllEventsSync(): List<EventEntity>
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertEvents(events: List<EventEntity>)
-
     @Upsert
     suspend fun upsertEvents(events: List<EventEntity>)
 
