@@ -69,13 +69,13 @@ fun WidgetStyleScreen(
                 .padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp)
         ) {
-            // --- 1. RECTÁNGULO DE SIMULACIÓN DE WIDGET (Compacto, sin puntos, espaciado reducido) ---
-            val checkerColor = CalendarioTheme.colors.textSystem.copy(alpha = 0.08f)
+            // --- 1. RECTÁNGULO DE SIMULACIÓN DE WIDGET (Con contenedor oscuro y cuadrícula de escritorio) ---
+            val checkerColor = Color.White.copy(alpha = 0.10f)
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(95.dp)
                     .clip(RoundedCornerShape(16.dp))
+                    .background(Color.Black.copy(alpha = 0.60f))
                     .drawBehind {
                         val squareSize = 10.dp.toPx()
                         val rows = (size.height / squareSize).toInt() + 1
@@ -92,36 +92,44 @@ fun WidgetStyleScreen(
                             }
                         }
                     }
-                    .background(backgroundColor)
-                    .border(1.dp, CalendarioTheme.colors.textSystem.copy(alpha = 0.15f), RoundedCornerShape(16.dp))
-                    .padding(12.dp),
-                contentAlignment = Alignment.CenterStart
+                    .padding(8.dp)
             ) {
-                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    // Evento de Hoy simulado (Sin punto, formato Lun 23/11 Reunión importante)
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            text = "Lun 23/11 Reunión importante",
-                            color = todayEventColor,
-                            fontSize = calculatedFontSize,
-                            fontFamily = previewFontFamily,
-                            fontWeight = if (fontBold) FontWeight.Bold else FontWeight.Normal,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(88.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(backgroundColor)
+                        .border(1.dp, Color.White.copy(alpha = 0.15f), RoundedCornerShape(12.dp))
+                        .padding(12.dp),
+                    contentAlignment = Alignment.CenterStart
+                ) {
+                    Column(verticalArrangement = Arrangement.spacedBy(-6.dp)) {
+                        // Evento de Hoy simulado (Sin punto, formato Lun 23/11 Reunión importante)
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                text = "Lun 23/11 Reunión importante",
+                                color = todayEventColor,
+                                fontSize = calculatedFontSize,
+                                fontFamily = previewFontFamily,
+                                fontWeight = if (fontBold) FontWeight.Bold else FontWeight.Normal,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
 
-                    // Evento normal simulado (Sin punto, formato Mar 24/11 Gimnasio y natación)
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            text = "Mar 24/11 Gimnasio y natación",
-                            color = eventColor,
-                            fontSize = calculatedFontSize,
-                            fontFamily = previewFontFamily,
-                            fontWeight = if (fontBold) FontWeight.Bold else FontWeight.Normal,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
+                        // Evento normal simulado (Sin punto, formato Mar 24/11 Gimnasio y natación)
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                text = "Mar 24/11 Gimnasio y natación",
+                                color = eventColor,
+                                fontSize = calculatedFontSize,
+                                fontFamily = previewFontFamily,
+                                fontWeight = if (fontBold) FontWeight.Bold else FontWeight.Normal,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
                     }
                 }
             }
