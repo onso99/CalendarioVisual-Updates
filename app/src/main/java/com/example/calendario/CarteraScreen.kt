@@ -35,6 +35,7 @@ fun CarteraScreen(
     val context = LocalContext.current
     var passes by remember { mutableStateOf(PassManager.getSavedPasses(context)) }
     var passToDelete by remember { mutableStateOf<PassItem?>(null) }
+    var selectedPassToView by remember { mutableStateOf<PassItem?>(null) }
 
     val importLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult(),
@@ -151,7 +152,7 @@ fun CarteraScreen(
                     PassCardItem(
                         pass = pass,
                         onClick = {
-                            context.showToast("Visualización en Fase 3: ${pass.title}")
+                            selectedPassToView = pass
                         },
                         onDelete = {
                             passToDelete = pass
@@ -160,6 +161,13 @@ fun CarteraScreen(
                 }
             }
         }
+    }
+
+    if (selectedPassToView != null) {
+        PassDetailDialog(
+            pass = selectedPassToView!!,
+            onDismissRequest = { selectedPassToView = null }
+        )
     }
 
     if (passToDelete != null) {
