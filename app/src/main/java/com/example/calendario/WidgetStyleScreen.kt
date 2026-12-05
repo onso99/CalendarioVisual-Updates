@@ -104,7 +104,7 @@ fun WidgetStyleScreen(
                         .padding(12.dp),
                     contentAlignment = Alignment.CenterStart
                 ) {
-                    Column(verticalArrangement = Arrangement.spacedBy(-6.dp)) {
+                    Column(verticalArrangement = Arrangement.spacedBy((-6).dp)) {
                         // Evento de Hoy simulado (Sin punto, formato Lun 23/11 Reunión importante)
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(

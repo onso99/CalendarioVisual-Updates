@@ -1,13 +1,13 @@
-# Plan de Implementación: Cuadrícula en Tarjeta Contenedora Exterior en WidgetStyleScreen
+# Plan de Implementación: Corrección de Operador Unario Ambiguo en WidgetStyleScreen
 
-Este plan actualiza [WidgetStyleScreen.kt](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/java/com/example/calendario/WidgetStyleScreen.kt) para dibujar la cuadrícula de ajedrez en la tarjeta contenedora exterior (simulando el fondo de pantalla del sistema), permitiendo que los fondos transparentes o semitransparentes del widget transparenten a través de ella.
+Este plan actualiza [WidgetStyleScreen.kt](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/java/com/example/calendario/WidgetStyleScreen.kt#L107) para envolver el número negativo en paréntesis `(-6).dp`, solucionando el aviso del linter de Kotlin.
 
 ---
 
 ## Cambios Propuestos
 
 ### 1. Actualizar `WidgetStyleScreen.kt`
-- Mover `.drawBehind { ... }` al `Box` contenedor exterior.
+- Cambiar `Arrangement.spacedBy(-6.dp)` a `Arrangement.spacedBy((-6).dp)`.
 
 ---
 
