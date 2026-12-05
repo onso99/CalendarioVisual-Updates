@@ -1,3 +1,4 @@
+2026-12-05 - v3.10.02 Cartera Fase-2: Motor de Datos y Parseo Nativo .pkpass / JSON
 2026-12-05 - v3.10.01.1 Cartera  Fase-1: Nuevo icono wallet
 2026-12-05 - v3.10.01 Cartera Fase-1: Creación de pantalla e icono en la cabecera
 2026-12-05 - v3.9.30 Corrección de commit y publicación

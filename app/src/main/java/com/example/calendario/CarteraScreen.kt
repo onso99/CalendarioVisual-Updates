@@ -1,8 +1,17 @@
 package com.example.calendario
 
+import android.app.Activity
+import android.content.Intent
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.ui.res.painterResource
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -11,8 +20,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.calendario.ui.theme.CalendarioTheme
@@ -22,15 +33,40 @@ fun CarteraScreen(
     onBackPress: () -> Unit
 ) {
     val context = LocalContext.current
+    var passes by remember { mutableStateOf(PassManager.getSavedPasses(context)) }
+    var passToDelete by remember { mutableStateOf<PassItem?>(null) }
+
+    val importLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.StartActivityForResult(),
+        onResult = { result ->
+            if (result.resultCode == Activity.RESULT_OK) {
+                result.data?.data?.let { uri ->
+                    val parsedPass = PassParser.parsePass(context, uri)
+                    if (parsedPass != null) {
+                        PassManager.savePass(context, parsedPass)
+                        passes = PassManager.getSavedPasses(context)
+                        context.showToast("Pase importado con éxito")
+                    } else {
+                        context.showToast("No se pudo leer el archivo de pase")
+                    }
+                }
+            }
+        }
+    )
+
+    val launchImport = {
+        importLauncher.launch(Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+            type = "*/*"
+        })
+    }
 
     AppScreen(
         title = "Cartera",
         onBackClick = onBackPress,
         scrollable = false,
         actions = {
-            IconButton(onClick = {
-                context.showToast("Importación de pases disponible en Fase 2")
-            }) {
+            IconButton(onClick = launchImport) {
                 Icon(
                     painter = painterResource(id = R.drawable.ic_folder_open_custom),
                     contentDescription = "Importar pase",
@@ -39,70 +75,195 @@ fun CarteraScreen(
             }
         }
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(16.dp),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Box(
+        if (passes.isEmpty()) {
+            Column(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(getThemeCardBackground())
-                    .padding(28.dp),
-                contentAlignment = Alignment.Center
+                    .fillMaxSize()
+                    .padding(16.dp),
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(getThemeCardBackground())
+                        .padding(28.dp),
+                    contentAlignment = Alignment.Center
                 ) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.ic_wallet_custom),
-                        contentDescription = null,
-                        tint = CalendarioTheme.colors.cabecera,
-                        modifier = Modifier.size(64.dp)
-                    )
-
-                    Text(
-                        text = "Tu Cartera está vacía",
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = CalendarioTheme.colors.textSystem,
-                        textAlign = TextAlign.Center
-                    )
-
-                    Text(
-                        text = "Guarda aquí tus billetes de transporte, entradas y tarjetas digitales para tenerlos siempre accesibles en 1 toque.",
-                        fontSize = 14.sp,
-                        color = CalendarioTheme.colors.textSystem.copy(alpha = 0.7f),
-                        textAlign = TextAlign.Center,
-                        lineHeight = 20.sp
-                    )
-
-                    Spacer(modifier = Modifier.height(4.dp))
-
-                    Button(
-                        onClick = {
-                            context.showToast("Importación de pases disponible en Fase 2")
-                        },
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = CalendarioTheme.colors.cabecera,
-                            contentColor = Color.White
-                        ),
-                        shape = RoundedCornerShape(12.dp)
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
                         Icon(
-                            painter = painterResource(id = R.drawable.ic_folder_open_custom),
+                            painter = painterResource(id = R.drawable.ic_wallet_custom),
                             contentDescription = null,
-                            modifier = Modifier.size(18.dp),
-                            tint = Color.White
+                            tint = CalendarioTheme.colors.cabecera,
+                            modifier = Modifier.size(64.dp)
                         )
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text("Importar pase (.pkpass / .cvo)")
+
+                        Text(
+                            text = "Tu Cartera está vacía",
+                            fontSize = 20.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = CalendarioTheme.colors.textSystem,
+                            textAlign = TextAlign.Center
+                        )
+
+                        Text(
+                            text = "Guarda aquí tus billetes de transporte, entradas y tarjetas digitales para tenerlos siempre accesibles en 1 toque.",
+                            fontSize = 14.sp,
+                            color = CalendarioTheme.colors.textSystem.copy(alpha = 0.7f),
+                            textAlign = TextAlign.Center,
+                            lineHeight = 20.sp
+                        )
+
+                        Spacer(modifier = Modifier.height(4.dp))
+
+                        Button(
+                            onClick = launchImport,
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = CalendarioTheme.colors.cabecera,
+                                contentColor = Color.White
+                            ),
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Icon(
+                                painter = painterResource(id = R.drawable.ic_folder_open_custom),
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp),
+                                tint = Color.White
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text("Importar pase (.pkpass / .cvo)")
+                        }
                     }
                 }
+            }
+        } else {
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                items(passes) { pass ->
+                    PassCardItem(
+                        pass = pass,
+                        onClick = {
+                            context.showToast("Visualización en Fase 3: ${pass.title}")
+                        },
+                        onDelete = {
+                            passToDelete = pass
+                        }
+                    )
+                }
+            }
+        }
+    }
+
+    if (passToDelete != null) {
+        DeletePassDialog(
+            passTitle = passToDelete!!.title,
+            onDismissRequest = { passToDelete = null },
+            onConfirm = {
+                PassManager.deletePass(context, passToDelete!!.id)
+                passes = PassManager.getSavedPasses(context)
+                passToDelete = null
+                context.showToast("Pase eliminado")
+            }
+        )
+    }
+}
+
+@Composable
+private fun DeletePassDialog(
+    passTitle: String,
+    onDismissRequest: () -> Unit,
+    onConfirm: () -> Unit
+) {
+    AppDialog(
+        onDismissRequest = onDismissRequest,
+        title = "Eliminar pase",
+        confirmButton = {
+            DialogConfirmButton(
+                text = stringResource(id = R.string.delete),
+                color = Color.Red,
+                onClick = onConfirm
+            )
+        },
+        dismissButton = {
+            DialogDismissButton(onDismiss = onDismissRequest)
+        }
+    ) {
+        Text(
+            text = "¿Eliminar el pase \"$passTitle\"?",
+            fontSize = 15.sp,
+            color = CalendarioTheme.colors.textSystem
+        )
+    }
+}
+
+@Composable
+private fun PassCardItem(
+    pass: PassItem,
+    onClick: () -> Unit,
+    onDelete: () -> Unit
+) {
+    val cardBg = getThemeCardBackground()
+
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .clickable(onClick = onClick),
+        colors = CardDefaults.cardColors(containerColor = cardBg),
+        shape = RoundedCornerShape(16.dp)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                if (!pass.organizationName.isNullOrBlank()) {
+                    Text(
+                        text = pass.organizationName,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = CalendarioTheme.colors.cabecera
+                    )
+                }
+                Text(
+                    text = pass.title,
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = CalendarioTheme.colors.textSystem,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                if (!pass.primaryFieldValue.isNullOrBlank()) {
+                    Text(
+                        text = pass.primaryFieldValue,
+                        fontSize = 14.sp,
+                        color = CalendarioTheme.colors.textSystem.copy(alpha = 0.7f),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+            }
+
+            IconButton(onClick = onDelete) {
+                Icon(
+                    imageVector = Icons.Default.Delete,
+                    contentDescription = "Eliminar pase",
+                    tint = Color.Red.copy(alpha = 0.7f)
+                )
             }
         }
     }
