@@ -24,6 +24,7 @@ import com.example.calendario.ui.theme.CalendarioTheme
 @Composable
 fun PassDetailDialog(
     pass: PassItem,
+    onDelete: () -> Unit,
     onDismissRequest: () -> Unit
 ) {
     val context = LocalContext.current
@@ -57,6 +58,11 @@ fun PassDetailDialog(
                 onClick = onDismissRequest,
                 isTonal = true
             )
+        },
+        dismissButton = {
+            TextButton(onClick = onDelete) {
+                Text(stringResource(id = R.string.delete), color = Color.Red, fontWeight = FontWeight.Bold)
+            }
         }
     ) {
         Column(

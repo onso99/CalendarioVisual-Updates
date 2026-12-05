@@ -5,6 +5,8 @@ import android.net.Uri
 import android.util.Log
 import org.json.JSONObject
 import java.io.BufferedReader
+import java.io.File
+import java.io.FileOutputStream
 import java.io.InputStreamReader
 import java.util.zip.ZipInputStream
 
@@ -14,6 +16,7 @@ object PassParser {
         return try {
             val mimeType = context.contentResolver.getType(uri) ?: ""
             val fileName = getFileName(context, uri)
+            LogCollector.addLog("PASES: Importando archivo -> '$fileName' (Mime: $mimeType)")
 
             if (fileName.endsWith(".pkpass", ignoreCase = true) || mimeType.contains("pkpass", ignoreCase = true)) {
                 parsePkpass(context, uri)
@@ -22,43 +25,72 @@ object PassParser {
                     val reader = BufferedReader(InputStreamReader(inputStream))
                     val jsonStr = reader.readText()
                     val json = JSONObject(jsonStr)
+                    LogCollector.addLog("PASES: JSON genérico leído con éxito")
                     jsonToPassItem(json, fileName)
                 }
             }
         } catch (e: Exception) {
             Log.e("PassParser", "Error parsing pass", e)
+            LogCollector.addLog("PASES: ERROR de parseo -> ${e.message}")
             null
         }
     }
 
     private fun parsePkpass(context: Context, uri: Uri): PassItem? {
         try {
+            val passId = java.util.UUID.randomUUID().toString()
+            var passJsonStr: String? = null
+            var logoBytes: ByteArray? = null
+
             context.contentResolver.openInputStream(uri)?.use { inputStream ->
                 ZipInputStream(inputStream).use { zis ->
                     var entry = zis.nextEntry
-                    var passJsonStr: String? = null
                     while (entry != null) {
-                        if (entry.name.equals("pass.json", ignoreCase = true)) {
-                            val reader = BufferedReader(InputStreamReader(zis))
-                            passJsonStr = reader.readText()
-                            break
+                        val name = entry.name.lowercase()
+                        LogCollector.addLog("PASES: Fichero en ZIP -> '${entry.name}'")
+                        when {
+                            name.endsWith("pass.json") -> {
+                                val reader = BufferedReader(InputStreamReader(zis))
+                                passJsonStr = reader.readText()
+                                LogCollector.addLog("PASES: pass.json encontrado y leído (${passJsonStr.length} chars)")
+                            }
+                            name.endsWith("logo.png") || name.endsWith("logo@2x.png") -> {
+                                logoBytes = zis.readBytes()
+                                LogCollector.addLog("PASES: Logo encontrado en ZIP ('${entry.name}', ${logoBytes.size} bytes)")
+                            }
                         }
                         zis.closeEntry()
                         entry = zis.nextEntry
                     }
-                    if (passJsonStr != null) {
-                        val json = JSONObject(passJsonStr)
-                        return pkpassToJsonPassItem(json)
-                    }
                 }
+            }
+
+            var logoPath: String? = null
+            if (logoBytes != null) {
+                val logoFile = File(context.filesDir, "pass_logo_$passId.png")
+                FileOutputStream(logoFile).use { fos ->
+                    fos.write(logoBytes)
+                }
+                logoPath = logoFile.absolutePath
+                LogCollector.addLog("PASES: Logo guardado en '$logoPath'")
+            } else {
+                LogCollector.addLog("PASES: AVISO -> No se encontró ningún fichero logo.png en el ZIP")
+            }
+
+            if (passJsonStr != null) {
+                val json = JSONObject(passJsonStr)
+                return pkpassToJsonPassItem(json, logoPath)
+            } else {
+                LogCollector.addLog("PASES: ERROR -> pass.json no encontrado dentro del archivo .pkpass")
             }
         } catch (e: Exception) {
             Log.e("PassParser", "Error reading .pkpass zip", e)
+            LogCollector.addLog("PASES: ERROR leyendo ZIP .pkpass -> ${e.message}")
         }
         return null
     }
 
-    private fun pkpassToJsonPassItem(json: JSONObject): PassItem {
+    private fun pkpassToJsonPassItem(json: JSONObject, logoPath: String?): PassItem {
         val orgName = json.optString("organizationName", "Pase")
         val desc = json.optString("description", "")
 
@@ -72,11 +104,18 @@ object PassParser {
             ?: json.optJSONObject("generic")
             ?: json.optJSONObject("ticket")
 
+        val headerFields = passTypeObj?.optJSONArray("headerFields")?.optJSONObject(0)
+            ?: passTypeObj?.optJSONArray("primaryFields")?.optJSONObject(0)
         val primaryFields = passTypeObj?.optJSONArray("primaryFields")?.optJSONObject(0)
         val secondaryFields = passTypeObj?.optJSONArray("secondaryFields")?.optJSONObject(0)
         val auxiliaryFields = passTypeObj?.optJSONArray("auxiliaryFields")?.optJSONObject(0)
 
-        val title = primaryFields?.optString("label")?.let { "${primaryFields.optString("label")}: ${primaryFields.optString("value")}" } ?: orgName
+        val headerLabel = headerFields?.optString("label") ?: primaryFields?.optString("label")
+        val headerValue = headerFields?.optString("value") ?: primaryFields?.optString("value")
+
+        val title = headerLabel?.let { "$headerLabel: $headerValue" } ?: primaryFields?.optString("label")?.let { "${primaryFields.optString("label")}: ${primaryFields.optString("value")}" } ?: orgName
+
+        LogCollector.addLog("PASES: Mapeo OK -> orgName='$orgName', headerLabel='$headerLabel', headerValue='$headerValue', title='$title'")
 
         return PassItem(
             title = title,
@@ -84,13 +123,17 @@ object PassParser {
             description = desc,
             barcodeMessage = message.ifBlank { title },
             barcodeFormat = format,
+            headerLabel = headerLabel,
+            headerValue = headerValue,
             primaryFieldLabel = primaryFields?.optString("label"),
             primaryFieldValue = primaryFields?.optString("value"),
             secondaryFieldLabel = secondaryFields?.optString("label"),
             secondaryFieldValue = secondaryFields?.optString("value"),
             auxiliaryFieldLabel = auxiliaryFields?.optString("label"),
             auxiliaryFieldValue = auxiliaryFields?.optString("value"),
+            logoPath = logoPath,
             backgroundColorHex = json.optString("backgroundColor"),
+            labelColorHex = json.optString("labelColor"),
             rawJsonData = json.toString()
         )
     }
@@ -98,19 +141,24 @@ object PassParser {
     private fun jsonToPassItem(json: JSONObject, fileName: String): PassItem {
         val manifest = json.optJSONObject("themeManifest")
         val title = manifest?.optString("name") ?: fileName
+        LogCollector.addLog("PASES: Mapeo JSON genérico -> title='$title'")
         return PassItem(
             title = title,
             organizationName = "Calendario Pass",
             description = "Pase importado",
             barcodeMessage = title,
             barcodeFormat = "QR",
+            headerLabel = "Pase",
+            headerValue = title,
             primaryFieldLabel = "Nombre",
             primaryFieldValue = title,
             secondaryFieldLabel = null,
             secondaryFieldValue = null,
             auxiliaryFieldLabel = null,
             auxiliaryFieldValue = null,
+            logoPath = null,
             backgroundColorHex = null,
+            labelColorHex = null,
             rawJsonData = json.toString()
         )
     }
