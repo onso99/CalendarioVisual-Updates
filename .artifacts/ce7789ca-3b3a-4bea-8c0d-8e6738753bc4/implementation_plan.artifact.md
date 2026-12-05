@@ -1,17 +1,13 @@
-# Plan de Implementación: Cancelación Atómica y Unificación de Canales en Notificaciones de Alarma
+# Plan de Implementación: Cuadrícula en Tarjeta Contenedora Exterior en WidgetStyleScreen
 
-Este plan actualiza [AlarmReceiver.kt](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/java/com/example/calendario/AlarmReceiver.kt) para:
-1. Cancelar automáticamente el aviso previo (`ID_PREVIO`) en el momento en que se dispara la alarma principal (`ID_PRINCIPAL`).
-2. Unificar el canal de avisos previos a `"upcoming_alarm_channel_v8"`.
-3. Evitar publicar un aviso previo si la alarma principal ya se encuentra activa en el dispositivo.
+Este plan actualiza [WidgetStyleScreen.kt](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/java/com/example/calendario/WidgetStyleScreen.kt) para dibujar la cuadrícula de ajedrez en la tarjeta contenedora exterior (simulando el fondo de pantalla del sistema), permitiendo que los fondos transparentes o semitransparentes del widget transparenten a través de ella.
 
 ---
 
 ## Cambios Propuestos
 
-### 1. Actualizar `AlarmReceiver.kt`
-- Cancelar el aviso previo en `showAlarmNotification`.
-- Unificar canal a `"upcoming_alarm_channel_v8"` y omitir aviso previo si la alarma principal está activa.
+### 1. Actualizar `WidgetStyleScreen.kt`
+- Mover `.drawBehind { ... }` al `Box` contenedor exterior.
 
 ---
 
