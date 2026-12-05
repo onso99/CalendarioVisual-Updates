@@ -1,3 +1,4 @@
+2026-12-05 - v3.9.30 Corrección de commit y publicación
 2026-12-05 - v3.9.29 Ajustes del widget: mejora en la simulación
 2026-12-04 - v3.9.28 Alarmas: Cancelación Atómica del Aviso Previo, Unificación de Canales y Evitar Duplicidad Si la Alarma Principal ya Estaba Activa
 2026-12-03 - v3.9.27.12 Optimización de código y corrección de warnings
