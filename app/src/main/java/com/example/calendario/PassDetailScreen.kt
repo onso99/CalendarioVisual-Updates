@@ -2,9 +2,11 @@ package com.example.calendario
 
 import android.app.Activity
 import android.content.Intent
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -402,40 +404,59 @@ fun PassDetailScreen(
                 }
             }
 
-            // Sección de Código de Barras / QR / Localizador
+            // Sección de Código de Barras / QR / Localizador con Tap-to-Zoom
             if (!pass.barcodeMessage.isNullOrBlank()) {
+                val barcodeBitmap = remember(pass.barcodeMessage, pass.barcodeFormat) {
+                    BarcodeHelper.generateBarcodeBitmap(pass.barcodeMessage, pass.barcodeFormat)
+                }
+                var isBarcodeExpanded by remember { mutableStateOf(false) }
+
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(16.dp))
                         .background(Color.White)
-                        .padding(20.dp),
+                        .clickable { isBarcodeExpanded = !isBarcodeExpanded }
+                        .padding(if (isBarcodeExpanded) 12.dp else 20.dp),
                     contentAlignment = Alignment.Center
                 ) {
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                        modifier = Modifier.animateContentSize()
                     ) {
-                        Text(
-                            text = "|||||| ||||||||| |||| ||||||||",
-                            fontSize = 28.sp,
-                            fontWeight = FontWeight.Black,
-                            color = Color.Black,
-                            letterSpacing = 2.sp
-                        )
-                        Text(
-                            text = pass.barcodeMessage,
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = Color.Black,
-                            textAlign = TextAlign.Center
-                        )
-                        Text(
-                            text = "Formato: ${pass.barcodeFormat ?: "QR"}" + if (isMaxBrightnessActive) " (Brillo 100%)" else "",
-                            fontSize = 11.sp,
-                            color = Color.Gray,
-                            textAlign = TextAlign.Center
-                        )
+                        if (barcodeBitmap != null) {
+                            Image(
+                                bitmap = barcodeBitmap.asImageBitmap(),
+                                contentDescription = "Código de barras / QR",
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(if (isBarcodeExpanded) 320.dp else 140.dp),
+                                contentScale = ContentScale.Fit
+                            )
+                        } else {
+                            Text(
+                                text = "|||||| ||||||||| |||| ||||||||",
+                                fontSize = 28.sp,
+                                fontWeight = FontWeight.Black,
+                                color = Color.Black,
+                                letterSpacing = 2.sp
+                            )
+                        }
+                        if (!isBarcodeExpanded) {
+                            val altTextDisplay = pass.barcodeAltText ?: pass.barcodeMessage.take(20)
+                            if (!altTextDisplay.isNullOrBlank()) {
+                                Text(
+                                    text = altTextDisplay,
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Medium,
+                                    color = Color.DarkGray,
+                                    textAlign = TextAlign.Center,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                        }
                     }
                 }
             }

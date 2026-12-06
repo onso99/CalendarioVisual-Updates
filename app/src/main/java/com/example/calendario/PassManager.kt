@@ -30,6 +30,7 @@ object PassManager {
                         description = obj.optString("description").takeIf { it.isNotBlank() },
                         barcodeMessage = obj.optString("barcodeMessage").takeIf { it.isNotBlank() },
                         barcodeFormat = obj.optString("barcodeFormat").takeIf { it.isNotBlank() },
+                        barcodeAltText = obj.optString("barcodeAltText").takeIf { it.isNotBlank() },
                         headerLabel = obj.optString("headerLabel").takeIf { it.isNotBlank() },
                         headerValue = obj.optString("headerValue").takeIf { it.isNotBlank() },
                         primaryFieldLabel = obj.optString("primaryFieldLabel").takeIf { it.isNotBlank() },
@@ -81,6 +82,7 @@ object PassManager {
                 put("description", pass.description ?: "")
                 put("barcodeMessage", pass.barcodeMessage ?: "")
                 put("barcodeFormat", pass.barcodeFormat ?: "")
+                put("barcodeAltText", pass.barcodeAltText ?: "")
                 put("headerLabel", pass.headerLabel ?: "")
                 put("headerValue", pass.headerValue ?: "")
                 put("primaryFieldLabel", pass.primaryFieldLabel ?: "")

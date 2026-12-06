@@ -97,6 +97,7 @@ object PassParser {
         val barcode = json.optJSONObject("barcode") ?: json.optJSONArray("barcodes")?.optJSONObject(0)
         val message = barcode?.optString("message") ?: ""
         val format = barcode?.optString("format") ?: "QR"
+        val altText = barcode?.optString("altText")
 
         val passTypeObj = json.optJSONObject("boardingPass")
             ?: json.optJSONObject("eventTicket")
@@ -120,7 +121,7 @@ object PassParser {
 
         val title = headerLabel?.let { "$headerLabel: $headerValue" } ?: p0?.optString("label")?.let { "${p0.optString("label")}: ${p0.optString("value")}" } ?: orgName
 
-        LogCollector.addLog("PASES: Mapeo OK -> orgName='$orgName', headerLabel='$headerLabel', headerValue='$headerValue', expiry='$expiryText', title='$title'")
+        LogCollector.addLog("PASES: Mapeo OK -> orgName='$orgName', headerLabel='$headerLabel', headerValue='$headerValue', altText='$altText', title='$title'")
 
         return PassItem(
             title = title,
@@ -128,6 +129,7 @@ object PassParser {
             description = desc,
             barcodeMessage = message.ifBlank { title },
             barcodeFormat = format,
+            barcodeAltText = altText,
             headerLabel = headerLabel,
             headerValue = headerValue,
             primaryFieldLabel = p0?.optString("label"),
@@ -212,6 +214,7 @@ object PassParser {
             description = "Pase importado",
             barcodeMessage = title,
             barcodeFormat = "QR",
+            barcodeAltText = null,
             headerLabel = "Pase",
             headerValue = title,
             primaryFieldLabel = "Origen",
