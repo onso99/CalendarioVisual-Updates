@@ -38,6 +38,7 @@ object PassManager {
                         secondaryFieldValue = obj.optString("secondaryFieldValue").takeIf { it.isNotBlank() },
                         auxiliaryFieldLabel = obj.optString("auxiliaryFieldLabel").takeIf { it.isNotBlank() },
                         auxiliaryFieldValue = obj.optString("auxiliaryFieldValue").takeIf { it.isNotBlank() },
+                        expiryDateText = obj.optString("expiryDateText").takeIf { it.isNotBlank() },
                         logoPath = obj.optString("logoPath").takeIf { it.isNotBlank() },
                         backgroundColorHex = obj.optString("backgroundColorHex").takeIf { it.isNotBlank() },
                         labelColorHex = obj.optString("labelColorHex").takeIf { it.isNotBlank() },
@@ -86,6 +87,7 @@ object PassManager {
                 put("secondaryFieldValue", pass.secondaryFieldValue ?: "")
                 put("auxiliaryFieldLabel", pass.auxiliaryFieldLabel ?: "")
                 put("auxiliaryFieldValue", pass.auxiliaryFieldValue ?: "")
+                put("expiryDateText", pass.expiryDateText ?: "")
                 put("logoPath", pass.logoPath ?: "")
                 put("backgroundColorHex", pass.backgroundColorHex ?: "")
                 put("labelColorHex", pass.labelColorHex ?: "")

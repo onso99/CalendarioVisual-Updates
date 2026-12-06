@@ -345,6 +345,7 @@ private fun PassCardItem(
             themeCardBg
         }
     }
+    val cardTextColor = cardBg.getContrastColor(Color.White)
     val isBgDark = ColorUtils.calculateLuminance(CalendarioTheme.colors.fondoSecciones.toArgb()) < 0.5
     val cardBorderColor = if (isBgDark) Color.White.copy(alpha = 0.8f) else Color.Black.copy(alpha = 0.8f)
 
@@ -411,7 +412,7 @@ private fun PassCardItem(
 
             Spacer(modifier = Modifier.width(12.dp))
 
-            // Textos derechos (Header label arriba en fucsia/magenta, Header value abajo)
+            // Textos derechos
             Column(
                 modifier = Modifier.weight(1f),
                 horizontalAlignment = Alignment.End,
@@ -429,24 +430,18 @@ private fun PassCardItem(
                         overflow = TextOverflow.Ellipsis
                     )
                 }
-                if (!pass.headerValue.isNullOrBlank()) {
+                val displayValue = if (!pass.isTripPass()) {
+                    pass.expiryDateText ?: pass.headerValue ?: pass.secondaryFieldValue ?: pass.primaryFieldValue
+                } else {
+                    pass.headerValue ?: pass.secondaryFieldValue ?: pass.primaryFieldValue
+                }
+                if (!displayValue.isNullOrBlank()) {
                     Text(
-                        text = pass.headerValue,
-                        fontSize = 13.sp,
-                        lineHeight = 13.sp,
+                        text = displayValue,
+                        fontSize = 11.sp,
+                        lineHeight = 11.sp,
                         fontWeight = FontWeight.Normal,
-                        color = CalendarioTheme.colors.textSystem,
-                        textAlign = TextAlign.End,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                } else if (pass.primaryFieldValue != null) {
-                    Text(
-                        text = pass.primaryFieldValue,
-                        fontSize = 13.sp,
-                        lineHeight = 13.sp,
-                        fontWeight = FontWeight.Normal,
-                        color = CalendarioTheme.colors.textSystem,
+                        color = cardTextColor,
                         textAlign = TextAlign.End,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis

@@ -113,9 +113,11 @@ object PassParser {
         val headerLabel = headerFields?.optString("label") ?: primaryFields?.optString("label")
         val headerValue = headerFields?.optString("value") ?: primaryFields?.optString("value")
 
+        val expiryText = findExpiryDate(passTypeObj, json)
+
         val title = headerLabel?.let { "$headerLabel: $headerValue" } ?: primaryFields?.optString("label")?.let { "${primaryFields.optString("label")}: ${primaryFields.optString("value")}" } ?: orgName
 
-        LogCollector.addLog("PASES: Mapeo OK -> orgName='$orgName', headerLabel='$headerLabel', headerValue='$headerValue', title='$title'")
+        LogCollector.addLog("PASES: Mapeo OK -> orgName='$orgName', headerLabel='$headerLabel', headerValue='$headerValue', expiry='$expiryText', title='$title'")
 
         return PassItem(
             title = title,
@@ -131,11 +133,68 @@ object PassParser {
             secondaryFieldValue = secondaryFields?.optString("value"),
             auxiliaryFieldLabel = auxiliaryFields?.optString("label"),
             auxiliaryFieldValue = auxiliaryFields?.optString("value"),
+            expiryDateText = expiryText,
             logoPath = logoPath,
             backgroundColorHex = json.optString("backgroundColor"),
             labelColorHex = json.optString("labelColor"),
             rawJsonData = json.toString()
         )
+    }
+
+    private fun findExpiryDate(passTypeObj: JSONObject?, rootJson: JSONObject): String? {
+        val rootExp = rootJson.optString("expirationDate")
+        if (rootExp.isNotBlank()) return formatPassDate(rootExp)
+
+        val storeCardObj = rootJson.optJSONObject("storeCard")
+
+        val arrays = listOf(
+            passTypeObj?.optJSONArray("auxiliaryFields"),
+            passTypeObj?.optJSONArray("backFields"),
+            passTypeObj?.optJSONArray("secondaryFields"),
+            passTypeObj?.optJSONArray("primaryFields"),
+            passTypeObj?.optJSONArray("headerFields"),
+            storeCardObj?.optJSONArray("headerFields"),
+            storeCardObj?.optJSONArray("primaryFields"),
+            storeCardObj?.optJSONArray("secondaryFields"),
+            storeCardObj?.optJSONArray("auxiliaryFields"),
+            storeCardObj?.optJSONArray("backFields")
+        )
+
+        for (arr in arrays) {
+            if (arr != null) {
+                for (i in 0 until arr.length()) {
+                    val obj = arr.optJSONObject(i) ?: continue
+                    val label = obj.optString("label", "").trim()
+                    val key = obj.optString("key", "").trim().lowercase()
+                    val value = obj.optString("value", "").trim()
+
+                    val labelLower = label.lowercase()
+                    if (labelLower.contains("caduc") || labelLower.contains("validez") || labelLower.contains("valid") || labelLower.contains("expir") ||
+                        key.contains("caduc") || key.contains("validez") || key.contains("valid") || key.contains("expir") || key.contains("caduca") ||
+                        labelLower.contains("fecha") || labelLower.contains("date") || key.contains("date")) {
+                        if (value.isNotBlank()) {
+                            return if (label.isNotBlank() && !label.equals(value, ignoreCase = true)) {
+                                "$label: $value"
+                            } else {
+                                value
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return null
+    }
+
+    private fun formatPassDate(dateStr: String): String {
+        return try {
+            if (dateStr.contains("T")) {
+                val parts = dateStr.split("T")[0].split("-")
+                if (parts.size == 3) "${parts[2]}/${parts[1]}/${parts[0]}" else dateStr
+            } else dateStr
+        } catch (_: Exception) {
+            dateStr
+        }
     }
 
     private fun jsonToPassItem(json: JSONObject, fileName: String): PassItem {
@@ -156,6 +215,7 @@ object PassParser {
             secondaryFieldValue = null,
             auxiliaryFieldLabel = null,
             auxiliaryFieldValue = null,
+            expiryDateText = null,
             logoPath = null,
             backgroundColorHex = null,
             labelColorHex = null,

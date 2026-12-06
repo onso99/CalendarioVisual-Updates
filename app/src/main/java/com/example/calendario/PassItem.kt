@@ -15,6 +15,7 @@ data class PassItem(
     val secondaryFieldValue: String?,
     val auxiliaryFieldLabel: String?,
     val auxiliaryFieldValue: String?,
+    val expiryDateText: String?,
     val logoPath: String?,
     val backgroundColorHex: String?,
     val labelColorHex: String?,
