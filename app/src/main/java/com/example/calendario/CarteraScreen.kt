@@ -77,7 +77,13 @@ fun CarteraScreen(
     if (selectedPassToView != null) {
         PassDetailScreen(
             pass = selectedPassToView!!,
-            onBackPress = { selectedPassToView = null }
+            onBackPress = { selectedPassToView = null },
+            onDeletePass = { passId ->
+                PassManager.deletePass(context, passId)
+                passes = PassManager.getSavedPasses(context)
+                selectedPassToView = null
+                context.showToast("Pase eliminado")
+            }
         )
         return
     }
