@@ -282,29 +282,6 @@ fun CarteraScreen(
     }
 }
 
-private fun PassItem.isTripPass(): Boolean {
-    val raw = rawJsonData.lowercase()
-    val titleLower = title.lowercase()
-    val descLower = (description ?: "").lowercase()
-
-    val isCardOrDiscount = titleLower.contains("tarjeta") || titleLower.contains("dorada") ||
-            titleLower.contains("fideliz") || titleLower.contains("descuento") ||
-            titleLower.contains("puntos") || titleLower.contains("club") ||
-            descLower.contains("tarjeta") || descLower.contains("descuento") ||
-            raw.contains("\"coupon\"") || raw.contains("\"generic\"")
-
-    val isTripPattern = raw.contains("boardingpass") ||
-            raw.contains("pktransittypetrain") ||
-            raw.contains("pktransittypeair") ||
-            raw.contains("pktransittypebus") ||
-            raw.contains("renfe") || raw.contains("iryo") || raw.contains("ouigo") ||
-            raw.contains("iberia") || raw.contains("vueling") || raw.contains("alsa") ||
-            titleLower.contains("viaje") || titleLower.contains("tren") || titleLower.contains("vuelo") ||
-            descLower.contains("billete") || descLower.contains("embarque")
-
-    return !isCardOrDiscount && isTripPattern
-}
-
 @Composable
 private fun DeletePassDialog(
     passTitle: String,
@@ -353,6 +330,7 @@ private fun PassCardItem(
     val cardTextColor = cardBg.getContrastColor(Color.White)
     val isBgDark = ColorUtils.calculateLuminance(CalendarioTheme.colors.fondoSecciones.toArgb()) < 0.5
     val cardBorderColor = if (isBgDark) Color.White.copy(alpha = 0.4f) else Color.Black.copy(alpha = 0.2f)
+    val isTrip = pass.isTripPass()
 
     val bitmap = remember(pass.logoPath) {
         pass.logoPath?.let { path ->
@@ -378,108 +356,114 @@ private fun PassCardItem(
         colors = CardDefaults.cardColors(containerColor = cardBg),
         shape = RoundedCornerShape(12.dp)
     ) {
-        Row(
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 6.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+                .padding(horizontal = 12.dp, vertical = 10.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            // Logo izquierdo (Altura fija 38.dp sin límite de ancho)
-            if (bitmap != null) {
-                val bWidth = bitmap.width.toFloat()
-                val bHeight = bitmap.height.toFloat()
-                val aspectRatio = if (bHeight > 0) bWidth / bHeight else 1f
-                val calculatedWidth = (38f * aspectRatio).dp
-
-                Image(
-                    bitmap = bitmap.asImageBitmap(),
-                    contentDescription = null,
-                    contentScale = ContentScale.FillHeight,
-                    modifier = Modifier
-                        .width(calculatedWidth)
-                        .height(38.dp)
-                        .clip(RoundedCornerShape(6.dp))
-                )
-            } else {
-                Box(
-                    modifier = Modifier.size(38.dp).clip(RoundedCornerShape(6.dp)).background(CalendarioTheme.colors.cabecera),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.ic_wallet_custom),
-                        contentDescription = null,
-                        tint = Color.White,
-                        modifier = Modifier.size(20.dp)
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.width(12.dp))
-
-            // Textos derechos
-            Column(
-                modifier = Modifier.weight(1f),
-                horizontalAlignment = Alignment.End,
-                verticalArrangement = Arrangement.spacedBy((-2).dp)
+            // Fila 1: Logo a la izquierda + Cabecera y Fecha a la derecha
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                if (!pass.headerLabel.isNullOrBlank()) {
-                    Text(
-                        text = pass.headerLabel.uppercase(),
-                        fontSize = 11.sp,
-                        lineHeight = 11.sp,
-                        fontWeight = FontWeight.Normal,
-                        color = Color(0xFFD81B60), // Fucsia/Magenta inspirado en Renfe
-                        textAlign = TextAlign.End,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-                val displayValue = if (!pass.isTripPass()) {
-                    pass.expiryDateText ?: pass.headerValue ?: pass.secondaryFieldValue ?: pass.primaryFieldValue
-                } else {
-                    pass.headerValue ?: pass.secondaryFieldValue ?: pass.primaryFieldValue
-                }
-                if (!displayValue.isNullOrBlank()) {
-                    Text(
-                        text = displayValue,
-                        fontSize = 11.sp,
-                        lineHeight = 11.sp,
-                        fontWeight = FontWeight.Normal,
-                        color = cardTextColor,
-                        textAlign = TextAlign.End,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-            }
+                // Logo izquierdo (Altura fija 42.dp sin límite de ancho)
+                if (bitmap != null) {
+                    val bWidth = bitmap.width.toFloat()
+                    val bHeight = bitmap.height.toFloat()
+                    val aspectRatio = if (bHeight > 0) bWidth / bHeight else 1f
+                    val calculatedWidth = (42f * aspectRatio).dp
 
-            // Botones inteligentes de flechas Arriba/Abajo (si isReordering es true) con color de contraste inteligente
-            if (isReordering) {
-                Spacer(modifier = Modifier.width(8.dp))
-                val arrowTint = cardBg.getContrastColor(Color.White)
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(2.dp)
-                ) {
-                    if (onMoveUp != null) {
-                        IconButton(onClick = onMoveUp, modifier = Modifier.size(32.dp)) {
-                            Icon(
-                                imageVector = Icons.Default.ArrowUpward,
-                                contentDescription = "Mover arriba",
-                                tint = arrowTint,
-                                modifier = Modifier.size(18.dp)
-                            )
-                        }
+                    Image(
+                        bitmap = bitmap.asImageBitmap(),
+                        contentDescription = null,
+                        contentScale = ContentScale.FillHeight,
+                        modifier = Modifier
+                            .width(calculatedWidth)
+                            .height(42.dp)
+                            .clip(RoundedCornerShape(6.dp))
+                    )
+                } else {
+                    Box(
+                        modifier = Modifier.size(42.dp).clip(RoundedCornerShape(6.dp)).background(CalendarioTheme.colors.cabecera),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            painter = painterResource(id = R.drawable.ic_wallet_custom),
+                            contentDescription = null,
+                            tint = Color.White,
+                            modifier = Modifier.size(22.dp)
+                        )
                     }
-                    if (onMoveDown != null) {
-                        IconButton(onClick = onMoveDown, modifier = Modifier.size(32.dp)) {
-                            Icon(
-                                imageVector = Icons.Default.ArrowDownward,
-                                contentDescription = "Mover abajo",
-                                tint = arrowTint,
-                                modifier = Modifier.size(18.dp)
-                            )
+                }
+
+                Spacer(modifier = Modifier.width(12.dp))
+
+                // Textos derechos (Header label arriba en fucsia/magenta, Header value abajo)
+                Column(
+                    modifier = Modifier.weight(1f),
+                    horizontalAlignment = Alignment.End,
+                    verticalArrangement = Arrangement.spacedBy((-2).dp)
+                ) {
+                    if (!pass.headerLabel.isNullOrBlank()) {
+                        Text(
+                            text = pass.headerLabel.uppercase(),
+                            fontSize = 11.sp,
+                            lineHeight = 11.sp,
+                            fontWeight = FontWeight.Normal,
+                            color = Color(0xFFD81B60), // Fucsia/Magenta inspirado en Renfe
+                            textAlign = TextAlign.End,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                    val displayValue = if (!isTrip) {
+                        pass.expiryDateText ?: pass.headerValue ?: pass.secondaryFieldValue ?: pass.primaryFieldValue
+                    } else {
+                        pass.headerValue ?: pass.secondaryFieldValue ?: pass.primaryFieldValue
+                    }
+                    if (!displayValue.isNullOrBlank()) {
+                        Text(
+                            text = displayValue,
+                            fontSize = 11.sp,
+                            lineHeight = 11.sp,
+                            fontWeight = FontWeight.Normal,
+                            color = cardTextColor,
+                            textAlign = TextAlign.End,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
+
+                // Botones inteligentes de flechas Arriba/Abajo (si isReordering es true) con color de contraste inteligente
+                if (isReordering) {
+                    Spacer(modifier = Modifier.width(8.dp))
+                    val arrowTint = cardBg.getContrastColor(Color.White)
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(2.dp)
+                    ) {
+                        if (onMoveUp != null) {
+                            IconButton(onClick = onMoveUp, modifier = Modifier.size(32.dp)) {
+                                Icon(
+                                    imageVector = Icons.Default.ArrowUpward,
+                                    contentDescription = "Mover arriba",
+                                    tint = arrowTint,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                            }
+                        }
+                        if (onMoveDown != null) {
+                            IconButton(onClick = onMoveDown, modifier = Modifier.size(32.dp)) {
+                                Icon(
+                                    imageVector = Icons.Default.ArrowDownward,
+                                    contentDescription = "Mover abajo",
+                                    tint = arrowTint,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                            }
                         }
                     }
                 }

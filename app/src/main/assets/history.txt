@@ -1,3 +1,4 @@
+2026-12-06 - v3.10.03.7 Pantalla detalle de pase de viaje
 2026-12-06 - v3.10.03.6 Título de pases capitalizado y reducido el tamaño de fuente
 2026-12-06 - v3.10.03.5 Compartir y Eliminar pases
 2026-12-06 - v3.10.03.4 Fecha de caducidad en tarjetas
