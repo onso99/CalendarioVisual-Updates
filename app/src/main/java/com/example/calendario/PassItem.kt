@@ -9,6 +9,7 @@ data class PassItem(
     val description: String?,
     val barcodeMessage: String?,
     val barcodeFormat: String?,
+    val barcodeAltText: String?,
     val headerLabel: String?,
     val headerValue: String?,
     val primaryFieldLabel: String?,
