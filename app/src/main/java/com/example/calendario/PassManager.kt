@@ -34,6 +34,8 @@ object PassManager {
                         headerValue = obj.optString("headerValue").takeIf { it.isNotBlank() },
                         primaryFieldLabel = obj.optString("primaryFieldLabel").takeIf { it.isNotBlank() },
                         primaryFieldValue = obj.optString("primaryFieldValue").takeIf { it.isNotBlank() },
+                        destinationFieldLabel = obj.optString("destinationFieldLabel").takeIf { it.isNotBlank() },
+                        destinationFieldValue = obj.optString("destinationFieldValue").takeIf { it.isNotBlank() },
                         secondaryFieldLabel = obj.optString("secondaryFieldLabel").takeIf { it.isNotBlank() },
                         secondaryFieldValue = obj.optString("secondaryFieldValue").takeIf { it.isNotBlank() },
                         auxiliaryFieldLabel = obj.optString("auxiliaryFieldLabel").takeIf { it.isNotBlank() },
@@ -83,6 +85,8 @@ object PassManager {
                 put("headerValue", pass.headerValue ?: "")
                 put("primaryFieldLabel", pass.primaryFieldLabel ?: "")
                 put("primaryFieldValue", pass.primaryFieldValue ?: "")
+                put("destinationFieldLabel", pass.destinationFieldLabel ?: "")
+                put("destinationFieldValue", pass.destinationFieldValue ?: "")
                 put("secondaryFieldLabel", pass.secondaryFieldLabel ?: "")
                 put("secondaryFieldValue", pass.secondaryFieldValue ?: "")
                 put("auxiliaryFieldLabel", pass.auxiliaryFieldLabel ?: "")

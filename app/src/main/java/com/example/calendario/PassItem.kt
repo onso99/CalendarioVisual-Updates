@@ -1,5 +1,7 @@
 package com.example.calendario
 
+import org.json.JSONObject
+
 data class PassItem(
     val id: String = java.util.UUID.randomUUID().toString(),
     val title: String,
@@ -11,6 +13,8 @@ data class PassItem(
     val headerValue: String?,
     val primaryFieldLabel: String?,
     val primaryFieldValue: String?,
+    val destinationFieldLabel: String?,
+    val destinationFieldValue: String?,
     val secondaryFieldLabel: String?,
     val secondaryFieldValue: String?,
     val auxiliaryFieldLabel: String?,
@@ -21,3 +25,78 @@ data class PassItem(
     val labelColorHex: String?,
     val rawJsonData: String
 )
+
+fun PassItem.isTripPass(): Boolean {
+    val raw = rawJsonData.lowercase()
+    val titleLower = title.lowercase()
+    val descLower = (description ?: "").lowercase()
+
+    val isCardOrDiscount = titleLower.contains("tarjeta") || titleLower.contains("dorada") ||
+            titleLower.contains("fideliz") || titleLower.contains("descuento") ||
+            titleLower.contains("puntos") || titleLower.contains("club") ||
+            descLower.contains("tarjeta") || descLower.contains("descuento") ||
+            raw.contains("\"coupon\"") || raw.contains("\"generic\"")
+
+    val isTripPattern = raw.contains("boardingpass") ||
+            raw.contains("pktransittypetrain") ||
+            raw.contains("pktransittypeair") ||
+            raw.contains("pktransittypebus") ||
+            raw.contains("renfe") || raw.contains("iryo") || raw.contains("ouigo") ||
+            raw.contains("iberia") || raw.contains("vueling") || raw.contains("alsa") ||
+            titleLower.contains("viaje") || titleLower.contains("tren") || titleLower.contains("vuelo") ||
+            descLower.contains("billete") || descLower.contains("embarque")
+
+    return !isCardOrDiscount && isTripPattern
+}
+
+fun PassItem.getAuxiliaryFieldsList(): List<Pair<String, String>> {
+    return try {
+        val json = JSONObject(rawJsonData)
+        val passTypeObj = json.optJSONObject("boardingPass")
+            ?: json.optJSONObject("eventTicket")
+            ?: json.optJSONObject("coupon")
+            ?: json.optJSONObject("generic")
+            ?: json.optJSONObject("ticket")
+            ?: json.optJSONObject("storeCard")
+
+        val auxArray = passTypeObj?.optJSONArray("auxiliaryFields") ?: return emptyList()
+        val list = mutableListOf<Pair<String, String>>()
+        for (i in 0 until auxArray.length()) {
+            val obj = auxArray.optJSONObject(i) ?: continue
+            val label = obj.optString("label", "")
+            val value = obj.optString("value", "")
+            if (label.isNotBlank() || value.isNotBlank()) {
+                list.add(label to value)
+            }
+        }
+        list
+    } catch (_: Exception) {
+        emptyList()
+    }
+}
+
+fun PassItem.getSecondaryFieldsList(): List<Pair<String, String>> {
+    return try {
+        val json = JSONObject(rawJsonData)
+        val passTypeObj = json.optJSONObject("boardingPass")
+            ?: json.optJSONObject("eventTicket")
+            ?: json.optJSONObject("coupon")
+            ?: json.optJSONObject("generic")
+            ?: json.optJSONObject("ticket")
+            ?: json.optJSONObject("storeCard")
+
+        val secArray = passTypeObj?.optJSONArray("secondaryFields") ?: return emptyList()
+        val list = mutableListOf<Pair<String, String>>()
+        for (i in 0 until secArray.length()) {
+            val obj = secArray.optJSONObject(i) ?: continue
+            val label = obj.optString("label", "")
+            val value = obj.optString("value", "")
+            if (label.isNotBlank() || value.isNotBlank()) {
+                list.add(label to value)
+            }
+        }
+        list
+    } catch (_: Exception) {
+        emptyList()
+    }
+}

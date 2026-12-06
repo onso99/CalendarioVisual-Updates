@@ -2,6 +2,7 @@ package com.example.calendario
 
 import android.app.Activity
 import android.content.Intent
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
@@ -15,10 +16,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.calendario.ui.theme.CalendarioTheme
@@ -33,6 +37,7 @@ fun PassDetailScreen(
     val activity = context as? Activity
     var isMaxBrightnessActive by remember { mutableStateOf(false) }
     var showDeleteConfirmation by remember { mutableStateOf(false) }
+    val passFieldSpacing = (-8).dp
 
     DisposableEffect(isMaxBrightnessActive) {
         val window = activity?.window
@@ -52,6 +57,14 @@ fun PassDetailScreen(
     val rawTitle = pass.organizationName ?: pass.title
     val formattedTitle = remember(rawTitle) {
         rawTitle.toCapitalizedWords()
+    }
+
+    val bitmap = remember(pass.logoPath) {
+        pass.logoPath?.let { path ->
+            try {
+                android.graphics.BitmapFactory.decodeFile(path)
+            } catch (_: Exception) { null }
+        }
     }
 
     AppScreen(
@@ -99,6 +112,10 @@ fun PassDetailScreen(
             }
         }
     ) {
+        val isTrip = pass.isTripPass()
+        val cardBg = getThemeCardBackground()
+        val cardTextColor = cardBg.getContrastColor(Color.White)
+
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -106,44 +123,281 @@ fun PassDetailScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // Tarjeta principal del pase
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(getThemeCardBackground())
-                    .border(1.dp, CalendarioTheme.colors.textSystem.copy(alpha = 0.15f), RoundedCornerShape(16.dp))
-                    .padding(20.dp)
-            ) {
-                Column(
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                    horizontalAlignment = Alignment.Start
+            if (isTrip) {
+                val auxList = remember(pass.rawJsonData) { pass.getAuxiliaryFieldsList() }
+                val secList = remember(pass.rawJsonData) { pass.getSecondaryFieldsList() }
+
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(cardBg)
+                        .border(1.dp, CalendarioTheme.colors.textSystem.copy(alpha = 0.15f), RoundedCornerShape(16.dp))
+                        .padding(20.dp)
                 ) {
-                    Text(
-                        text = pass.title,
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = CalendarioTheme.colors.textSystem
-                    )
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                        horizontalAlignment = Alignment.Start
+                    ) {
+                        // Fila 1: Logo a la izquierda + Cabecera y Fecha a la derecha
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            if (bitmap != null) {
+                                val bWidth = bitmap.width.toFloat()
+                                val bHeight = bitmap.height.toFloat()
+                                val aspectRatio = if (bHeight > 0) bWidth / bHeight else 1f
+                                val calculatedWidth = (42f * aspectRatio).dp
 
-                    if (!pass.description.isNullOrBlank()) {
+                                Image(
+                                    bitmap = bitmap.asImageBitmap(),
+                                    contentDescription = null,
+                                    contentScale = ContentScale.FillHeight,
+                                    modifier = Modifier
+                                        .width(calculatedWidth)
+                                        .height(42.dp)
+                                        .clip(RoundedCornerShape(6.dp))
+                                )
+                            } else {
+                                Box(
+                                    modifier = Modifier.size(42.dp).clip(RoundedCornerShape(6.dp)).background(CalendarioTheme.colors.cabecera),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Icon(
+                                        painter = painterResource(id = R.drawable.ic_wallet_custom),
+                                        contentDescription = null,
+                                        tint = Color.White,
+                                        modifier = Modifier.size(22.dp)
+                                    )
+                                }
+                            }
+
+                            Spacer(modifier = Modifier.width(12.dp))
+
+                            Column(
+                                modifier = Modifier.weight(1f),
+                                horizontalAlignment = Alignment.End,
+                                verticalArrangement = Arrangement.spacedBy(passFieldSpacing)
+                            ) {
+                                Text(
+                                    text = (pass.headerLabel ?: pass.title).uppercase(),
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = Color(0xFFD81B60),
+                                    textAlign = TextAlign.End,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                                if (!pass.headerValue.isNullOrBlank()) {
+                                    Text(
+                                        text = pass.headerValue,
+                                        fontSize = 12.sp,
+                                        fontWeight = FontWeight.Normal,
+                                        color = cardTextColor,
+                                        textAlign = TextAlign.End,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
+                            }
+                        }
+
+                        // Fila 2: Itinerario (Origen + hora salida / Destino + hora llegada) SIN NEGRITA
+                        if (!pass.primaryFieldValue.isNullOrBlank() || !pass.destinationFieldValue.isNullOrBlank()) {
+                            HorizontalDivider(color = cardTextColor.copy(alpha = 0.15f), thickness = 0.5.dp)
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Column(
+                                    horizontalAlignment = Alignment.Start,
+                                    verticalArrangement = Arrangement.spacedBy(passFieldSpacing)
+                                ) {
+                                    if (!pass.primaryFieldLabel.isNullOrBlank()) {
+                                        Text(
+                                            text = pass.primaryFieldLabel.uppercase(),
+                                            fontSize = 11.sp,
+                                            fontWeight = FontWeight.Normal,
+                                            color = cardTextColor.copy(alpha = 0.6f)
+                                        )
+                                    }
+                                    if (!pass.primaryFieldValue.isNullOrBlank()) {
+                                        Text(
+                                            text = pass.primaryFieldValue,
+                                            fontSize = 18.sp,
+                                            fontWeight = FontWeight.Normal, // SIN NEGRITA
+                                            color = cardTextColor
+                                        )
+                                    }
+                                }
+
+                                Column(
+                                    horizontalAlignment = Alignment.End,
+                                    verticalArrangement = Arrangement.spacedBy(passFieldSpacing)
+                                ) {
+                                    if (!pass.destinationFieldLabel.isNullOrBlank()) {
+                                        Text(
+                                            text = pass.destinationFieldLabel.uppercase(),
+                                            fontSize = 11.sp,
+                                            fontWeight = FontWeight.Normal,
+                                            color = cardTextColor.copy(alpha = 0.6f),
+                                            textAlign = TextAlign.End
+                                        )
+                                    }
+                                    if (!pass.destinationFieldValue.isNullOrBlank()) {
+                                        Text(
+                                            text = pass.destinationFieldValue,
+                                            fontSize = 18.sp,
+                                            fontWeight = FontWeight.Normal, // SIN NEGRITA
+                                            color = cardTextColor,
+                                            textAlign = TextAlign.End
+                                        )
+                                    }
+                                }
+                            }
+                        }
+
+                        // Fila 3: Acomodación (4 columnas: Tren, Coche, Asiento, Espacio)
+                        if (auxList.isNotEmpty()) {
+                            HorizontalDivider(color = cardTextColor.copy(alpha = 0.15f), thickness = 0.5.dp)
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                auxList.take(4).forEachIndexed { idx, pair ->
+                                    val align = when (idx) {
+                                        auxList.take(4).size - 1 -> Alignment.End
+                                        0 -> Alignment.Start
+                                        else -> Alignment.CenterHorizontally
+                                    }
+                                    val textAlign = when (idx) {
+                                        auxList.take(4).size - 1 -> TextAlign.End
+                                        0 -> TextAlign.Start
+                                        else -> TextAlign.Center
+                                    }
+                                    Column(
+                                        horizontalAlignment = align,
+                                        verticalArrangement = Arrangement.spacedBy(passFieldSpacing)
+                                    ) {
+                                        Text(
+                                            text = pair.first,
+                                            fontSize = 10.sp,
+                                            fontWeight = FontWeight.Normal,
+                                            color = cardTextColor.copy(alpha = 0.6f),
+                                            textAlign = textAlign,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
+                                        Text(
+                                            text = pair.second,
+                                            fontSize = 13.sp,
+                                            fontWeight = FontWeight.Medium,
+                                            color = cardTextColor,
+                                            textAlign = textAlign,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
+                                    }
+                                }
+                            }
+                        }
+
+                        // Fila 4: Pasajero (Izquierda) y Localizador (Derecha fucsia)
+                        if (secList.isNotEmpty()) {
+                            val pasajeroPair = secList.find { it.first.contains("pasajero", ignoreCase = true) || it.first.contains("nombre", ignoreCase = true) } ?: secList.getOrNull(0)
+                            val localizadorPair = secList.find { it.first.contains("localizador", ignoreCase = true) || it.first.contains("reserva", ignoreCase = true) } ?: secList.getOrNull(1)
+
+                            if (pasajeroPair != null || localizadorPair != null) {
+                                HorizontalDivider(color = cardTextColor.copy(alpha = 0.15f), thickness = 0.5.dp)
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    if (pasajeroPair != null) {
+                                        Column(
+                                            horizontalAlignment = Alignment.Start,
+                                            verticalArrangement = Arrangement.spacedBy(passFieldSpacing)
+                                        ) {
+                                            Text(
+                                                text = pasajeroPair.first.uppercase(),
+                                                fontSize = 10.sp,
+                                                fontWeight = FontWeight.Normal,
+                                                color = cardTextColor.copy(alpha = 0.6f)
+                                            )
+                                            Text(
+                                                text = pasajeroPair.second,
+                                                fontSize = 13.sp,
+                                                fontWeight = FontWeight.Medium,
+                                                color = cardTextColor
+                                            )
+                                        }
+                                    }
+                                    if (localizadorPair != null) {
+                                        Column(
+                                            horizontalAlignment = Alignment.End,
+                                            verticalArrangement = Arrangement.spacedBy(passFieldSpacing)
+                                        ) {
+                                            Text(
+                                                text = localizadorPair.first.uppercase(),
+                                                fontSize = 10.sp,
+                                                fontWeight = FontWeight.Normal,
+                                                color = cardTextColor.copy(alpha = 0.6f),
+                                                textAlign = TextAlign.End
+                                            )
+                                            Text(
+                                                text = localizadorPair.second,
+                                                fontSize = 13.sp,
+                                                fontWeight = FontWeight.Bold,
+                                                color = Color(0xFFD81B60), // Fucsia/Magenta destacado
+                                                textAlign = TextAlign.End
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            } else {
+                // Tarjeta general para pases no de viaje
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(getThemeCardBackground())
+                        .border(1.dp, CalendarioTheme.colors.textSystem.copy(alpha = 0.15f), RoundedCornerShape(16.dp))
+                        .padding(20.dp)
+                ) {
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                        horizontalAlignment = Alignment.Start
+                    ) {
                         Text(
-                            text = pass.description,
-                            fontSize = 14.sp,
-                            color = CalendarioTheme.colors.textSystem.copy(alpha = 0.7f)
+                            text = pass.title,
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = CalendarioTheme.colors.textSystem
                         )
-                    }
 
-                    HorizontalDivider(color = CalendarioTheme.colors.settingsBackground, thickness = 1.dp)
+                        if (!pass.description.isNullOrBlank()) {
+                            Text(
+                                text = pass.description,
+                                fontSize = 14.sp,
+                                color = CalendarioTheme.colors.textSystem.copy(alpha = 0.7f)
+                            )
+                        }
 
-                    if (!pass.primaryFieldLabel.isNullOrBlank() && !pass.primaryFieldValue.isNullOrBlank()) {
-                        PassFieldRow(label = pass.primaryFieldLabel, value = pass.primaryFieldValue)
-                    }
-                    if (!pass.secondaryFieldLabel.isNullOrBlank() && !pass.secondaryFieldValue.isNullOrBlank()) {
-                        PassFieldRow(label = pass.secondaryFieldLabel, value = pass.secondaryFieldValue)
-                    }
-                    if (!pass.auxiliaryFieldLabel.isNullOrBlank() && !pass.auxiliaryFieldValue.isNullOrBlank()) {
-                        PassFieldRow(label = pass.auxiliaryFieldLabel, value = pass.auxiliaryFieldValue)
+                        HorizontalDivider(color = CalendarioTheme.colors.settingsBackground, thickness = 1.dp)
+
+                        val detailVal = pass.expiryDateText ?: pass.headerValue ?: pass.primaryFieldValue
+                        if (!detailVal.isNullOrBlank()) {
+                            PassFieldRow(label = pass.headerLabel ?: "Detalle", value = detailVal)
+                        }
                     }
                 }
             }

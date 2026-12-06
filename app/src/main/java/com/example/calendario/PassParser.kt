@@ -105,17 +105,20 @@ object PassParser {
             ?: json.optJSONObject("ticket")
 
         val headerFields = passTypeObj?.optJSONArray("headerFields")?.optJSONObject(0)
-            ?: passTypeObj?.optJSONArray("primaryFields")?.optJSONObject(0)
-        val primaryFields = passTypeObj?.optJSONArray("primaryFields")?.optJSONObject(0)
-        val secondaryFields = passTypeObj?.optJSONArray("secondaryFields")?.optJSONObject(0)
-        val auxiliaryFields = passTypeObj?.optJSONArray("auxiliaryFields")?.optJSONObject(0)
+        val headerLabel = headerFields?.optString("label")
+        val headerValue = headerFields?.optString("value")
 
-        val headerLabel = headerFields?.optString("label") ?: primaryFields?.optString("label")
-        val headerValue = headerFields?.optString("value") ?: primaryFields?.optString("value")
+        val primaryArray = passTypeObj?.optJSONArray("primaryFields")
+        val p0 = primaryArray?.optJSONObject(0)
+        val p1 = primaryArray?.optJSONObject(1)
+
+        val secondaryArray = passTypeObj?.optJSONArray("secondaryFields")
+        val s0 = secondaryArray?.optJSONObject(0)
+        val s1 = secondaryArray?.optJSONObject(1)
 
         val expiryText = findExpiryDate(passTypeObj, json)
 
-        val title = headerLabel?.let { "$headerLabel: $headerValue" } ?: primaryFields?.optString("label")?.let { "${primaryFields.optString("label")}: ${primaryFields.optString("value")}" } ?: orgName
+        val title = headerLabel?.let { "$headerLabel: $headerValue" } ?: p0?.optString("label")?.let { "${p0.optString("label")}: ${p0.optString("value")}" } ?: orgName
 
         LogCollector.addLog("PASES: Mapeo OK -> orgName='$orgName', headerLabel='$headerLabel', headerValue='$headerValue', expiry='$expiryText', title='$title'")
 
@@ -127,12 +130,14 @@ object PassParser {
             barcodeFormat = format,
             headerLabel = headerLabel,
             headerValue = headerValue,
-            primaryFieldLabel = primaryFields?.optString("label"),
-            primaryFieldValue = primaryFields?.optString("value"),
-            secondaryFieldLabel = secondaryFields?.optString("label"),
-            secondaryFieldValue = secondaryFields?.optString("value"),
-            auxiliaryFieldLabel = auxiliaryFields?.optString("label"),
-            auxiliaryFieldValue = auxiliaryFields?.optString("value"),
+            primaryFieldLabel = p0?.optString("label"),
+            primaryFieldValue = p0?.optString("value"),
+            destinationFieldLabel = p1?.optString("label"),
+            destinationFieldValue = p1?.optString("value"),
+            secondaryFieldLabel = s0?.optString("label"),
+            secondaryFieldValue = s0?.optString("value"),
+            auxiliaryFieldLabel = s1?.optString("label"),
+            auxiliaryFieldValue = s1?.optString("value"),
             expiryDateText = expiryText,
             logoPath = logoPath,
             backgroundColorHex = json.optString("backgroundColor"),
@@ -209,12 +214,14 @@ object PassParser {
             barcodeFormat = "QR",
             headerLabel = "Pase",
             headerValue = title,
-            primaryFieldLabel = "Nombre",
+            primaryFieldLabel = "Origen",
             primaryFieldValue = title,
-            secondaryFieldLabel = null,
-            secondaryFieldValue = null,
-            auxiliaryFieldLabel = null,
-            auxiliaryFieldValue = null,
+            destinationFieldLabel = "Destino",
+            destinationFieldValue = title,
+            secondaryFieldLabel = "Pasajero",
+            secondaryFieldValue = "Usuario",
+            auxiliaryFieldLabel = "Localizador",
+            auxiliaryFieldValue = "REF",
             expiryDateText = null,
             logoPath = null,
             backgroundColorHex = null,
