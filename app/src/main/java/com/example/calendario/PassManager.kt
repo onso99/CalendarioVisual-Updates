@@ -64,6 +64,10 @@ object PassManager {
         persistPasses(context, current)
     }
 
+    fun savePassesOrder(context: Context, passes: List<PassItem>) {
+        persistPasses(context, passes)
+    }
+
     private fun persistPasses(context: Context, passes: List<PassItem>) {
         val jsonArray = JSONArray()
         passes.forEach { pass ->
