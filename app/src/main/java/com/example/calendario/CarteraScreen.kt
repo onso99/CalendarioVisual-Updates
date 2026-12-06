@@ -4,7 +4,6 @@ import android.app.Activity
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -18,6 +17,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.graphics.ColorUtils
+import androidx.core.graphics.toColorInt
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material.icons.filled.ArrowUpward
@@ -193,7 +193,7 @@ fun CarteraScreen(
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                    verticalArrangement = Arrangement.spacedBy(5.dp)
                 ) {
                     if (sortedTrips.isNotEmpty()) {
                         items(sortedTrips, key = { it.id }) { pass ->
@@ -218,7 +218,7 @@ fun CarteraScreen(
                     if (localCards.isNotEmpty()) {
                         if (sortedTrips.isNotEmpty()) {
                             item(key = "spacer_trips_cards") {
-                                Spacer(modifier = Modifier.height(4.dp))
+                                Spacer(modifier = Modifier.height(10.dp))
                             }
                         }
                         itemsIndexed(localCards, key = { _, pass -> pass.id }) { index, pass ->
@@ -333,7 +333,6 @@ private fun DeletePassDialog(
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun PassCardItem(
     pass: PassItem,
@@ -353,7 +352,7 @@ private fun PassCardItem(
     }
     val cardTextColor = cardBg.getContrastColor(Color.White)
     val isBgDark = ColorUtils.calculateLuminance(CalendarioTheme.colors.fondoSecciones.toArgb()) < 0.5
-    val cardBorderColor = if (isBgDark) Color.White.copy(alpha = 0.8f) else Color.Black.copy(alpha = 0.8f)
+    val cardBorderColor = if (isBgDark) Color.White.copy(alpha = 0.4f) else Color.Black.copy(alpha = 0.2f)
 
     val bitmap = remember(pass.logoPath) {
         pass.logoPath?.let { path ->
@@ -500,7 +499,7 @@ private fun parseHexOrRgbColor(colorStr: String?, fallback: Color): Color {
             val b = nums[2].trim().toInt()
             Color(r, g, b)
         } else {
-            Color(android.graphics.Color.parseColor(trimmed))
+            Color(trimmed.toColorInt())
         }
     } catch (_: Exception) {
         fallback

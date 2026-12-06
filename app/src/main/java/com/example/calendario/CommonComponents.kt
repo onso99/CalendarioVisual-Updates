@@ -71,6 +71,7 @@ fun AppScreen(
     bannerIconColor: Color = Color.Unspecified,
     topBarExtension: @Composable (() -> Unit)? = null, 
     scrollable: Boolean = true,
+    titleFontSize: TextUnit = 20.sp,
     content: @Composable (ColumnScope) -> Unit
 ) {
     Scaffold(
@@ -89,7 +90,9 @@ fun AppScreen(
                         Text(
                             text = title, 
                             fontWeight = FontWeight.Bold, 
-                            fontSize = 20.sp
+                            fontSize = titleFontSize,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         ) 
                     }
                 },
