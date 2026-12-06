@@ -49,8 +49,14 @@ fun PassDetailScreen(
         }
     }
 
+    val rawTitle = pass.organizationName ?: pass.title
+    val formattedTitle = remember(rawTitle) {
+        rawTitle.toCapitalizedWords()
+    }
+
     AppScreen(
-        title = pass.organizationName ?: pass.title,
+        title = formattedTitle,
+        titleFontSize = 18.sp,
         onBackClick = onBackPress,
         scrollable = true,
         actions = {
@@ -227,5 +233,12 @@ private fun PassFieldRow(label: String, value: String) {
             fontWeight = FontWeight.Medium,
             color = CalendarioTheme.colors.textSystem
         )
+    }
+}
+
+private fun String.toCapitalizedWords(): String {
+    if (this.isBlank()) return this
+    return this.lowercase().split(" ").joinToString(" ") { word ->
+        word.replaceFirstChar { if (it.isLowerCase()) it.titlecase() else it.toString() }
     }
 }

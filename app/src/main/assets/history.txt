@@ -1,3 +1,5 @@
+2026-12-06 - v3.10.03.6 Título de pases capitalizado y reducido el tamaño de fuente
+2026-12-06 - v3.10.03.5 Compartir y Eliminar pases
 2026-12-06 - v3.10.03.4 Fecha de caducidad en tarjetas
 2026-12-06 - v3.10.03.3 Movimiento manual de las tarjetas de pases
 2026-12-06 - v3.10.03.2 Ajuste de logos y orden de fichas de pases. Pantalla en vez de diálogo
