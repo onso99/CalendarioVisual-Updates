@@ -1,12 +1,14 @@
 package com.example.calendario
 
 import android.app.Activity
+import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Flare
+import androidx.compose.ui.res.painterResource
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -14,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -23,11 +26,13 @@ import com.example.calendario.ui.theme.CalendarioTheme
 @Composable
 fun PassDetailScreen(
     pass: PassItem,
-    onBackPress: () -> Unit
+    onBackPress: () -> Unit,
+    onDeletePass: (String) -> Unit
 ) {
     val context = LocalContext.current
     val activity = context as? Activity
     var isMaxBrightnessActive by remember { mutableStateOf(false) }
+    var showDeleteConfirmation by remember { mutableStateOf(false) }
 
     DisposableEffect(isMaxBrightnessActive) {
         val window = activity?.window
@@ -49,11 +54,41 @@ fun PassDetailScreen(
         onBackClick = onBackPress,
         scrollable = true,
         actions = {
+            // 1. Brillo Máximo (Flare)
             IconButton(onClick = { isMaxBrightnessActive = !isMaxBrightnessActive }) {
                 Icon(
                     imageVector = Icons.Default.Flare,
                     contentDescription = "Conmutar brillo máximo",
                     tint = if (isMaxBrightnessActive) Color(0xFFFFB300) else Color.White
+                )
+            }
+            // 2. Compartir
+            IconButton(onClick = {
+                val shareText = buildString {
+                    append(pass.title)
+                    if (!pass.organizationName.isNullOrBlank()) append("\n${pass.organizationName}")
+                    if (!pass.primaryFieldValue.isNullOrBlank()) append("\n${pass.primaryFieldLabel ?: ""}: ${pass.primaryFieldValue}")
+                    if (!pass.barcodeMessage.isNullOrBlank()) append("\nCódigo: ${pass.barcodeMessage}")
+                }
+                val intent = Intent(Intent.ACTION_SEND).apply {
+                    type = "text/plain"
+                    putExtra(Intent.EXTRA_SUBJECT, pass.title)
+                    putExtra(Intent.EXTRA_TEXT, shareText)
+                }
+                context.startActivity(Intent.createChooser(intent, "Compartir pase"))
+            }) {
+                Icon(
+                    painter = painterResource(id = R.drawable.ic_share_outlined),
+                    contentDescription = "Compartir pase",
+                    tint = Color.White
+                )
+            }
+            // 3. Eliminar (Borrar)
+            IconButton(onClick = { showDeleteConfirmation = true }) {
+                Icon(
+                    painter = painterResource(id = R.drawable.ic_delete_outlined),
+                    contentDescription = "Eliminar pase",
+                    tint = Color.White
                 )
             }
         }
@@ -65,6 +100,7 @@ fun PassDetailScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+            // Tarjeta principal del pase
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -106,6 +142,7 @@ fun PassDetailScreen(
                 }
             }
 
+            // Sección de Código de Barras / QR / Localizador
             if (!pass.barcodeMessage.isNullOrBlank()) {
                 Box(
                     modifier = Modifier
@@ -142,6 +179,32 @@ fun PassDetailScreen(
                     }
                 }
             }
+        }
+    }
+
+    if (showDeleteConfirmation) {
+        AppDialog(
+            onDismissRequest = { showDeleteConfirmation = false },
+            title = "Eliminar pase",
+            confirmButton = {
+                DialogConfirmButton(
+                    text = stringResource(id = R.string.delete),
+                    color = Color.Red,
+                    onClick = {
+                        showDeleteConfirmation = false
+                        onDeletePass(pass.id)
+                    }
+                )
+            },
+            dismissButton = {
+                DialogDismissButton(onDismiss = { showDeleteConfirmation = false })
+            }
+        ) {
+            Text(
+                text = "¿Eliminar el pase \"${pass.title}\"?",
+                fontSize = 15.sp,
+                color = CalendarioTheme.colors.textSystem
+            )
         }
     }
 }

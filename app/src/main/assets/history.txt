@@ -1,3 +1,4 @@
+2026-12-06 - v3.10.03.4 Fecha de caducidad en tarjetas
 2026-12-06 - v3.10.03.3 Movimiento manual de las tarjetas de pases
 2026-12-06 - v3.10.03.2 Ajuste de logos y orden de fichas de pases. Pantalla en vez de diálogo
 2026-12-05 - v3.10.03.1 Cartera Fase-3: Ajuste de las fichas de los pases

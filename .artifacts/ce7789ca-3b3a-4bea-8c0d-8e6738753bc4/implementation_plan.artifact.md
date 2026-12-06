@@ -1,13 +1,19 @@
-# Plan de Implementación: Reducción de Tamaño de Fuente a 11.sp en PassCardItem
+# Plan de Implementación: Acciones en Cabecera de PassDetailScreen (Brillo, Compartir, Eliminar)
 
-Este plan actualiza [CarteraScreen.kt](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/java/com/example/calendario/CarteraScreen.kt#L430) para reducir el tamaño de fuente del valor inferior (`displayValue`) a `11.sp`.
+Este plan actualiza [PassDetailScreen.kt](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/java/com/example/calendario/PassDetailScreen.kt#L45) y [CarteraScreen.kt](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/java/com/example/calendario/CarteraScreen.kt) para incorporar los tres iconos en la cabecera del visor de pases en el orden acordado:
+`[ 💡 Brillo ]` ➔ `[ 🔗 Compartir ]` ➔ `[ 🗑️ Eliminar ]`.
 
 ---
 
 ## Cambios Propuestos
 
-### 1. Actualizar `CarteraScreen.kt`
-- Cambiar `fontSize = 13.sp` y `lineHeight = 13.sp` a `11.sp` en `displayValue`.
+### 1. Actualizar `PassDetailScreen.kt`
+- Añadir los 3 iconos en la cabecera.
+- Lógica de compartición `Intent.ACTION_SEND`.
+- Diálogo de confirmación estándar `AppDialog` al borrar.
+
+### 2. Actualizar `CarteraScreen.kt`
+- Pasar callback `onDeletePass` a `PassDetailScreen`.
 
 ---
 
