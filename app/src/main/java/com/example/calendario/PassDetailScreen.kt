@@ -6,7 +6,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Flare
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -14,7 +14,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -22,57 +21,50 @@ import androidx.compose.ui.unit.sp
 import com.example.calendario.ui.theme.CalendarioTheme
 
 @Composable
-fun PassDetailDialog(
+fun PassDetailScreen(
     pass: PassItem,
-    onDelete: () -> Unit,
-    onDismissRequest: () -> Unit
+    onBackPress: () -> Unit
 ) {
     val context = LocalContext.current
     val activity = context as? Activity
+    var isMaxBrightnessActive by remember { mutableStateOf(false) }
 
-    // Forzar brillo de pantalla al 100% al abrir y restaurar al cerrar
-    DisposableEffect(Unit) {
+    DisposableEffect(isMaxBrightnessActive) {
         val window = activity?.window
         val originalBrightness = window?.attributes?.screenBrightness ?: -1f
-        window?.attributes = window?.attributes?.apply { screenBrightness = 1.0f }
+        if (isMaxBrightnessActive && window != null) {
+            window.attributes = window.attributes.apply { screenBrightness = 1.0f }
+        } else if (window != null) {
+            window.attributes = window.attributes.apply { screenBrightness = originalBrightness }
+        }
         onDispose {
-            window?.attributes = window?.attributes?.apply { screenBrightness = originalBrightness }
+            if (window != null) {
+                window.attributes = window.attributes.apply { screenBrightness = originalBrightness }
+            }
         }
     }
 
-    AppDialog(
-        onDismissRequest = onDismissRequest,
-        title = pass.organizationName ?: "Billete",
-        titleTrailingContent = {
-            IconButton(onClick = onDismissRequest, modifier = Modifier.size(36.dp)) {
+    AppScreen(
+        title = pass.organizationName ?: pass.title,
+        onBackClick = onBackPress,
+        scrollable = true,
+        actions = {
+            IconButton(onClick = { isMaxBrightnessActive = !isMaxBrightnessActive }) {
                 Icon(
-                    imageVector = Icons.Default.Close,
-                    contentDescription = "Cerrar",
-                    tint = CalendarioTheme.colors.textSystem
+                    imageVector = Icons.Default.Flare,
+                    contentDescription = "Conmutar brillo máximo",
+                    tint = if (isMaxBrightnessActive) Color(0xFFFFB300) else Color.White
                 )
-            }
-        },
-        confirmButton = {
-            DialogConfirmButton(
-                text = stringResource(id = R.string.close),
-                onClick = onDismissRequest,
-                isTonal = true
-            )
-        },
-        dismissButton = {
-            TextButton(onClick = onDelete) {
-                Text(stringResource(id = R.string.delete), color = Color.Red, fontWeight = FontWeight.Bold)
             }
         }
     ) {
         Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 8.dp),
+                .fillMaxSize()
+                .padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // Tarjeta principal del pase
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -114,7 +106,6 @@ fun PassDetailDialog(
                 }
             }
 
-            // Sección de Código de Barras / QR / Localizador
             if (!pass.barcodeMessage.isNullOrBlank()) {
                 Box(
                     modifier = Modifier
@@ -143,7 +134,7 @@ fun PassDetailDialog(
                             textAlign = TextAlign.Center
                         )
                         Text(
-                            text = "Formato: ${pass.barcodeFormat ?: "QR"} (Brillo al 100%)",
+                            text = "Formato: ${pass.barcodeFormat ?: "QR"}" + if (isMaxBrightnessActive) " (Brillo 100%)" else "",
                             fontSize = 11.sp,
                             color = Color.Gray,
                             textAlign = TextAlign.Center

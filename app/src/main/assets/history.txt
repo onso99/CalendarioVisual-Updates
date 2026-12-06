@@ -1,3 +1,5 @@
+2026-12-06 - v3.10.03.2 Ajuste de logos y orden de fichas de pases. Pantalla en vez de diálogo
+2026-12-05 - v3.10.03.1 Cartera Fase-3: Ajuste de las fichas de los pases
 2026-12-05 - v3.10.03 Cartera Fase-3: Visor Nativo de Billete & Escáner con Brillo al 100%
 2026-12-05 - v3.10.02 Cartera Fase-2: Motor de Datos y Parseo Nativo .pkpass / JSON
 2026-12-05 - v3.10.01.1 Cartera  Fase-1: Nuevo icono wallet
