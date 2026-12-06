@@ -4,14 +4,23 @@ import android.app.Activity
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.graphics.toArgb
+import androidx.core.graphics.ColorUtils
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowDownward
+import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.ui.res.painterResource
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -20,8 +29,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.graphics.toArgb
-import androidx.core.graphics.ColorUtils
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -40,6 +47,7 @@ fun CarteraScreen(
     var passes by remember { mutableStateOf(PassManager.getSavedPasses(context)) }
     var passToDelete by remember { mutableStateOf<PassItem?>(null) }
     var selectedPassToView by remember { mutableStateOf<PassItem?>(null) }
+    var reorderPassId by remember { mutableStateOf<String?>(null) }
 
     val importLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult(),
@@ -88,104 +96,166 @@ fun CarteraScreen(
             }
         }
     ) {
-        if (passes.isEmpty()) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(16.dp),
-                verticalArrangement = Arrangement.Center,
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Box(
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .then(
+                    if (reorderPassId != null) {
+                        Modifier.clickable(
+                            indication = null,
+                            interactionSource = remember { MutableInteractionSource() }
+                        ) {
+                            reorderPassId = null
+                        }
+                    } else Modifier
+                )
+        ) {
+            if (passes.isEmpty()) {
+                Column(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(getThemeCardBackground())
-                        .padding(28.dp),
-                    contentAlignment = Alignment.Center
+                        .fillMaxSize()
+                        .padding(16.dp),
+                    verticalArrangement = Arrangement.Center,
+                    horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Column(
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(16.dp)
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(getThemeCardBackground())
+                            .padding(28.dp),
+                        contentAlignment = Alignment.Center
                     ) {
-                        Icon(
-                            painter = painterResource(id = R.drawable.ic_wallet_custom),
-                            contentDescription = null,
-                            tint = CalendarioTheme.colors.cabecera,
-                            modifier = Modifier.size(64.dp)
-                        )
-
-                        Text(
-                            text = "Tu Cartera está vacía",
-                            fontSize = 20.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = CalendarioTheme.colors.textSystem,
-                            textAlign = TextAlign.Center
-                        )
-
-                        Text(
-                            text = "Guarda aquí tus billetes de transporte, entradas y tarjetas digitales para tenerlos siempre accesibles en 1 toque.",
-                            fontSize = 14.sp,
-                            color = CalendarioTheme.colors.textSystem.copy(alpha = 0.7f),
-                            textAlign = TextAlign.Center,
-                            lineHeight = 20.sp
-                        )
-
-                        Spacer(modifier = Modifier.height(4.dp))
-
-                        Button(
-                            onClick = launchImport,
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = CalendarioTheme.colors.cabecera,
-                                contentColor = Color.White
-                            ),
-                            shape = RoundedCornerShape(12.dp)
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(16.dp)
                         ) {
                             Icon(
-                                painter = painterResource(id = R.drawable.ic_folder_open_custom),
+                                painter = painterResource(id = R.drawable.ic_wallet_custom),
                                 contentDescription = null,
-                                modifier = Modifier.size(18.dp),
-                                tint = Color.White
+                                tint = CalendarioTheme.colors.cabecera,
+                                modifier = Modifier.size(64.dp)
                             )
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Text("Importar pase (.pkpass / .cvo)")
-                        }
-                    }
-                }
-            }
-        } else {
-            val (trips, cards) = passes.partition { it.isTripPass() }
-            val sortedTrips = trips.sortedBy { it.headerValue ?: it.title }
 
-            LazyColumn(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                if (sortedTrips.isNotEmpty()) {
-                    items(sortedTrips) { pass ->
-                        PassCardItem(
-                            pass = pass,
-                            onClick = {
-                                selectedPassToView = pass
-                            }
-                        )
-                    }
-                }
-                if (cards.isNotEmpty()) {
-                    if (sortedTrips.isNotEmpty()) {
-                        item {
+                            Text(
+                                text = "Tu Cartera está vacía",
+                                fontSize = 20.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = CalendarioTheme.colors.textSystem,
+                                textAlign = TextAlign.Center
+                            )
+
+                            Text(
+                                text = "Guarda aquí tus billetes de transporte, entradas y tarjetas digitales para tenerlos siempre accesibles en 1 toque.",
+                                fontSize = 14.sp,
+                                color = CalendarioTheme.colors.textSystem.copy(alpha = 0.7f),
+                                textAlign = TextAlign.Center,
+                                lineHeight = 20.sp
+                            )
+
                             Spacer(modifier = Modifier.height(4.dp))
+
+                            Button(
+                                onClick = launchImport,
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = CalendarioTheme.colors.cabecera,
+                                    contentColor = Color.White
+                                ),
+                                shape = RoundedCornerShape(12.dp)
+                            ) {
+                                Icon(
+                                    painter = painterResource(id = R.drawable.ic_folder_open_custom),
+                                    contentDescription = null,
+                                    modifier = Modifier.size(18.dp),
+                                    tint = Color.White
+                                )
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text("Importar pase (.pkpass / .cvo)")
+                            }
                         }
                     }
-                    items(cards) { pass ->
-                        PassCardItem(
-                            pass = pass,
-                            onClick = {
-                                selectedPassToView = pass
+                }
+            } else {
+                val (trips, cards) = passes.partition { it.isTripPass() }
+                val sortedTrips = trips.sortedBy { it.headerValue ?: it.title }
+                var localCards by remember(passes) { mutableStateOf(cards) }
+                LaunchedEffect(passes) {
+                    localCards = passes.filter { !it.isTripPass() }
+                }
+
+                LazyColumn(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    if (sortedTrips.isNotEmpty()) {
+                        items(sortedTrips, key = { it.id }) { pass ->
+                            Box(modifier = Modifier.animateItem()) {
+                                PassCardItem(
+                                    pass = pass,
+                                    isReordering = false,
+                                    onClick = {
+                                        if (reorderPassId != null) {
+                                            reorderPassId = null
+                                        } else {
+                                            selectedPassToView = pass
+                                        }
+                                    },
+                                    onLongClick = {},
+                                    onMoveUp = null,
+                                    onMoveDown = null
+                                )
                             }
-                        )
+                        }
+                    }
+                    if (localCards.isNotEmpty()) {
+                        if (sortedTrips.isNotEmpty()) {
+                            item(key = "spacer_trips_cards") {
+                                Spacer(modifier = Modifier.height(4.dp))
+                            }
+                        }
+                        itemsIndexed(localCards, key = { _, pass -> pass.id }) { index, pass ->
+                            val isReordering = reorderPassId == pass.id
+                            Box(modifier = Modifier.animateItem()) {
+                                PassCardItem(
+                                    pass = pass,
+                                    isReordering = isReordering,
+                                    onClick = {
+                                        if (reorderPassId != null) {
+                                            reorderPassId = null
+                                        } else {
+                                            selectedPassToView = pass
+                                        }
+                                    },
+                                    onLongClick = {
+                                        reorderPassId = if (reorderPassId == pass.id) null else pass.id
+                                    },
+                                    onMoveUp = if (index > 0) {
+                                        {
+                                            val mutable = localCards.toMutableList()
+                                            val item = mutable.removeAt(index)
+                                            mutable.add(index - 1, item)
+                                            localCards = mutable
+                                            val newPasses = sortedTrips + localCards
+                                            PassManager.savePassesOrder(context, newPasses)
+                                            passes = PassManager.getSavedPasses(context)
+                                        }
+                                    } else null,
+                                    onMoveDown = if (index < localCards.size - 1) {
+                                        {
+                                            val mutable = localCards.toMutableList()
+                                            val item = mutable.removeAt(index)
+                                            mutable.add(index + 1, item)
+                                            localCards = mutable
+                                            val newPasses = sortedTrips + localCards
+                                            PassManager.savePassesOrder(context, newPasses)
+                                            passes = PassManager.getSavedPasses(context)
+                                        }
+                                    } else null
+                                )
+                            }
+                        }
                     }
                 }
             }
@@ -210,9 +280,7 @@ private fun PassItem.isTripPass(): Boolean {
     val raw = rawJsonData.lowercase()
     val titleLower = title.lowercase()
     val descLower = (description ?: "").lowercase()
-    val orgLower = (organizationName ?: "").lowercase()
 
-    // Si es una tarjeta de fidelización/descuento o cupón, NO es un viaje
     val isCardOrDiscount = titleLower.contains("tarjeta") || titleLower.contains("dorada") ||
             titleLower.contains("fideliz") || titleLower.contains("descuento") ||
             titleLower.contains("puntos") || titleLower.contains("club") ||
@@ -223,8 +291,8 @@ private fun PassItem.isTripPass(): Boolean {
             raw.contains("pktransittypetrain") ||
             raw.contains("pktransittypeair") ||
             raw.contains("pktransittypebus") ||
-            orgLower.contains("renfe") || orgLower.contains("iryo") || orgLower.contains("ouigo") ||
-            orgLower.contains("iberia") || orgLower.contains("vueling") || orgLower.contains("alsa") ||
+            raw.contains("renfe") || raw.contains("iryo") || raw.contains("ouigo") ||
+            raw.contains("iberia") || raw.contains("vueling") || raw.contains("alsa") ||
             titleLower.contains("viaje") || titleLower.contains("tren") || titleLower.contains("vuelo") ||
             descLower.contains("billete") || descLower.contains("embarque")
 
@@ -259,28 +327,15 @@ private fun DeletePassDialog(
     }
 }
 
-private fun parseHexOrRgbColor(colorStr: String?, fallback: Color): Color {
-    if (colorStr.isNullOrBlank()) return fallback
-    return try {
-        val trimmed = colorStr.trim()
-        if (trimmed.startsWith("rgb", ignoreCase = true)) {
-            val nums = trimmed.substringAfter("(").substringBefore(")").split(",")
-            val r = nums[0].trim().toInt()
-            val g = nums[1].trim().toInt()
-            val b = nums[2].trim().toInt()
-            Color(r, g, b)
-        } else {
-            Color(android.graphics.Color.parseColor(trimmed))
-        }
-    } catch (_: Exception) {
-        fallback
-    }
-}
-
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun PassCardItem(
     pass: PassItem,
-    onClick: () -> Unit
+    isReordering: Boolean,
+    onClick: () -> Unit,
+    onLongClick: () -> Unit,
+    onMoveUp: (() -> Unit)?,
+    onMoveDown: (() -> Unit)?
 ) {
     val themeCardBg = getThemeCardBackground()
     val cardBg = remember(pass.id, pass.backgroundColorHex) {
@@ -290,6 +345,9 @@ private fun PassCardItem(
             themeCardBg
         }
     }
+    val isBgDark = ColorUtils.calculateLuminance(CalendarioTheme.colors.fondoSecciones.toArgb()) < 0.5
+    val cardBorderColor = if (isBgDark) Color.White.copy(alpha = 0.8f) else Color.Black.copy(alpha = 0.8f)
+
     val bitmap = remember(pass.logoPath) {
         pass.logoPath?.let { path ->
             try {
@@ -298,15 +356,19 @@ private fun PassCardItem(
         }
     }
 
-    val isBgDark = ColorUtils.calculateLuminance(CalendarioTheme.colors.fondoSecciones.toArgb()) < 0.5
-    val cardBorderColor = if (isBgDark) Color.White.copy(alpha = 0.3f) else Color.Black.copy(alpha = 0.2f)
-
     Card(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
-            .border(1.dp, cardBorderColor, RoundedCornerShape(12.dp))
-            .clickable(onClick = onClick),
+            .border(
+                width = 1.dp,
+                color = if (isReordering) CalendarioTheme.colors.cabecera else cardBorderColor,
+                shape = RoundedCornerShape(12.dp)
+            )
+            .combinedClickable(
+                onClick = onClick,
+                onLongClick = onLongClick
+            ),
         colors = CardDefaults.cardColors(containerColor = cardBg),
         shape = RoundedCornerShape(12.dp)
     ) {
@@ -322,7 +384,7 @@ private fun PassCardItem(
                 val bWidth = bitmap.width.toFloat()
                 val bHeight = bitmap.height.toFloat()
                 val aspectRatio = if (bHeight > 0) bWidth / bHeight else 1f
-                val calculatedWidth = (36f * aspectRatio).dp
+                val calculatedWidth = (38f * aspectRatio).dp
 
                 Image(
                     bitmap = bitmap.asImageBitmap(),
@@ -330,12 +392,12 @@ private fun PassCardItem(
                     contentScale = ContentScale.FillHeight,
                     modifier = Modifier
                         .width(calculatedWidth)
-                        .height(36.dp)
+                        .height(38.dp)
                         .clip(RoundedCornerShape(6.dp))
                 )
             } else {
                 Box(
-                    modifier = Modifier.size(36.dp).clip(RoundedCornerShape(6.dp)).background(CalendarioTheme.colors.cabecera),
+                    modifier = Modifier.size(38.dp).clip(RoundedCornerShape(6.dp)).background(CalendarioTheme.colors.cabecera),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
@@ -391,6 +453,55 @@ private fun PassCardItem(
                     )
                 }
             }
+
+            // Botones inteligentes de flechas Arriba/Abajo (si isReordering es true) con color de contraste inteligente
+            if (isReordering) {
+                Spacer(modifier = Modifier.width(8.dp))
+                val arrowTint = cardBg.getContrastColor(Color.White)
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
+                    if (onMoveUp != null) {
+                        IconButton(onClick = onMoveUp, modifier = Modifier.size(32.dp)) {
+                            Icon(
+                                imageVector = Icons.Default.ArrowUpward,
+                                contentDescription = "Mover arriba",
+                                tint = arrowTint,
+                                modifier = Modifier.size(18.dp)
+                            )
+                        }
+                    }
+                    if (onMoveDown != null) {
+                        IconButton(onClick = onMoveDown, modifier = Modifier.size(32.dp)) {
+                            Icon(
+                                imageVector = Icons.Default.ArrowDownward,
+                                contentDescription = "Mover abajo",
+                                tint = arrowTint,
+                                modifier = Modifier.size(18.dp)
+                            )
+                        }
+                    }
+                }
+            }
         }
+    }
+}
+
+private fun parseHexOrRgbColor(colorStr: String?, fallback: Color): Color {
+    if (colorStr.isNullOrBlank()) return fallback
+    return try {
+        val trimmed = colorStr.trim()
+        if (trimmed.startsWith("rgb", ignoreCase = true)) {
+            val nums = trimmed.substringAfter("(").substringBefore(")").split(",")
+            val r = nums[0].trim().toInt()
+            val g = nums[1].trim().toInt()
+            val b = nums[2].trim().toInt()
+            Color(r, g, b)
+        } else {
+            Color(android.graphics.Color.parseColor(trimmed))
+        }
+    } catch (_: Exception) {
+        fallback
     }
 }

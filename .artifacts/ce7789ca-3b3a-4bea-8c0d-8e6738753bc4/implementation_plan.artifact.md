@@ -1,13 +1,18 @@
-# Plan de Implementación: Borde Adaptativo al 80% de Opacidad en Tarjetas de Pases
+# Plan de Implementación: Refinamiento Final en CarteraScreen
 
-Este plan actualiza [CarteraScreen.kt](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/java/com/example/calendario/CarteraScreen.kt#L295) para añadir un borde de `1.dp` con opacidad del 80% (negro en modo claro, blanco en modo oscuro) a las tarjetas de pases.
+Este plan actualiza [CarteraScreen.kt](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/java/com/example/calendario/CarteraScreen.kt) para:
+1. Respetar `(-2).dp` de separación vertical entre líneas.
+2. Salir del modo movimiento al tocar cualquier parte fuera de los pases (`reorderPassId = null`).
+3. Aplicar color de contraste inteligente (`cardBg.getContrastColor(Color.White)`) a las flechas.
 
 ---
 
 ## Cambios Propuestos
 
 ### 1. Actualizar `CarteraScreen.kt`
-- Añadir `.border(1.dp, cardBorderColor, RoundedCornerShape(12.dp))` en `PassCardItem`.
+- Ajustar `spacedBy((-2).dp)`.
+- Añadir `.clickable` global condicional para dismiss de reordenación.
+- Asignar `arrowTint = cardBg.getContrastColor(Color.White)`.
 
 ---
 
