@@ -6,6 +6,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -19,6 +20,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.toArgb
+import androidx.core.graphics.ColorUtils
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -60,6 +64,14 @@ fun CarteraScreen(
             addCategory(Intent.CATEGORY_OPENABLE)
             type = "*/*"
         })
+    }
+
+    if (selectedPassToView != null) {
+        PassDetailScreen(
+            pass = selectedPassToView!!,
+            onBackPress = { selectedPassToView = null }
+        )
+        return
     }
 
     AppScreen(
@@ -142,33 +154,42 @@ fun CarteraScreen(
                 }
             }
         } else {
+            val (trips, cards) = passes.partition { it.isTripPass() }
+            val sortedTrips = trips.sortedBy { it.headerValue ?: it.title }
+
             LazyColumn(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(16.dp),
+                    .padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                items(passes) { pass ->
-                    PassCardItem(
-                        pass = pass,
-                        onClick = {
-                            selectedPassToView = pass
+                if (sortedTrips.isNotEmpty()) {
+                    items(sortedTrips) { pass ->
+                        PassCardItem(
+                            pass = pass,
+                            onClick = {
+                                selectedPassToView = pass
+                            }
+                        )
+                    }
+                }
+                if (cards.isNotEmpty()) {
+                    if (sortedTrips.isNotEmpty()) {
+                        item {
+                            Spacer(modifier = Modifier.height(4.dp))
                         }
-                    )
+                    }
+                    items(cards) { pass ->
+                        PassCardItem(
+                            pass = pass,
+                            onClick = {
+                                selectedPassToView = pass
+                            }
+                        )
+                    }
                 }
             }
         }
-    }
-
-    if (selectedPassToView != null) {
-        PassDetailDialog(
-            pass = selectedPassToView!!,
-            onDelete = {
-                passToDelete = selectedPassToView
-                selectedPassToView = null
-            },
-            onDismissRequest = { selectedPassToView = null }
-        )
     }
 
     if (passToDelete != null) {
@@ -183,6 +204,31 @@ fun CarteraScreen(
             }
         )
     }
+}
+
+private fun PassItem.isTripPass(): Boolean {
+    val raw = rawJsonData.lowercase()
+    val titleLower = title.lowercase()
+    val descLower = (description ?: "").lowercase()
+    val orgLower = (organizationName ?: "").lowercase()
+
+    // Si es una tarjeta de fidelización/descuento o cupón, NO es un viaje
+    val isCardOrDiscount = titleLower.contains("tarjeta") || titleLower.contains("dorada") ||
+            titleLower.contains("fideliz") || titleLower.contains("descuento") ||
+            titleLower.contains("puntos") || titleLower.contains("club") ||
+            descLower.contains("tarjeta") || descLower.contains("descuento") ||
+            raw.contains("\"coupon\"") || raw.contains("\"generic\"")
+
+    val isTripPattern = raw.contains("boardingpass") ||
+            raw.contains("pktransittypetrain") ||
+            raw.contains("pktransittypeair") ||
+            raw.contains("pktransittypebus") ||
+            orgLower.contains("renfe") || orgLower.contains("iryo") || orgLower.contains("ouigo") ||
+            orgLower.contains("iberia") || orgLower.contains("vueling") || orgLower.contains("alsa") ||
+            titleLower.contains("viaje") || titleLower.contains("tren") || titleLower.contains("vuelo") ||
+            descLower.contains("billete") || descLower.contains("embarque")
+
+    return !isCardOrDiscount && isTripPattern
 }
 
 @Composable
@@ -213,12 +259,37 @@ private fun DeletePassDialog(
     }
 }
 
+private fun parseHexOrRgbColor(colorStr: String?, fallback: Color): Color {
+    if (colorStr.isNullOrBlank()) return fallback
+    return try {
+        val trimmed = colorStr.trim()
+        if (trimmed.startsWith("rgb", ignoreCase = true)) {
+            val nums = trimmed.substringAfter("(").substringBefore(")").split(",")
+            val r = nums[0].trim().toInt()
+            val g = nums[1].trim().toInt()
+            val b = nums[2].trim().toInt()
+            Color(r, g, b)
+        } else {
+            Color(android.graphics.Color.parseColor(trimmed))
+        }
+    } catch (_: Exception) {
+        fallback
+    }
+}
+
 @Composable
 private fun PassCardItem(
     pass: PassItem,
     onClick: () -> Unit
 ) {
-    val cardBg = getThemeCardBackground()
+    val themeCardBg = getThemeCardBackground()
+    val cardBg = remember(pass.id, pass.backgroundColorHex) {
+        if (!pass.isTripPass() && !pass.backgroundColorHex.isNullOrBlank()) {
+            parseHexOrRgbColor(pass.backgroundColorHex, themeCardBg)
+        } else {
+            themeCardBg
+        }
+    }
     val bitmap = remember(pass.logoPath) {
         pass.logoPath?.let { path ->
             try {
@@ -227,10 +298,14 @@ private fun PassCardItem(
         }
     }
 
+    val isBgDark = ColorUtils.calculateLuminance(CalendarioTheme.colors.fondoSecciones.toArgb()) < 0.5
+    val cardBorderColor = if (isBgDark) Color.White.copy(alpha = 0.3f) else Color.Black.copy(alpha = 0.2f)
+
     Card(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
+            .border(1.dp, cardBorderColor, RoundedCornerShape(12.dp))
             .clickable(onClick = onClick),
         colors = CardDefaults.cardColors(containerColor = cardBg),
         shape = RoundedCornerShape(12.dp)
@@ -242,12 +317,21 @@ private fun PassCardItem(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            // Logo izquierdo
+            // Logo izquierdo (Altura fija 38.dp sin límite de ancho)
             if (bitmap != null) {
+                val bWidth = bitmap.width.toFloat()
+                val bHeight = bitmap.height.toFloat()
+                val aspectRatio = if (bHeight > 0) bWidth / bHeight else 1f
+                val calculatedWidth = (36f * aspectRatio).dp
+
                 Image(
                     bitmap = bitmap.asImageBitmap(),
                     contentDescription = null,
-                    modifier = Modifier.size(36.dp).clip(RoundedCornerShape(6.dp))
+                    contentScale = ContentScale.FillHeight,
+                    modifier = Modifier
+                        .width(calculatedWidth)
+                        .height(36.dp)
+                        .clip(RoundedCornerShape(6.dp))
                 )
             } else {
                 Box(
@@ -258,7 +342,7 @@ private fun PassCardItem(
                         painter = painterResource(id = R.drawable.ic_wallet_custom),
                         contentDescription = null,
                         tint = Color.White,
-                        modifier = Modifier.size(18.dp)
+                        modifier = Modifier.size(20.dp)
                     )
                 }
             }
