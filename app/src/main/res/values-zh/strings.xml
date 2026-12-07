@@ -235,6 +235,7 @@
     <string name="restore_total_confirmation">完全还原便签、闹钟、主题和偏好设置。</string>
     <string name="backup_section_title_label">备份</string>
     <string name="data_center_screen_title">系统实用程序</string>
+    <string name="wallet_title">钱包</string>
     <string name="drive_label">Drive</string>
     <string name="database_section_label">本地工具</string>
     <string name="optimize_data">优化数据</string>

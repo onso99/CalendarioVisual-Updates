@@ -235,6 +235,7 @@
     <string name="restore_total_confirmation">Restauration totale des notes, alarmes, thèmes et préférences.</string>
     <string name="backup_section_title_label">Sauvegarde</string>
     <string name="data_center_screen_title">Utilitaires système</string>
+    <string name="wallet_title">Portefeuille</string>
     <string name="drive_label">Drive</string>
     <string name="database_section_label">Outils locaux</string>
     <string name="optimize_data">Optimiser les données</string>
