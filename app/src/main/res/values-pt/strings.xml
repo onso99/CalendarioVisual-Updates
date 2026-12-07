@@ -237,6 +237,8 @@
     <string name="backup_section_title_label">Cópia de segurança</string>
     <string name="data_center_screen_title">Utilitários do sistema</string>
     <string name="wallet_title">Carteira</string>
+    <string name="wallet_in_toolbar">Carteira no cabeçalho</string>
+
     <string name="wallet_pin_toolbar_accessibility">Fixar a Carteira na barra</string>
     <string name="wallet_unpin_toolbar_accessibility">Remover a Carteira da barra</string>
     <string name="wallet_pinned_to_toolbar">Carteira fixada na barra</string>

@@ -236,6 +236,8 @@
     <string name="backup_section_title_label">Sauvegarde</string>
     <string name="data_center_screen_title">Utilitaires système</string>
     <string name="wallet_title">Portefeuille</string>
+    <string name="wallet_in_toolbar">Portefeuille dans l’en-tête</string>
+
     <string name="wallet_pin_toolbar_accessibility">Épingler le portefeuille dans la barre</string>
     <string name="wallet_unpin_toolbar_accessibility">Détacher le portefeuille de la barre</string>
     <string name="wallet_pinned_to_toolbar">Portefeuille épinglé dans la barre</string>

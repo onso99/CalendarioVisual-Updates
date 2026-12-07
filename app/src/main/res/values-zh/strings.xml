@@ -236,6 +236,8 @@
     <string name="backup_section_title_label">备份</string>
     <string name="data_center_screen_title">系统实用程序</string>
     <string name="wallet_title">钱包</string>
+    <string name="wallet_in_toolbar">在主栏显示钱包</string>
+
     <string name="wallet_pin_toolbar_accessibility">将钱包固定到主栏</string>
     <string name="wallet_unpin_toolbar_accessibility">从主栏取消固定钱包</string>
     <string name="wallet_pinned_to_toolbar">钱包已固定到主栏</string>

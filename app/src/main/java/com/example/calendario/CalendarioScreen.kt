@@ -761,12 +761,7 @@ fun CalendarioScreen(
                 passToOpenInCartera = null
             },
             initialPass = passToOpenInCartera,
-            onConsumeInitialPass = { passToOpenInCartera = null },
-            isPinnedToToolbar = isWalletPinnedToToolbar,
-            onPinnedToToolbarChange = { pinned ->
-                SettingsManager.setWalletPinnedToToolbar(context, pinned)
-                isWalletPinnedToToolbar = pinned
-            }
+            onConsumeInitialPass = { passToOpenInCartera = null }
         )
         return
     }
@@ -859,7 +854,8 @@ fun CalendarioScreen(
             onSpecialEventsClick = { showSpecialEventsScreen = true },
             onHistoryClick = { showHistoryScreen = true },
             onLogClick = { showWidgetLogScreen = true },
-            onThemeUpdated = onThemeUpdated
+            onThemeUpdated = onThemeUpdated,
+            onWalletHeaderAccessChanged = { isWalletPinnedToToolbar = it }
         )
         return
     }

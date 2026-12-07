@@ -92,7 +92,8 @@ fun SettingsScreen(
     onWidgetColorClick: () -> Unit,
     onThemeUpdated: () -> Unit,
     onHistoryClick: () -> Unit = {},
-    onLogClick: () -> Unit = {}
+    onLogClick: () -> Unit = {},
+    onWalletHeaderAccessChanged: (Boolean) -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
@@ -113,6 +114,15 @@ fun SettingsScreen(
     var showPermissionsDialog by remember { mutableStateOf(false) }
     var showLanguageDialog by remember { mutableStateOf(false) }
     var isChangingLanguage by remember { mutableStateOf(false) }
+    var isWalletInHeader by remember {
+        mutableStateOf(SettingsManager.isWalletPinnedToToolbar(context))
+    }
+
+    val updateWalletHeaderAccess: (Boolean) -> Unit = { enabled ->
+        isWalletInHeader = enabled
+        SettingsManager.setWalletPinnedToToolbar(context, enabled)
+        onWalletHeaderAccessChanged(enabled)
+    }
 
     var isCheckingUpdates by remember { mutableStateOf(false) }
     var showUpdateDialog by remember { mutableStateOf(false) }
@@ -331,6 +341,28 @@ fun SettingsScreen(
                             SettingsManager.saveShowSeriesCounter(context, newVal)
                             refreshUI()
                         },
+                        colors = appSwitchColors()
+                    )
+                }
+                HorizontalDivider(color = CalendarioTheme.colors.settingsBackground, thickness = 1.dp)
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(52.dp)
+                        .clickable { updateWalletHeaderAccess(!isWalletInHeader) }
+                        .padding(horizontal = 16.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = stringResource(id = R.string.wallet_in_toolbar),
+                        modifier = Modifier.weight(1f).padding(end = 12.dp),
+                        color = CalendarioTheme.colors.textSystem,
+                        fontSize = 16.sp
+                    )
+                    Switch(
+                        checked = isWalletInHeader,
+                        onCheckedChange = updateWalletHeaderAccess,
                         colors = appSwitchColors()
                     )
                 }
