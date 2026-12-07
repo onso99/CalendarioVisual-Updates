@@ -160,7 +160,7 @@ fun PassDetailScreen(
                         (it.width.toFloat() / it.height.toFloat()).coerceAtLeast(0.5f)
                     } ?: 3f
                 }
-                val compactBarcodeWidth = availableBarcodeWidth.coerceAtMost(140.dp * barcodeAspect + 16.dp)
+                val compactBarcodeWidth = availableBarcodeWidth.coerceAtMost(150.dp * barcodeAspect + 16.dp)
                 val expandedBarcodeWidth = availableBarcodeWidth.coerceAtMost(maxBarcodeHeight * barcodeAspect + 16.dp)
 
                 Box(modifier = Modifier.fillMaxSize()) {
@@ -587,16 +587,17 @@ private fun SharedBarcodeContent(
                 }
             }
 
-            val altTextDisplay = pass.barcodeAltText ?: pass.barcodeMessage.orEmpty().take(20)
-            if (altTextDisplay.isNotBlank()) {
+            val barcodeDisplayText = pass.barcodeAltText
+                ?.takeIf { it.isNotBlank() }
+                ?: pass.barcodeMessage.orEmpty()
+            if (!isExpanded && barcodeDisplayText.isNotBlank()) {
                 Text(
-                    text = altTextDisplay,
+                    text = barcodeDisplayText,
+                    modifier = Modifier.fillMaxWidth(),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Medium,
                     color = Color.DarkGray,
-                    textAlign = TextAlign.Center,
-                    maxLines = if (isExpanded) 2 else 1,
-                    overflow = TextOverflow.Ellipsis
+                    textAlign = TextAlign.Center
                 )
             }
         }
