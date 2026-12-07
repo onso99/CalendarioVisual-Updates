@@ -3,6 +3,7 @@ package com.example.calendario
 import android.app.Activity
 import android.content.Intent
 import androidx.activity.compose.BackHandler
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.SharedTransitionLayout
@@ -35,6 +36,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
@@ -55,11 +57,17 @@ fun PassDetailScreen(
 ) {
     val context = LocalContext.current
     val activity = context as? Activity
+    val configuredAppLocales = AppCompatDelegate.getApplicationLocales()
+    val appLanguage = if (configuredAppLocales.isEmpty) {
+        LocalConfiguration.current.locales[0].language
+    } else {
+        configuredAppLocales.get(0)?.language ?: LocalConfiguration.current.locales[0].language
+    }
     var isBarcodeExpanded by remember(pass.id) { mutableStateOf(false) }
     var showPassJson by remember(pass.id) { mutableStateOf(false) }
     var showDeleteConfirmation by remember { mutableStateOf(false) }
-    val additionalPassFields = remember(pass.id, pass.rawJsonData) {
-        extractUsefulPassFields(pass)
+    val additionalPassFields = remember(pass.id, pass.rawJsonData, appLanguage) {
+        extractUsefulPassFields(pass, translateLabelsToSpanish = appLanguage == "es")
     }
     val jsonToggleRotation by animateFloatAsState(
         targetValue = if (showPassJson) 180f else 0f,
@@ -679,7 +687,10 @@ private fun SharedBarcodeContent(
     }
 }
 
-private fun extractUsefulPassFields(pass: PassItem): List<Pair<String, String>> {
+private fun extractUsefulPassFields(
+    pass: PassItem,
+    translateLabelsToSpanish: Boolean
+): List<Pair<String, String>> {
     return try {
         val root = org.json.JSONObject(pass.rawJsonData)
         val passType = listOf("boardingPass", "eventTicket", "coupon", "generic", "ticket", "storeCard")
@@ -727,7 +738,11 @@ private fun extractUsefulPassFields(pass: PassItem): List<Pair<String, String>> 
 
         fields.mapNotNull { (label, key, value) ->
             if (value.trim().lowercase() in valuesAlreadyShown) return@mapNotNull null
-            val displayLabel = spanishPassFieldLabel(label, key) ?: return@mapNotNull null
+            val displayLabel = if (translateLabelsToSpanish) {
+                spanishPassFieldLabel(label, key)
+            } else {
+                label.takeIf { it.isNotBlank() }
+            } ?: return@mapNotNull null
             displayLabel to value
         }
     } catch (_: Exception) {

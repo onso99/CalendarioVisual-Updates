@@ -1,3 +1,4 @@
+2026-12-07 - v3.10.03.20 Información adicional de pase
 2026-12-07 - v3.10.03.19 Ajustes: Interruptor Cartera en cabecera
 2026-12-07 - v3.10.03.18 Código QR/Barras: número bajo el código correctamente asignado
 2026-12-07 - v3.10.03.17 Código QR/Barras: animación de ampliación desde el centro
