@@ -156,6 +156,7 @@ fun CalendarioScreen(
     val lazyListState = rememberLazyListState()
     var isSearchActive by remember { mutableStateOf(false) }
     var showCarteraScreen by remember { mutableStateOf(false) }
+    var passToOpenInCartera by remember { mutableStateOf<PassItem?>(null) }
     var openedFromSearch by remember { mutableStateOf(false) }
     var showReadOnlyDialog by remember { mutableStateOf(false) }
     var eventForReadOnlyDialog by remember { mutableStateOf<Festivo?>(null) }
@@ -402,6 +403,14 @@ fun CalendarioScreen(
         uiState.importedEvent?.let { event ->
             launchAddEditScreen(event.date, event)
             viewModel.consumeImportedEvent()
+        }
+    }
+
+    LaunchedEffect(uiState.importedPass) {
+        uiState.importedPass?.let { pass ->
+            passToOpenInCartera = pass
+            showCarteraScreen = true
+            viewModel.consumeImportedPass()
         }
     }
 
@@ -744,7 +753,12 @@ fun CalendarioScreen(
 
     if (showCarteraScreen) {
         CarteraScreen(
-            onBackPress = { showCarteraScreen = false }
+            onBackPress = {
+                showCarteraScreen = false
+                passToOpenInCartera = null
+            },
+            initialPass = passToOpenInCartera,
+            onConsumeInitialPass = { passToOpenInCartera = null }
         )
         return
     }

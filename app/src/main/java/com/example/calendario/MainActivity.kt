@@ -135,25 +135,15 @@ class MainActivity : AppCompatActivity() {
 
         val data: Uri? = if (action == Intent.ACTION_SEND) {
             IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java)
+                ?: intent.clipData?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.uri
+                ?: intent.data
         } else {
             intent?.data
         }
 
         if ((Intent.ACTION_VIEW == action || Intent.ACTION_SEND == action) && data != null) {
-            val path = data.path ?: ""
-            val isCvo = path.endsWith(".cvo") || data.toString().contains(".cvo") || intent.type == "application/octet-stream"
-            
-            if (isCvo) {
-                calendarioViewModel.processExternalCvo(data) { success, error, _ ->
-                    if (!success && error != null) {
-                        this.showToast(error, Toast.LENGTH_LONG)
-                    }
-                }
-            } else {
-                val event = IcsHelper.parseIcs(this, data)
-                if (event != null) {
-                    calendarioViewModel.setImportedEvent(event)
-                }
+            calendarioViewModel.processExternalFile(data, intent.type) { errorMsg ->
+                this.showToast(errorMsg, Toast.LENGTH_LONG)
             }
         }
     }

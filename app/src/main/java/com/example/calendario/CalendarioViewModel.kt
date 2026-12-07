@@ -24,6 +24,7 @@ data class CalendarioUiState(
     val hasCalendarPermission: Boolean = false,
     val favoriteCalendarId: Long? = null,
     val importedEvent: Festivo? = null,
+    val importedPass: PassItem? = null,
     val isSyncing: Boolean = false,
     val isRestoring: Boolean = false,
     val dailyNotes: Map<String, DailyNote> = emptyMap(),
@@ -413,6 +414,67 @@ class CalendarioViewModel(application: Application) : AndroidViewModel(applicati
 
     fun setImportedEvent(event: Festivo?) { _uiState.update { it.copy(importedEvent = event) } }
     fun consumeImportedEvent() { _uiState.update { it.copy(importedEvent = null) } }
+    fun consumeImportedPass() { _uiState.update { it.copy(importedPass = null) } }
+
+    fun processExternalFile(uri: Uri, intentMimeType: String?, onError: (String) -> Unit) {
+        viewModelScope.launch {
+            val context = getApplication<Application>()
+            val fileType = withContext(Dispatchers.IO) {
+                val contentMime = try { context.contentResolver.getType(uri) } catch (_: Exception) { null }
+                val mime = (contentMime ?: intentMimeType ?: "").lowercase()
+                val path = (uri.path ?: "").lowercase()
+                val displayName = PassParser.getFileName(context, uri).lowercase()
+                val uriStr = uri.toString().lowercase()
+
+                when {
+                    displayName.endsWith(".pkpass") || path.endsWith(".pkpass") ||
+                        uriStr.contains(".pkpass") || mime.contains("pkpass") -> "PKPASS"
+                    displayName.endsWith(".ics") || path.endsWith(".ics") ||
+                        mime == "text/calendar" || mime == "application/ics" -> "ICS"
+                    displayName.endsWith(".cvo") || path.endsWith(".cvo") ||
+                        uriStr.contains(".cvo") || mime == "application/cvo" -> "CVO"
+                    PassParser.isZipUri(context, uri) -> "PKPASS"
+                    mime == "application/octet-stream" || mime == "application/json" -> "CVO"
+                    else -> "ICS"
+                }
+            }
+
+            when (fileType) {
+                "PKPASS" -> {
+                    val parsedPass = withContext(Dispatchers.IO) {
+                        val pass = PassParser.parsePass(context, uri)
+                        if (pass != null) {
+                            PassManager.savePass(context, pass)
+                        }
+                        pass
+                    }
+                    if (parsedPass != null) {
+                        context.showToast("Pase importado con éxito")
+                        _uiState.update { it.copy(importedPass = parsedPass) }
+                    } else {
+                        onError("No se pudo leer el archivo de pase")
+                    }
+                }
+                "CVO" -> {
+                    processExternalCvo(uri) { success, error, _ ->
+                        if (!success && error != null) {
+                            onError(error)
+                        }
+                    }
+                }
+                else -> {
+                    val event = withContext(Dispatchers.IO) {
+                        IcsHelper.parseIcs(context, uri)
+                    }
+                    if (event != null) {
+                        setImportedEvent(event)
+                    } else {
+                        onError("No se pudo abrir el archivo")
+                    }
+                }
+            }
+        }
+    }
 
     fun cancelAgendaImport() {
         _uiState.update { it.copy(

@@ -41,13 +41,23 @@ import com.example.calendario.ui.theme.CalendarioTheme
 
 @Composable
 fun CarteraScreen(
-    onBackPress: () -> Unit
+    onBackPress: () -> Unit,
+    initialPass: PassItem? = null,
+    onConsumeInitialPass: () -> Unit = {}
 ) {
     val context = LocalContext.current
     var passes by remember { mutableStateOf(PassManager.getSavedPasses(context)) }
     var passToDelete by remember { mutableStateOf<PassItem?>(null) }
-    var selectedPassToView by remember { mutableStateOf<PassItem?>(null) }
+    var selectedPassToView by remember { mutableStateOf<PassItem?>(initialPass) }
     var reorderPassId by remember { mutableStateOf<String?>(null) }
+
+    LaunchedEffect(initialPass) {
+        if (initialPass != null) {
+            passes = PassManager.getSavedPasses(context)
+            selectedPassToView = initialPass
+            onConsumeInitialPass()
+        }
+    }
 
     val importLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult(),
