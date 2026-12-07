@@ -250,6 +250,8 @@
     <string name="backup_section_title_label">Copia de seguridad</string>
     <string name="data_center_screen_title">Utilidades de sistema</string>
     <string name="wallet_title">Cartera</string>
+    <string name="wallet_in_toolbar">Cartera en cabecera</string>
+
     <string name="wallet_pin_toolbar_accessibility">Fijar Cartera en la cabecera</string>
     <string name="wallet_unpin_toolbar_accessibility">Quitar Cartera de la cabecera</string>
     <string name="wallet_pinned_to_toolbar">Cartera fijada en la cabecera</string>

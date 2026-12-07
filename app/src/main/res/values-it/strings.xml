@@ -237,6 +237,8 @@
     <string name="backup_section_title_label">Copia di sicurezza</string>
     <string name="data_center_screen_title">Utilità di sistema</string>
     <string name="wallet_title">Portafoglio</string>
+    <string name="wallet_in_toolbar">Portafoglio nell\'intestazione</string>
+
     <string name="wallet_pin_toolbar_accessibility">Fissa il Portafoglio nella barra</string>
     <string name="wallet_unpin_toolbar_accessibility">Rimuovi il Portafoglio dalla barra</string>
     <string name="wallet_pinned_to_toolbar">Portafoglio fissato nella barra</string>
