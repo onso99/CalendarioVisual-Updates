@@ -1,3 +1,4 @@
+2026-12-07 - v3.10.03.16 Código QR/Barras con cuadro blanco ajustado a su tamaño
 2026-12-07 - v3.10.03.15 Detalle de tarjeta ajustado al modo oscuro
 2026-12-07 - v3.10.03.14 Icono cartera se puede ocultar en la cabecera principal
 2026-12-07 - v3.10.03.13 Añadida la opción Cartera en el menú lateral
