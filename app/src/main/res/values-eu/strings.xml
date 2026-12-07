@@ -234,6 +234,7 @@
     <string name="restore_total_confirmation">Ohar, alarma, gai eta hobespenen berreskuratze osoa.</string>
     <string name="backup_section_title_label">Babes-kopia</string>
     <string name="data_center_screen_title">Sistema-erabilerraztasunak</string>
+    <string name="wallet_title">Zorroa</string>
     <string name="drive_label">Drive</string>
     <string name="database_section_label">Tokiko tresnak</string>
     <string name="optimize_data">Datuak optimizatu</string>

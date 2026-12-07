@@ -1,3 +1,4 @@
+2026-12-07 - v3.10.03.12 Corrección de warnings
 2026-12-07 - v3.10.03.11 Suprimido brillo manual en la cabecera y ampliación de código QR/Barras
 2026-12-07 - v3.10.03.10 Código QR/Barras ocupa todo el ancho de pantalla
 2026-12-07 - v3.10.03.9 Soporte completo para abrir y compartir archivos .pkpass directamente desde fuera de la aplicación

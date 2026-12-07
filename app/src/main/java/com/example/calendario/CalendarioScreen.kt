@@ -1039,6 +1039,25 @@ fun CalendarioScreen(
                         modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding)
                     )
 
+                    NavigationDrawerItem(
+                        label = { Text(stringResource(id = R.string.wallet_title)) },
+                        selected = false,
+                        onClick = {
+                            showCarteraScreen = true
+                            scope.launch { drawerState.close() }
+                        },
+                        icon = {
+                            Icon(
+                                painter = painterResource(id = R.drawable.ic_wallet_custom),
+                                contentDescription = null,
+                                tint = iconColor,
+                                modifier = Modifier.size(24.dp)
+                            )
+                        },
+                        colors = drawerItemColors,
+                        modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding)
+                    )
+
                     HorizontalDivider(
                         modifier = Modifier.padding(vertical = 8.dp),
                         color = CalendarioTheme.colors.textSystem.copy(alpha = 0.2f)
