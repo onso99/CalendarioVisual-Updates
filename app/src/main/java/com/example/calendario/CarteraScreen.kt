@@ -455,7 +455,6 @@ private fun PassCardItem(
                 // Botones inteligentes de flechas Arriba/Abajo (si isReordering es true) con color de contraste inteligente
                 if (isReordering) {
                     Spacer(modifier = Modifier.width(8.dp))
-                    val arrowTint = cardTextColor
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(2.dp)
@@ -465,7 +464,7 @@ private fun PassCardItem(
                                 Icon(
                                     imageVector = Icons.Default.ArrowUpward,
                                     contentDescription = "Mover arriba",
-                                    tint = arrowTint,
+                                    tint = cardTextColor,
                                     modifier = Modifier.size(18.dp)
                                 )
                             }
@@ -475,7 +474,7 @@ private fun PassCardItem(
                                 Icon(
                                     imageVector = Icons.Default.ArrowDownward,
                                     contentDescription = "Mover abajo",
-                                    tint = arrowTint,
+                                    tint = cardTextColor,
                                     modifier = Modifier.size(18.dp)
                                 )
                             }

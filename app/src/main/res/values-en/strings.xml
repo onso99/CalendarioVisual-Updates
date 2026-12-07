@@ -241,10 +241,7 @@
     <string name="show_pass_json">Show pass data</string>
     <string name="hide_pass_json">Hide pass data</string>
 
-    <string name="wallet_pin_toolbar_accessibility">Pin Wallet to the app bar</string>
-    <string name="wallet_unpin_toolbar_accessibility">Unpin Wallet from the app bar</string>
-    <string name="wallet_pinned_to_toolbar">Wallet pinned to the app bar</string>
-    <string name="wallet_unpinned_from_toolbar">Wallet removed from the app bar</string>
+
     <string name="drive_label">Drive</string>
     <string name="database_section_label">Local Tools</string>
     <string name="optimize_data">Optimize data</string>

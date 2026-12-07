@@ -254,10 +254,7 @@
     <string name="show_pass_json">Mostrar datos del pase</string>
     <string name="hide_pass_json">Ocultar datos del pase</string>
 
-    <string name="wallet_pin_toolbar_accessibility">Fijar Cartera en la cabecera</string>
-    <string name="wallet_unpin_toolbar_accessibility">Quitar Cartera de la cabecera</string>
-    <string name="wallet_pinned_to_toolbar">Cartera fijada en la cabecera</string>
-    <string name="wallet_unpinned_from_toolbar">Cartera quitada de la cabecera</string>
+
     <string name="pdf_print_title">PDF / Imprimir</string>
     <string name="drive_label">Drive</string>
     <string name="database_section_label">Herramientas locales</string>
