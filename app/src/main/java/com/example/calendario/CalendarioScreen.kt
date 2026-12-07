@@ -156,6 +156,9 @@ fun CalendarioScreen(
     val lazyListState = rememberLazyListState()
     var isSearchActive by remember { mutableStateOf(false) }
     var showCarteraScreen by remember { mutableStateOf(false) }
+    var isWalletPinnedToToolbar by remember {
+        mutableStateOf(SettingsManager.isWalletPinnedToToolbar(context))
+    }
     var passToOpenInCartera by remember { mutableStateOf<PassItem?>(null) }
     var openedFromSearch by remember { mutableStateOf(false) }
     var showReadOnlyDialog by remember { mutableStateOf(false) }
@@ -758,7 +761,12 @@ fun CalendarioScreen(
                 passToOpenInCartera = null
             },
             initialPass = passToOpenInCartera,
-            onConsumeInitialPass = { passToOpenInCartera = null }
+            onConsumeInitialPass = { passToOpenInCartera = null },
+            isPinnedToToolbar = isWalletPinnedToToolbar,
+            onPinnedToToolbarChange = { pinned ->
+                SettingsManager.setWalletPinnedToToolbar(context, pinned)
+                isWalletPinnedToToolbar = pinned
+            }
         )
         return
     }
@@ -1226,12 +1234,14 @@ fun CalendarioScreen(
                                             Icon(painter = painterResource(id = R.drawable.ic_delete_outlined), contentDescription = stringResource(id = R.string.delete), tint = Color.White)
                                         }
                                     } else {
-                                        IconButton(onClick = { showCarteraScreen = true }) {
-                                            Icon(
-                                                painter = painterResource(id = R.drawable.ic_wallet_custom),
-                                                contentDescription = "Cartera",
-                                                tint = Color.White
-                                            )
+                                        if (isWalletPinnedToToolbar) {
+                                            IconButton(onClick = { showCarteraScreen = true }) {
+                                                Icon(
+                                                    painter = painterResource(id = R.drawable.ic_wallet_custom),
+                                                    contentDescription = stringResource(id = R.string.wallet_title),
+                                                    tint = Color.White
+                                                )
+                                            }
                                         }
                                         IconButton(onClick = { isSearchActive = true }) {
                                             Icon(

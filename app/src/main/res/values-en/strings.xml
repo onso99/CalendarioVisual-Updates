@@ -237,6 +237,10 @@
     <string name="backup_section_title_label">Backup</string>
     <string name="data_center_screen_title">System Utilities</string>
     <string name="wallet_title">Wallet</string>
+    <string name="wallet_pin_toolbar_accessibility">Pin Wallet to the app bar</string>
+    <string name="wallet_unpin_toolbar_accessibility">Unpin Wallet from the app bar</string>
+    <string name="wallet_pinned_to_toolbar">Wallet pinned to the app bar</string>
+    <string name="wallet_unpinned_from_toolbar">Wallet removed from the app bar</string>
     <string name="drive_label">Drive</string>
     <string name="database_section_label">Local Tools</string>
     <string name="optimize_data">Optimize data</string>

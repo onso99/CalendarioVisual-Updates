@@ -43,7 +43,9 @@ import com.example.calendario.ui.theme.CalendarioTheme
 fun CarteraScreen(
     onBackPress: () -> Unit,
     initialPass: PassItem? = null,
-    onConsumeInitialPass: () -> Unit = {}
+    onConsumeInitialPass: () -> Unit = {},
+    isPinnedToToolbar: Boolean,
+    onPinnedToToolbarChange: (Boolean) -> Unit
 ) {
     val context = LocalContext.current
     var passes by remember { mutableStateOf(PassManager.getSavedPasses(context)) }
@@ -99,10 +101,28 @@ fun CarteraScreen(
     }
 
     AppScreen(
-        title = "Cartera",
+        title = stringResource(id = R.string.wallet_title),
         onBackClick = onBackPress,
         scrollable = false,
         actions = {
+            IconButton(
+                onClick = {
+                    val isPinned = !isPinnedToToolbar
+                    onPinnedToToolbarChange(isPinned)
+                    context.showToast(
+                        if (isPinned) R.string.wallet_pinned_to_toolbar else R.string.wallet_unpinned_from_toolbar
+                    )
+                }
+            ) {
+                Icon(
+                    painter = painterResource(id = R.drawable.ic_wallet_custom),
+                    contentDescription = stringResource(
+                        id = if (isPinnedToToolbar) R.string.wallet_unpin_toolbar_accessibility else R.string.wallet_pin_toolbar_accessibility
+                    ),
+                    tint = Color.White.copy(alpha = if (isPinnedToToolbar) 1f else 0.38f),
+                    modifier = Modifier.size(24.dp)
+                )
+            }
             IconButton(onClick = launchImport) {
                 Icon(
                     painter = painterResource(id = R.drawable.ic_folder_open_custom),

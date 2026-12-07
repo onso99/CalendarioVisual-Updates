@@ -235,6 +235,10 @@
     <string name="backup_section_title_label">Babes-kopia</string>
     <string name="data_center_screen_title">Sistema-erabilerraztasunak</string>
     <string name="wallet_title">Zorroa</string>
+    <string name="wallet_pin_toolbar_accessibility">Finkatu Zorroa goiburuan</string>
+    <string name="wallet_unpin_toolbar_accessibility">Kendu Zorroa goiburutik</string>
+    <string name="wallet_pinned_to_toolbar">Zorroa goiburuan finkatuta</string>
+    <string name="wallet_unpinned_from_toolbar">Zorroa goiburutik kenduta</string>
     <string name="drive_label">Drive</string>
     <string name="database_section_label">Tokiko tresnak</string>
     <string name="optimize_data">Datuak optimizatu</string>

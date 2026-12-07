@@ -237,6 +237,10 @@
     <string name="backup_section_title_label">Còpia de seguretat</string>
     <string name="data_center_screen_title">Utilitats del sistema</string>
     <string name="wallet_title">Cartera</string>
+    <string name="wallet_pin_toolbar_accessibility">Fixa Cartera a la capçalera</string>
+    <string name="wallet_unpin_toolbar_accessibility">Treu Cartera de la capçalera</string>
+    <string name="wallet_pinned_to_toolbar">Cartera fixada a la capçalera</string>
+    <string name="wallet_unpinned_from_toolbar">Cartera treta de la capçalera</string>
     <string name="pdf_print_title">PDF / Imprimir</string>
     <string name="drive_label">Drive</string>
     <string name="database_section_label">Eines locals</string>
