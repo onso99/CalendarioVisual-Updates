@@ -18,6 +18,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -423,15 +424,27 @@ fun PassDetailScreen(
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(8.dp),
-                        modifier = Modifier.animateContentSize()
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .animateContentSize()
                     ) {
                         if (barcodeBitmap != null) {
+                            val bitmapAspect = remember(barcodeBitmap) {
+                                (barcodeBitmap.width.toFloat() / barcodeBitmap.height.toFloat()).coerceAtLeast(0.5f)
+                            }
                             Image(
                                 bitmap = barcodeBitmap.asImageBitmap(),
                                 contentDescription = "Código de barras / QR",
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(if (isBarcodeExpanded) 320.dp else 140.dp),
+                                filterQuality = FilterQuality.None,
+                                modifier = if (isBarcodeExpanded) {
+                                    Modifier
+                                        .fillMaxWidth()
+                                        .aspectRatio(bitmapAspect)
+                                } else {
+                                    Modifier
+                                        .fillMaxWidth()
+                                        .height(140.dp)
+                                },
                                 contentScale = ContentScale.Fit
                             )
                         } else {
