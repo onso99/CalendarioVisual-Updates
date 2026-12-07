@@ -2,15 +2,21 @@ package com.example.calendario
 
 import android.app.Activity
 import android.content.Intent
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Flare
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.res.painterResource
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -38,21 +44,37 @@ fun PassDetailScreen(
 ) {
     val context = LocalContext.current
     val activity = context as? Activity
-    var isMaxBrightnessActive by remember { mutableStateOf(false) }
+    var isBarcodeExpanded by remember(pass.id) { mutableStateOf(false) }
     var showDeleteConfirmation by remember { mutableStateOf(false) }
     val passFieldSpacing = (-8).dp
+    val scrollState = rememberScrollState()
 
-    DisposableEffect(isMaxBrightnessActive) {
-        val window = activity?.window
-        val originalBrightness = window?.attributes?.screenBrightness ?: -1f
-        if (isMaxBrightnessActive && window != null) {
-            window.attributes = window.attributes.apply { screenBrightness = 1.0f }
-        } else if (window != null) {
-            window.attributes = window.attributes.apply { screenBrightness = originalBrightness }
+    BackHandler(enabled = isBarcodeExpanded) {
+        isBarcodeExpanded = false
+    }
+
+    LaunchedEffect(isBarcodeExpanded) {
+        if (isBarcodeExpanded) {
+            scrollState.scrollTo(0)
+        }
+    }
+
+    val window = activity?.window
+    val initialBrightness = remember(window) {
+        window?.attributes?.screenBrightness ?: -1f
+    }
+
+    DisposableEffect(isBarcodeExpanded, window) {
+        if (window != null) {
+            window.attributes = window.attributes.apply {
+                screenBrightness = if (isBarcodeExpanded) 1.0f else initialBrightness
+            }
         }
         onDispose {
             if (window != null) {
-                window.attributes = window.attributes.apply { screenBrightness = originalBrightness }
+                window.attributes = window.attributes.apply {
+                    screenBrightness = initialBrightness
+                }
             }
         }
     }
@@ -73,45 +95,45 @@ fun PassDetailScreen(
     AppScreen(
         title = formattedTitle,
         titleFontSize = 18.sp,
-        onBackClick = onBackPress,
-        scrollable = true,
+        onBackClick = {
+            if (isBarcodeExpanded) {
+                isBarcodeExpanded = false
+            } else {
+                onBackPress()
+            }
+        },
+        scrollable = false,
         actions = {
-            // 1. Brillo Máximo (Flare)
-            IconButton(onClick = { isMaxBrightnessActive = !isMaxBrightnessActive }) {
-                Icon(
-                    imageVector = Icons.Default.Flare,
-                    contentDescription = "Conmutar brillo máximo",
-                    tint = if (isMaxBrightnessActive) Color(0xFFFFB300) else Color.White
-                )
-            }
-            // 2. Compartir
-            IconButton(onClick = {
-                val shareText = buildString {
-                    append(pass.title)
-                    if (!pass.organizationName.isNullOrBlank()) append("\n${pass.organizationName}")
-                    if (!pass.primaryFieldValue.isNullOrBlank()) append("\n${pass.primaryFieldLabel ?: ""}: ${pass.primaryFieldValue}")
-                    if (!pass.barcodeMessage.isNullOrBlank()) append("\nCódigo: ${pass.barcodeMessage}")
+            if (!isBarcodeExpanded) {
+                // 1. Compartir
+                IconButton(onClick = {
+                    val shareText = buildString {
+                        append(pass.title)
+                        if (!pass.organizationName.isNullOrBlank()) append("\n${pass.organizationName}")
+                        if (!pass.primaryFieldValue.isNullOrBlank()) append("\n${pass.primaryFieldLabel ?: ""}: ${pass.primaryFieldValue}")
+                        if (!pass.barcodeMessage.isNullOrBlank()) append("\nCódigo: ${pass.barcodeMessage}")
+                    }
+                    val intent = Intent(Intent.ACTION_SEND).apply {
+                        type = "text/plain"
+                        putExtra(Intent.EXTRA_SUBJECT, pass.title)
+                        putExtra(Intent.EXTRA_TEXT, shareText)
+                    }
+                    context.startActivity(Intent.createChooser(intent, "Compartir pase"))
+                }) {
+                    Icon(
+                        painter = painterResource(id = R.drawable.ic_share_outlined),
+                        contentDescription = "Compartir pase",
+                        tint = Color.White
+                    )
                 }
-                val intent = Intent(Intent.ACTION_SEND).apply {
-                    type = "text/plain"
-                    putExtra(Intent.EXTRA_SUBJECT, pass.title)
-                    putExtra(Intent.EXTRA_TEXT, shareText)
+                // 2. Eliminar (Borrar)
+                IconButton(onClick = { showDeleteConfirmation = true }) {
+                    Icon(
+                        painter = painterResource(id = R.drawable.ic_delete_outlined),
+                        contentDescription = "Eliminar pase",
+                        tint = Color.White
+                    )
                 }
-                context.startActivity(Intent.createChooser(intent, "Compartir pase"))
-            }) {
-                Icon(
-                    painter = painterResource(id = R.drawable.ic_share_outlined),
-                    contentDescription = "Compartir pase",
-                    tint = Color.White
-                )
-            }
-            // 3. Eliminar (Borrar)
-            IconButton(onClick = { showDeleteConfirmation = true }) {
-                Icon(
-                    painter = painterResource(id = R.drawable.ic_delete_outlined),
-                    contentDescription = "Eliminar pase",
-                    tint = Color.White
-                )
             }
         }
     ) {
@@ -119,13 +141,26 @@ fun PassDetailScreen(
         val cardBg = getThemeCardBackground()
         val cardTextColor = cardBg.getContrastColor(Color.White)
 
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+        BoxWithConstraints(
+            modifier = Modifier.fillMaxSize()
         ) {
+            val maxBarcodeHeight = (maxHeight - 88.dp).coerceAtLeast(160.dp)
+
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .then(if (!isBarcodeExpanded) Modifier.verticalScroll(scrollState) else Modifier)
+                    .padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                AnimatedVisibility(
+                    visible = !isBarcodeExpanded,
+                    enter = fadeIn() + expandVertically(expandFrom = Alignment.Top),
+                    exit = fadeOut() + shrinkVertically(shrinkTowards = Alignment.Top)
+                ) {
+                    Column(
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
             if (isTrip) {
                 val auxList = remember(pass.rawJsonData) { pass.getAuxiliaryFieldsList() }
                 val secList = remember(pass.rawJsonData) { pass.getSecondaryFieldsList() }
@@ -405,69 +440,79 @@ fun PassDetailScreen(
                 }
             }
 
-            // Sección de Código de Barras / QR / Localizador con Tap-to-Zoom
-            if (!pass.barcodeMessage.isNullOrBlank()) {
-                val barcodeBitmap = remember(pass.barcodeMessage, pass.barcodeFormat) {
-                    BarcodeHelper.generateBarcodeBitmap(pass.barcodeMessage, pass.barcodeFormat)
+                        Spacer(modifier = Modifier.height(16.dp))
+                    }
                 }
-                var isBarcodeExpanded by remember { mutableStateOf(false) }
 
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(Color.White)
-                        .clickable { isBarcodeExpanded = !isBarcodeExpanded }
-                        .padding(if (isBarcodeExpanded) 12.dp else 20.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Column(
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                // Sección de Código de Barras / QR / Localizador con Tap-to-Zoom
+                if (!pass.barcodeMessage.isNullOrBlank()) {
+                    val barcodeBitmap = remember(pass.barcodeMessage, pass.barcodeFormat) {
+                        BarcodeHelper.generateBarcodeBitmap(pass.barcodeMessage, pass.barcodeFormat)
+                    }
+
+                    Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .animateContentSize()
+                            .then(if (isBarcodeExpanded) Modifier.weight(1f) else Modifier),
+                        contentAlignment = Alignment.Center
                     ) {
-                        if (barcodeBitmap != null) {
-                            val bitmapAspect = remember(barcodeBitmap) {
-                                (barcodeBitmap.width.toFloat() / barcodeBitmap.height.toFloat()).coerceAtLeast(0.5f)
-                            }
-                            Image(
-                                bitmap = barcodeBitmap.asImageBitmap(),
-                                contentDescription = "Código de barras / QR",
-                                filterQuality = FilterQuality.None,
-                                modifier = if (isBarcodeExpanded) {
-                                    Modifier
-                                        .fillMaxWidth()
-                                        .aspectRatio(bitmapAspect)
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(16.dp))
+                                .background(Color.White)
+                                .clickable { isBarcodeExpanded = !isBarcodeExpanded }
+                                .padding(if (isBarcodeExpanded) 12.dp else 20.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Column(
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(8.dp),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .animateContentSize()
+                            ) {
+                                if (barcodeBitmap != null) {
+                                    val bitmapAspect = remember(barcodeBitmap) {
+                                        (barcodeBitmap.width.toFloat() / barcodeBitmap.height.toFloat()).coerceAtLeast(0.5f)
+                                    }
+                                    Image(
+                                        bitmap = barcodeBitmap.asImageBitmap(),
+                                        contentDescription = "Código de barras / QR",
+                                        filterQuality = FilterQuality.None,
+                                        modifier = if (isBarcodeExpanded) {
+                                            Modifier
+                                                .widthIn(max = maxBarcodeHeight * bitmapAspect)
+                                                .fillMaxWidth()
+                                                .aspectRatio(bitmapAspect)
+                                        } else {
+                                            Modifier
+                                                .fillMaxWidth()
+                                                .height(140.dp)
+                                        },
+                                        contentScale = ContentScale.Fit
+                                    )
                                 } else {
-                                    Modifier
-                                        .fillMaxWidth()
-                                        .height(140.dp)
-                                },
-                                contentScale = ContentScale.Fit
-                            )
-                        } else {
-                            Text(
-                                text = "|||||| ||||||||| |||| ||||||||",
-                                fontSize = 28.sp,
-                                fontWeight = FontWeight.Black,
-                                color = Color.Black,
-                                letterSpacing = 2.sp
-                            )
-                        }
-                        if (!isBarcodeExpanded) {
-                            val altTextDisplay = pass.barcodeAltText ?: pass.barcodeMessage.take(20)
-                            if (!altTextDisplay.isNullOrBlank()) {
-                                Text(
-                                    text = altTextDisplay,
-                                    fontSize = 12.sp,
-                                    fontWeight = FontWeight.Medium,
-                                    color = Color.DarkGray,
-                                    textAlign = TextAlign.Center,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
+                                    Text(
+                                        text = "|||||| ||||||||| |||| ||||||||",
+                                        fontSize = 28.sp,
+                                        fontWeight = FontWeight.Black,
+                                        color = Color.Black,
+                                        letterSpacing = 2.sp
+                                    )
+                                }
+                                val altTextDisplay = pass.barcodeAltText ?: pass.barcodeMessage.take(20)
+                                if (!altTextDisplay.isNullOrBlank()) {
+                                    Text(
+                                        text = altTextDisplay,
+                                        fontSize = 12.sp,
+                                        fontWeight = FontWeight.Medium,
+                                        color = Color.DarkGray,
+                                        textAlign = TextAlign.Center,
+                                        maxLines = if (isBarcodeExpanded) 2 else 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
                             }
                         }
                     }
