@@ -18,7 +18,10 @@ object PassParser {
             val fileName = getFileName(context, uri)
             LogCollector.addLog("PASES: Importando archivo -> '$fileName' (Mime: $mimeType)")
 
-            if (fileName.endsWith(".pkpass", ignoreCase = true) || mimeType.contains("pkpass", ignoreCase = true)) {
+            if (fileName.endsWith(".pkpass", ignoreCase = true) ||
+                mimeType.contains("pkpass", ignoreCase = true) ||
+                isZipUri(context, uri)
+            ) {
                 parsePkpass(context, uri)
             } else {
                 context.contentResolver.openInputStream(uri)?.use { inputStream ->
@@ -233,14 +236,28 @@ object PassParser {
         )
     }
 
-    private fun getFileName(context: Context, uri: Uri): String {
-        var fileName = "pase"
-        context.contentResolver.query(uri, null, null, null, null)?.use { cursor ->
-            val nameIndex = cursor.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME)
-            if (nameIndex != -1 && cursor.moveToFirst()) {
-                fileName = cursor.getString(nameIndex)
-            }
+    fun isZipUri(context: Context, uri: Uri): Boolean {
+        return try {
+            context.contentResolver.openInputStream(uri)?.use { stream ->
+                val header = ByteArray(2)
+                val read = stream.read(header)
+                read == 2 && header[0] == 0x50.toByte() && header[1] == 0x4B.toByte()
+            } ?: false
+        } catch (_: Exception) {
+            false
         }
+    }
+
+    fun getFileName(context: Context, uri: Uri): String {
+        var fileName = "pase"
+        try {
+            context.contentResolver.query(uri, null, null, null, null)?.use { cursor ->
+                val nameIndex = cursor.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME)
+                if (nameIndex != -1 && cursor.moveToFirst()) {
+                    fileName = cursor.getString(nameIndex) ?: "pase"
+                }
+            }
+        } catch (_: Exception) {}
         return fileName
     }
 }

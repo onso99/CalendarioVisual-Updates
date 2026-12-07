@@ -69,18 +69,39 @@
             </intent-filter>
 
             <!-- Filtro para archivos .pkpass (Pases de transporte, Wallet, Passbook) -->
+            <!-- 1. Por extensión (Exploradores de archivos) -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
-                <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="content" />
                 <data android:scheme="file" />
                 <data android:host="*" />
-                <data android:pathPattern=".*\\.pkpass" />
-                <data android:pathSuffix=".pkpass" />
                 <data android:mimeType="*/*" />
+                <data android:pathPattern=".*\\.pkpass" />
+                <data android:pathPattern=".*\\..*\\.pkpass" />
+                <data android:pathPattern=".*\\..*\\..*\\.pkpass" />
+                <data android:pathSuffix=".pkpass" />
+            </intent-filter>
+
+            <!-- 2. Por MIME Type oficial (Gmail, Chrome, Drive con URIs sin extensión en path) -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
                 <data android:mimeType="application/vnd.apple.pkpass" />
+                <data android:mimeType="application/vnd.apple.pkpass-data" />
+            </intent-filter>
+
+            <!-- 3. Captura vía Compartir (ACTION_SEND usa EXTRA_STREAM sin data URI) -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/vnd.apple.pkpass" />
+                <data android:mimeType="application/vnd.apple.pkpass-data" />
+                <data android:mimeType="application/octet-stream" />
             </intent-filter>
 
             <!-- Filtro 1: Captura por EXTENSIÓN (El más fiable para exploradores de archivos) v3.1.34 -->
