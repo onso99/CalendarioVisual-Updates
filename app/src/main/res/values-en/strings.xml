@@ -238,6 +238,8 @@
     <string name="data_center_screen_title">System Utilities</string>
     <string name="wallet_title">Wallet</string>
     <string name="wallet_in_toolbar">Wallet in app bar</string>
+    <string name="show_pass_json">Show pass data</string>
+    <string name="hide_pass_json">Hide pass data</string>
 
     <string name="wallet_pin_toolbar_accessibility">Pin Wallet to the app bar</string>
     <string name="wallet_unpin_toolbar_accessibility">Unpin Wallet from the app bar</string>

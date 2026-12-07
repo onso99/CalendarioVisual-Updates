@@ -11,7 +11,10 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -20,18 +23,24 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.res.painterResource
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.KeyboardDoubleArrowUp
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -47,7 +56,16 @@ fun PassDetailScreen(
     val context = LocalContext.current
     val activity = context as? Activity
     var isBarcodeExpanded by remember(pass.id) { mutableStateOf(false) }
+    var showPassJson by remember(pass.id) { mutableStateOf(false) }
     var showDeleteConfirmation by remember { mutableStateOf(false) }
+    val additionalPassFields = remember(pass.id, pass.rawJsonData) {
+        extractUsefulPassFields(pass)
+    }
+    val jsonToggleRotation by animateFloatAsState(
+        targetValue = if (showPassJson) 180f else 0f,
+        animationSpec = tween(durationMillis = 300),
+        label = "passJsonToggleRotation"
+    )
     val passFieldSpacing = (-8).dp
     val scrollState = rememberScrollState()
 
@@ -480,6 +498,63 @@ fun PassDetailScreen(
                             onClick = { isBarcodeExpanded = true }
                         )
                     }
+
+                    if (additionalPassFields.isNotEmpty()) {
+                        AnimatedVisibility(
+                            visible = !isBarcodeExpanded,
+                            enter = expandVertically() + fadeIn(),
+                            exit = shrinkVertically() + fadeOut()
+                        ) {
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                IconButton(onClick = { showPassJson = !showPassJson }) {
+                                    Icon(
+                                        imageVector = Icons.Default.KeyboardDoubleArrowUp,
+                                        contentDescription = stringResource(
+                                            id = if (showPassJson) R.string.hide_pass_json else R.string.show_pass_json
+                                        ),
+                                        tint = CalendarioTheme.colors.textSystem.copy(alpha = 0.7f),
+                                        modifier = Modifier
+                                            .size(24.dp)
+                                            .graphicsLayer { rotationZ = jsonToggleRotation }
+                                    )
+                                }
+
+                                if (showPassJson) {
+                                    Surface(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(horizontal = 8.dp),
+                                        color = Color.Transparent,
+                                        shape = RoundedCornerShape(12.dp)
+                                    ) {
+                                        SelectionContainer {
+                                            Column(
+                                                modifier = Modifier
+                                                    .fillMaxWidth()
+                                                    .padding(12.dp),
+                                                verticalArrangement = Arrangement.spacedBy(6.dp)
+                                            ) {
+                                                additionalPassFields.forEach { (fieldName, fieldValue) ->
+                                                    Text(
+                                                        text = buildAnnotatedString {
+                                                            withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
+                                                                append("$fieldName: ")
+                                                            }
+                                                            append(fieldValue)
+                                                        },
+                                                        modifier = Modifier.fillMaxWidth(),
+                                                        color = CalendarioTheme.colors.textSystem,
+                                                        fontSize = 12.sp,
+                                                        lineHeight = 16.sp
+                                                    )
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
             }
 
@@ -602,6 +677,130 @@ private fun SharedBarcodeContent(
             }
         }
     }
+}
+
+private fun extractUsefulPassFields(pass: PassItem): List<Pair<String, String>> {
+    return try {
+        val root = org.json.JSONObject(pass.rawJsonData)
+        val passType = listOf("boardingPass", "eventTicket", "coupon", "generic", "ticket", "storeCard")
+            .firstNotNullOfOrNull { root.optJSONObject(it) }
+            ?: return emptyList()
+
+        val backFields = passType.optJSONArray("backFields")
+        val fieldArrayNames = if (backFields != null && backFields.length() > 0) {
+            listOf("backFields")
+        } else {
+            listOf("headerFields", "primaryFields", "secondaryFields", "auxiliaryFields")
+        }
+
+        val fields = mutableListOf<Triple<String, String, String>>()
+        fieldArrayNames.forEach { arrayName ->
+            val array = passType.optJSONArray(arrayName) ?: return@forEach
+            for (index in 0 until array.length()) {
+                val field = array.optJSONObject(index) ?: continue
+                val label = field.optString("label").trim()
+                val key = field.optString("key").trim()
+                val value = field.optString("value").trim()
+                if (value.isNotBlank()) fields += Triple(label, key, value)
+            }
+        }
+
+        val valuesAlreadyShown = buildSet {
+            listOf(
+                pass.barcodeAltText,
+                pass.headerValue,
+                pass.primaryFieldValue,
+                pass.destinationFieldValue,
+                pass.secondaryFieldValue,
+                pass.auxiliaryFieldValue
+            ).filterNotNull().forEach { add(it.trim().lowercase()) }
+
+            if (pass.isTripPass()) {
+                pass.getAuxiliaryFieldsList().take(4).forEach { add(it.second.trim().lowercase()) }
+                pass.getSecondaryFieldsList().take(2).forEach { add(it.second.trim().lowercase()) }
+            } else {
+                listOf(pass.title, pass.description, pass.expiryDateText ?: pass.headerValue ?: pass.primaryFieldValue)
+                    .filterNotNull()
+                    .forEach { add(it.trim().lowercase()) }
+            }
+        }
+
+        fields.mapNotNull { (label, key, value) ->
+            if (value.trim().lowercase() in valuesAlreadyShown) return@mapNotNull null
+            val displayLabel = spanishPassFieldLabel(label, key) ?: return@mapNotNull null
+            displayLabel to value
+        }
+    } catch (_: Exception) {
+        emptyList()
+    }
+}
+
+private fun spanishPassFieldLabel(label: String, key: String): String? {
+    fun normalize(text: String): String =
+        java.text.Normalizer.normalize(text.lowercase(), java.text.Normalizer.Form.NFD)
+            .replace(Regex("\\p{Mn}+"), "")
+            .replace(Regex("[^a-z0-9]+"), " ")
+            .trim()
+
+    val translations = mapOf(
+        "passenger" to "Pasajero",
+        "traveler" to "Viajero",
+        "passenger name" to "Pasajero",
+        "ticket number" to "Número de billete",
+        "number of ticket" to "Número de billete",
+        "numbil" to "Número de billete",
+        "numero de billete" to "Número de billete",
+        "card number" to "Número de tarjeta",
+        "number of card" to "Número de tarjeta",
+        "numtarjeta" to "Número de tarjeta",
+        "numtarjetabf" to "Número de tarjeta",
+        "numero de tarjeta" to "Número de tarjeta",
+        "booking reference" to "Localizador",
+        "reservation" to "Localizador",
+        "localizador" to "Localizador",
+        "seat" to "Asiento",
+        "asiento" to "Asiento",
+        "carriage" to "Coche",
+        "car" to "Coche",
+        "coche" to "Coche",
+        "train" to "Tren",
+        "tren" to "Tren",
+        "departure" to "Salida",
+        "origin" to "Origen",
+        "destination" to "Destino",
+        "date of birth" to "Fecha de nacimiento",
+        "fechanac" to "Fecha de nacimiento",
+        "document" to "Documento de identidad",
+        "identity document" to "Documento de identidad",
+        "doc" to "Documento de identidad",
+        "price" to "Precio",
+        "precio" to "Precio",
+        "purchase date" to "Fecha de compra",
+        "fechacompra" to "Fecha de compra",
+        "fechaventa" to "Fecha de compra",
+        "fare" to "Tarifa",
+        "tarifa" to "Tarifa",
+        "product" to "Producto",
+        "producto" to "Producto",
+        "conditions" to "Condiciones",
+        "condiciones" to "Condiciones",
+        "contact" to "Contacto",
+        "contacto" to "Contacto",
+        "email" to "Correo electrónico",
+        "phone" to "Teléfono",
+        "name" to "Nombre",
+        "nombre" to "Nombre",
+        "surname" to "Apellidos",
+        "apellidos" to "Apellidos",
+        "expiration date" to "Fecha de caducidad",
+        "caduca" to "Fecha de caducidad",
+        "valid until" to "Válido hasta"
+    )
+
+    val normalizedLabel = normalize(label)
+    return translations[normalizedLabel]
+        ?: translations[normalize(key)]
+        ?: label.takeIf { it.isNotBlank() }
 }
 
 @Composable

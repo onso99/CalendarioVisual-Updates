@@ -237,6 +237,8 @@
     <string name="data_center_screen_title">Systemprogramme</string>
     <string name="wallet_title">Wallet</string>
     <string name="wallet_in_toolbar">Wallet in der Kopfzeile</string>
+    <string name="show_pass_json">Passdaten anzeigen</string>
+    <string name="hide_pass_json">Passdaten ausblenden</string>
 
     <string name="wallet_pin_toolbar_accessibility">Wallet in der App-Leiste fixieren</string>
     <string name="wallet_unpin_toolbar_accessibility">Wallet aus der App-Leiste lösen</string>

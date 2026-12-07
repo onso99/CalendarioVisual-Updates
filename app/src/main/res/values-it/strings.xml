@@ -238,6 +238,8 @@
     <string name="data_center_screen_title">Utilità di sistema</string>
     <string name="wallet_title">Portafoglio</string>
     <string name="wallet_in_toolbar">Portafoglio nell\'intestazione</string>
+    <string name="show_pass_json">Mostra i dati del pass</string>
+    <string name="hide_pass_json">Nascondi i dati del pass</string>
 
     <string name="wallet_pin_toolbar_accessibility">Fissa il Portafoglio nella barra</string>
     <string name="wallet_unpin_toolbar_accessibility">Rimuovi il Portafoglio dalla barra</string>
