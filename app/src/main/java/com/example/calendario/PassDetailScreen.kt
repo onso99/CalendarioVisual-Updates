@@ -145,6 +145,7 @@ fun PassDetailScreen(
             modifier = Modifier.fillMaxSize()
         ) {
             val maxBarcodeHeight = (maxHeight - 88.dp).coerceAtLeast(160.dp)
+            val maxBarcodeWidth = maxWidth
 
             Column(
                 modifier = Modifier
@@ -456,40 +457,39 @@ fun PassDetailScreen(
                             .then(if (isBarcodeExpanded) Modifier.weight(1f) else Modifier),
                         contentAlignment = Alignment.Center
                     ) {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(RoundedCornerShape(16.dp))
-                                .background(Color.White)
-                                .clickable { isBarcodeExpanded = !isBarcodeExpanded }
-                                .padding(if (isBarcodeExpanded) 12.dp else 20.dp),
-                            contentAlignment = Alignment.Center
+                        val bitmapAspect = remember(barcodeBitmap) {
+                            barcodeBitmap?.let {
+                                (it.width.toFloat() / it.height.toFloat()).coerceAtLeast(0.5f)
+                            } ?: 3f
+                        }
+                        val barcodeWidth = if (isBarcodeExpanded) {
+                            (maxBarcodeWidth - 16.dp).coerceAtMost(maxBarcodeHeight * bitmapAspect)
+                        } else {
+                            (maxBarcodeWidth - 16.dp).coerceAtMost(140.dp * bitmapAspect)
+                        }
+
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                            modifier = Modifier.animateContentSize()
                         ) {
-                            Column(
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                                verticalArrangement = Arrangement.spacedBy(8.dp),
+                            Box(
                                 modifier = Modifier
-                                    .fillMaxWidth()
-                                    .animateContentSize()
+                                    .width(barcodeWidth)
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .background(Color.White)
+                                    .clickable { isBarcodeExpanded = !isBarcodeExpanded }
+                                    .padding(8.dp),
+                                contentAlignment = Alignment.Center
                             ) {
                                 if (barcodeBitmap != null) {
-                                    val bitmapAspect = remember(barcodeBitmap) {
-                                        (barcodeBitmap.width.toFloat() / barcodeBitmap.height.toFloat()).coerceAtLeast(0.5f)
-                                    }
                                     Image(
                                         bitmap = barcodeBitmap.asImageBitmap(),
                                         contentDescription = "Código de barras / QR",
                                         filterQuality = FilterQuality.None,
-                                        modifier = if (isBarcodeExpanded) {
-                                            Modifier
-                                                .widthIn(max = maxBarcodeHeight * bitmapAspect)
-                                                .fillMaxWidth()
-                                                .aspectRatio(bitmapAspect)
-                                        } else {
-                                            Modifier
-                                                .fillMaxWidth()
-                                                .height(140.dp)
-                                        },
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .aspectRatio(bitmapAspect),
                                         contentScale = ContentScale.Fit
                                     )
                                 } else {
@@ -501,18 +501,19 @@ fun PassDetailScreen(
                                         letterSpacing = 2.sp
                                     )
                                 }
-                                val altTextDisplay = pass.barcodeAltText ?: pass.barcodeMessage.take(20)
-                                if (altTextDisplay.isNotBlank()) {
-                                    Text(
-                                        text = altTextDisplay,
-                                        fontSize = 12.sp,
-                                        fontWeight = FontWeight.Medium,
-                                        color = Color.DarkGray,
-                                        textAlign = TextAlign.Center,
-                                        maxLines = if (isBarcodeExpanded) 2 else 1,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                }
+                            }
+
+                            val altTextDisplay = pass.barcodeAltText ?: pass.barcodeMessage.take(20)
+                            if (altTextDisplay.isNotBlank()) {
+                                Text(
+                                    text = altTextDisplay,
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Medium,
+                                    color = Color.DarkGray,
+                                    textAlign = TextAlign.Center,
+                                    maxLines = if (isBarcodeExpanded) 2 else 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
                             }
                         }
                     }
