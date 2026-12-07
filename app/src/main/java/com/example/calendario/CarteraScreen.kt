@@ -350,17 +350,22 @@ private fun PassCardItem(
     onMoveDown: (() -> Unit)?
 ) {
     val themeCardBg = getThemeCardBackground()
+    val hasCustomBackground = !pass.isTripPass() && !pass.backgroundColorHex.isNullOrBlank()
     val cardBg = remember(pass.id, pass.backgroundColorHex) {
-        if (!pass.isTripPass() && !pass.backgroundColorHex.isNullOrBlank()) {
+        if (hasCustomBackground) {
             parseHexOrRgbColor(pass.backgroundColorHex, themeCardBg)
         } else {
             themeCardBg
         }
     }
-    val cardTextColor = cardBg.getContrastColor(Color.White)
+    val isTrip = pass.isTripPass()
+    val cardTextColor = if (hasCustomBackground) {
+        cardBg.getContrastColor(Color.White)
+    } else {
+        CalendarioTheme.colors.textSystem
+    }
     val isBgDark = ColorUtils.calculateLuminance(CalendarioTheme.colors.fondoSecciones.toArgb()) < 0.5
     val cardBorderColor = if (isBgDark) Color.White.copy(alpha = 0.4f) else Color.Black.copy(alpha = 0.2f)
-    val isTrip = pass.isTripPass()
 
     val bitmap = remember(pass.logoPath) {
         pass.logoPath?.let { path ->
@@ -470,7 +475,7 @@ private fun PassCardItem(
                 // Botones inteligentes de flechas Arriba/Abajo (si isReordering es true) con color de contraste inteligente
                 if (isReordering) {
                     Spacer(modifier = Modifier.width(8.dp))
-                    val arrowTint = cardBg.getContrastColor(Color.White)
+                    val arrowTint = cardTextColor
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(2.dp)

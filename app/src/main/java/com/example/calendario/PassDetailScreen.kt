@@ -139,7 +139,7 @@ fun PassDetailScreen(
     ) {
         val isTrip = pass.isTripPass()
         val cardBg = getThemeCardBackground()
-        val cardTextColor = cardBg.getContrastColor(Color.White)
+        val cardTextColor = CalendarioTheme.colors.textSystem
 
         BoxWithConstraints(
             modifier = Modifier.fillMaxSize()
@@ -391,7 +391,7 @@ fun PassDetailScreen(
                                                 text = localizadorPair.second,
                                                 fontSize = 13.sp,
                                                 fontWeight = FontWeight.Bold,
-                                                color = Color(0xFFD81B60), // Fucsia/Magenta destacado
+                                                color = cardTextColor,
                                                 textAlign = TextAlign.End
                                             )
                                         }
