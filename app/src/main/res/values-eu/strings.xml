@@ -236,6 +236,8 @@
     <string name="data_center_screen_title">Sistema-erabilerraztasunak</string>
     <string name="wallet_title">Zorroa</string>
     <string name="wallet_in_toolbar">Diru-zorroa goiburuan</string>
+    <string name="show_pass_json">Erakutsi pasearen datuak</string>
+    <string name="hide_pass_json">Ezkutatu pasearen datuak</string>
 
     <string name="wallet_pin_toolbar_accessibility">Finkatu Zorroa goiburuan</string>
     <string name="wallet_unpin_toolbar_accessibility">Kendu Zorroa goiburutik</string>

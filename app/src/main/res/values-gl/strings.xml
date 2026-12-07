@@ -238,6 +238,8 @@
     <string name="data_center_screen_title">Utilidades do sistema</string>
     <string name="wallet_title">Cartera</string>
     <string name="wallet_in_toolbar">Cartera na cabeceira</string>
+    <string name="show_pass_json">Mostrar os datos do pase</string>
+    <string name="hide_pass_json">Ocultar os datos do pase</string>
 
     <string name="wallet_pin_toolbar_accessibility">Fixar a Cartera na cabeceira</string>
     <string name="wallet_unpin_toolbar_accessibility">Quitar a Cartera da cabeceira</string>
