@@ -502,7 +502,7 @@ fun PassDetailScreen(
                                     )
                                 }
                                 val altTextDisplay = pass.barcodeAltText ?: pass.barcodeMessage.take(20)
-                                if (!altTextDisplay.isNullOrBlank()) {
+                                if (altTextDisplay.isNotBlank()) {
                                     Text(
                                         text = altTextDisplay,
                                         fontSize = 12.sp,

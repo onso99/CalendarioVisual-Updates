@@ -2,6 +2,7 @@ package com.example.calendario
 
 import android.graphics.Bitmap
 import android.graphics.Color
+import androidx.core.graphics.createBitmap
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.EncodeHintType
 import com.google.zxing.MultiFormatWriter
@@ -41,7 +42,7 @@ object BarcodeHelper {
                 }
             }
 
-            val bitmap = Bitmap.createBitmap(cropWidth, cropHeight, Bitmap.Config.RGB_565)
+            val bitmap = createBitmap(cropWidth, cropHeight, Bitmap.Config.RGB_565)
             bitmap.setPixels(pixels, 0, cropWidth, 0, 0, cropWidth, cropHeight)
             bitmap
         } catch (_: Exception) {

@@ -48,7 +48,7 @@ fun CarteraScreen(
     val context = LocalContext.current
     var passes by remember { mutableStateOf(PassManager.getSavedPasses(context)) }
     var passToDelete by remember { mutableStateOf<PassItem?>(null) }
-    var selectedPassToView by remember { mutableStateOf<PassItem?>(initialPass) }
+    var selectedPassToView by remember { mutableStateOf(initialPass) }
     var reorderPassId by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(initialPass) {
