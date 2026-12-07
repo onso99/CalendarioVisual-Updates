@@ -228,7 +228,7 @@ fun CarteraScreen(
                     if (localCards.isNotEmpty()) {
                         if (sortedTrips.isNotEmpty()) {
                             item(key = "spacer_trips_cards") {
-                                Spacer(modifier = Modifier.height(10.dp))
+                                Spacer(modifier = Modifier.height(20.dp))
                             }
                         }
                         itemsIndexed(localCards, key = { _, pass -> pass.id }) { index, pass ->
@@ -374,7 +374,7 @@ private fun PassCardItem(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 10.dp),
+                .padding(horizontal = 12.dp, vertical = 6.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             // Fila 1: Logo a la izquierda + Cabecera y Fecha a la derecha
@@ -383,12 +383,12 @@ private fun PassCardItem(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                // Logo izquierdo (Altura fija 42.dp sin límite de ancho)
+                // Logo izquierdo (Altura fija 36.dp sin límite de ancho)
                 if (bitmap != null) {
                     val bWidth = bitmap.width.toFloat()
                     val bHeight = bitmap.height.toFloat()
                     val aspectRatio = if (bHeight > 0) bWidth / bHeight else 1f
-                    val calculatedWidth = (42f * aspectRatio).dp
+                    val calculatedWidth = (36f * aspectRatio).dp
 
                     Image(
                         bitmap = bitmap.asImageBitmap(),
@@ -396,12 +396,12 @@ private fun PassCardItem(
                         contentScale = ContentScale.FillHeight,
                         modifier = Modifier
                             .width(calculatedWidth)
-                            .height(42.dp)
+                            .height(36.dp)
                             .clip(RoundedCornerShape(6.dp))
                     )
                 } else {
                     Box(
-                        modifier = Modifier.size(42.dp).clip(RoundedCornerShape(6.dp)).background(CalendarioTheme.colors.cabecera),
+                        modifier = Modifier.size(36.dp).clip(RoundedCornerShape(6.dp)).background(CalendarioTheme.colors.cabecera),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
