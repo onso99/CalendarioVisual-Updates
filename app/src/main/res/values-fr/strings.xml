@@ -240,10 +240,7 @@
     <string name="show_pass_json">Afficher les données du pass</string>
     <string name="hide_pass_json">Masquer les données du pass</string>
 
-    <string name="wallet_pin_toolbar_accessibility">Épingler le portefeuille dans la barre</string>
-    <string name="wallet_unpin_toolbar_accessibility">Détacher le portefeuille de la barre</string>
-    <string name="wallet_pinned_to_toolbar">Portefeuille épinglé dans la barre</string>
-    <string name="wallet_unpinned_from_toolbar">Portefeuille retiré de la barre</string>
+
     <string name="drive_label">Drive</string>
     <string name="database_section_label">Outils locaux</string>
     <string name="optimize_data">Optimiser les données</string>

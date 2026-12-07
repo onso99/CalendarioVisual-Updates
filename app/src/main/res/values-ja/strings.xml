@@ -240,10 +240,7 @@
     <string name="show_pass_json">パスのデータを表示</string>
     <string name="hide_pass_json">パスのデータを非表示</string>
 
-    <string name="wallet_pin_toolbar_accessibility">ヘッダーにウォレットを固定</string>
-    <string name="wallet_unpin_toolbar_accessibility">ヘッダーからウォレットを外す</string>
-    <string name="wallet_pinned_to_toolbar">ウォレットをヘッダーに固定しました</string>
-    <string name="wallet_unpinned_from_toolbar">ウォレットをヘッダーから外しました</string>
+
     <string name="drive_label">Drive</string>
     <string name="database_section_label">ローカルツール</string>
     <string name="optimize_data">データを最適化</string>

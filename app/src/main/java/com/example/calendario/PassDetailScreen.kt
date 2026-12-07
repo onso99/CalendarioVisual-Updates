@@ -717,21 +717,20 @@ private fun extractUsefulPassFields(
         }
 
         val valuesAlreadyShown = buildSet {
-            listOf(
+            listOfNotNull(
                 pass.barcodeAltText,
                 pass.headerValue,
                 pass.primaryFieldValue,
                 pass.destinationFieldValue,
                 pass.secondaryFieldValue,
                 pass.auxiliaryFieldValue
-            ).filterNotNull().forEach { add(it.trim().lowercase()) }
+            ).forEach { add(it.trim().lowercase()) }
 
             if (pass.isTripPass()) {
                 pass.getAuxiliaryFieldsList().take(4).forEach { add(it.second.trim().lowercase()) }
                 pass.getSecondaryFieldsList().take(2).forEach { add(it.second.trim().lowercase()) }
             } else {
-                listOf(pass.title, pass.description, pass.expiryDateText ?: pass.headerValue ?: pass.primaryFieldValue)
-                    .filterNotNull()
+                listOfNotNull(pass.title, pass.description, pass.expiryDateText ?: pass.headerValue ?: pass.primaryFieldValue)
                     .forEach { add(it.trim().lowercase()) }
             }
         }

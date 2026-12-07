@@ -241,10 +241,7 @@
     <string name="show_pass_json">Mostrar os datos do pase</string>
     <string name="hide_pass_json">Ocultar os datos do pase</string>
 
-    <string name="wallet_pin_toolbar_accessibility">Fixar a Cartera na cabeceira</string>
-    <string name="wallet_unpin_toolbar_accessibility">Quitar a Cartera da cabeceira</string>
-    <string name="wallet_pinned_to_toolbar">Cartera fixada na cabeceira</string>
-    <string name="wallet_unpinned_from_toolbar">Cartera quitada da cabeceira</string>
+
     <string name="drive_label">Drive</string>
     <string name="database_section_label">Ferramentas locais</string>
     <string name="optimize_data">Optimizar datos</string>

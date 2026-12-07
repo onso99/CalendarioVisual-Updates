@@ -240,10 +240,7 @@
     <string name="show_pass_json">显示通行证数据</string>
     <string name="hide_pass_json">隐藏通行证数据</string>
 
-    <string name="wallet_pin_toolbar_accessibility">将钱包固定到主栏</string>
-    <string name="wallet_unpin_toolbar_accessibility">从主栏取消固定钱包</string>
-    <string name="wallet_pinned_to_toolbar">钱包已固定到主栏</string>
-    <string name="wallet_unpinned_from_toolbar">钱包已从主栏移除</string>
+
     <string name="drive_label">Drive</string>
     <string name="database_section_label">本地工具</string>
     <string name="optimize_data">优化数据</string>
