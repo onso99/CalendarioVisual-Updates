@@ -236,6 +236,10 @@
     <string name="backup_section_title_label">Резервная копия</string>
     <string name="data_center_screen_title">Системные утилиты</string>
     <string name="wallet_title">Кошелёк</string>
+    <string name="wallet_pin_toolbar_accessibility">Закрепить кошелёк на панели</string>
+    <string name="wallet_unpin_toolbar_accessibility">Открепить кошелёк от панели</string>
+    <string name="wallet_pinned_to_toolbar">Кошелёк закреплён на панели</string>
+    <string name="wallet_unpinned_from_toolbar">Кошелёк удалён с панели</string>
     <string name="drive_label">Drive</string>
     <string name="database_section_label">Локальные инструменты</string>
     <string name="optimize_data">Оптимизировать данные</string>

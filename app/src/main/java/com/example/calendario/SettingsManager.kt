@@ -26,6 +26,14 @@ object SettingsManager {
     // --- 1. AJUSTES GENERALES (App Preferences) ---
     private fun appPrefs(context: Context) = getPrefs(context, AppConstants.APP_SETTINGS_PREFS_NAME)
 
+    private const val KEY_WALLET_PINNED_TO_TOOLBAR = "wallet_pinned_to_toolbar"
+
+    fun isWalletPinnedToToolbar(context: Context): Boolean =
+        getSafeBoolean(appPrefs(context), KEY_WALLET_PINNED_TO_TOOLBAR, true)
+
+    fun setWalletPinnedToToolbar(context: Context, pinned: Boolean) =
+        appPrefs(context).edit { putBoolean(KEY_WALLET_PINNED_TO_TOOLBAR, pinned) }
+
     const val KEY_OUT_OF_MONTH_OPACITY_STEP = "out_of_month_opacity_step"
 
     fun getOutOfMonthOpacityStep(context: Context): Int =

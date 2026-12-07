@@ -236,6 +236,10 @@
     <string name="backup_section_title_label">Sauvegarde</string>
     <string name="data_center_screen_title">Utilitaires système</string>
     <string name="wallet_title">Portefeuille</string>
+    <string name="wallet_pin_toolbar_accessibility">Épingler le portefeuille dans la barre</string>
+    <string name="wallet_unpin_toolbar_accessibility">Détacher le portefeuille de la barre</string>
+    <string name="wallet_pinned_to_toolbar">Portefeuille épinglé dans la barre</string>
+    <string name="wallet_unpinned_from_toolbar">Portefeuille retiré de la barre</string>
     <string name="drive_label">Drive</string>
     <string name="database_section_label">Outils locaux</string>
     <string name="optimize_data">Optimiser les données</string>
