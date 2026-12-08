@@ -45,7 +45,8 @@ object PassManager {
                         logoPath = obj.optString("logoPath").takeIf { it.isNotBlank() },
                         backgroundColorHex = obj.optString("backgroundColorHex").takeIf { it.isNotBlank() },
                         labelColorHex = obj.optString("labelColorHex").takeIf { it.isNotBlank() },
-                        rawJsonData = obj.optString("rawJsonData", "{}")
+                        rawJsonData = obj.optString("rawJsonData", "{}"),
+                        originalFilePath = obj.optString("originalFilePath").takeIf { it.isNotBlank() }
                     )
                 )
             }
@@ -64,8 +65,13 @@ object PassManager {
 
     fun deletePass(context: Context, passId: String) {
         val current = getSavedPasses(context).toMutableList()
+        val removed = current.filter { it.id == passId }
         current.removeAll { it.id == passId }
         persistPasses(context, current)
+        removed.forEach { pass ->
+            pass.originalFilePath?.let { java.io.File(it).delete() }
+            pass.logoPath?.let { java.io.File(it).delete() }
+        }
     }
 
     fun savePassesOrder(context: Context, passes: List<PassItem>) {
@@ -98,6 +104,7 @@ object PassManager {
                 put("backgroundColorHex", pass.backgroundColorHex ?: "")
                 put("labelColorHex", pass.labelColorHex ?: "")
                 put("rawJsonData", pass.rawJsonData)
+                put("originalFilePath", pass.originalFilePath ?: "")
             }
             jsonArray.put(obj)
         }

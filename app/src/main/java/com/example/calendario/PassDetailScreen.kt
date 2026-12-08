@@ -2,6 +2,8 @@ package com.example.calendario
 
 import android.app.Activity
 import android.content.Intent
+import androidx.core.content.FileProvider
+import java.io.File
 import androidx.activity.compose.BackHandler
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.animation.AnimatedVisibility
@@ -135,16 +137,23 @@ fun PassDetailScreen(
             if (!isBarcodeExpanded) {
                 // 1. Compartir
                 IconButton(onClick = {
-                    val shareText = buildString {
-                        append(pass.title)
-                        if (!pass.organizationName.isNullOrBlank()) append("\n${pass.organizationName}")
-                        if (!pass.primaryFieldValue.isNullOrBlank()) append("\n${pass.primaryFieldLabel ?: ""}: ${pass.primaryFieldValue}")
-                        if (!pass.barcodeMessage.isNullOrBlank()) append("\nCódigo: ${pass.barcodeMessage}")
-                    }
+                    val sourceFile = pass.originalFilePath?.let(::File)
+                        ?.takeIf { it.isFile }
+                        ?: File(context.cacheDir, "pass_${pass.id}.json").apply {
+                            writeText(pass.rawJsonData)
+                        }
+                    val isPkpass = sourceFile.extension.equals("pkpass", ignoreCase = true)
+                    val contentUri = FileProvider.getUriForFile(
+                        context,
+                        "${context.packageName}.fileprovider",
+                        sourceFile
+                    )
                     val intent = Intent(Intent.ACTION_SEND).apply {
-                        type = "text/plain"
+                        type = if (isPkpass) "application/vnd.apple.pkpass" else "application/json"
+                        putExtra(Intent.EXTRA_STREAM, contentUri)
                         putExtra(Intent.EXTRA_SUBJECT, pass.title)
-                        putExtra(Intent.EXTRA_TEXT, shareText)
+                        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                        clipData = android.content.ClipData.newRawUri(pass.title, contentUri)
                     }
                     context.startActivity(Intent.createChooser(intent, "Compartir pase"))
                 }) {
