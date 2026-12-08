@@ -166,13 +166,15 @@ fun PassDetailScreen(
                         tint = Color.White
                     )
                 }
-                // 2. Editar la presentación del pase.
-                IconButton(onClick = onEditPresentation) {
-                    Icon(
-                        imageVector = Icons.Default.Edit,
-                        contentDescription = stringResource(R.string.wallet_edit_presentation),
-                        tint = Color.White
-                    )
+                // 2. Editar la presentación del pase (sólo para tarjetas/pases que no sean viajes)
+                if (!pass.isTripPass()) {
+                    IconButton(onClick = onEditPresentation) {
+                        Icon(
+                            imageVector = Icons.Default.Edit,
+                            contentDescription = stringResource(R.string.wallet_edit_presentation),
+                            tint = Color.White
+                        )
+                    }
                 }
                 // 3. Eliminar (Borrar)
                 IconButton(onClick = { showDeleteConfirmation = true }) {

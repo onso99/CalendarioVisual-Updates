@@ -241,8 +241,7 @@
     <string name="wallet_edit_presentation">Edita la presentació</string>
     <string name="wallet_card_field_heading">Dada destacada a la fitxa</string>
     <string name="wallet_card_field_automatic">Automàtic</string>
-    <string name="wallet_detail_fields_heading">Informació addicional</string>
-    <string name="wallet_no_detail_fields">No hi ha camps addicionals disponibles.</string>
+
     <string name="wallet_presentation_saved">Presentació desada</string>
     <string name="wallet_in_toolbar">Cartera a la capçalera</string>
     <string name="show_pass_json">Mostra les dades del passi</string>
