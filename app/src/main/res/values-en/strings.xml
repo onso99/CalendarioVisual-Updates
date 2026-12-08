@@ -213,6 +213,7 @@
     <string name="history">History</string>
 
     <string name="backup_frequency">Frequency</string>
+    <string name="include_wallet_in_backup">Include Wallet</string>
     <string name="restaurar_label">Restore</string>
     <string name="sincronizar_label">Sync</string>
     <string name="link_google_account">Link Google account</string>

@@ -212,6 +212,7 @@
     <string name="history">Verlauf</string>
 
     <string name="backup_frequency">Häufigkeit</string>
+    <string name="include_wallet_in_backup">Wallet einschließen</string>
     <string name="restaurar_label">Wiederherstellen</string>
     <string name="sincronizar_label">Synchronisieren</string>
     <string name="link_google_account">Google-Konto verknüpfen</string>

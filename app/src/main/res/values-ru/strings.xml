@@ -212,6 +212,7 @@
     <string name="history">История</string>
 
     <string name="backup_frequency">Частота</string>
+    <string name="include_wallet_in_backup">Включить кошелёк</string>
     <string name="restaurar_label">Восстановить</string>
     <string name="sincronizar_label">Синхронизировать</string>
     <string name="link_google_account">Связать с аккаунтом Google</string>

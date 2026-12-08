@@ -29,6 +29,7 @@ object AppConstants {
     const val KEY_EVENT_5_PULSE = "event_5_pulse"
     const val KEY_AUTO_BACKUP_DRIVE = "auto_backup_drive_key"
     const val KEY_BACKUP_FREQUENCY = "backup_frequency_key"
+    const val KEY_INCLUDE_WALLET_IN_BACKUP = "include_wallet_in_backup_key"
     const val KEY_LAST_BACKUP_TIME = "last_backup_timestamp_key"
     const val KEY_LAST_BACKUP_COUNT = "last_backup_count_key"
     const val KEY_LAST_BACKUP_SIZE = "last_backup_size_key"

@@ -78,6 +78,113 @@ object PassManager {
         persistPasses(context, passes)
     }
 
+    fun exportPassesForBackup(context: Context): JSONArray {
+        val stored = JSONArray(getPrefs(context).getString(KEY_PASSES, "[]") ?: "[]")
+        val backup = JSONArray()
+        for (index in 0 until stored.length()) {
+            val pass = stored.optJSONObject(index)?.let { JSONObject(it.toString()) } ?: continue
+            val originalPath = pass.optString("originalFilePath")
+            val logoPath = pass.optString("logoPath")
+            pass.put("originalFileName", originalPath.takeIf { it.isNotBlank() }?.let { java.io.File(it).name } ?: "")
+            pass.put("originalFileBase64", readFileAsBase64(originalPath))
+            pass.put("logoBase64", readFileAsBase64(logoPath))
+            pass.put("originalFilePath", "")
+            pass.put("logoPath", "")
+            backup.put(pass)
+        }
+        return backup
+    }
+
+    fun restorePassesFromBackup(context: Context, backup: JSONArray) {
+        val oldPasses = getSavedPasses(context)
+        val restored = JSONArray()
+
+        for (index in 0 until backup.length()) {
+            val pass = backup.optJSONObject(index)?.let { JSONObject(it.toString()) } ?: continue
+            val safeId = pass.optString("id").ifBlank { java.util.UUID.randomUUID().toString() }
+            val originalName = pass.optString("originalFileName")
+            val originalExtension = originalName.substringAfterLast('.', "").replace(Regex("[^A-Za-z0-9]"), "")
+            val originalPath = writeBase64File(
+                context,
+                "passes",
+                "backup_${java.util.UUID.randomUUID()}${if (originalExtension.isNotBlank()) ".$originalExtension" else ""}",
+                pass.optString("originalFileBase64")
+            )
+            val logoPath = writeBase64File(
+                context,
+                "",
+                "pass_logo_backup_${java.util.UUID.randomUUID()}.png",
+                pass.optString("logoBase64")
+            )
+
+            pass.remove("originalFileBase64")
+            pass.remove("originalFileName")
+            pass.remove("logoBase64")
+            pass.put("id", safeId)
+            pass.put("originalFilePath", originalPath ?: "")
+            pass.put("logoPath", logoPath ?: "")
+            restored.put(pass)
+        }
+
+        getPrefs(context).edit {
+            putString(KEY_PASSES, restored.toString())
+        }
+        oldPasses.forEach { pass ->
+            deleteManagedPassFile(context, pass.originalFilePath, "passes")
+            deleteManagedPassFile(context, pass.logoPath, "pass_logo_")
+        }
+    }
+
+    fun mergePassesFromBackup(context: Context, remoteBackup: JSONArray) {
+        val merged = exportPassesForBackup(context)
+        val localIds = (0 until merged.length()).mapNotNull { merged.optJSONObject(it)?.optString("id") }.toMutableSet()
+        for (index in 0 until remoteBackup.length()) {
+            val pass = remoteBackup.optJSONObject(index) ?: continue
+            val id = pass.optString("id")
+            if (id.isNotBlank() && localIds.add(id)) {
+                merged.put(JSONObject(pass.toString()))
+            }
+        }
+        restorePassesFromBackup(context, merged)
+    }
+
+    private fun readFileAsBase64(path: String): String {
+        if (path.isBlank()) return ""
+        return try {
+            val file = java.io.File(path)
+            if (file.isFile) android.util.Base64.encodeToString(file.readBytes(), android.util.Base64.NO_WRAP) else ""
+        } catch (_: Exception) {
+            ""
+        }
+    }
+
+    private fun writeBase64File(context: Context, directoryName: String, fileName: String, encoded: String): String? {
+        if (encoded.isBlank()) return null
+        return try {
+            val directory = if (directoryName.isBlank()) context.filesDir else java.io.File(context.filesDir, directoryName)
+            if (!directory.exists()) directory.mkdirs()
+            val file = java.io.File(directory, fileName)
+            file.writeBytes(android.util.Base64.decode(encoded, android.util.Base64.DEFAULT))
+            file.absolutePath
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    private fun deleteManagedPassFile(context: Context, path: String?, managedPrefix: String) {
+        if (path.isNullOrBlank()) return
+        try {
+            val file = java.io.File(path).canonicalFile
+            val filesDir = context.filesDir.canonicalFile
+            val isManaged = if (managedPrefix == "passes") {
+                file.parentFile == java.io.File(filesDir, "passes").canonicalFile
+            } else {
+                file.parentFile == filesDir && file.name.startsWith(managedPrefix)
+            }
+            if (isManaged) file.delete()
+        } catch (_: Exception) {}
+    }
+
     private fun persistPasses(context: Context, passes: List<PassItem>) {
         val jsonArray = JSONArray()
         passes.forEach { pass ->
