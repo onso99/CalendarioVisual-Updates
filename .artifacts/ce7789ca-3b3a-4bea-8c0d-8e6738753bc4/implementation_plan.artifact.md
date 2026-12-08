@@ -1,18 +1,16 @@
-# Plan de Implementación: Corrección de Alarmas en Ocurrencias Únicas de Series Recurrentes
+# Plan de Implementación: Limpieza Automática de Claves Residuales de Alarma en Series Recurrentes
 
-Este plan actualiza [SettingsManager.kt](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/java/com/example/calendario/SettingsManager.kt#L383) y [AddEventScreen.kt](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/java/com/example/calendario/AddEventScreen.kt#L65) para:
-1. Añadir la bandera `isSeries: Boolean` a `saveEventAlarmOffset`, de modo que modificar la alarma de una sola ocurrencia ("Solo en este evento") **no altere el ID maestro de la serie**.
-2. Pasar `isSeries = false` en `SINGLE_EVENT` e `isSeries = true` en `ALL_EVENTS` al procesar alarmas.
+Este plan actualiza [SettingsManager.kt](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/java/com/example/calendario/SettingsManager.kt#L383) y [AlarmUtils.kt](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/java/com/example/calendario/AlarmUtils.kt#L340) para eliminar automáticamente los residuos antiguos donde una alarma para una ocurrencia única ("Solo en este evento") dejó grabada la clave maestra de la serie.
 
 ---
 
 ## Cambios Propuestos
 
 ### 1. Actualizar `SettingsManager.kt`
-- Añadir parámetro `isSeries: Boolean = false` a `saveEventAlarmOffset` e impedir la escritura en `eventId.toString()` si `isSeries == false` y `adn != null`.
+- Crear la función `cleanupLegacySeriesAlarmKeys(context)` que detecta si un `eventId` tiene tanto la clave maestra como registros individuales `adn_`, removiendo la clave maestra obsoleta.
 
-### 2. Actualizar `AddEventScreen.kt`
-- Actualizar `processAlarmForEvent` y sus llamadas para pasar `isSeries`.
+### 2. Actualizar `AlarmUtils.kt`
+- Invocar la limpieza de residuos en `rescheduleAllAlarms`.
 
 ---
 
