@@ -24,7 +24,8 @@ data class PassItem(
     val logoPath: String?,
     val backgroundColorHex: String?,
     val labelColorHex: String?,
-    val rawJsonData: String
+    val rawJsonData: String,
+    val originalFilePath: String? = null
 )
 
 fun PassItem.isTripPass(): Boolean {

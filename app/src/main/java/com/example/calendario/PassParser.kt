@@ -29,7 +29,7 @@ object PassParser {
                     val jsonStr = reader.readText()
                     val json = JSONObject(jsonStr)
                     LogCollector.addLog("PASES: JSON genérico leído con éxito")
-                    jsonToPassItem(json, fileName)
+                    jsonToPassItem(json, fileName).copy(originalFilePath = saveImportedFile(context, uri, fileName))
                 }
             }
         } catch (e: Exception) {
@@ -42,6 +42,8 @@ object PassParser {
     private fun parsePkpass(context: Context, uri: Uri): PassItem? {
         try {
             val passId = java.util.UUID.randomUUID().toString()
+            val sourceFileName = getFileName(context, uri).ifBlank { "pass.pkpass" }
+            val originalFilePath = saveImportedFile(context, uri, sourceFileName)
             var passJsonStr: String? = null
             var logoBytes: ByteArray? = null
 
@@ -82,7 +84,7 @@ object PassParser {
 
             if (passJsonStr != null) {
                 val json = JSONObject(passJsonStr)
-                return pkpassToJsonPassItem(json, logoPath)
+                return pkpassToJsonPassItem(json, logoPath).copy(originalFilePath = originalFilePath)
             } else {
                 LogCollector.addLog("PASES: ERROR -> pass.json no encontrado dentro del archivo .pkpass")
             }
@@ -91,6 +93,17 @@ object PassParser {
             LogCollector.addLog("PASES: ERROR leyendo ZIP .pkpass -> ${e.message}")
         }
         return null
+    }
+
+    private fun saveImportedFile(context: Context, uri: Uri, originalName: String): String {
+        val directory = File(context.filesDir, "passes").apply { mkdirs() }
+        val safeName = originalName.substringAfterLast('/').substringAfterLast('\\')
+            .replace(Regex("[^A-Za-z0-9._-]"), "_")
+        val target = File(directory, "${java.util.UUID.randomUUID()}_$safeName")
+        context.contentResolver.openInputStream(uri)?.use { input ->
+            FileOutputStream(target).use { output -> input.copyTo(output) }
+        } ?: throw IllegalStateException("No se pudo leer el archivo importado")
+        return target.absolutePath
     }
 
     private fun pkpassToJsonPassItem(json: JSONObject, logoPath: String?): PassItem {
@@ -232,7 +245,8 @@ object PassParser {
             logoPath = null,
             backgroundColorHex = null,
             labelColorHex = null,
-            rawJsonData = json.toString()
+            rawJsonData = json.toString(),
+            originalFilePath = null
         )
     }
 

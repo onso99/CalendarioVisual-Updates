@@ -1,3 +1,4 @@
+2026-12-08 - v3.10.03.24 Alarmas en eventos recurrentes corregidas
 2026-12-07 - v3.10.03.23 Ajuste de fichas: redución de altura y logos
 2026-12-07 - v3.10.03.22 Corrección de warnings
 2026-12-07 - v3.10.03.21 Información adicional de pase: etiquetas en el idioma original del pase
