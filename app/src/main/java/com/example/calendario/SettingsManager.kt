@@ -349,9 +349,14 @@ object SettingsManager {
 
     fun getEventAlarmOffset(context: Context, eventId: Long, adn: String? = null): Int? {
         val prefs = alarmPrefs(context)
-        val idOffset = if (prefs.contains(eventId.toString())) prefs.getInt(eventId.toString(), 20) else null
-        if (idOffset != null) return idOffset
-        return if (!adn.isNullOrBlank()) getEventAlarmOffsetByAdn(context, adn) else null
+        if (!adn.isNullOrBlank()) {
+            val adnKey = "adn_$adn"
+            val adnTimestampKey = "adn_time_$adn"
+            if (prefs.contains(adnKey)) return getEventAlarmOffsetByAdn(context, adn)
+            // Timestamp sin offset = excepción explícita que desactiva la alarma de esta ocurrencia.
+            if (prefs.contains(adnTimestampKey)) return null
+        }
+        return if (prefs.contains(eventId.toString())) prefs.getInt(eventId.toString(), 20) else null
     }
 
     fun clearDismissedAlarm(context: Context, eventId: Long) {
