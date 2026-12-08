@@ -30,6 +30,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -49,6 +50,7 @@ fun CarteraScreen(
     var passes by remember { mutableStateOf(PassManager.getSavedPasses(context)) }
     var passToDelete by remember { mutableStateOf<PassItem?>(null) }
     var selectedPassToView by remember { mutableStateOf(initialPass) }
+    var passToEditPresentation by remember { mutableStateOf<PassItem?>(null) }
     var reorderPassId by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(initialPass) {
@@ -84,10 +86,33 @@ fun CarteraScreen(
         })
     }
 
+    if (passToEditPresentation != null) {
+        val pass = passToEditPresentation!!
+        PassPresentationEditorScreen(
+            pass = pass,
+            onBack = {
+                passToEditPresentation = null
+                selectedPassToView = PassManager.getSavedPasses(context).firstOrNull { it.id == pass.id } ?: pass
+            },
+            onSave = { updatedPass ->
+                PassManager.updatePresentation(context, updatedPass)
+                passes = PassManager.getSavedPasses(context)
+                passToEditPresentation = null
+                selectedPassToView = updatedPass
+                context.showToast(R.string.wallet_presentation_saved)
+            }
+        )
+        return
+    }
+
     if (selectedPassToView != null) {
         PassDetailScreen(
             pass = selectedPassToView!!,
             onBackPress = { selectedPassToView = null },
+            onEditPresentation = {
+                passToEditPresentation = selectedPassToView
+                selectedPassToView = null
+            },
             onDeletePass = { passId ->
                 PassManager.deletePass(context, passId)
                 passes = PassManager.getSavedPasses(context)
@@ -339,6 +364,11 @@ private fun PassCardItem(
         }
     }
     val isTrip = pass.isTripPass()
+    val selectedCardField = remember(pass.rawJsonData, pass.cardDisplayFieldId) {
+        pass.cardDisplayFieldId?.let { selectedId ->
+            pass.getAvailableCardFields().firstOrNull { it.id == selectedId }
+        }
+    }
     val cardTextColor = if (hasCustomBackground) {
         cardBg.getContrastColor(Color.White)
     } else {
@@ -421,26 +451,19 @@ private fun PassCardItem(
                     horizontalAlignment = Alignment.End,
                     verticalArrangement = Arrangement.spacedBy((-2).dp)
                 ) {
-                    if (!pass.headerLabel.isNullOrBlank()) {
+                    if (selectedCardField != null) {
                         Text(
-                            text = pass.headerLabel.uppercase(),
+                            text = selectedCardField.label.uppercase(),
                             fontSize = 11.sp,
                             lineHeight = 11.sp,
                             fontWeight = FontWeight.Normal,
-                            color = Color(0xFFD81B60), // Fucsia/Magenta inspirado en Renfe
+                            color = Color(0xFFD81B60),
                             textAlign = TextAlign.End,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
-                    }
-                    val displayValue = if (!isTrip) {
-                        pass.expiryDateText ?: pass.headerValue ?: pass.secondaryFieldValue ?: pass.primaryFieldValue
-                    } else {
-                        pass.headerValue ?: pass.secondaryFieldValue ?: pass.primaryFieldValue
-                    }
-                    if (!displayValue.isNullOrBlank()) {
                         Text(
-                            text = displayValue,
+                            text = selectedCardField.value,
                             fontSize = 11.sp,
                             lineHeight = 11.sp,
                             fontWeight = FontWeight.Normal,
@@ -449,6 +472,36 @@ private fun PassCardItem(
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
+                    } else {
+                        if (!pass.headerLabel.isNullOrBlank()) {
+                            Text(
+                                text = pass.headerLabel.uppercase(),
+                                fontSize = 11.sp,
+                                lineHeight = 11.sp,
+                                fontWeight = FontWeight.Normal,
+                                color = Color(0xFFD81B60),
+                                textAlign = TextAlign.End,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                        val displayValue = if (!isTrip) {
+                            pass.expiryDateText ?: pass.headerValue ?: pass.secondaryFieldValue ?: pass.primaryFieldValue
+                        } else {
+                            pass.headerValue ?: pass.secondaryFieldValue ?: pass.primaryFieldValue
+                        }
+                        if (!displayValue.isNullOrBlank()) {
+                            Text(
+                                text = displayValue,
+                                fontSize = 11.sp,
+                                lineHeight = 11.sp,
+                                fontWeight = FontWeight.Normal,
+                                color = cardTextColor,
+                                textAlign = TextAlign.End,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
                     }
                 }
 
@@ -501,5 +554,168 @@ private fun parseHexOrRgbColor(colorStr: String?, fallback: Color): Color {
         }
     } catch (_: Exception) {
         fallback
+    }
+}
+
+@Composable
+private fun PassPresentationEditorScreen(
+    pass: PassItem,
+    onBack: () -> Unit,
+    onSave: (PassItem) -> Unit
+) {
+    val language = LocalConfiguration.current.locales[0].language
+    val cardFields = remember(pass.id, pass.rawJsonData) { pass.getAvailableCardFields() }
+    val detailFields = remember(pass.id, pass.rawJsonData, language) {
+        extractUsefulPassFields(pass, translateLabelsToSpanish = language == "es")
+    }
+    var selectedCardFieldId by remember(pass.id) { mutableStateOf(pass.cardDisplayFieldId) }
+    var hiddenDetailFieldIds by remember(pass.id) { mutableStateOf(pass.hiddenDetailFieldIds) }
+
+    AppScreen(
+        title = stringResource(R.string.wallet_edit_presentation),
+        onBackClick = onBack,
+        actions = {
+            TextButton(
+                onClick = {
+                    onSave(
+                        pass.copy(
+                            cardDisplayFieldId = selectedCardFieldId,
+                            hiddenDetailFieldIds = hiddenDetailFieldIds
+                        )
+                    )
+                }
+            ) {
+                Text(stringResource(R.string.save), color = Color.White)
+            }
+        }
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Text(
+                text = stringResource(R.string.wallet_card_field_heading),
+                color = CalendarioTheme.colors.textSystem,
+                fontSize = 17.sp,
+                fontWeight = FontWeight.Bold
+            )
+            Text(
+                text = pass.title,
+                color = CalendarioTheme.colors.textSystem.copy(alpha = 0.7f),
+                fontSize = 13.sp
+            )
+
+            PresentationRadioRow(
+                title = stringResource(R.string.wallet_card_field_automatic),
+                subtitle = null,
+                selected = selectedCardFieldId == null,
+                onClick = { selectedCardFieldId = null }
+            )
+            cardFields.forEach { field ->
+                PresentationRadioRow(
+                    title = field.label,
+                    subtitle = field.value,
+                    selected = selectedCardFieldId == field.id,
+                    onClick = { selectedCardFieldId = field.id }
+                )
+            }
+
+            HorizontalDivider(
+                modifier = Modifier.padding(vertical = 8.dp),
+                color = CalendarioTheme.colors.textSystem.copy(alpha = 0.15f)
+            )
+
+            Text(
+                text = stringResource(R.string.wallet_detail_fields_heading),
+                color = CalendarioTheme.colors.textSystem,
+                fontSize = 17.sp,
+                fontWeight = FontWeight.Bold
+            )
+            if (detailFields.isEmpty()) {
+                Text(
+                    text = stringResource(R.string.wallet_no_detail_fields),
+                    color = CalendarioTheme.colors.textSystem.copy(alpha = 0.7f),
+                    fontSize = 14.sp
+                )
+            } else {
+                detailFields.forEach { field ->
+                    val isVisible = field.id !in hiddenDetailFieldIds
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(10.dp))
+                            .clickable {
+                                hiddenDetailFieldIds = if (isVisible) {
+                                    hiddenDetailFieldIds + field.id
+                                } else {
+                                    hiddenDetailFieldIds - field.id
+                                }
+                            }
+                            .padding(horizontal = 8.dp, vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Checkbox(
+                            checked = isVisible,
+                            onCheckedChange = { checked ->
+                                hiddenDetailFieldIds = if (checked) {
+                                    hiddenDetailFieldIds - field.id
+                                } else {
+                                    hiddenDetailFieldIds + field.id
+                                }
+                            }
+                        )
+                        Column(modifier = Modifier.weight(1f).padding(start = 4.dp)) {
+                            Text(
+                                text = field.label,
+                                color = CalendarioTheme.colors.textSystem,
+                                fontWeight = FontWeight.Medium,
+                                fontSize = 14.sp
+                            )
+                            Text(
+                                text = field.value,
+                                color = CalendarioTheme.colors.textSystem.copy(alpha = 0.7f),
+                                fontSize = 13.sp
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PresentationRadioRow(
+    title: String,
+    subtitle: String?,
+    selected: Boolean,
+    onClick: () -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(10.dp))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 8.dp, vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        RadioButton(selected = selected, onClick = onClick)
+        Column(modifier = Modifier.weight(1f).padding(start = 4.dp)) {
+            Text(
+                text = title,
+                color = CalendarioTheme.colors.textSystem,
+                fontSize = 14.sp,
+                fontWeight = FontWeight.Medium
+            )
+            if (!subtitle.isNullOrBlank()) {
+                Text(
+                    text = subtitle,
+                    color = CalendarioTheme.colors.textSystem.copy(alpha = 0.7f),
+                    fontSize = 13.sp,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
     }
 }

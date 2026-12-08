@@ -46,7 +46,11 @@ object PassManager {
                         backgroundColorHex = obj.optString("backgroundColorHex").takeIf { it.isNotBlank() },
                         labelColorHex = obj.optString("labelColorHex").takeIf { it.isNotBlank() },
                         rawJsonData = obj.optString("rawJsonData", "{}"),
-                        originalFilePath = obj.optString("originalFilePath").takeIf { it.isNotBlank() }
+                        originalFilePath = obj.optString("originalFilePath").takeIf { it.isNotBlank() },
+                        cardDisplayFieldId = obj.optString("cardDisplayFieldId").takeIf { it.isNotBlank() },
+                        hiddenDetailFieldIds = obj.optJSONArray("hiddenDetailFieldIds")?.let { array ->
+                            (0 until array.length()).mapNotNull { array.optString(it).takeIf(String::isNotBlank) }.toSet()
+                        } ?: emptySet()
                     )
                 )
             }
@@ -75,6 +79,13 @@ object PassManager {
     }
 
     fun savePassesOrder(context: Context, passes: List<PassItem>) {
+        persistPasses(context, passes)
+    }
+
+    fun updatePresentation(context: Context, updatedPass: PassItem) {
+        val passes = getSavedPasses(context).map { pass ->
+            if (pass.id == updatedPass.id) updatedPass else pass
+        }
         persistPasses(context, passes)
     }
 
@@ -212,6 +223,8 @@ object PassManager {
                 put("labelColorHex", pass.labelColorHex ?: "")
                 put("rawJsonData", pass.rawJsonData)
                 put("originalFilePath", pass.originalFilePath ?: "")
+                put("cardDisplayFieldId", pass.cardDisplayFieldId ?: "")
+                put("hiddenDetailFieldIds", JSONArray(pass.hiddenDetailFieldIds))
             }
             jsonArray.put(obj)
         }
