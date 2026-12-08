@@ -1,3 +1,5 @@
+2026-12-08 - v3.10.03.28 Alarmas en eventos recurrentes: corrección 2
+2026-12-08 - v3.10.03.27 Edición de la información de pases
 2026-12-08 - v3.10.03.26 Opción Incluir Cartera en copia de seguridad
 2026-12-08 - v3.10.03.25 Se guarda el archivo original de un .pkpass para poder compartir pases originales
 2026-12-08 - v3.10.03.24 Alarmas en eventos recurrentes corregidas

@@ -380,10 +380,12 @@ object SettingsManager {
         } catch (_: Exception) {}
     }
 
-    fun saveEventAlarmOffset(context: Context, eventId: Long, offset: Int?, adn: String? = null) {
+    fun saveEventAlarmOffset(context: Context, eventId: Long, offset: Int?, adn: String? = null, isSeries: Boolean = false) {
         clearDismissedAlarm(context, eventId)
-        alarmPrefs(context).edit {
-            if (offset == null) remove(eventId.toString()) else putInt(eventId.toString(), offset)
+        if (isSeries || adn.isNullOrBlank()) {
+            alarmPrefs(context).edit {
+                if (offset == null) remove(eventId.toString()) else putInt(eventId.toString(), offset)
+            }
         }
         if (!adn.isNullOrBlank()) {
             saveEventAlarmOffsetByAdn(context, adn, offset)
