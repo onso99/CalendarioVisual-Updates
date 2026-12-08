@@ -311,6 +311,9 @@ object AlarmUtils {
             LogCollector.addLog("ALARMA: Lista vacía. Abortando limpieza por seguridad.")
             return 0
         }
+
+        // LIMPIEZA DE RESIDUOS LEGACY (v3.10.03.29)
+        SettingsManager.cleanupLegacySeriesAlarmKeys(context)
         
         val prefs = SettingsManager.getPrefs(context, AppConstants.ALARM_PREFS_NAME)
         val now = LocalDateTime.now()

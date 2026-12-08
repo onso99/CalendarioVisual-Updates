@@ -1,3 +1,4 @@
+2026-12-08 - v3.10.03.29 Alarmas en eventos recurrentes: Limpieza de Residuos
 2026-12-08 - v3.10.03.28 Alarmas en eventos recurrentes: corrección 2
 2026-12-08 - v3.10.03.27 Edición de la información de pases
 2026-12-08 - v3.10.03.26 Opción Incluir Cartera en copia de seguridad

@@ -392,6 +392,31 @@ object SettingsManager {
         }
     }
 
+    fun cleanupLegacySeriesAlarmKeys(context: Context) {
+        val prefs = alarmPrefs(context)
+        val allKeys = prefs.all.keys
+        val adnKeys = allKeys.filter { it.startsWith("adn_") && !it.startsWith("adn_time_") }
+        if (adnKeys.isEmpty()) return
+
+        val eventIdsWithAdn = adnKeys.mapNotNull { key ->
+            val content = key.removePrefix("adn_")
+            val parts = content.split("_")
+            parts.firstOrNull()?.toLongOrNull()
+        }.toSet()
+
+        if (eventIdsWithAdn.isEmpty()) return
+
+        prefs.edit(commit = true) {
+            eventIdsWithAdn.forEach { eventId ->
+                val masterKey = eventId.toString()
+                if (prefs.contains(masterKey)) {
+                    remove(masterKey)
+                    LogCollector.addLog("ALARMA: Limpiado residuo antiguo de clave maestra serie ID $eventId")
+                }
+            }
+        }
+    }
+
     fun getEventAlarmOffsetByAdn(context: Context, adn: String): Int? {
         if (adn.isBlank()) return null
         val prefs = alarmPrefs(context)
