@@ -133,6 +133,9 @@ fun BackupScreen(
         val f = if (!auto) "manual" else SettingsManager.getBackupFrequency(context)
         mutableStateOf(f)
     }
+    var includeWalletInBackup by remember {
+        mutableStateOf(SettingsManager.isWalletIncludedInBackup(context))
+    }
 
     AppScreen(
         title = stringResource(id = R.string.data_center_screen_title),
@@ -158,6 +161,33 @@ fun BackupScreen(
                     Row(modifier = Modifier.fillMaxWidth().height(52.dp).clickable { showFrequencyDialog = true }.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text(stringResource(id = R.string.backup_frequency), color = CalendarioTheme.colors.textSystem, modifier = Modifier.weight(1f), fontSize = 16.sp)
                         Text(text = freqLabel, color = CalendarioTheme.colors.textSystem, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                    }
+                    HorizontalDivider(color = CalendarioTheme.colors.settingsBackground, thickness = 1.dp)
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(52.dp)
+                            .clickable {
+                                includeWalletInBackup = !includeWalletInBackup
+                                SettingsManager.setWalletIncludedInBackup(context, includeWalletInBackup)
+                            }
+                            .padding(horizontal = 16.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = stringResource(R.string.include_wallet_in_backup),
+                            color = CalendarioTheme.colors.textSystem,
+                            modifier = Modifier.weight(1f),
+                            fontSize = 16.sp
+                        )
+                        Switch(
+                            checked = includeWalletInBackup,
+                            onCheckedChange = { enabled ->
+                                includeWalletInBackup = enabled
+                                SettingsManager.setWalletIncludedInBackup(context, enabled)
+                            },
+                            colors = appSwitchColors()
+                        )
                     }
                     HorizontalDivider(color = CalendarioTheme.colors.settingsBackground, thickness = 1.dp)
                     

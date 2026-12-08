@@ -19,6 +19,7 @@ object BackupManager {
     private const val KEY_CALENDAR_HISTORY = "calendar_history"
     private const val KEY_DELETED_EVENTS = "deleted_events"
     private const val KEY_BACKUP_METADATA = "backup_metadata"
+    private const val KEY_WALLET_PASSES = "wallet_passes"
 
     fun createFullBackupJson(context: Context, selectedAppIds: Set<Long>, favoriteId: Long?): JSONObject {
         val root = JSONObject()
@@ -109,6 +110,10 @@ object BackupManager {
         val deletedArray = JSONArray()
         SettingsManager.getDeletedEventIds(context).forEach { id -> deletedArray.put(id) }
         root.put(KEY_DELETED_EVENTS, deletedArray)
+
+        if (SettingsManager.isWalletIncludedInBackup(context)) {
+            root.put(KEY_WALLET_PASSES, PassManager.exportPassesForBackup(context))
+        }
 
         return root
     }
@@ -204,6 +209,15 @@ object BackupManager {
                     if (newFavoriteId != null) {
                         SettingsManager.saveFavoriteCalendarId(context, newFavoriteId)
                     }
+                }
+            }
+
+            // Cartera: las copias anteriores no contienen esta sección y no alteran los pases locales.
+            json.optJSONArray(KEY_WALLET_PASSES)?.let { walletArray ->
+                if (isSync) {
+                    PassManager.mergePassesFromBackup(context, walletArray)
+                } else {
+                    PassManager.restorePassesFromBackup(context, walletArray)
                 }
             }
 

@@ -212,6 +212,7 @@
     <string name="history">历史记录</string>
 
     <string name="backup_frequency">频率</string>
+    <string name="include_wallet_in_backup">包含钱包</string>
     <string name="restaurar_label">恢复</string>
     <string name="sincronizar_label">同步</string>
     <string name="link_google_account">关联 Google 账号</string>

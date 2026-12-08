@@ -213,6 +213,7 @@
     <string name="history">Historial</string>
 
     <string name="backup_frequency">Freqüència</string>
+    <string name="include_wallet_in_backup">Incloure Cartera</string>
     <string name="restaurar_label">Restaurar</string>
     <string name="sincronizar_label">Sincronitzar</string>
     <string name="link_google_account">Vincular compte de Google</string>

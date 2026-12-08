@@ -213,6 +213,7 @@
     <string name="history">Cronologia</string>
 
     <string name="backup_frequency">Frequenza</string>
+    <string name="include_wallet_in_backup">Includi Portafoglio</string>
     <string name="restaurar_label">Ripristina</string>
     <string name="sincronizar_label">Sincronizza</string>
     <string name="link_google_account">Collega account Google</string>

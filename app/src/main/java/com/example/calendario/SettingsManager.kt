@@ -202,6 +202,15 @@ object SettingsManager {
     fun getBackupFrequency(context: Context): String =
         appPrefs(context).getString(AppConstants.KEY_BACKUP_FREQUENCY, "manual") ?: "manual"
 
+    fun isWalletIncludedInBackup(context: Context): Boolean =
+        getSafeBoolean(appPrefs(context), AppConstants.KEY_INCLUDE_WALLET_IN_BACKUP, true)
+
+    fun setWalletIncludedInBackup(context: Context, included: Boolean) {
+        appPrefs(context).edit {
+            putBoolean(AppConstants.KEY_INCLUDE_WALLET_IN_BACKUP, included)
+        }
+    }
+
     fun getLastBackupTime(context: Context): Long =
         getSafeLong(appPrefs(context), AppConstants.KEY_LAST_BACKUP_TIME, 0L)
 

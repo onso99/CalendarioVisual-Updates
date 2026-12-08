@@ -212,6 +212,7 @@
     <string name="history">履歴</string>
 
     <string name="backup_frequency">頻度</string>
+    <string name="include_wallet_in_backup">ウォレットを含める</string>
     <string name="restaurar_label">復元</string>
     <string name="sincronizar_label">同期</string>
     <string name="link_google_account">Googleアカウントを連携</string>
