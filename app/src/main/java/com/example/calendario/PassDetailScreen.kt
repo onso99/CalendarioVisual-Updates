@@ -27,6 +27,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.res.painterResource
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.KeyboardDoubleArrowUp
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -55,6 +56,7 @@ import com.example.calendario.ui.theme.CalendarioTheme
 fun PassDetailScreen(
     pass: PassItem,
     onBackPress: () -> Unit,
+    onEditPresentation: () -> Unit,
     onDeletePass: (String) -> Unit
 ) {
     val context = LocalContext.current
@@ -68,9 +70,10 @@ fun PassDetailScreen(
     var isBarcodeExpanded by remember(pass.id) { mutableStateOf(false) }
     var showPassJson by remember(pass.id) { mutableStateOf(false) }
     var showDeleteConfirmation by remember { mutableStateOf(false) }
-    val additionalPassFields = remember(pass.id, pass.rawJsonData, appLanguage) {
+    val allAdditionalPassFields = remember(pass.id, pass.rawJsonData, appLanguage) {
         extractUsefulPassFields(pass, translateLabelsToSpanish = appLanguage == "es")
     }
+    val additionalPassFields = allAdditionalPassFields.filterNot { it.id in pass.hiddenDetailFieldIds }
     val jsonToggleRotation by animateFloatAsState(
         targetValue = if (showPassJson) 180f else 0f,
         animationSpec = tween(durationMillis = 300),
@@ -163,7 +166,15 @@ fun PassDetailScreen(
                         tint = Color.White
                     )
                 }
-                // 2. Eliminar (Borrar)
+                // 2. Editar la presentación del pase.
+                IconButton(onClick = onEditPresentation) {
+                    Icon(
+                        imageVector = Icons.Default.Edit,
+                        contentDescription = stringResource(R.string.wallet_edit_presentation),
+                        tint = Color.White
+                    )
+                }
+                // 3. Eliminar (Borrar)
                 IconButton(onClick = { showDeleteConfirmation = true }) {
                     Icon(
                         painter = painterResource(id = R.drawable.ic_delete_outlined),
@@ -551,13 +562,13 @@ fun PassDetailScreen(
                                                     .padding(12.dp),
                                                 verticalArrangement = Arrangement.spacedBy(6.dp)
                                             ) {
-                                                additionalPassFields.forEach { (fieldName, fieldValue) ->
+                                                additionalPassFields.forEach { field ->
                                                     Text(
                                                         text = buildAnnotatedString {
                                                             withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
-                                                                append("$fieldName: ")
+                                                                append("${field.label}: ")
                                                             }
-                                                            append(fieldValue)
+                                                            append(field.value)
                                                         },
                                                         modifier = Modifier.fillMaxWidth(),
                                                         color = CalendarioTheme.colors.textSystem,
@@ -696,10 +707,10 @@ private fun SharedBarcodeContent(
     }
 }
 
-private fun extractUsefulPassFields(
+internal fun extractUsefulPassFields(
     pass: PassItem,
     translateLabelsToSpanish: Boolean
-): List<Pair<String, String>> {
+): List<PassDisplayField> {
     return try {
         val root = org.json.JSONObject(pass.rawJsonData)
         val passType = listOf("boardingPass", "eventTicket", "coupon", "generic", "ticket", "storeCard")
@@ -713,7 +724,7 @@ private fun extractUsefulPassFields(
             listOf("headerFields", "primaryFields", "secondaryFields", "auxiliaryFields")
         }
 
-        val fields = mutableListOf<Triple<String, String, String>>()
+        val fields = mutableListOf<PassDisplayField>()
         fieldArrayNames.forEach { arrayName ->
             val array = passType.optJSONArray(arrayName) ?: return@forEach
             for (index in 0 until array.length()) {
@@ -721,7 +732,10 @@ private fun extractUsefulPassFields(
                 val label = field.optString("label").trim()
                 val key = field.optString("key").trim()
                 val value = field.optString("value").trim()
-                if (value.isNotBlank()) fields += Triple(label, key, value)
+                if (value.isNotBlank()) {
+                    val stablePart = key.ifBlank { index.toString() }
+                    fields += PassDisplayField("$arrayName:$stablePart", label, value)
+                }
             }
         }
 
@@ -744,14 +758,14 @@ private fun extractUsefulPassFields(
             }
         }
 
-        fields.mapNotNull { (label, key, value) ->
-            if (value.trim().lowercase() in valuesAlreadyShown) return@mapNotNull null
+        fields.mapNotNull { field ->
+            if (field.value.trim().lowercase() in valuesAlreadyShown) return@mapNotNull null
             val displayLabel = if (translateLabelsToSpanish) {
-                spanishPassFieldLabel(label, key)
+                spanishPassFieldLabel(field.label, field.id.substringAfter(':'))
             } else {
-                label.takeIf { it.isNotBlank() }
+                field.label.takeIf { it.isNotBlank() }
             } ?: return@mapNotNull null
-            displayLabel to value
+            field.copy(label = displayLabel)
         }
     } catch (_: Exception) {
         emptyList()

@@ -2,6 +2,12 @@ package com.example.calendario
 
 import org.json.JSONObject
 
+data class PassDisplayField(
+    val id: String,
+    val label: String,
+    val value: String
+)
+
 data class PassItem(
     val id: String = java.util.UUID.randomUUID().toString(),
     val title: String,
@@ -25,7 +31,9 @@ data class PassItem(
     val backgroundColorHex: String?,
     val labelColorHex: String?,
     val rawJsonData: String,
-    val originalFilePath: String? = null
+    val originalFilePath: String? = null,
+    val cardDisplayFieldId: String? = null,
+    val hiddenDetailFieldIds: Set<String> = emptySet()
 )
 
 fun PassItem.isTripPass(): Boolean {
@@ -98,6 +106,34 @@ fun PassItem.getSecondaryFieldsList(): List<Pair<String, String>> {
             }
         }
         list
+    } catch (_: Exception) {
+        emptyList()
+    }
+}
+
+fun PassItem.getAvailableCardFields(): List<PassDisplayField> {
+    return try {
+        val root = JSONObject(rawJsonData)
+        val passType = listOf("boardingPass", "eventTicket", "coupon", "generic", "ticket", "storeCard")
+            .firstNotNullOfOrNull { root.optJSONObject(it) }
+            ?: return emptyList()
+        val fieldNames = listOf("headerFields", "primaryFields", "secondaryFields", "auxiliaryFields")
+        buildList {
+            fieldNames.forEach { arrayName ->
+                val fields = passType.optJSONArray(arrayName) ?: return@forEach
+                for (index in 0 until fields.length()) {
+                    val field = fields.optJSONObject(index) ?: continue
+                    val value = field.optString("value").trim()
+                    if (value.isBlank()) continue
+                    val key = field.optString("key").trim()
+                    val label = field.optString("label").trim().ifBlank { key }
+                    if (label.isNotBlank()) {
+                        val stablePart = key.ifBlank { index.toString() }
+                        add(PassDisplayField("$arrayName:$stablePart", label, value))
+                    }
+                }
+            }
+        }
     } catch (_: Exception) {
         emptyList()
     }
