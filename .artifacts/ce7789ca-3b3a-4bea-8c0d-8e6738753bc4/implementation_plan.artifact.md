@@ -1,16 +1,20 @@
-# Plan de Implementación: Limpieza Automática de Claves Residuales de Alarma en Series Recurrentes
+# Plan de Implementación: Pantalla Personalizar Pase (Icono Check y Simplificación)
 
-Este plan actualiza [SettingsManager.kt](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/java/com/example/calendario/SettingsManager.kt#L383) y [AlarmUtils.kt](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/java/com/example/calendario/AlarmUtils.kt#L340) para eliminar automáticamente los residuos antiguos donde una alarma para una ocurrencia única ("Solo en este evento") dejó grabada la clave maestra de la serie.
+Este plan actualiza [strings.xml](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/res/values/strings.xml#L254) y [CarteraScreen.kt](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/java/com/example/calendario/CarteraScreen.kt#L561) para:
+1. Renombrar el título a "Personalizar pase".
+2. Sustituir el botón de texto "Guardar" por el icono `Icons.Default.Check`.
+3. Eliminar la gestión innecesaria de campos extendidos de la pantalla.
 
 ---
 
 ## Cambios Propuestos
 
-### 1. Actualizar `SettingsManager.kt`
-- Crear la función `cleanupLegacySeriesAlarmKeys(context)` que detecta si un `eventId` tiene tanto la clave maestra como registros individuales `adn_`, removiendo la clave maestra obsoleta.
+### 1. Actualizar `strings.xml`
+- Cambiar `wallet_edit_presentation` a "Personalizar pase".
 
-### 2. Actualizar `AlarmUtils.kt`
-- Invocar la limpieza de residuos en `rescheduleAllAlarms`.
+### 2. Actualizar `CarteraScreen.kt`
+- Usar `Icons.Default.Check` en la cabecera.
+- Remover la sección de información extendida en `PassPresentationEditorScreen`.
 
 ---
 
