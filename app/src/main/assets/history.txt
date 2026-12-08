@@ -1,3 +1,4 @@
+2026-12-07 - v3.10.03.23 Ajuste de fichas: redución de altura y logos
 2026-12-07 - v3.10.03.22 Corrección de warnings
 2026-12-07 - v3.10.03.21 Información adicional de pase: etiquetas en el idioma original del pase
 2026-12-07 - v3.10.03.20 Información adicional de pase
