@@ -63,7 +63,8 @@ private fun processAlarmForEvent(
     isAllDay: Boolean,
     selectedCalendarId: Long?,
     repetitionRule: RepetitionRule,
-    repeatUntil: LocalDate?
+    repeatUntil: LocalDate?,
+    isSeries: Boolean = false
 ) {
     // BLINDAJE: Cancelar siempre cualquier alarma previa en cualquier fecha anterior para este eventId
     AlarmUtils.cancelAlarm(context, eventId)
@@ -80,7 +81,7 @@ private fun processAlarmForEvent(
         
         val offset = Duration.between(cleanAlarmTime, cleanStartTime).toMinutes().toInt()
         val eventAdn = Festivo.generateAdn(startDate.toLocalDate(), title, if (isAllDay) null else startDate.toLocalTime())
-        SettingsManager.saveEventAlarmOffset(context, eventId, offset, eventAdn)
+        SettingsManager.saveEventAlarmOffset(context, eventId, offset, eventAdn, isSeries = isSeries)
         val tempFestivo = Festivo(
             id = eventId,
             title = title,
@@ -97,7 +98,7 @@ private fun processAlarmForEvent(
         AlarmUtils.scheduleAlarm(context, tempFestivo)
     } else {
         val eventAdn = Festivo.generateAdn(startDate.toLocalDate(), title, if (isAllDay) null else startDate.toLocalTime())
-        SettingsManager.saveEventAlarmOffset(context, eventId, null, eventAdn)
+        SettingsManager.saveEventAlarmOffset(context, eventId, null, eventAdn, isSeries = isSeries)
     }
 }
 
@@ -380,7 +381,7 @@ fun AddEventScreen(
 
                 if (createdEventId != null) {
                     LogCollector.addLog("ALARMA: Procesando tras guardar evento $createdEventId")
-                    processAlarmForEvent(context, createdEventId, hasAlarm, alarmTime, startDate, title, isAllDay, selectedCalendar?.id, repetitionRule, repeatUntilDate)
+                    processAlarmForEvent(context, createdEventId, hasAlarm, alarmTime, startDate, title, isAllDay, selectedCalendar?.id, repetitionRule, repeatUntilDate, isSeries = repetitionRule != RepetitionRule.NONE)
                     onSave()
                 }
             }
@@ -593,7 +594,7 @@ fun AddEventScreen(
                             updateSingleEventInSeries(context, it, title, startDate, endDate, isAllDay)
                         }
                         if (createdId != null) {
-                            processAlarmForEvent(context, createdId, hasAlarm, alarmTime, startDate, title, isAllDay, selectedCalendar?.id, repetitionRule, repeatUntilDate)
+                            processAlarmForEvent(context, createdId, hasAlarm, alarmTime, startDate, title, isAllDay, selectedCalendar?.id, repetitionRule, repeatUntilDate, isSeries = false)
                             onSave()
                         }
                     }
@@ -601,7 +602,7 @@ fun AddEventScreen(
                         val targetId = localEventToEdit?.originalId ?: localEventToEdit!!.id
                         val success = updateEvent(context, targetId, title, selectedCalendar?.id, startDate, endDate, isAllDay, repetitionRule, repeatUntilDate, repeatCount, selectedColorInt, selectedDays = selectedDays, previousIsAllDay = localEventToEdit?.isAllDay)
                         if (success != null) {
-                            processAlarmForEvent(context, targetId, hasAlarm, alarmTime, startDate, title, isAllDay, selectedCalendar?.id, repetitionRule, repeatUntilDate)
+                            processAlarmForEvent(context, targetId, hasAlarm, alarmTime, startDate, title, isAllDay, selectedCalendar?.id, repetitionRule, repeatUntilDate, isSeries = true)
                             onSave()
                         }
                     }
