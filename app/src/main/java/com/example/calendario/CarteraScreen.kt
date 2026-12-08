@@ -21,6 +21,7 @@ import androidx.core.graphics.toColorInt
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material.icons.filled.ArrowUpward
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.ui.res.painterResource
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -563,29 +564,27 @@ private fun PassPresentationEditorScreen(
     onBack: () -> Unit,
     onSave: (PassItem) -> Unit
 ) {
-    val language = LocalConfiguration.current.locales[0].language
     val cardFields = remember(pass.id, pass.rawJsonData) { pass.getAvailableCardFields() }
-    val detailFields = remember(pass.id, pass.rawJsonData, language) {
-        extractUsefulPassFields(pass, translateLabelsToSpanish = language == "es")
-    }
     var selectedCardFieldId by remember(pass.id) { mutableStateOf(pass.cardDisplayFieldId) }
-    var hiddenDetailFieldIds by remember(pass.id) { mutableStateOf(pass.hiddenDetailFieldIds) }
 
     AppScreen(
         title = stringResource(R.string.wallet_edit_presentation),
         onBackClick = onBack,
         actions = {
-            TextButton(
+            IconButton(
                 onClick = {
                     onSave(
                         pass.copy(
-                            cardDisplayFieldId = selectedCardFieldId,
-                            hiddenDetailFieldIds = hiddenDetailFieldIds
+                            cardDisplayFieldId = selectedCardFieldId
                         )
                     )
                 }
             ) {
-                Text(stringResource(R.string.save), color = Color.White)
+                Icon(
+                    imageVector = Icons.Default.Check,
+                    contentDescription = stringResource(R.string.save),
+                    tint = Color.White
+                )
             }
         }
     ) {
@@ -618,67 +617,6 @@ private fun PassPresentationEditorScreen(
                     selected = selectedCardFieldId == field.id,
                     onClick = { selectedCardFieldId = field.id }
                 )
-            }
-
-            HorizontalDivider(
-                modifier = Modifier.padding(vertical = 8.dp),
-                color = CalendarioTheme.colors.textSystem.copy(alpha = 0.15f)
-            )
-
-            Text(
-                text = stringResource(R.string.wallet_detail_fields_heading),
-                color = CalendarioTheme.colors.textSystem,
-                fontSize = 17.sp,
-                fontWeight = FontWeight.Bold
-            )
-            if (detailFields.isEmpty()) {
-                Text(
-                    text = stringResource(R.string.wallet_no_detail_fields),
-                    color = CalendarioTheme.colors.textSystem.copy(alpha = 0.7f),
-                    fontSize = 14.sp
-                )
-            } else {
-                detailFields.forEach { field ->
-                    val isVisible = field.id !in hiddenDetailFieldIds
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(10.dp))
-                            .clickable {
-                                hiddenDetailFieldIds = if (isVisible) {
-                                    hiddenDetailFieldIds + field.id
-                                } else {
-                                    hiddenDetailFieldIds - field.id
-                                }
-                            }
-                            .padding(horizontal = 8.dp, vertical = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Checkbox(
-                            checked = isVisible,
-                            onCheckedChange = { checked ->
-                                hiddenDetailFieldIds = if (checked) {
-                                    hiddenDetailFieldIds - field.id
-                                } else {
-                                    hiddenDetailFieldIds + field.id
-                                }
-                            }
-                        )
-                        Column(modifier = Modifier.weight(1f).padding(start = 4.dp)) {
-                            Text(
-                                text = field.label,
-                                color = CalendarioTheme.colors.textSystem,
-                                fontWeight = FontWeight.Medium,
-                                fontSize = 14.sp
-                            )
-                            Text(
-                                text = field.value,
-                                color = CalendarioTheme.colors.textSystem.copy(alpha = 0.7f),
-                                fontSize = 13.sp
-                            )
-                        }
-                    }
-                }
             }
         }
     }
