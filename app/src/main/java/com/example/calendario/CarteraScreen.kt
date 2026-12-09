@@ -17,11 +17,11 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.graphics.ColorUtils
-import androidx.core.graphics.toColorInt
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.ui.res.painterResource
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -369,10 +369,15 @@ private fun PassCardItem(
             pass.getAvailableCardFields().firstOrNull { it.id == selectedId }
         }
     }
-    val cardTextColor = if (hasCustomBackground) {
-        cardBg.getContrastColor(Color.White)
-    } else {
-        CalendarioTheme.colors.textSystem
+    val defaultTextColor = CalendarioTheme.colors.textSystem
+    val cardTextColor = remember(pass.id, pass.labelColorHex, cardBg, isTrip) {
+        if (!isTrip && !pass.labelColorHex.isNullOrBlank()) {
+            parseHexOrRgbColor(pass.labelColorHex, cardBg.getContrastColor(Color.White))
+        } else if (hasCustomBackground) {
+            cardBg.getContrastColor(Color.White)
+        } else {
+            defaultTextColor
+        }
     }
     val isBgDark = ColorUtils.calculateLuminance(CalendarioTheme.colors.fondoSecciones.toArgb()) < 0.5
     val cardBorderColor = if (isBgDark) Color.White.copy(alpha = 0.4f) else Color.Black.copy(alpha = 0.2f)
@@ -539,23 +544,7 @@ private fun PassCardItem(
     }
 }
 
-private fun parseHexOrRgbColor(colorStr: String?, fallback: Color): Color {
-    if (colorStr.isNullOrBlank()) return fallback
-    return try {
-        val trimmed = colorStr.trim()
-        if (trimmed.startsWith("rgb", ignoreCase = true)) {
-            val nums = trimmed.substringAfter("(").substringBefore(")").split(",")
-            val r = nums[0].trim().toInt()
-            val g = nums[1].trim().toInt()
-            val b = nums[2].trim().toInt()
-            Color(r, g, b)
-        } else {
-            Color(trimmed.toColorInt())
-        }
-    } catch (_: Exception) {
-        fallback
-    }
-}
+
 
 @Composable
 private fun PassPresentationEditorScreen(
@@ -563,18 +552,41 @@ private fun PassPresentationEditorScreen(
     onBack: () -> Unit,
     onSave: (PassItem) -> Unit
 ) {
-    val cardFields = remember(pass.id, pass.rawJsonData) { pass.getAvailableCardFields() }
-    var selectedCardFieldId by remember(pass.id) { mutableStateOf(pass.cardDisplayFieldId) }
+    var bgHex by remember(pass.id) { mutableStateOf(pass.backgroundColorHex ?: "") }
+    var textHex by remember(pass.id) { mutableStateOf(pass.labelColorHex ?: "") }
+
+    var showColorPickerType by remember { mutableStateOf<String?>(null) } // "bg" or "text"
+
+    val themeCardBg = getThemeCardBackground()
+    val hasCustomBg = !pass.isTripPass() && bgHex.isNotBlank()
+    val defaultTextColor = CalendarioTheme.colors.textSystem
+    val previewBg = remember(bgHex) {
+        if (hasCustomBg) parseHexOrRgbColor(bgHex, themeCardBg) else themeCardBg
+    }
+    val previewTextColor = remember(textHex, previewBg) {
+        if (textHex.isNotBlank()) parseHexOrRgbColor(textHex, previewBg.getContrastColor(Color.White))
+        else if (hasCustomBg) previewBg.getContrastColor(Color.White)
+        else defaultTextColor
+    }
+
+    val previewPass = remember(pass, bgHex, textHex) {
+        pass.copy(
+            backgroundColorHex = bgHex.takeIf { it.isNotBlank() },
+            labelColorHex = textHex.takeIf { it.isNotBlank() }
+        )
+    }
 
     AppScreen(
-        title = stringResource(R.string.wallet_edit_presentation),
+        title = "Personalizar pase",
         onBackClick = onBack,
+        scrollable = true,
         actions = {
             IconButton(
                 onClick = {
                     onSave(
                         pass.copy(
-                            cardDisplayFieldId = selectedCardFieldId
+                            backgroundColorHex = bgHex.takeIf { it.isNotBlank() },
+                            labelColorHex = textHex.takeIf { it.isNotBlank() }
                         )
                     )
                 }
@@ -588,71 +600,150 @@ private fun PassPresentationEditorScreen(
         }
     ) {
         Column(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Text(
-                text = stringResource(R.string.wallet_card_field_heading),
-                color = CalendarioTheme.colors.textSystem,
-                fontSize = 17.sp,
-                fontWeight = FontWeight.Bold
-            )
-            Text(
-                text = pass.title,
-                color = CalendarioTheme.colors.textSystem.copy(alpha = 0.7f),
-                fontSize = 13.sp
+            // 1. Mini Ficha (Previa 1)
+            PassCardItem(
+                pass = previewPass,
+                isReordering = false,
+                onClick = {},
+                onLongClick = {},
+                onMoveUp = null,
+                onMoveDown = null
             )
 
-            PresentationRadioRow(
-                title = stringResource(R.string.wallet_card_field_automatic),
-                subtitle = null,
-                selected = selectedCardFieldId == null,
-                onClick = { selectedCardFieldId = null }
-            )
-            cardFields.forEach { field ->
-                PresentationRadioRow(
-                    title = field.label,
-                    subtitle = field.value,
-                    selected = selectedCardFieldId == field.id,
-                    onClick = { selectedCardFieldId = field.id }
-                )
+            // 2. Tarjeta Grande de Detalle (Previa 2)
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(16.dp))
+                    .border(1.dp, CalendarioTheme.colors.textSystem.copy(alpha = 0.15f), RoundedCornerShape(16.dp)),
+                colors = CardDefaults.cardColors(containerColor = previewBg),
+                shape = RoundedCornerShape(16.dp)
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(20.dp),
+                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Column {
+                            Text(
+                                text = previewPass.title,
+                                fontSize = 20.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = previewTextColor
+                            )
+                            val orgName = previewPass.organizationName
+                            if (!orgName.isNullOrBlank()) {
+                                Text(
+                                    text = orgName,
+                                    fontSize = 14.sp,
+                                    color = previewTextColor.copy(alpha = 0.7f)
+                                )
+                            }
+                        }
+                    }
+
+                    HorizontalDivider(color = previewTextColor.copy(alpha = 0.15f), thickness = 0.5.dp)
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Column {
+                            Text(text = "TITULAR", fontSize = 11.sp, color = previewTextColor.copy(alpha = 0.6f))
+                            Text(text = "Usuario", fontSize = 15.sp, fontWeight = FontWeight.Medium, color = previewTextColor)
+                        }
+                        Column(horizontalAlignment = Alignment.End) {
+                            Text(text = "CADUCIDAD", fontSize = 11.sp, color = previewTextColor.copy(alpha = 0.6f))
+                            Text(text = previewPass.expiryDateText ?: "30/11/2029", fontSize = 15.sp, fontWeight = FontWeight.Medium, color = previewTextColor)
+                        }
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(2.dp))
+
+            // 3. Controles de Color (Texto / Fondo)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Row(
+                    modifier = Modifier
+                        .clickable { showColorPickerType = "text" }
+                        .padding(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text("Texto", fontSize = 14.sp, color = CalendarioTheme.colors.textSystem, fontWeight = FontWeight.Medium)
+                    ColorBox(color = if (textHex.isNotBlank()) parseHexOrRgbColor(textHex, Color.Gray) else previewTextColor, onClick = { showColorPickerType = "text" })
+                }
+
+                Spacer(modifier = Modifier.width(20.dp))
+
+                Row(
+                    modifier = Modifier
+                        .clickable { showColorPickerType = "bg" }
+                        .padding(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text("Fondo", fontSize = 14.sp, color = CalendarioTheme.colors.textSystem, fontWeight = FontWeight.Medium)
+                    ColorBox(color = if (bgHex.isNotBlank()) parseHexOrRgbColor(bgHex, Color.Gray) else previewBg, onClick = { showColorPickerType = "bg" })
+                }
+
+                Spacer(modifier = Modifier.width(16.dp))
+
+                IconButton(
+                    onClick = {
+                        textHex = ""
+                        bgHex = ""
+                    },
+                    modifier = Modifier.size(32.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Refresh,
+                        contentDescription = stringResource(id = R.string.reset_color),
+                        tint = CalendarioTheme.colors.textSystem.copy(alpha = 0.4f),
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
             }
         }
     }
-}
 
-@Composable
-private fun PresentationRadioRow(
-    title: String,
-    subtitle: String?,
-    selected: Boolean,
-    onClick: () -> Unit
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(10.dp))
-            .clickable(onClick = onClick)
-            .padding(horizontal = 8.dp, vertical = 4.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        RadioButton(selected = selected, onClick = onClick)
-        Column(modifier = Modifier.weight(1f).padding(start = 4.dp)) {
-            Text(
-                text = title,
-                color = CalendarioTheme.colors.textSystem,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.Medium
-            )
-            if (!subtitle.isNullOrBlank()) {
-                Text(
-                    text = subtitle,
-                    color = CalendarioTheme.colors.textSystem.copy(alpha = 0.7f),
-                    fontSize = 13.sp,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
+    if (showColorPickerType != null) {
+        val type = showColorPickerType!!
+        val initialColor = when (type) {
+            "text" -> if (textHex.isNotBlank()) parseHexOrRgbColor(textHex, previewTextColor) else previewTextColor
+            else -> if (bgHex.isNotBlank()) parseHexOrRgbColor(bgHex, previewBg) else previewBg
         }
+        AdvancedColorPickerDialog(
+            initialColor = initialColor,
+            onDismissRequest = { showColorPickerType = null },
+            onColorConfirm = { selectedColor ->
+                val hexString = String.format("#%06X", (0xFFFFFF and selectedColor.toArgb()))
+                if (type == "text") {
+                    textHex = hexString
+                } else {
+                    bgHex = hexString
+                }
+                showColorPickerType = null
+            }
+        )
     }
 }
+
+

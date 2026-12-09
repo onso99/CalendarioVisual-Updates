@@ -188,8 +188,25 @@ fun PassDetailScreen(
         }
     ) {
         val isTrip = pass.isTripPass()
-        val cardBg = getThemeCardBackground()
-        val cardTextColor = CalendarioTheme.colors.textSystem
+        val themeCardBg = getThemeCardBackground()
+        val hasCustomBackground = !isTrip && !pass.backgroundColorHex.isNullOrBlank()
+        val defaultTextColor = CalendarioTheme.colors.textSystem
+        val cardBg = remember(pass.id, pass.backgroundColorHex) {
+            if (hasCustomBackground) {
+                parseHexOrRgbColor(pass.backgroundColorHex, themeCardBg)
+            } else {
+                themeCardBg
+            }
+        }
+        val cardTextColor = remember(pass.id, pass.labelColorHex, cardBg, isTrip) {
+            if (!isTrip && !pass.labelColorHex.isNullOrBlank()) {
+                parseHexOrRgbColor(pass.labelColorHex, cardBg.getContrastColor(Color.White))
+            } else if (hasCustomBackground) {
+                cardBg.getContrastColor(Color.White)
+            } else {
+                defaultTextColor
+            }
+        }
 
         SharedTransitionLayout(modifier = Modifier.fillMaxSize()) {
             val sharedTransitionScope = this
@@ -473,8 +490,8 @@ fun PassDetailScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(16.dp))
-                        .background(getThemeCardBackground())
-                        .border(1.dp, CalendarioTheme.colors.textSystem.copy(alpha = 0.15f), RoundedCornerShape(16.dp))
+                        .background(cardBg)
+                        .border(1.dp, cardTextColor.copy(alpha = 0.15f), RoundedCornerShape(16.dp))
                         .padding(20.dp)
                 ) {
                     Column(
@@ -485,22 +502,22 @@ fun PassDetailScreen(
                             text = pass.title,
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Bold,
-                            color = CalendarioTheme.colors.textSystem
+                            color = cardTextColor
                         )
 
                         if (!pass.description.isNullOrBlank()) {
                             Text(
                                 text = pass.description,
                                 fontSize = 14.sp,
-                                color = CalendarioTheme.colors.textSystem.copy(alpha = 0.7f)
+                                color = cardTextColor.copy(alpha = 0.7f)
                             )
                         }
 
-                        HorizontalDivider(color = CalendarioTheme.colors.settingsBackground, thickness = 1.dp)
+                        HorizontalDivider(color = cardTextColor.copy(alpha = 0.15f), thickness = 0.5.dp)
 
                         val detailVal = pass.expiryDateText ?: pass.headerValue ?: pass.primaryFieldValue
                         if (!detailVal.isNullOrBlank()) {
-                            PassFieldRow(label = pass.headerLabel ?: "Detalle", value = detailVal)
+                            PassFieldRow(label = pass.headerLabel ?: "Detalle", value = detailVal, textColor = cardTextColor)
                         }
                     }
                 }
@@ -843,7 +860,7 @@ private fun spanishPassFieldLabel(label: String, key: String): String? {
 }
 
 @Composable
-private fun PassFieldRow(label: String, value: String) {
+private fun PassFieldRow(label: String, value: String, textColor: Color = CalendarioTheme.colors.textSystem) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween
@@ -852,13 +869,13 @@ private fun PassFieldRow(label: String, value: String) {
             text = label.uppercase(),
             fontSize = 11.sp,
             fontWeight = FontWeight.Bold,
-            color = CalendarioTheme.colors.textSystem.copy(alpha = 0.5f)
+            color = textColor.copy(alpha = 0.5f)
         )
         Text(
             text = value,
             fontSize = 14.sp,
             fontWeight = FontWeight.Medium,
-            color = CalendarioTheme.colors.textSystem
+            color = textColor
         )
     }
 }

@@ -239,8 +239,7 @@
     <string name="data_center_screen_title">Utilitários do sistema</string>
     <string name="wallet_title">Carteira</string>
     <string name="wallet_edit_presentation">Editar apresentação</string>
-    <string name="wallet_card_field_heading">Campo em destaque no cartão</string>
-    <string name="wallet_card_field_automatic">Automático</string>
+
 
     <string name="wallet_presentation_saved">Apresentação guardada</string>
     <string name="wallet_in_toolbar">Carteira no cabeçalho</string>

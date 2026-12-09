@@ -25,6 +25,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.core.graphics.ColorUtils
+import androidx.core.graphics.toColorInt
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.Shape
@@ -1064,4 +1065,22 @@ fun ColorBox(color: Color, onClick: () -> Unit) {
             .border(0.5.dp, borderColor, CircleShape)
             .clickable(onClick = onClick)
     )
+}
+
+fun parseHexOrRgbColor(colorStr: String?, fallback: Color): Color {
+    if (colorStr.isNullOrBlank()) return fallback
+    return try {
+        val trimmed = colorStr.trim()
+        if (trimmed.startsWith("rgb", ignoreCase = true)) {
+            val nums = trimmed.substringAfter("(").substringBefore(")").split(",")
+            val r = nums[0].trim().toInt()
+            val g = nums[1].trim().toInt()
+            val b = nums[2].trim().toInt()
+            Color(r, g, b)
+        } else {
+            Color(trimmed.toColorInt())
+        }
+    } catch (_: Exception) {
+        fallback
+    }
 }
