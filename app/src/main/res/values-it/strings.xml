@@ -239,8 +239,7 @@
     <string name="data_center_screen_title">Utilità di sistema</string>
     <string name="wallet_title">Portafoglio</string>
     <string name="wallet_edit_presentation">Modifica presentazione</string>
-    <string name="wallet_card_field_heading">Campo in evidenza sulla scheda</string>
-    <string name="wallet_card_field_automatic">Automatico</string>
+
 
     <string name="wallet_presentation_saved">Presentazione salvata</string>
     <string name="wallet_in_toolbar">Portafoglio nell\'intestazione</string>

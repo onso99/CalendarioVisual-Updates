@@ -238,8 +238,7 @@
     <string name="data_center_screen_title">システムユーティリティ</string>
     <string name="wallet_title">ウォレット</string>
     <string name="wallet_edit_presentation">表示内容を編集</string>
-    <string name="wallet_card_field_heading">カードに強調表示する項目</string>
-    <string name="wallet_card_field_automatic">自動</string>
+
 
     <string name="wallet_presentation_saved">表示内容を保存しました</string>
     <string name="wallet_in_toolbar">ヘッダーにウォレットを表示</string>

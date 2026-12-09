@@ -238,8 +238,7 @@
     <string name="data_center_screen_title">Systemprogramme</string>
     <string name="wallet_title">Wallet</string>
     <string name="wallet_edit_presentation">Darstellung bearbeiten</string>
-    <string name="wallet_card_field_heading">Hervorgehobenes Feld auf der Karte</string>
-    <string name="wallet_card_field_automatic">Automatisch</string>
+
 
     <string name="wallet_presentation_saved">Darstellung gespeichert</string>
     <string name="wallet_in_toolbar">Wallet in der Kopfzeile</string>

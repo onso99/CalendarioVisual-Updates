@@ -238,8 +238,7 @@
     <string name="data_center_screen_title">系统实用程序</string>
     <string name="wallet_title">钱包</string>
     <string name="wallet_edit_presentation">编辑显示内容</string>
-    <string name="wallet_card_field_heading">卡片上突出显示的字段</string>
-    <string name="wallet_card_field_automatic">自动</string>
+
 
     <string name="wallet_presentation_saved">显示内容已保存</string>
     <string name="wallet_in_toolbar">在主栏显示钱包</string>

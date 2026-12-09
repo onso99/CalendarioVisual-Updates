@@ -239,8 +239,7 @@
     <string name="data_center_screen_title">System Utilities</string>
     <string name="wallet_title">Wallet</string>
     <string name="wallet_edit_presentation">Edit presentation</string>
-    <string name="wallet_card_field_heading">Highlighted field on card</string>
-    <string name="wallet_card_field_automatic">Automatic</string>
+
 
     <string name="wallet_presentation_saved">Presentation saved</string>
     <string name="wallet_in_toolbar">Wallet in app bar</string>
