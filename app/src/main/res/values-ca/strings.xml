@@ -242,6 +242,7 @@
 
 
     <string name="wallet_presentation_saved">Presentació desada</string>
+    <string name="pass_expired">CADUCAT</string>
     <string name="wallet_in_toolbar">Cartera a la capçalera</string>
     <string name="show_pass_json">Mostra les dades del passi</string>
     <string name="hide_pass_json">Amaga les dades del passi</string>

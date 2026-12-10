@@ -138,3 +138,38 @@ fun PassItem.getAvailableCardFields(): List<PassDisplayField> {
         emptyList()
     }
 }
+
+fun PassItem.isExpired(): Boolean {
+    if (!isTripPass()) return false
+    try {
+        val json = JSONObject(rawJsonData)
+        val dateStr = json.optString("expirationDate").ifBlank { json.optString("relevantDate") }
+        if (dateStr.isNotBlank()) {
+            val parsedDate = try {
+                java.time.OffsetDateTime.parse(dateStr).toLocalDate()
+            } catch (_: Exception) {
+                try {
+                    java.time.LocalDate.parse(dateStr.substringBefore("T"))
+                } catch (_: Exception) {
+                    null
+                }
+            }
+            if (parsedDate != null) {
+                return parsedDate.isBefore(java.time.LocalDate.now())
+            }
+        }
+    } catch (_: Exception) {}
+
+    if (!expiryDateText.isNullOrBlank()) {
+        try {
+            val text = expiryDateText.trim()
+            val parts = text.split("/", "-", ".")
+            if (parts.size == 3) {
+                val (d, m, y) = if (parts[0].length == 4) Triple(parts[2].toInt(), parts[1].toInt(), parts[0].toInt()) else Triple(parts[0].toInt(), parts[1].toInt(), parts[2].toInt())
+                val date = java.time.LocalDate.of(y, m, d)
+                return date.isBefore(java.time.LocalDate.now())
+            }
+        } catch (_: Exception) {}
+    }
+    return false
+}

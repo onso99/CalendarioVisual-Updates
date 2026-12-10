@@ -253,6 +253,7 @@
     <string name="wallet_title">Cartera</string>
     <string name="wallet_edit_presentation">Personalizar pase</string>
     <string name="wallet_presentation_saved">Presentación guardada</string>
+    <string name="pass_expired">CADUCADO</string>
     <string name="wallet_in_toolbar">Cartera en cabecera</string>
     <string name="show_pass_json">Mostrar datos del pase</string>
     <string name="hide_pass_json">Ocultar datos del pase</string>

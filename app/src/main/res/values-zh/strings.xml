@@ -241,6 +241,7 @@
 
 
     <string name="wallet_presentation_saved">显示内容已保存</string>
+    <string name="pass_expired">已过期</string>
     <string name="wallet_in_toolbar">在主栏显示钱包</string>
     <string name="show_pass_json">显示通行证数据</string>
     <string name="hide_pass_json">隐藏通行证数据</string>

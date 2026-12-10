@@ -1,3 +1,5 @@
+2026-12-10 - v3.10.03.33 Pases de viaje expirados con atenuación y marca de agua
+2026-12-10 - v3.10.03.32a Pases de viaje siempre con texto en color sistema
 2026-12-09 - v3.10.03.32 Personalizar pase: colores unificados entre ficha y detalle
 2026-12-08 - v3.10.03.31 Personalizar pase: Diseño fijo en pases de viaje. Editables el resto de pases
 2026-12-08 - v3.10.03.30 Personalizar pase: Check para guardar cambios

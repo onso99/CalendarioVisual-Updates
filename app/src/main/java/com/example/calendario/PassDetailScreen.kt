@@ -25,6 +25,8 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.res.painterResource
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Edit
@@ -247,6 +249,7 @@ fun PassDetailScreen(
             if (isTrip) {
                 val auxList = remember(pass.rawJsonData) { pass.getAuxiliaryFieldsList() }
                 val secList = remember(pass.rawJsonData) { pass.getSecondaryFieldsList() }
+                val isExpired = remember(pass.id, pass.rawJsonData, pass.expiryDateText) { pass.isExpired() }
 
                 Box(
                     modifier = Modifier
@@ -254,9 +257,11 @@ fun PassDetailScreen(
                         .clip(RoundedCornerShape(16.dp))
                         .background(cardBg)
                         .border(1.dp, CalendarioTheme.colors.textSystem.copy(alpha = 0.15f), RoundedCornerShape(16.dp))
-                        .padding(20.dp)
+                        .alpha(if (isExpired) 0.65f else 1.0f),
+                    contentAlignment = Alignment.Center
                 ) {
                     Column(
+                        modifier = Modifier.padding(20.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                         horizontalAlignment = Alignment.Start
                     ) {
@@ -482,6 +487,17 @@ fun PassDetailScreen(
                                 }
                             }
                         }
+                    }
+
+                    if (isExpired) {
+                        Text(
+                            text = stringResource(id = R.string.pass_expired).uppercase(),
+                            fontSize = 32.sp,
+                            fontWeight = FontWeight.Black,
+                            color = Color.Red.copy(alpha = 0.40f),
+                            letterSpacing = 4.sp,
+                            modifier = Modifier.rotate(-8f)
+                        )
                     }
                 }
             } else {
