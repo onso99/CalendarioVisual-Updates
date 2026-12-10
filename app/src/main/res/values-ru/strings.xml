@@ -241,6 +241,7 @@
 
 
     <string name="wallet_presentation_saved">Отображение сохранено</string>
+    <string name="pass_expired">ИСТЕК</string>
     <string name="wallet_in_toolbar">Кошелёк в верхней панели</string>
     <string name="show_pass_json">Показать данные пропуска</string>
     <string name="hide_pass_json">Скрыть данные пропуска</string>

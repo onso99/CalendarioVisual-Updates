@@ -27,7 +27,9 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
@@ -390,6 +392,8 @@ private fun PassCardItem(
         }
     }
 
+    val isExpired = remember(pass.id, pass.rawJsonData, pass.expiryDateText) { pass.isExpired() }
+
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -402,85 +406,68 @@ private fun PassCardItem(
             .combinedClickable(
                 onClick = onClick,
                 onLongClick = onLongClick
-            ),
+            )
+            .alpha(if (isExpired) 0.65f else 1.0f),
         colors = CardDefaults.cardColors(containerColor = cardBg),
         shape = RoundedCornerShape(12.dp)
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 6.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+        Box(
+            modifier = Modifier.fillMaxWidth(),
+            contentAlignment = Alignment.Center
         ) {
-            // Fila 1: Logo a la izquierda + Cabecera y Fecha a la derecha
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp, vertical = 6.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                // Logo izquierdo (Altura fija 36.dp sin límite de ancho)
-                if (bitmap != null) {
-                    val bWidth = bitmap.width.toFloat()
-                    val bHeight = bitmap.height.toFloat()
-                    val aspectRatio = if (bHeight > 0) bWidth / bHeight else 1f
-                    val calculatedWidth = (36f * aspectRatio).dp
-
-                    Image(
-                        bitmap = bitmap.asImageBitmap(),
-                        contentDescription = null,
-                        contentScale = ContentScale.FillHeight,
-                        modifier = Modifier
-                            .width(calculatedWidth)
-                            .height(36.dp)
-                            .clip(RoundedCornerShape(6.dp))
-                    )
-                } else {
-                    Box(
-                        modifier = Modifier.size(36.dp).clip(RoundedCornerShape(6.dp)).background(CalendarioTheme.colors.cabecera),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            painter = painterResource(id = R.drawable.ic_wallet_custom),
-                            contentDescription = null,
-                            tint = Color.White,
-                            modifier = Modifier.size(22.dp)
-                        )
-                    }
-                }
-
-                Spacer(modifier = Modifier.width(12.dp))
-
-                // Textos derechos (Header label arriba en fucsia/magenta, Header value abajo)
-                Column(
-                    modifier = Modifier.weight(1f),
-                    horizontalAlignment = Alignment.End,
-                    verticalArrangement = Arrangement.spacedBy((-2).dp)
+                // Fila 1: Logo a la izquierda + Cabecera y Fecha a la derecha
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    if (selectedCardField != null) {
-                        Text(
-                            text = selectedCardField.label.uppercase(),
-                            fontSize = 11.sp,
-                            lineHeight = 11.sp,
-                            fontWeight = FontWeight.Normal,
-                            color = Color(0xFFD81B60),
-                            textAlign = TextAlign.End,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                        Text(
-                            text = selectedCardField.value,
-                            fontSize = 11.sp,
-                            lineHeight = 11.sp,
-                            fontWeight = FontWeight.Normal,
-                            color = cardTextColor,
-                            textAlign = TextAlign.End,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
+                    // Logo izquierdo (Altura fija 36.dp sin límite de ancho)
+                    if (bitmap != null) {
+                        val bWidth = bitmap.width.toFloat()
+                        val bHeight = bitmap.height.toFloat()
+                        val aspectRatio = if (bHeight > 0) bWidth / bHeight else 1f
+                        val calculatedWidth = (36f * aspectRatio).dp
+
+                        Image(
+                            bitmap = bitmap.asImageBitmap(),
+                            contentDescription = null,
+                            contentScale = ContentScale.FillHeight,
+                            modifier = Modifier
+                                .width(calculatedWidth)
+                                .height(36.dp)
+                                .clip(RoundedCornerShape(6.dp))
                         )
                     } else {
-                        if (!pass.headerLabel.isNullOrBlank()) {
+                        Box(
+                            modifier = Modifier.size(36.dp).clip(RoundedCornerShape(6.dp)).background(CalendarioTheme.colors.cabecera),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                painter = painterResource(id = R.drawable.ic_wallet_custom),
+                                contentDescription = null,
+                                tint = Color.White,
+                                modifier = Modifier.size(22.dp)
+                            )
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.width(12.dp))
+
+                    // Textos derechos (Header label arriba en fucsia/magenta, Header value abajo)
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        horizontalAlignment = Alignment.End,
+                        verticalArrangement = Arrangement.spacedBy((-2).dp)
+                    ) {
+                        if (selectedCardField != null) {
                             Text(
-                                text = pass.headerLabel.uppercase(),
+                                text = selectedCardField.label.uppercase(),
                                 fontSize = 11.sp,
                                 lineHeight = 11.sp,
                                 fontWeight = FontWeight.Normal,
@@ -489,15 +476,8 @@ private fun PassCardItem(
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
-                        }
-                        val displayValue = if (!isTrip) {
-                            pass.expiryDateText ?: pass.headerValue ?: pass.secondaryFieldValue ?: pass.primaryFieldValue
-                        } else {
-                            pass.headerValue ?: pass.secondaryFieldValue ?: pass.primaryFieldValue
-                        }
-                        if (!displayValue.isNullOrBlank()) {
                             Text(
-                                text = displayValue,
+                                text = selectedCardField.value,
                                 fontSize = 11.sp,
                                 lineHeight = 11.sp,
                                 fontWeight = FontWeight.Normal,
@@ -506,39 +486,80 @@ private fun PassCardItem(
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
+                        } else {
+                            if (!pass.headerLabel.isNullOrBlank()) {
+                                Text(
+                                    text = pass.headerLabel.uppercase(),
+                                    fontSize = 11.sp,
+                                    lineHeight = 11.sp,
+                                    fontWeight = FontWeight.Normal,
+                                    color = Color(0xFFD81B60),
+                                    textAlign = TextAlign.End,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                            val displayValue = if (!isTrip) {
+                                pass.expiryDateText ?: pass.headerValue ?: pass.secondaryFieldValue ?: pass.primaryFieldValue
+                            } else {
+                                pass.headerValue ?: pass.secondaryFieldValue ?: pass.primaryFieldValue
+                            }
+                            if (!displayValue.isNullOrBlank()) {
+                                Text(
+                                    text = displayValue,
+                                    fontSize = 11.sp,
+                                    lineHeight = 11.sp,
+                                    fontWeight = FontWeight.Normal,
+                                    color = cardTextColor,
+                                    textAlign = TextAlign.End,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
                         }
                     }
-                }
 
-                // Botones inteligentes de flechas Arriba/Abajo (si isReordering es true) con color de contraste inteligente
-                if (isReordering) {
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(2.dp)
-                    ) {
-                        if (onMoveUp != null) {
-                            IconButton(onClick = onMoveUp, modifier = Modifier.size(32.dp)) {
-                                Icon(
-                                    imageVector = Icons.Default.ArrowUpward,
-                                    contentDescription = "Mover arriba",
-                                    tint = cardTextColor,
-                                    modifier = Modifier.size(18.dp)
-                                )
+                    // Botones inteligentes de flechas Arriba/Abajo (si isReordering es true) con color de contraste inteligente
+                    if (isReordering) {
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(2.dp)
+                        ) {
+                            if (onMoveUp != null) {
+                                IconButton(onClick = onMoveUp, modifier = Modifier.size(32.dp)) {
+                                    Icon(
+                                        imageVector = Icons.Default.ArrowUpward,
+                                        contentDescription = "Mover arriba",
+                                        tint = cardTextColor,
+                                        modifier = Modifier.size(18.dp)
+                                    )
+                                }
                             }
-                        }
-                        if (onMoveDown != null) {
-                            IconButton(onClick = onMoveDown, modifier = Modifier.size(32.dp)) {
-                                Icon(
-                                    imageVector = Icons.Default.ArrowDownward,
-                                    contentDescription = "Mover abajo",
-                                    tint = cardTextColor,
-                                    modifier = Modifier.size(18.dp)
-                                )
+                            if (onMoveDown != null) {
+                                IconButton(onClick = onMoveDown, modifier = Modifier.size(32.dp)) {
+                                    Icon(
+                                        imageVector = Icons.Default.ArrowDownward,
+                                        contentDescription = "Mover abajo",
+                                        tint = cardTextColor,
+                                        modifier = Modifier.size(18.dp)
+                                    )
+                                }
                             }
                         }
                     }
                 }
+            }
+
+            if (isExpired) {
+                Text(
+                    text = stringResource(id = R.string.pass_expired).uppercase(),
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Black,
+                    color = Color.Red.copy(alpha = 0.40f),
+                    letterSpacing = 2.sp,
+                    modifier = Modifier.rotate(-8f)
+                )
             }
         }
     }

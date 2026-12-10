@@ -240,6 +240,7 @@
 
 
     <string name="wallet_presentation_saved">Aurkezpena gordeta</string>
+    <string name="pass_expired">IRAUNGIA</string>
     <string name="wallet_in_toolbar">Diru-zorroa goiburuan</string>
     <string name="show_pass_json">Erakutsi pasearen datuak</string>
     <string name="hide_pass_json">Ezkutatu pasearen datuak</string>

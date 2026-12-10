@@ -242,6 +242,7 @@
 
 
     <string name="wallet_presentation_saved">Presentazione salvata</string>
+    <string name="pass_expired">SCADUTO</string>
     <string name="wallet_in_toolbar">Portafoglio nell\'intestazione</string>
     <string name="show_pass_json">Mostra i dati del pass</string>
     <string name="hide_pass_json">Nascondi i dati del pass</string>

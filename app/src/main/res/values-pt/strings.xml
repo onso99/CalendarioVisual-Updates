@@ -242,6 +242,7 @@
 
 
     <string name="wallet_presentation_saved">Apresentação guardada</string>
+    <string name="pass_expired">EXPIRADO</string>
     <string name="wallet_in_toolbar">Carteira no cabeçalho</string>
     <string name="show_pass_json">Mostrar dados do passe</string>
     <string name="hide_pass_json">Ocultar dados do passe</string>
