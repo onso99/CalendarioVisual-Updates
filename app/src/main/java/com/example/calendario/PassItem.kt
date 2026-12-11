@@ -175,3 +175,245 @@ fun PassItem.isExpired(): Boolean {
     }
     return false
 }
+
+fun String.stripLeadingZeros(): String {
+    return this.replace(Regex("(?<=\\D|^)0+(?=\\d)"), "")
+}
+
+data class CalendarPassData(
+    val title: String,
+    val description: String,
+    val dateStr: String, // YYYY-MM-DD
+    val startTime: String?, // HH:mm
+    val endTime: String? // HH:mm
+)
+
+fun PassItem.generateCalendarPassData(): CalendarPassData {
+    val raw = rawJsonData
+    var timeStr: String? = null
+    var endTimeStr: String? = null
+    var dateStr: String = java.time.LocalDate.now().toString()
+    var destinationName = ""
+    var trainNum = ""
+    var carNum = ""
+    var seatNum = ""
+
+    try {
+        val root = JSONObject(raw)
+        val passType = listOf("boardingPass", "eventTicket", "coupon", "generic", "ticket", "storeCard")
+            .firstNotNullOfOrNull { root.optJSONObject(it) }
+
+        // 1. Extraer fecha y hora de SALIDA y LLEGADA
+        val depVal = root.optString("departureDate").ifBlank { passType?.optString("departureDate") ?: "" }
+        if (depVal.isNotBlank()) {
+            try {
+                val odt = java.time.OffsetDateTime.parse(depVal)
+                dateStr = odt.toLocalDate().toString()
+                timeStr = odt.toLocalTime().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"))
+            } catch (_: Exception) {
+                try {
+                    val ldt = java.time.LocalDateTime.parse(depVal.substringBefore("Z"))
+                    dateStr = ldt.toLocalDate().toString()
+                    timeStr = ldt.toLocalTime().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"))
+                } catch (_: Exception) {}
+            }
+        }
+        val arrVal = root.optString("arrivalDate").ifBlank { passType?.optString("arrivalDate") ?: "" }
+        if (arrVal.isNotBlank()) {
+            try {
+                val odt = java.time.OffsetDateTime.parse(arrVal)
+                endTimeStr = odt.toLocalTime().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"))
+            } catch (_: Exception) {
+                try {
+                    val ldt = java.time.LocalDateTime.parse(arrVal.substringBefore("Z"))
+                    endTimeStr = ldt.toLocalTime().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"))
+                } catch (_: Exception) {}
+            }
+        }
+
+        if (timeStr == null) {
+            val relVal = root.optString("relevantDate").ifBlank { passType?.optString("relevantDate") ?: "" }
+            if (relVal.isNotBlank()) {
+                try {
+                    val odt = java.time.OffsetDateTime.parse(relVal)
+                    dateStr = odt.toLocalDate().toString()
+                    timeStr = odt.toLocalTime().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"))
+                } catch (_: Exception) {}
+            }
+        }
+
+        val primaryArr = passType?.optJSONArray("primaryFields")
+        if (timeStr == null && primaryArr != null && primaryArr.length() > 0) {
+            val p0 = primaryArr.optJSONObject(0)
+            if (p0 != null && (p0.optString("key") == "boardingTime" || p0.optString("label").contains("OURENSE", true))) {
+                val pVal = p0.optString("value")
+                val match = Regex("\\d{1,2}:\\d{2}").find(pVal)
+                if (match != null) timeStr = match.value
+            }
+        }
+
+        // 2. Extraer Destino (Prioridad 1: primaryFields donde key == "destino", tomando label)
+        if (primaryArr != null) {
+            for (i in 0 until primaryArr.length()) {
+                val obj = primaryArr.optJSONObject(i) ?: continue
+                val key = obj.optString("key")
+                val valStr = obj.optString("value")
+                if (key.equals("destino", ignoreCase = true)) {
+                    val labelVal = obj.optString("label").trim()
+                    if (labelVal.isNotBlank()) {
+                        destinationName = labelVal
+                    }
+                    val matchTime = Regex("\\d{1,2}:\\d{2}").find(valStr)
+                    if (matchTime != null && endTimeStr == null) {
+                        endTimeStr = matchTime.value
+                    }
+                }
+            }
+        }
+
+        if (destinationName.isBlank()) {
+            val headerArr = passType?.optJSONArray("headerFields")
+            if (headerArr != null) {
+                for (i in 0 until headerArr.length()) {
+                    val obj = headerArr.optJSONObject(i) ?: continue
+                    val label = obj.optString("label").trim()
+                    if (label.startsWith("Viaje a:", ignoreCase = true)) {
+                        destinationName = label.substringAfter("Viaje a:").trim()
+                        break
+                    }
+                }
+            }
+        }
+
+        if (destinationName.isBlank() && !destinationFieldValue.isNullOrBlank()) {
+            destinationName = destinationFieldValue
+        }
+
+        // 3. Extraer Acomodación: Tren, Coche, Asiento
+        val allFields = mutableListOf<JSONObject>()
+        listOf("auxiliaryFields", "secondaryFields", "headerFields", "primaryFields").forEach { arrayName ->
+            val arr = passType?.optJSONArray(arrayName) ?: return@forEach
+            for (i in 0 until arr.length()) {
+                arr.optJSONObject(i)?.let { allFields.add(it) }
+            }
+        }
+
+        val trainObj = allFields.find { f ->
+            val k = f.optString("key").lowercase()
+            val l = f.optString("label").lowercase()
+            k == "tren" || k == "train" || l.contains("tren") || l.contains("train") || l.contains("vuelo") || l.contains("flight")
+        }
+        if (trainObj != null) trainNum = trainObj.optString("value")
+
+        val carObj = allFields.find { f ->
+            val k = f.optString("key").lowercase()
+            val l = f.optString("label").lowercase()
+            k == "coche" || k == "car" || k == "wagon" || l.contains("coche") || l.contains("vagón") || l.contains("wagon")
+        }
+        if (carObj != null) carNum = carObj.optString("value")
+
+        val seatObj = allFields.find { f ->
+            val k = f.optString("key").lowercase()
+            val l = f.optString("label").lowercase()
+            k == "asiento" || k == "seat" || k == "place" || l.contains("asiento") || l.contains("seat") || l.contains("plaza")
+        }
+        if (seatObj != null) seatNum = seatObj.optString("value")
+
+        if (trainNum.isBlank() && !headerValue.isNullOrBlank() && !headerValue.contains(":")) {
+            trainNum = headerValue
+        }
+
+    } catch (_: Exception) {}
+
+    if (timeStr == null && !headerValue.isNullOrBlank()) {
+        val match = Regex("\\d{1,2}:\\d{2}").find(headerValue)
+        if (match != null) timeStr = match.value
+    }
+
+    val formattedDest = (destinationName.ifBlank { destinationFieldValue ?: title }).take(14).trim().stripLeadingZeros()
+
+    val transportParts = mutableListOf<String>()
+    val cleanTrain = trainNum.trim().stripLeadingZeros()
+    val cleanCar = carNum.trim().stripLeadingZeros()
+    val cleanSeat = seatNum.trim().stripLeadingZeros()
+
+    if (cleanTrain.isNotBlank() && cleanTrain != formattedDest && !cleanTrain.contains(":")) {
+        transportParts.add(cleanTrain)
+    }
+    if (cleanCar.isNotBlank()) {
+        transportParts.add(cleanCar)
+    }
+    if (cleanSeat.isNotBlank()) {
+        transportParts.add(cleanSeat)
+    }
+
+    val titleComponents = mutableListOf<String>()
+    if (formattedDest.isNotBlank()) titleComponents.add(formattedDest)
+    if (transportParts.isNotEmpty()) {
+        titleComponents.add(transportParts.joinToString("-"))
+    }
+
+    val calendarTitle = titleComponents.joinToString(" ").take(60)
+
+    val fieldsList = (getAuxiliaryFieldsList() + getSecondaryFieldsList())
+        .filter { (l, v) -> l.isNotBlank() || v.isNotBlank() }
+    val descBuilder = StringBuilder()
+    descBuilder.append("Pase: $title\n")
+    if (!organizationName.isNullOrBlank()) descBuilder.append("Organizador: $organizationName\n")
+    if (!expiryDateText.isNullOrBlank()) {
+        val expiryTrim = expiryDateText.trim()
+        if (expiryTrim.startsWith("fecha", ignoreCase = true)) {
+            descBuilder.append("$expiryTrim\n")
+        } else {
+            descBuilder.append("Fecha/Caducidad: $expiryTrim\n")
+        }
+    }
+    if (fieldsList.isNotEmpty()) {
+        descBuilder.append("\nDetalles:\n")
+        fieldsList.forEach { pair ->
+            val l = pair.first.trim()
+            val v = pair.second.trim()
+            if (l.isNotBlank() && v.isNotBlank()) {
+                descBuilder.append("- $l: $v\n")
+            } else if (v.isNotBlank()) {
+                descBuilder.append("- $v\n")
+            }
+        }
+    }
+
+    return CalendarPassData(
+        title = calendarTitle,
+        description = descBuilder.toString().trim(),
+        dateStr = dateStr,
+        startTime = timeStr,
+        endTime = endTimeStr
+    )
+}
+
+fun PassItem.toPreFilledFestivo(targetCalendarId: Long = -1L): Festivo {
+    val calendarData = generateCalendarPassData()
+    val parsedDate = try {
+        java.time.LocalDate.parse(calendarData.dateStr)
+    } catch (_: Exception) {
+        java.time.LocalDate.now()
+    }
+    val startTime = calendarData.startTime?.let {
+        try { java.time.LocalTime.parse(it) } catch (_: Exception) { null }
+    }
+    val endTime = calendarData.endTime?.let {
+        try { java.time.LocalTime.parse(it) } catch (_: Exception) { null }
+    } ?: startTime?.plusHours(2)
+
+    return Festivo(
+        id = 0L,
+        title = calendarData.title,
+        description = calendarData.description,
+        date = parsedDate,
+        startTime = startTime,
+        endTime = endTime,
+        isAllDay = startTime == null,
+        calendarId = targetCalendarId,
+        isFromHolidaySource = false,
+        rrule = null
+    )
+}

@@ -31,6 +31,11 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.KeyboardDoubleArrowUp
+import com.example.calendario.database.AppDatabase
+import com.example.calendario.database.toFestivo
+import java.time.LocalDate
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -83,6 +88,30 @@ fun PassDetailScreen(
     )
     val passFieldSpacing = (-8).dp
     val scrollState = rememberScrollState()
+    var showAddEventScreen by remember { mutableStateOf(false) }
+    var editableCalendars by remember { mutableStateOf<List<CalendarInfo>>(emptyList()) }
+    var initialCalendar by remember { mutableStateOf<CalendarInfo?>(null) }
+    var eventsByDate by remember { mutableStateOf<Map<LocalDate, List<Festivo>>>(emptyMap()) }
+
+    LaunchedEffect(pass.id) {
+        val db = AppDatabase.getDatabase(context)
+        val dao = db.calendarDao()
+        val calendars = loadAvailableCalendarsSuspend(context)
+        val editable = calendars.filter { it.canModify }.ifEmpty { calendars }
+        editableCalendars = editable
+        val favoriteId = SettingsManager.getFavoriteCalendarId(context)
+        initialCalendar = (favoriteId?.let { fid -> editable.find { it.id == fid } }
+            ?: findBestCalendarCandidate(context, editable)
+            ?: editable.firstOrNull())
+        val allFestivos = withContext(Dispatchers.IO) {
+            dao.getAllEventsSync().map { it.toFestivo() }
+        }
+        eventsByDate = allFestivos.groupBy { it.date }
+    }
+
+    val preFilledFestivo = remember(pass.id, initialCalendar) {
+        pass.toPreFilledFestivo(initialCalendar?.id ?: -1L)
+    }
 
     BackHandler(enabled = isBarcodeExpanded) {
         isBarcodeExpanded = false
@@ -139,8 +168,17 @@ fun PassDetailScreen(
         },
         scrollable = false,
         actions = {
+            if (!isBarcodeExpanded && pass.isTripPass()) {
+                // 0. Añadir al calendario
+                IconButton(onClick = { showAddEventScreen = true }) {
+                    Icon(
+                        painter = painterResource(id = R.drawable.ic_calendar_add_on),
+                        contentDescription = "Añadir al calendario",
+                        tint = Color.White
+                    )
+                }
+            }
             if (!isBarcodeExpanded) {
-                // 1. Compartir
                 IconButton(onClick = {
                     val sourceFile = pass.originalFilePath?.let(::File)
                         ?.takeIf { it.isFile }
@@ -645,6 +683,22 @@ fun PassDetailScreen(
         }
     }
     }
+    }
+
+    if (showAddEventScreen) {
+        AddEventScreen(
+            onBackPress = { showAddEventScreen = false },
+            onSave = {
+                showAddEventScreen = false
+                context.showToast("Evento añadido al calendario")
+            },
+            onDelete = { showAddEventScreen = false },
+            editableCalendars = editableCalendars,
+            initialDate = preFilledFestivo.date,
+            eventToEdit = preFilledFestivo,
+            initialCalendar = initialCalendar,
+            eventsByDate = eventsByDate
+        )
     }
 
     if (showDeleteConfirmation) {
