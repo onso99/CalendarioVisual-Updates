@@ -313,12 +313,12 @@ fun readFestivosFromCalendarsSync(
                 val startTime = if (isAllDay) null else startZdt.toLocalTime()
                 val endTime = if (isAllDay) null else endZdt.toLocalTime()
                 
-                // AJUSTE: Si el ID o la FECHA están marcados como "Laborable", ignoramos el evento por completo
-                if (workingDayIds.contains(eventId) || workingDayDates.contains(startDate)) {
+                val isFromHoliday = organizer.contains("#holiday") || organizer.contains("#festivo")
+
+                // AJUSTE: Si el ID o la FECHA (siendo festivo) están marcados como "Laborable", ignoramos el evento por completo
+                if (workingDayIds.contains(eventId) || (isFromHoliday && workingDayDates.contains(startDate))) {
                     return@forEach 
                 }
-
-                val isFromHoliday = organizer.contains("#holiday") || organizer.contains("#festivo")
                 val isTechnicalBirthday = technicalBirthdayIds.contains(eventId) || organizer.contains("contacts@google.com")
                 val hasBirthdayWord = birthdayKeywords.any { title.lowercase().contains(it) }
                 val hasGreetingWord = greetingKeywords.any { title.lowercase().contains(it) }
