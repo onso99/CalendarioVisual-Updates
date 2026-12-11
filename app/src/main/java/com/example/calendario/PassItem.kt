@@ -51,10 +51,12 @@ fun PassItem.isTripPass(): Boolean {
             raw.contains("pktransittypetrain") ||
             raw.contains("pktransittypeair") ||
             raw.contains("pktransittypebus") ||
+            raw.contains("eventticket") ||
             raw.contains("renfe") || raw.contains("iryo") || raw.contains("ouigo") ||
             raw.contains("iberia") || raw.contains("vueling") || raw.contains("alsa") ||
             titleLower.contains("viaje") || titleLower.contains("tren") || titleLower.contains("vuelo") ||
-            descLower.contains("billete") || descLower.contains("embarque")
+            titleLower.contains("entrada") || titleLower.contains("concierto") || titleLower.contains("teatro") || titleLower.contains("cine") ||
+            descLower.contains("billete") || descLower.contains("embarque") || descLower.contains("entrada")
 
     return !isCardOrDiscount && isTripPattern
 }

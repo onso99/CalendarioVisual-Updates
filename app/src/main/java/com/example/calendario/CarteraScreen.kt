@@ -12,11 +12,8 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.graphics.toArgb
-import androidx.core.graphics.ColorUtils
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material.icons.filled.ArrowUpward
@@ -230,74 +227,58 @@ fun CarteraScreen(
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
-                    verticalArrangement = Arrangement.spacedBy(5.dp)
+                    verticalArrangement = Arrangement.spacedBy(0.dp)
                 ) {
                     if (sortedTrips.isNotEmpty()) {
-                        items(sortedTrips, key = { it.id }) { pass ->
-                            Box(modifier = Modifier.animateItem()) {
-                                PassCardItem(
-                                    pass = pass,
-                                    isReordering = false,
-                                    onClick = {
-                                        if (reorderPassId != null) {
-                                            reorderPassId = null
-                                        } else {
-                                            selectedPassToView = pass
-                                        }
-                                    },
-                                    onLongClick = {},
-                                    onMoveUp = null,
-                                    onMoveDown = null
-                                )
-                            }
+                        item(key = "section_eventos") {
+                            PassSectionGroup(
+                                title = "Eventos",
+                                isFirst = true,
+                                passes = sortedTrips,
+                                reorderPassId = null,
+                                onClick = { pass -> selectedPassToView = pass },
+                                onLongClick = {},
+                                onMoveUp = null,
+                                onMoveDown = null
+                            )
                         }
                     }
                     if (localCards.isNotEmpty()) {
-                        if (sortedTrips.isNotEmpty()) {
-                            item(key = "spacer_trips_cards") {
-                                Spacer(modifier = Modifier.height(20.dp))
-                            }
-                        }
-                        itemsIndexed(localCards, key = { _, pass -> pass.id }) { index, pass ->
-                            val isReordering = reorderPassId == pass.id
-                            Box(modifier = Modifier.animateItem()) {
-                                PassCardItem(
-                                    pass = pass,
-                                    isReordering = isReordering,
-                                    onClick = {
-                                        if (reorderPassId != null) {
-                                            reorderPassId = null
-                                        } else {
-                                            selectedPassToView = pass
-                                        }
-                                    },
-                                    onLongClick = {
-                                        reorderPassId = if (reorderPassId == pass.id) null else pass.id
-                                    },
-                                    onMoveUp = if (index > 0) {
-                                        {
-                                            val mutable = localCards.toMutableList()
-                                            val item = mutable.removeAt(index)
-                                            mutable.add(index - 1, item)
-                                            localCards = mutable
-                                            val newPasses = sortedTrips + localCards
-                                            PassManager.savePassesOrder(context, newPasses)
-                                            passes = PassManager.getSavedPasses(context)
-                                        }
-                                    } else null,
-                                    onMoveDown = if (index < localCards.size - 1) {
-                                        {
-                                            val mutable = localCards.toMutableList()
-                                            val item = mutable.removeAt(index)
-                                            mutable.add(index + 1, item)
-                                            localCards = mutable
-                                            val newPasses = sortedTrips + localCards
-                                            PassManager.savePassesOrder(context, newPasses)
-                                            passes = PassManager.getSavedPasses(context)
-                                        }
-                                    } else null
-                                )
-                            }
+                        item(key = "section_permanentes") {
+                            PassSectionGroup(
+                                title = "Permanentes",
+                                isFirst = sortedTrips.isEmpty(),
+                                passes = localCards,
+                                reorderPassId = reorderPassId,
+                                onClick = { pass ->
+                                    if (reorderPassId != null) {
+                                        reorderPassId = null
+                                    } else {
+                                        selectedPassToView = pass
+                                    }
+                                },
+                                onLongClick = { pass ->
+                                    reorderPassId = if (reorderPassId == pass.id) null else pass.id
+                                },
+                                onMoveUp = { index ->
+                                    val mutable = localCards.toMutableList()
+                                    val item = mutable.removeAt(index)
+                                    mutable.add(index - 1, item)
+                                    localCards = mutable
+                                    val newPasses = sortedTrips + localCards
+                                    PassManager.savePassesOrder(context, newPasses)
+                                    passes = PassManager.getSavedPasses(context)
+                                },
+                                onMoveDown = { index ->
+                                    val mutable = localCards.toMutableList()
+                                    val item = mutable.removeAt(index)
+                                    mutable.add(index + 1, item)
+                                    localCards = mutable
+                                    val newPasses = sortedTrips + localCards
+                                    PassManager.savePassesOrder(context, newPasses)
+                                    passes = PassManager.getSavedPasses(context)
+                                }
+                            )
                         }
                     }
                 }
@@ -356,7 +337,7 @@ private fun PassCardItem(
     onMoveUp: (() -> Unit)?,
     onMoveDown: (() -> Unit)?
 ) {
-    val themeCardBg = getThemeCardBackground()
+    val themeCardBg = Color.Transparent
     val hasCustomBackground = !pass.isTripPass() && !pass.backgroundColorHex.isNullOrBlank()
     val cardBg = remember(pass.id, pass.backgroundColorHex) {
         if (hasCustomBackground) {
@@ -381,9 +362,6 @@ private fun PassCardItem(
             defaultTextColor
         }
     }
-    val isBgDark = ColorUtils.calculateLuminance(CalendarioTheme.colors.fondoSecciones.toArgb()) < 0.5
-    val cardBorderColor = if (isBgDark) Color.White.copy(alpha = 0.4f) else Color.Black.copy(alpha = 0.2f)
-
     val bitmap = remember(pass.logoPath) {
         pass.logoPath?.let { path ->
             try {
@@ -394,173 +372,158 @@ private fun PassCardItem(
 
     val isExpired = remember(pass.id, pass.rawJsonData, pass.expiryDateText) { pass.isExpired() }
 
-    Card(
+    Box(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .border(
-                width = 1.dp,
-                color = if (isReordering) CalendarioTheme.colors.cabecera else cardBorderColor,
-                shape = RoundedCornerShape(12.dp)
+            .height(52.dp)
+            .background(cardBg)
+            .then(
+                if (isReordering) {
+                    Modifier.border(2.dp, CalendarioTheme.colors.cabecera)
+                } else Modifier
             )
             .combinedClickable(
                 onClick = onClick,
                 onLongClick = onLongClick
             )
-            .alpha(if (isExpired) 0.65f else 1.0f),
-        colors = CardDefaults.cardColors(containerColor = cardBg),
-        shape = RoundedCornerShape(12.dp)
+            .alpha(if (isExpired) 0.65f else 1.0f)
+            .padding(horizontal = 16.dp),
+        contentAlignment = Alignment.Center
     ) {
-        Box(
+        Row(
             modifier = Modifier.fillMaxWidth(),
-            contentAlignment = Alignment.Center
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 12.dp, vertical = 6.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                // Fila 1: Logo a la izquierda + Cabecera y Fecha a la derecha
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
+            if (bitmap != null) {
+                val bWidth = bitmap.width.toFloat()
+                val bHeight = bitmap.height.toFloat()
+                val aspectRatio = if (bHeight > 0) bWidth / bHeight else 1f
+                val calculatedWidth = (30f * aspectRatio).dp
+
+                Image(
+                    bitmap = bitmap.asImageBitmap(),
+                    contentDescription = null,
+                    contentScale = ContentScale.FillHeight,
+                    modifier = Modifier
+                        .width(calculatedWidth)
+                        .height(30.dp)
+                        .clip(RoundedCornerShape(6.dp))
+                )
+            } else {
+                Box(
+                    modifier = Modifier.size(30.dp).clip(RoundedCornerShape(6.dp)).background(CalendarioTheme.colors.cabecera),
+                    contentAlignment = Alignment.Center
                 ) {
-                    // Logo izquierdo (Altura fija 36.dp sin límite de ancho)
-                    if (bitmap != null) {
-                        val bWidth = bitmap.width.toFloat()
-                        val bHeight = bitmap.height.toFloat()
-                        val aspectRatio = if (bHeight > 0) bWidth / bHeight else 1f
-                        val calculatedWidth = (36f * aspectRatio).dp
+                    Icon(
+                        painter = painterResource(id = R.drawable.ic_wallet_custom),
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
+            }
 
-                        Image(
-                            bitmap = bitmap.asImageBitmap(),
-                            contentDescription = null,
-                            contentScale = ContentScale.FillHeight,
-                            modifier = Modifier
-                                .width(calculatedWidth)
-                                .height(36.dp)
-                                .clip(RoundedCornerShape(6.dp))
+            Spacer(modifier = Modifier.width(12.dp))
+
+            Column(
+                modifier = Modifier.weight(1f),
+                horizontalAlignment = Alignment.End,
+                verticalArrangement = Arrangement.spacedBy((-2).dp)
+            ) {
+                if (selectedCardField != null) {
+                    Text(
+                        text = selectedCardField.label.uppercase(),
+                        fontSize = 11.sp,
+                        lineHeight = 11.sp,
+                        fontWeight = FontWeight.Normal,
+                        color = Color(0xFFD81B60),
+                        textAlign = TextAlign.End,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    Text(
+                        text = selectedCardField.value,
+                        fontSize = 11.sp,
+                        lineHeight = 11.sp,
+                        fontWeight = FontWeight.Normal,
+                        color = cardTextColor,
+                        textAlign = TextAlign.End,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                } else {
+                    if (!pass.headerLabel.isNullOrBlank()) {
+                        Text(
+                            text = pass.headerLabel.uppercase(),
+                            fontSize = 11.sp,
+                            lineHeight = 11.sp,
+                            fontWeight = FontWeight.Normal,
+                            color = Color(0xFFD81B60),
+                            textAlign = TextAlign.End,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
+                    }
+                    val displayValue = if (!isTrip) {
+                        pass.expiryDateText ?: pass.headerValue ?: pass.secondaryFieldValue ?: pass.primaryFieldValue
                     } else {
-                        Box(
-                            modifier = Modifier.size(36.dp).clip(RoundedCornerShape(6.dp)).background(CalendarioTheme.colors.cabecera),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Icon(
-                                painter = painterResource(id = R.drawable.ic_wallet_custom),
-                                contentDescription = null,
-                                tint = Color.White,
-                                modifier = Modifier.size(22.dp)
-                            )
-                        }
+                        pass.headerValue ?: pass.secondaryFieldValue ?: pass.primaryFieldValue
                     }
-
-                    Spacer(modifier = Modifier.width(12.dp))
-
-                    // Textos derechos (Header label arriba en fucsia/magenta, Header value abajo)
-                    Column(
-                        modifier = Modifier.weight(1f),
-                        horizontalAlignment = Alignment.End,
-                        verticalArrangement = Arrangement.spacedBy((-2).dp)
-                    ) {
-                        if (selectedCardField != null) {
-                            Text(
-                                text = selectedCardField.label.uppercase(),
-                                fontSize = 11.sp,
-                                lineHeight = 11.sp,
-                                fontWeight = FontWeight.Normal,
-                                color = Color(0xFFD81B60),
-                                textAlign = TextAlign.End,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                            Text(
-                                text = selectedCardField.value,
-                                fontSize = 11.sp,
-                                lineHeight = 11.sp,
-                                fontWeight = FontWeight.Normal,
-                                color = cardTextColor,
-                                textAlign = TextAlign.End,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        } else {
-                            if (!pass.headerLabel.isNullOrBlank()) {
-                                Text(
-                                    text = pass.headerLabel.uppercase(),
-                                    fontSize = 11.sp,
-                                    lineHeight = 11.sp,
-                                    fontWeight = FontWeight.Normal,
-                                    color = Color(0xFFD81B60),
-                                    textAlign = TextAlign.End,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                            }
-                            val displayValue = if (!isTrip) {
-                                pass.expiryDateText ?: pass.headerValue ?: pass.secondaryFieldValue ?: pass.primaryFieldValue
-                            } else {
-                                pass.headerValue ?: pass.secondaryFieldValue ?: pass.primaryFieldValue
-                            }
-                            if (!displayValue.isNullOrBlank()) {
-                                Text(
-                                    text = displayValue,
-                                    fontSize = 11.sp,
-                                    lineHeight = 11.sp,
-                                    fontWeight = FontWeight.Normal,
-                                    color = cardTextColor,
-                                    textAlign = TextAlign.End,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                            }
-                        }
-                    }
-
-                    // Botones inteligentes de flechas Arriba/Abajo (si isReordering es true) con color de contraste inteligente
-                    if (isReordering) {
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(2.dp)
-                        ) {
-                            if (onMoveUp != null) {
-                                IconButton(onClick = onMoveUp, modifier = Modifier.size(32.dp)) {
-                                    Icon(
-                                        imageVector = Icons.Default.ArrowUpward,
-                                        contentDescription = "Mover arriba",
-                                        tint = cardTextColor,
-                                        modifier = Modifier.size(18.dp)
-                                    )
-                                }
-                            }
-                            if (onMoveDown != null) {
-                                IconButton(onClick = onMoveDown, modifier = Modifier.size(32.dp)) {
-                                    Icon(
-                                        imageVector = Icons.Default.ArrowDownward,
-                                        contentDescription = "Mover abajo",
-                                        tint = cardTextColor,
-                                        modifier = Modifier.size(18.dp)
-                                    )
-                                }
-                            }
-                        }
+                    if (!displayValue.isNullOrBlank()) {
+                        Text(
+                            text = displayValue,
+                            fontSize = 11.sp,
+                            lineHeight = 11.sp,
+                            fontWeight = FontWeight.Normal,
+                            color = cardTextColor,
+                            textAlign = TextAlign.End,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
                     }
                 }
             }
 
-            if (isExpired) {
-                Text(
-                    text = stringResource(id = R.string.pass_expired).uppercase(),
-                    fontSize = 20.sp,
-                    fontWeight = FontWeight.Black,
-                    color = Color.Red.copy(alpha = 0.40f),
-                    letterSpacing = 2.sp,
-                    modifier = Modifier.rotate(-8f)
-                )
+            if (isReordering) {
+                Spacer(modifier = Modifier.width(8.dp))
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
+                    if (onMoveUp != null) {
+                        IconButton(onClick = onMoveUp, modifier = Modifier.size(32.dp)) {
+                            Icon(
+                                imageVector = Icons.Default.ArrowUpward,
+                                contentDescription = "Mover arriba",
+                                tint = cardTextColor,
+                                modifier = Modifier.size(18.dp)
+                            )
+                        }
+                    }
+                    if (onMoveDown != null) {
+                        IconButton(onClick = onMoveDown, modifier = Modifier.size(32.dp)) {
+                            Icon(
+                                imageVector = Icons.Default.ArrowDownward,
+                                contentDescription = "Mover abajo",
+                                tint = cardTextColor,
+                                modifier = Modifier.size(18.dp)
+                            )
+                        }
+                    }
+                }
             }
+        }
+
+        if (isExpired) {
+            Text(
+                text = stringResource(id = R.string.pass_expired).uppercase(),
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Black,
+                color = Color.Red.copy(alpha = 0.40f),
+                letterSpacing = 2.sp,
+                modifier = Modifier.rotate(-8f)
+            )
         }
     }
 }
@@ -764,6 +727,61 @@ private fun PassPresentationEditorScreen(
                 showColorPickerType = null
             }
         )
+    }
+}
+
+@Composable
+private fun PassSectionGroup(
+    title: String,
+    isFirst: Boolean,
+    passes: List<PassItem>,
+    reorderPassId: String?,
+    onClick: (PassItem) -> Unit,
+    onLongClick: (PassItem) -> Unit,
+    onMoveUp: ((Int) -> Unit)?,
+    onMoveDown: ((Int) -> Unit)?
+) {
+    if (passes.isEmpty()) return
+
+    Column(
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        SectionTitle(
+            text = title,
+            isFirst = isFirst,
+            topPadding = 32.dp
+        )
+
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(16.dp))
+                .background(getThemeCardBackground())
+                .border(
+                    1.dp,
+                    CalendarioTheme.colors.textSystem.copy(alpha = 0.15f),
+                    RoundedCornerShape(16.dp)
+                )
+        ) {
+            passes.forEachIndexed { index, pass ->
+                Box(modifier = Modifier.fillMaxWidth()) {
+                    PassCardItem(
+                        pass = pass,
+                        isReordering = reorderPassId == pass.id,
+                        onClick = { onClick(pass) },
+                        onLongClick = { onLongClick(pass) },
+                        onMoveUp = if (onMoveUp != null && index > 0) { { onMoveUp(index) } } else null,
+                        onMoveDown = if (onMoveDown != null && index < passes.size - 1) { { onMoveDown(index) } } else null
+                    )
+                }
+                if (index < passes.size - 1) {
+                    HorizontalDivider(
+                        color = CalendarioTheme.colors.settingsBackground,
+                        thickness = 1.dp
+                    )
+                }
+            }
+        }
     }
 }
 
