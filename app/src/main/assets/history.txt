@@ -1,3 +1,4 @@
+2026-12-12 - v3.10.04.02 Corregido el fallo que impedía ver los eventos de Festivos marcados como laborables en el Gestor de festivos (Nuria)
 2026-12-11 - v3.10.04.01 Pases de viaje se pueden transferir a Nuevo evento
 2026-12-11 - v3.10.03.34 Cartera: Categorías y aspecto unificado
 2026-12-10 - v3.10.03.33 Pases de viaje expirados con atenuación y marca de agua
