@@ -7,6 +7,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.net.Uri
 import android.provider.Settings
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
@@ -343,8 +344,11 @@ fun AddEventScreen(
         }
     }
 
-    val hasChanges by remember(title, description, isAllDay, selectedCalendar, startDate, endDate, repetitionRule, repeatCount, isLongPeriod, selectedColorInt, hasAlarm, alarmTime, selectedDays) {
+    val isImported = localEventToEdit?.id == 0L
+
+    val hasChanges by remember(title, description, isAllDay, selectedCalendar, startDate, endDate, repetitionRule, repeatCount, isLongPeriod, selectedColorInt, hasAlarm, alarmTime, selectedDays, isImported) {
         derivedStateOf {
+            isImported ||
             title != initialTitle ||
             description != initialDescription ||
             isAllDay != initialIsAllDay ||
@@ -362,6 +366,10 @@ fun AddEventScreen(
     }
 
     val backAction = { if (hasChanges) showDiscardChangesDialog = true else onBackPress() }
+
+    BackHandler {
+        backAction()
+    }
 
     val saveAction = {
         if (localEventToEdit?.rrule != null && localEventToEdit?.id != 0L && hasChanges) {
@@ -395,7 +403,6 @@ fun AddEventScreen(
     var showRepeatUntilDatePickerDialog by remember { mutableStateOf(false) }
     var showRepetitionDialog by remember { mutableStateOf(false) }
 
-    val isImported = localEventToEdit?.id == 0L
     val headerColor = CalendarioTheme.colors.cabecera
 
     AppScreen(
