@@ -31,6 +31,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.KeyboardDoubleArrowUp
+import androidx.compose.material.icons.filled.MoreVert
 import com.example.calendario.database.AppDatabase
 import com.example.calendario.database.toFestivo
 import java.time.LocalDate
@@ -179,54 +180,67 @@ fun PassDetailScreen(
                 }
             }
             if (!isBarcodeExpanded) {
-                IconButton(onClick = {
-                    val sourceFile = pass.originalFilePath?.let(::File)
-                        ?.takeIf { it.isFile }
-                        ?: File(context.cacheDir, "pass_${pass.id}.json").apply {
-                            writeText(pass.rawJsonData)
-                        }
-                    val isPkpass = sourceFile.extension.equals("pkpass", ignoreCase = true)
-                    val contentUri = FileProvider.getUriForFile(
-                        context,
-                        "${context.packageName}.fileprovider",
-                        sourceFile
-                    )
-                    val intent = Intent(Intent.ACTION_SEND).apply {
-                        type = if (isPkpass) "application/vnd.apple.pkpass" else "application/json"
-                        putExtra(Intent.EXTRA_STREAM, contentUri)
-                        putExtra(Intent.EXTRA_SUBJECT, pass.title)
-                        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                        clipData = android.content.ClipData.newRawUri(pass.title, contentUri)
-                    }
-                    context.startActivity(Intent.createChooser(intent, "Compartir pase"))
-                }) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.ic_share_outlined),
-                        contentDescription = "Compartir pase",
-                        tint = Color.White
-                    )
-                }
-                // 2. Editar la presentación del pase (sólo para tarjetas/pases que no sean viajes)
-                if (!pass.isTripPass()) {
-                    IconButton(onClick = onEditPresentation) {
+                var showPassMenu by remember { mutableStateOf(false) }
+                Box {
+                    IconButton(onClick = { showPassMenu = true }) {
                         Icon(
-                            imageVector = Icons.Default.Edit,
-                            contentDescription = stringResource(R.string.wallet_edit_presentation),
+                            imageVector = Icons.Default.MoreVert,
+                            contentDescription = "Más opciones",
                             tint = Color.White
                         )
                     }
-                }
-                // 3. Eliminar (Borrar)
-                IconButton(onClick = { showDeleteConfirmation = true }) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.ic_delete_outlined),
-                        contentDescription = "Eliminar pase",
-                        tint = Color.White
-                    )
+                    AppOverflowMenu(
+                        expanded = showPassMenu,
+                        onDismissRequest = { showPassMenu = false }
+                    ) {
+                        DropdownMenuItem(
+                            text = { Text("Compartir pase", color = CalendarioTheme.colors.textSystem) },
+                            leadingIcon = { Icon(painter = painterResource(id = R.drawable.ic_share_outlined), contentDescription = null, tint = CalendarioTheme.colors.textSystem) },
+                            onClick = {
+                                showPassMenu = false
+                                val sourceFile = pass.originalFilePath?.let(::File)
+                                    ?.takeIf { it.isFile }
+                                    ?: File(context.cacheDir, "pass_${pass.id}.json").apply {
+                                        writeText(pass.rawJsonData)
+                                    }
+                                val isPkpass = sourceFile.extension.equals("pkpass", ignoreCase = true)
+                                val contentUri = FileProvider.getUriForFile(
+                                    context,
+                                    "${context.packageName}.fileprovider",
+                                    sourceFile
+                                )
+                                val intent = Intent(Intent.ACTION_SEND).apply {
+                                    type = if (isPkpass) "application/vnd.apple.pkpass" else "application/json"
+                                    putExtra(Intent.EXTRA_STREAM, contentUri)
+                                    putExtra(Intent.EXTRA_SUBJECT, pass.title)
+                                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                                    clipData = android.content.ClipData.newRawUri(pass.title, contentUri)
+                                }
+                                context.startActivity(Intent.createChooser(intent, "Compartir pase"))
+                            }
+                        )
+                        if (!pass.isTripPass()) {
+                            DropdownMenuItem(
+                                text = { Text("Personalizar pase", color = CalendarioTheme.colors.textSystem) },
+                                leadingIcon = { Icon(imageVector = Icons.Default.Edit, contentDescription = null, tint = CalendarioTheme.colors.textSystem) },
+                                onClick = {
+                                    showPassMenu = false
+                                    onEditPresentation()
+                                }
+                            )
+                        }
+                        DropdownMenuItem(
+                            text = { Text("Eliminar pase", color = CalendarioTheme.colors.textSystem) },
+                            leadingIcon = { Icon(painter = painterResource(id = R.drawable.ic_delete_outlined), contentDescription = null, tint = Color.Red) },
+                            onClick = {
+                                showPassMenu = false
+                                showDeleteConfirmation = true
+                            }
+                        )
+                    }
                 }
             }
-        }
-    ) {
+        },    ) {
         val isTrip = pass.isTripPass()
         val themeCardBg = getThemeCardBackground()
         val hasCustomBackground = !isTrip && !pass.backgroundColorHex.isNullOrBlank()
