@@ -1,14 +1,11 @@
-# Plan de Implementación: Secciones Agrupadas Estilo Ajustes en la Cartera
+# Plan de Implementación: Menú de 3 Puntos en CarteraScreen
 
-Este plan actualiza [CarteraScreen.kt](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/java/com/example/calendario/CarteraScreen.kt) para organizar las categorías **"Eventos"** y **"Permanentes"** dentro de contenedores de sección redondeados estilo Ajustes, con divisores internos y ocultación automática si están vacías.
-
----
-
-## Cambios Propuestos
-
-### 1. Actualizar `CarteraScreen.kt`
-- Crear el componente `PassSectionGroup` que renderiza el título de la sección y una tarjeta contenedora redondeada (`RoundedCornerShape(16.dp)`) con los pases separados por divisores.
-- Actualizar `CarteraScreen` para usar `PassSectionGroup` para "Eventos" y "Permanentes".
+Este plan actualiza [CarteraScreen.kt](file:///C:/Users/onso9/Documents/AndroidStudio/Calendario/app/src/main/java/com/example/calendario/CarteraScreen.kt) para:
+1. Reemplazar el icono suelto de importar en la cabecera por un menú de 3 puntos verticales (`AppOverflowMenu`).
+2. Incluir las opciones:
+   - 📂 Importar archivo
+   - 💳 Crear tarjeta manual (con mensaje temporal)
+   - 📷 Escanear código (con mensaje temporal)
 
 ---
 

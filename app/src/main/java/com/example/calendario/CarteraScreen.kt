@@ -18,6 +18,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.ui.res.painterResource
 import androidx.compose.material3.*
@@ -127,12 +128,44 @@ fun CarteraScreen(
         onBackClick = onBackPress,
         scrollable = false,
         actions = {
-            IconButton(onClick = launchImport) {
-                Icon(
-                    painter = painterResource(id = R.drawable.ic_folder_open_custom),
-                    contentDescription = "Importar pase",
-                    tint = Color.White
-                )
+            var showWalletMenu by remember { mutableStateOf(false) }
+            Box {
+                IconButton(onClick = { showWalletMenu = true }) {
+                    Icon(
+                        imageVector = Icons.Default.MoreVert,
+                        contentDescription = "Más opciones",
+                        tint = Color.White
+                    )
+                }
+                AppOverflowMenu(
+                    expanded = showWalletMenu,
+                    onDismissRequest = { showWalletMenu = false }
+                ) {
+                    DropdownMenuItem(
+                        text = { Text("Importar archivo", color = CalendarioTheme.colors.textSystem) },
+                        leadingIcon = { Icon(painter = painterResource(id = R.drawable.ic_folder_open_custom), contentDescription = null, tint = CalendarioTheme.colors.textSystem) },
+                        onClick = {
+                            showWalletMenu = false
+                            launchImport()
+                        }
+                    )
+                    DropdownMenuItem(
+                        text = { Text("Crear tarjeta manual", color = CalendarioTheme.colors.textSystem) },
+                        leadingIcon = { Icon(imageVector = Icons.Default.Check, contentDescription = null, tint = CalendarioTheme.colors.textSystem) },
+                        onClick = {
+                            showWalletMenu = false
+                            context.showToast("Próximamente: Crear tarjeta manual")
+                        }
+                    )
+                    DropdownMenuItem(
+                        text = { Text("Escanear código", color = CalendarioTheme.colors.textSystem) },
+                        leadingIcon = { Icon(imageVector = Icons.Default.Check, contentDescription = null, tint = CalendarioTheme.colors.textSystem) },
+                        onClick = {
+                            showWalletMenu = false
+                            context.showToast("Próximamente: Escanear código")
+                        }
+                    )
+                }
             }
         }
     ) {
