@@ -10,6 +10,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -32,14 +33,17 @@ import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.LibraryAddCheck
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.SelectAll
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDefaults
 import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberDatePickerState
@@ -120,6 +124,8 @@ fun HolidayManagerScreen(
     var selectedAdjustments by remember { mutableStateOf(setOf<HolidayAdjustment>()) }
     var itemsToExport by remember { mutableStateOf(emptyList<HolidayAdjustment>()) }
     var showDeleteSelectedDialog by remember { mutableStateOf(false) }
+    var showDeletePastDialog by remember { mutableStateOf(false) }
+    var deletePastOption by remember { mutableStateOf("before_today") }
 
     val exportCvoLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("application/octet-stream")
@@ -266,8 +272,44 @@ fun HolidayManagerScreen(
                 }
             } else {
                 if (!hasChanges) {
-                    IconButton(onClick = { importLauncher.launch(arrayOf("*/*")) }) {
-                        Icon(painter = painterResource(id = R.drawable.ic_folder_open_custom), contentDescription = stringResource(id = R.string.cargar_label), tint = Color.White)
+                    var showHolidayMenu by remember { mutableStateOf(false) }
+                    Box {
+                        IconButton(onClick = { showHolidayMenu = true }) {
+                            Icon(
+                                imageVector = Icons.Default.MoreVert,
+                                contentDescription = "Más opciones",
+                                tint = Color.White
+                            )
+                        }
+                        AppOverflowMenu(
+                            expanded = showHolidayMenu,
+                            onDismissRequest = { showHolidayMenu = false }
+                        ) {
+                            DropdownMenuItem(
+                                text = { Text("Importar", color = CalendarioTheme.colors.textSystem) },
+                                leadingIcon = { Icon(painter = painterResource(id = R.drawable.ic_folder_open_custom), contentDescription = null, tint = CalendarioTheme.colors.textSystem) },
+                                onClick = {
+                                    showHolidayMenu = false
+                                    importLauncher.launch(arrayOf("*/*"))
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("Exportar", color = CalendarioTheme.colors.textSystem) },
+                                leadingIcon = { Icon(painter = painterResource(id = R.drawable.ic_save_outlined), contentDescription = null, tint = CalendarioTheme.colors.textSystem) },
+                                onClick = {
+                                    showHolidayMenu = false
+                                    CvoHelper.shareHolidaysPackage(context, adjustments)
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("Eliminar pasados", color = CalendarioTheme.colors.textSystem) },
+                                leadingIcon = { Icon(painter = painterResource(id = R.drawable.ic_delete_outlined), contentDescription = null, tint = Color.Red) },
+                                onClick = {
+                                    showHolidayMenu = false
+                                    showDeletePastDialog = true
+                                }
+                            )
+                        }
                     }
                 }
                 if (hasChanges && (editingAdjustment != null || isFromExistingGoogleEvent)) {
@@ -510,6 +552,68 @@ fun HolidayManagerScreen(
                 color = CalendarioTheme.colors.textSystem,
                 fontSize = 16.sp
             )
+        }
+    }
+
+    if (showDeletePastDialog) {
+        AppDialog(
+            onDismissRequest = { showDeletePastDialog = false },
+            title = "Eliminar festivos",
+            confirmButton = {
+                DialogConfirmButton(
+                    text = "Eliminar",
+                    color = Color.Red,
+                    onClick = {
+                        showDeletePastDialog = false
+                        val current = SettingsManager.getHolidayAdjustments(context).toMutableList()
+                        val today = LocalDate.now()
+                        val currentYear = today.year
+                        val filtered = if (deletePastOption == "before_today") {
+                            current.filter { !it.date.isBefore(today) }
+                        } else {
+                            current.filter { it.date.year >= currentYear }
+                        }
+                        SettingsManager.saveHolidayAdjustments(context, filtered)
+                        adjustments = filtered
+                        onRefresh()
+                        context.showToast("Festivos pasados eliminados")
+                    }
+                )
+            },
+            dismissButton = {
+                DialogDismissButton(onDismiss = { showDeletePastDialog = false })
+            }
+        ) {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { deletePastOption = "before_today" }
+                        .padding(vertical = 2.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    RadioButton(
+                        selected = deletePastOption == "before_today",
+                        onClick = { deletePastOption = "before_today" }
+                    )
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text("Anteriores a hoy", color = CalendarioTheme.colors.textSystem, fontSize = 14.sp)
+                }
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { deletePastOption = "previous_years" }
+                        .padding(vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    RadioButton(
+                        selected = deletePastOption == "previous_years",
+                        onClick = { deletePastOption = "previous_years" }
+                    )
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text("Años anteriores", color = CalendarioTheme.colors.textSystem, fontSize = 14.sp)
+                }
+            }
         }
     }
 

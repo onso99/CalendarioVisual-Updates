@@ -136,10 +136,9 @@ fun PdfExportScreen(
                         tint = Color.White
                     )
                 }
-                DropdownMenu(
+                AppOverflowMenu(
                     expanded = showMenu,
-                    onDismissRequest = { showMenu = false },
-                    modifier = Modifier.background(CalendarioTheme.colors.fondoDialogos)
+                    onDismissRequest = { showMenu = false }
                 ) {
                     DropdownMenuItem(
                         text = { Text("Compartir PDF", color = CalendarioTheme.colors.textSystem) },

@@ -1084,3 +1084,18 @@ fun parseHexOrRgbColor(colorStr: String?, fallback: Color): Color {
         fallback
     }
 }
+
+@Composable
+fun AppOverflowMenu(
+    expanded: Boolean,
+    onDismissRequest: () -> Unit,
+    content: @Composable ColumnScope.() -> Unit
+) {
+    DropdownMenu(
+        expanded = expanded,
+        onDismissRequest = onDismissRequest,
+        shape = RoundedCornerShape(12.dp),
+        modifier = Modifier.background(CalendarioTheme.colors.fondoDialogos),
+        content = content
+    )
+}
