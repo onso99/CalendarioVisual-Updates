@@ -23,6 +23,7 @@ import androidx.compose.material.icons.filled.CardMembership
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.QrCode
+import androidx.compose.material.icons.filled.QrCodeScanner
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.ui.res.painterResource
 import androidx.compose.material3.*
@@ -56,6 +57,8 @@ fun CarteraScreen(
     var selectedPassToView by remember { mutableStateOf(initialPass) }
     var passToEditPresentation by remember { mutableStateOf<PassItem?>(null) }
     var showCreatePassScreen by remember { mutableStateOf(false) }
+    var scannedCodeForCreate by remember { mutableStateOf("") }
+    var scannedIsQrForCreate by remember { mutableStateOf(false) }
     var reorderPassId by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(initialPass) {
@@ -93,11 +96,17 @@ fun CarteraScreen(
 
     if (showCreatePassScreen) {
         CreatePassScreen(
-            onBack = { showCreatePassScreen = false },
+            initialCodeNumber = scannedCodeForCreate,
+            initialIsQr = scannedIsQrForCreate,
+            onBack = {
+                showCreatePassScreen = false
+                scannedCodeForCreate = ""
+            },
             onSave = { newPass ->
                 PassManager.savePass(context, newPass)
                 passes = PassManager.getSavedPasses(context)
                 showCreatePassScreen = false
+                scannedCodeForCreate = ""
                 context.showToast("Pase creado con éxito")
             }
         )
@@ -177,10 +186,26 @@ fun CarteraScreen(
                     )
                     DropdownMenuItem(
                         text = { Text("Escanear código", color = CalendarioTheme.colors.textSystem) },
-                        leadingIcon = { Icon(imageVector = Icons.Default.Check, contentDescription = null, tint = CalendarioTheme.colors.textSystem) },
+                        leadingIcon = { Icon(imageVector = Icons.Default.QrCodeScanner, contentDescription = null, tint = CalendarioTheme.colors.textSystem) },
                         onClick = {
                             showWalletMenu = false
-                            context.showToast("Próximamente: Escanear código")
+                            try {
+                                val scanner = com.google.mlkit.vision.codescanner.GmsBarcodeScanning.getClient(context)
+                                scanner.startScan()
+                                    .addOnSuccessListener { barcode ->
+                                        val scannedValue = barcode.rawValue ?: ""
+                                        val format = barcode.format
+                                        val isQr = format == com.google.mlkit.vision.barcode.common.Barcode.FORMAT_QR_CODE
+                                        scannedCodeForCreate = scannedValue
+                                        scannedIsQrForCreate = isQr
+                                        showCreatePassScreen = true
+                                    }
+                                    .addOnFailureListener { e ->
+                                        context.showToast("Error al escanear: ${e.localizedMessage}")
+                                    }
+                            } catch (e: Exception) {
+                                context.showToast("Escáner no disponible: ${e.localizedMessage}")
+                            }
                         }
                     )
                 }
@@ -849,14 +874,16 @@ private fun PassSectionGroup(
 
 @Composable
 private fun CreatePassScreen(
+    initialCodeNumber: String = "",
+    initialIsQr: Boolean = false,
     onBack: () -> Unit,
     onSave: (PassItem) -> Unit
 ) {
     val context = LocalContext.current
     var title by remember { mutableStateOf("") }
     var cardholder by remember { mutableStateOf("") }
-    var codeNumber by remember { mutableStateOf("") }
-    var isQrCode by remember { mutableStateOf(false) }
+    var codeNumber by remember { mutableStateOf(initialCodeNumber) }
+    var isQrCode by remember { mutableStateOf(initialIsQr) }
     var bgHex by remember { mutableStateOf("") }
     var textHex by remember { mutableStateOf("") }
 

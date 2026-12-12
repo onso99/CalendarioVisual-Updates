@@ -42,7 +42,7 @@ extensions.configure<com.android.build.api.dsl.ApplicationExtension> {
         minSdk = 29
         targetSdk = 35
         versionCode = getGitCommitCount()
-        versionName = "3.10.05.04a"
+        versionName = "3.10.05.04b"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "GIT_COMMIT_DATE", "\"${getGitCommitDate()}\"")
@@ -153,6 +153,9 @@ dependencies {
 
     // ZXing (Generación de códigos QR y Aztec para pases y billetes)
     implementation(libs.zxing.core)
+
+    // Google Play Services Code Scanner
+    implementation("com.google.android.gms:play-services-code-scanner:16.1.0")
 }
 
 // Tarea para automatizar la generación del historial de commits

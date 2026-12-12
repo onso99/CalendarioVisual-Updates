@@ -238,7 +238,7 @@
     <string name="backup_section_title_label">Backup</string>
     <string name="data_center_screen_title">System Utilities</string>
     <string name="wallet_title">Wallet</string>
-    <string name="wallet_edit_presentation">Edit presentation</string>
+
 
 
     <string name="wallet_presentation_saved">Presentation saved</string>
