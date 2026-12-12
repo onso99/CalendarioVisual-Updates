@@ -21,6 +21,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowLeft
 import androidx.compose.material.icons.automirrored.filled.ArrowRight
 import androidx.compose.material.icons.automirrored.outlined.FormatListBulleted
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material.icons.outlined.Flag
@@ -121,95 +122,119 @@ fun PdfExportScreen(
         }
     }
 
+    var showMenu by remember { mutableStateOf(false) }
+
     AppScreen(
         title = stringResource(id = R.string.pdf_print_title),
         onBackClick = onBackPress,
         actions = {
-            IconButton(
-                onClick = {
-                    scope.launch {
-                        val options = PdfExportOptions(
-                            titleText = displayTitle,
-                            targetMonth = targetMonth,
-                            isInkSaver = !isColorMode,
-                            isMixedLayout = isMixedLayout,
-                            includeEvents = includeEvents,
-                            includeNotes = includeNotes,
-                            includeHolidays = includeHolidays,
-                            showEventTimes = showEventTimes
-                        )
-                        val file = PdfExportEngine.generateMonthlyPdf(context, options, eventsByDate, parsedNotes)
-                        if (file != null && file.exists()) {
-                            sharePdf(context, file)
-                        } else {
-                            context.showToast("Error al generar PDF para compartir")
-                        }
-                    }
+            Box {
+                IconButton(onClick = { showMenu = true }) {
+                    Icon(
+                        imageVector = Icons.Default.MoreVert,
+                        contentDescription = "Más opciones",
+                        tint = Color.White
+                    )
                 }
-            ) {
-                Icon(
-                    painter = painterResource(id = R.drawable.ic_share_outlined),
-                    contentDescription = "Compartir",
-                    tint = Color.White
-                )
-            }
-
-            IconButton(
-                onClick = {
-                    scope.launch {
-                        val options = PdfExportOptions(
-                            titleText = displayTitle,
-                            targetMonth = targetMonth,
-                            isInkSaver = !isColorMode,
-                            isMixedLayout = isMixedLayout,
-                            includeEvents = includeEvents,
-                            includeNotes = includeNotes,
-                            includeHolidays = includeHolidays,
-                            showEventTimes = showEventTimes
-                        )
-                        val file = PdfExportEngine.generateMonthlyPdf(context, options, eventsByDate, parsedNotes)
-                        if (file != null && file.exists()) {
-                            savePdfToDownloads(context, file, displayTitle.replace(" ", "_"))
-                        } else {
-                            context.showToast("Error al generar PDF")
+                DropdownMenu(
+                    expanded = showMenu,
+                    onDismissRequest = { showMenu = false },
+                    modifier = Modifier.background(CalendarioTheme.colors.fondoDialogos)
+                ) {
+                    DropdownMenuItem(
+                        text = { Text("Compartir PDF", color = CalendarioTheme.colors.textSystem) },
+                        leadingIcon = {
+                            Icon(
+                                painter = painterResource(id = R.drawable.ic_share_outlined),
+                                contentDescription = null,
+                                tint = CalendarioTheme.colors.textSystem
+                            )
+                        },
+                        onClick = {
+                            showMenu = false
+                            scope.launch {
+                                val options = PdfExportOptions(
+                                    titleText = displayTitle,
+                                    targetMonth = targetMonth,
+                                    isInkSaver = !isColorMode,
+                                    isMixedLayout = isMixedLayout,
+                                    includeEvents = includeEvents,
+                                    includeNotes = includeNotes,
+                                    includeHolidays = includeHolidays,
+                                    showEventTimes = showEventTimes
+                                )
+                                val file = PdfExportEngine.generateMonthlyPdf(context, options, eventsByDate, parsedNotes)
+                                if (file != null && file.exists()) {
+                                    sharePdf(context, file)
+                                } else {
+                                    context.showToast("Error al generar PDF para compartir")
+                                }
+                            }
                         }
-                    }
-                }
-            ) {
-                Icon(
-                    painter = painterResource(id = R.drawable.ic_save_outlined),
-                    contentDescription = "Guardar",
-                    tint = Color.White
-                )
-            }
-
-            IconButton(
-                onClick = {
-                    scope.launch {
-                        val options = PdfExportOptions(
-                            titleText = displayTitle,
-                            targetMonth = targetMonth,
-                            isInkSaver = !isColorMode,
-                            isMixedLayout = isMixedLayout,
-                            includeEvents = includeEvents,
-                            includeNotes = includeNotes,
-                            includeHolidays = includeHolidays,
-                            showEventTimes = showEventTimes
-                        )
-                        val file = PdfExportEngine.generateMonthlyPdf(context, options, eventsByDate, parsedNotes)
-                        if (file != null && file.exists()) {
-                            printPdf(context, file, displayTitle)
-                        } else {
-                            context.showToast("Error al generar PDF para imprimir")
+                    )
+                    DropdownMenuItem(
+                        text = { Text("Guardar archivo", color = CalendarioTheme.colors.textSystem) },
+                        leadingIcon = {
+                            Icon(
+                                painter = painterResource(id = R.drawable.ic_save_outlined),
+                                contentDescription = null,
+                                tint = CalendarioTheme.colors.textSystem
+                            )
+                        },
+                        onClick = {
+                            showMenu = false
+                            scope.launch {
+                                val options = PdfExportOptions(
+                                    titleText = displayTitle,
+                                    targetMonth = targetMonth,
+                                    isInkSaver = !isColorMode,
+                                    isMixedLayout = isMixedLayout,
+                                    includeEvents = includeEvents,
+                                    includeNotes = includeNotes,
+                                    includeHolidays = includeHolidays,
+                                    showEventTimes = showEventTimes
+                                )
+                                val file = PdfExportEngine.generateMonthlyPdf(context, options, eventsByDate, parsedNotes)
+                                if (file != null && file.exists()) {
+                                    savePdfToDownloads(context, file, displayTitle.replace(" ", "_"))
+                                } else {
+                                    context.showToast("Error al generar PDF")
+                                }
+                            }
                         }
-                    }
+                    )
+                    DropdownMenuItem(
+                        text = { Text("Imprimir documento", color = CalendarioTheme.colors.textSystem) },
+                        leadingIcon = {
+                            Icon(
+                                painter = painterResource(id = R.drawable.ic_print_outlined),
+                                contentDescription = null,
+                                tint = CalendarioTheme.colors.textSystem
+                            )
+                        },
+                        onClick = {
+                            showMenu = false
+                            scope.launch {
+                                val options = PdfExportOptions(
+                                    titleText = displayTitle,
+                                    targetMonth = targetMonth,
+                                    isInkSaver = !isColorMode,
+                                    isMixedLayout = isMixedLayout,
+                                    includeEvents = includeEvents,
+                                    includeNotes = includeNotes,
+                                    includeHolidays = includeHolidays,
+                                    showEventTimes = showEventTimes
+                                )
+                                val file = PdfExportEngine.generateMonthlyPdf(context, options, eventsByDate, parsedNotes)
+                                if (file != null && file.exists()) {
+                                    printPdf(context, file, displayTitle)
+                                } else {
+                                    context.showToast("Error al generar PDF para imprimir")
+                                }
+                            }
+                        }
+                    )
                 }
-            ) {
-                Icon(
-                    painter = painterResource(id = R.drawable.ic_print_outlined),
-                    contentDescription = "Imprimir",
-                    tint = Color.White
-                )
             }
         },
         scrollable = true
