@@ -7,6 +7,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -15,10 +16,13 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AddCard
 import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material.icons.filled.ArrowUpward
+import androidx.compose.material.icons.filled.CardMembership
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.QrCode
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.ui.res.painterResource
 import androidx.compose.material3.*
@@ -51,6 +55,7 @@ fun CarteraScreen(
     var passToDelete by remember { mutableStateOf<PassItem?>(null) }
     var selectedPassToView by remember { mutableStateOf(initialPass) }
     var passToEditPresentation by remember { mutableStateOf<PassItem?>(null) }
+    var showCreatePassScreen by remember { mutableStateOf(false) }
     var reorderPassId by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(initialPass) {
@@ -84,6 +89,19 @@ fun CarteraScreen(
             addCategory(Intent.CATEGORY_OPENABLE)
             type = "*/*"
         })
+    }
+
+    if (showCreatePassScreen) {
+        CreatePassScreen(
+            onBack = { showCreatePassScreen = false },
+            onSave = { newPass ->
+                PassManager.savePass(context, newPass)
+                passes = PassManager.getSavedPasses(context)
+                showCreatePassScreen = false
+                context.showToast("Pase creado con éxito")
+            }
+        )
+        return
     }
 
     if (passToEditPresentation != null) {
@@ -150,11 +168,11 @@ fun CarteraScreen(
                         }
                     )
                     DropdownMenuItem(
-                        text = { Text("Crear tarjeta manual", color = CalendarioTheme.colors.textSystem) },
-                        leadingIcon = { Icon(imageVector = Icons.Default.Check, contentDescription = null, tint = CalendarioTheme.colors.textSystem) },
+                        text = { Text("Crear pase", color = CalendarioTheme.colors.textSystem) },
+                        leadingIcon = { Icon(imageVector = Icons.Default.AddCard, contentDescription = null, tint = CalendarioTheme.colors.textSystem) },
                         onClick = {
                             showWalletMenu = false
-                            context.showToast("Próximamente: Crear tarjeta manual")
+                            showCreatePassScreen = true
                         }
                     )
                     DropdownMenuItem(
@@ -445,14 +463,14 @@ private fun PassCardItem(
                 )
             } else {
                 Box(
-                    modifier = Modifier.size(30.dp).clip(RoundedCornerShape(6.dp)).background(CalendarioTheme.colors.cabecera),
+                    modifier = Modifier.size(30.dp),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        painter = painterResource(id = R.drawable.ic_wallet_custom),
+                        imageVector = Icons.Default.CardMembership,
                         contentDescription = null,
-                        tint = Color.White,
-                        modifier = Modifier.size(18.dp)
+                        tint = cardTextColor,
+                        modifier = Modifier.size(24.dp)
                     )
                 }
             }
@@ -508,6 +526,17 @@ private fun PassCardItem(
                             text = displayValue,
                             fontSize = 11.sp,
                             lineHeight = 11.sp,
+                            fontWeight = FontWeight.Normal,
+                            color = cardTextColor,
+                            textAlign = TextAlign.End,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    } else {
+                        Text(
+                            text = pass.title,
+                            fontSize = 13.sp,
+                            lineHeight = 13.sp,
                             fontWeight = FontWeight.Normal,
                             color = cardTextColor,
                             textAlign = TextAlign.End,
@@ -807,7 +836,7 @@ private fun PassSectionGroup(
                         onMoveDown = if (onMoveDown != null && index < passes.size - 1) { { onMoveDown(index) } } else null
                     )
                 }
-                if (index < passes.size - 1) {
+    if (index < passes.size - 1) {
                     HorizontalDivider(
                         color = CalendarioTheme.colors.settingsBackground,
                         thickness = 1.dp
@@ -815,6 +844,291 @@ private fun PassSectionGroup(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun CreatePassScreen(
+    onBack: () -> Unit,
+    onSave: (PassItem) -> Unit
+) {
+    val context = LocalContext.current
+    var title by remember { mutableStateOf("") }
+    var cardholder by remember { mutableStateOf("") }
+    var codeNumber by remember { mutableStateOf("") }
+    var isQrCode by remember { mutableStateOf(false) }
+    var bgHex by remember { mutableStateOf("") }
+    var textHex by remember { mutableStateOf("") }
+
+    var showColorPickerType by remember { mutableStateOf<String?>(null) } // "bg" or "text"
+    var showDiscardChangesDialog by remember { mutableStateOf(false) }
+
+    val hasChanges = title.isNotBlank() || cardholder.isNotBlank() || codeNumber.isNotBlank() || bgHex.isNotBlank() || textHex.isNotBlank()
+    val backAction = { if (hasChanges) showDiscardChangesDialog = true else onBack() }
+
+    BackHandler {
+        backAction()
+    }
+
+    val themeCardBg = getThemeCardBackground()
+    val defaultTextColor = CalendarioTheme.colors.textSystem
+    val previewBg = remember(bgHex) {
+        if (bgHex.isNotBlank()) parseHexOrRgbColor(bgHex, themeCardBg) else themeCardBg
+    }
+    val previewTextColor = remember(textHex, previewBg) {
+        if (textHex.isNotBlank()) parseHexOrRgbColor(textHex, previewBg.getContrastColor(Color.White))
+        else defaultTextColor
+    }
+
+    AppScreen(
+        title = "Crear pase",
+        onBackClick = backAction,
+        scrollable = true,
+        actions = {
+            IconButton(
+                onClick = {
+                    if (title.isBlank()) {
+                        context.showToast("Introduce el nombre del pase")
+                        return@IconButton
+                    }
+                    if (codeNumber.isBlank()) {
+                        context.showToast("Introduce el número del código")
+                        return@IconButton
+                    }
+                    val jsonRaw = "{\"generic\": {\"primaryFields\": [{\"key\": \"code\", \"label\": \"$title\", \"value\": \"$codeNumber\"}]}}"
+                    val pass = PassItem(
+                        title = title,
+                        organizationName = cardholder.takeIf { it.isNotBlank() },
+                        description = null,
+                        barcodeMessage = codeNumber,
+                        barcodeFormat = if (isQrCode) "PKBarcodeFormatQR" else "PKBarcodeFormatCode128",
+                        barcodeAltText = null,
+                        headerLabel = null,
+                        headerValue = null,
+                        primaryFieldLabel = null,
+                        primaryFieldValue = null,
+                        destinationFieldLabel = null,
+                        destinationFieldValue = null,
+                        secondaryFieldLabel = null,
+                        secondaryFieldValue = null,
+                        auxiliaryFieldLabel = null,
+                        auxiliaryFieldValue = null,
+                        expiryDateText = null,
+                        logoPath = null,
+                        backgroundColorHex = bgHex.takeIf { it.isNotBlank() },
+                        labelColorHex = textHex.takeIf { it.isNotBlank() },
+                        rawJsonData = jsonRaw
+                    )
+                    onSave(pass)
+                }
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Check,
+                    contentDescription = stringResource(R.string.save),
+                    tint = Color.White
+                )
+            }
+        }
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 16.dp, end = 16.dp, bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(0.dp)
+        ) {
+            // Sección 1: Información básica
+            SectionTitle(text = "Información básica", isFirst = true, topPadding = 0.dp)
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(getThemeCardBackground())
+                    .border(1.dp, CalendarioTheme.colors.textSystem.copy(alpha = 0.15f), RoundedCornerShape(16.dp))
+            ) {
+                TextField(
+                    value = title,
+                    onValueChange = { title = it },
+                    placeholder = { Text("Nombre del pase / Comercio", color = CalendarioTheme.colors.textSystem.copy(alpha = 0.5f)) },
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true,
+                    colors = TextFieldDefaults.colors(
+                        focusedContainerColor = Color.Transparent,
+                        unfocusedContainerColor = Color.Transparent,
+                        disabledContainerColor = Color.Transparent,
+                        focusedIndicatorColor = Color.Transparent,
+                        unfocusedIndicatorColor = Color.Transparent
+                    )
+                )
+                HorizontalDivider(color = CalendarioTheme.colors.settingsBackground, thickness = 1.dp)
+                TextField(
+                    value = cardholder,
+                    onValueChange = { cardholder = it },
+                    placeholder = { Text("Titular (Opcional)", color = CalendarioTheme.colors.textSystem.copy(alpha = 0.5f)) },
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true,
+                    colors = TextFieldDefaults.colors(
+                        focusedContainerColor = Color.Transparent,
+                        unfocusedContainerColor = Color.Transparent,
+                        disabledContainerColor = Color.Transparent,
+                        focusedIndicatorColor = Color.Transparent,
+                        unfocusedIndicatorColor = Color.Transparent
+                    )
+                )
+            }
+
+            // Sección 2: Código de barras
+            SectionTitle(text = "Código de barras", topPadding = 32.dp)
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(getThemeCardBackground())
+                    .border(1.dp, CalendarioTheme.colors.textSystem.copy(alpha = 0.15f), RoundedCornerShape(16.dp))
+            ) {
+                TextField(
+                    value = codeNumber,
+                    onValueChange = { codeNumber = it },
+                    placeholder = { Text("Número del código", color = CalendarioTheme.colors.textSystem.copy(alpha = 0.5f)) },
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true,
+                    colors = TextFieldDefaults.colors(
+                        focusedContainerColor = Color.Transparent,
+                        unfocusedContainerColor = Color.Transparent,
+                        disabledContainerColor = Color.Transparent,
+                        focusedIndicatorColor = Color.Transparent,
+                        unfocusedIndicatorColor = Color.Transparent
+                    )
+                )
+                HorizontalDivider(color = CalendarioTheme.colors.settingsBackground, thickness = 1.dp)
+
+                // Opción Código de barras
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(52.dp)
+                        .clickable { isQrCode = false }
+                        .padding(horizontal = 16.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    RadioButton(selected = !isQrCode, onClick = { isQrCode = false })
+                    Spacer(modifier = Modifier.width(12.dp))
+                    Icon(painter = painterResource(id = R.drawable.ic_barcode_outlined), contentDescription = null, tint = CalendarioTheme.colors.textSystem, modifier = Modifier.size(20.dp))
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text("Código de barras", color = CalendarioTheme.colors.textSystem, fontSize = 16.sp)
+                }
+                HorizontalDivider(color = CalendarioTheme.colors.settingsBackground, thickness = 1.dp)
+
+                // Opción Código QR
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(52.dp)
+                        .clickable { isQrCode = true }
+                        .padding(horizontal = 16.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    RadioButton(selected = isQrCode, onClick = { isQrCode = true })
+                    Spacer(modifier = Modifier.width(12.dp))
+                    Icon(imageVector = Icons.Default.QrCode, contentDescription = null, tint = CalendarioTheme.colors.textSystem, modifier = Modifier.size(20.dp))
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text("Código QR", color = CalendarioTheme.colors.textSystem, fontSize = 16.sp)
+                }
+            }
+
+            // Sección 3: Apariencia
+            SectionTitle(text = "Apariencia", topPadding = 32.dp)
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(getThemeCardBackground())
+                    .border(1.dp, CalendarioTheme.colors.textSystem.copy(alpha = 0.15f), RoundedCornerShape(16.dp))
+            ) {
+                // Color de fondo
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(52.dp)
+                        .clickable { showColorPickerType = "bg" }
+                        .padding(horizontal = 16.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text("Color de fondo", color = CalendarioTheme.colors.textSystem, fontSize = 16.sp)
+                    Spacer(modifier = Modifier.weight(1f))
+                    if (bgHex.isNotBlank()) {
+                        TextButton(onClick = { bgHex = "" }) { Text("Restaurar", fontSize = 13.sp) }
+                        Spacer(modifier = Modifier.width(8.dp))
+                    }
+                    ColorBox(color = previewBg, onClick = { showColorPickerType = "bg" })
+                }
+                HorizontalDivider(color = CalendarioTheme.colors.settingsBackground, thickness = 1.dp)
+
+                // Color de texto
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(52.dp)
+                        .clickable { showColorPickerType = "text" }
+                        .padding(horizontal = 16.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text("Color de texto", color = CalendarioTheme.colors.textSystem, fontSize = 16.sp)
+                    Spacer(modifier = Modifier.weight(1f))
+                    if (textHex.isNotBlank()) {
+                        TextButton(onClick = { textHex = "" }) { Text("Restaurar", fontSize = 13.sp) }
+                        Spacer(modifier = Modifier.width(8.dp))
+                    }
+                    ColorBox(color = previewTextColor, onClick = { showColorPickerType = "text" })
+                }
+            }
+        }
+    }
+
+    if (showDiscardChangesDialog) {
+        AppDialog(
+            onDismissRequest = { showDiscardChangesDialog = false },
+            title = stringResource(id = R.string.discard_changes_title),
+            confirmButton = {
+                DialogConfirmButton(
+                    text = stringResource(id = R.string.discard),
+                    color = Color.Red,
+                    onClick = {
+                        showDiscardChangesDialog = false
+                        onBack()
+                    }
+                )
+            },
+            dismissButton = {
+                DialogDismissButton(onDismiss = { showDiscardChangesDialog = false })
+            }
+        ) {
+            Text(
+                text = stringResource(id = R.string.discard_changes_confirmation),
+                fontSize = 15.sp,
+                color = CalendarioTheme.colors.textSystem
+            )
+        }
+    }
+
+    if (showColorPickerType != null) {
+        val type = showColorPickerType!!
+        val initialColor = when (type) {
+            "text" -> if (textHex.isNotBlank()) parseHexOrRgbColor(textHex, previewTextColor) else previewTextColor
+            else -> if (bgHex.isNotBlank()) parseHexOrRgbColor(bgHex, previewBg) else previewBg
+        }
+        AdvancedColorPickerDialog(
+            initialColor = initialColor,
+            onDismissRequest = { showColorPickerType = null },
+            onColorConfirm = { selectedColor ->
+                val hexString = String.format("#%06X", (0xFFFFFF and selectedColor.toArgb()))
+                if (type == "text") {
+                    textHex = hexString
+                } else {
+                    bgHex = hexString
+                }
+                showColorPickerType = null
+            }
+        )
     }
 }
 

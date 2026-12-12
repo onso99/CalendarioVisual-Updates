@@ -1,4 +1,6 @@
-2026-12-12 - v3.10.05.03 Detalle de pase con menu 3 puntos
+2026-12-12 - v3.10.05.04a Crear pase manual
+2026-12-12 - v3.10.05.04 Cartera con menú 3 puntos
+2026-12-12 - v3.10.05.03 Detalle de pase con menú 3 puntos
 2026-12-12 - v3.10.05.02 Gestor de festivos con menú 3 puntos
 2026-12-12 - v3.10.05.01 PDF/Imprimir con menú 3 puntos
 2026-12-12 - v3.10.04.02 Corregido el fallo que impedía ver los eventos de Festivos marcados como laborables en el Gestor de festivos (Nuria)

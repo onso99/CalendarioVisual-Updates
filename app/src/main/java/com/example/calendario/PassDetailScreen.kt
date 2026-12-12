@@ -842,6 +842,12 @@ internal fun extractUsefulPassFields(
             }
         }
 
+        if (!pass.organizationName.isNullOrBlank()) {
+            if (fields.none { it.value.equals(pass.organizationName, ignoreCase = true) }) {
+                fields.add(0, PassDisplayField("organizationName", if (translateLabelsToSpanish) "Titular" else "Holder", pass.organizationName))
+            }
+        }
+
         val valuesAlreadyShown = buildSet {
             listOfNotNull(
                 pass.barcodeAltText,
