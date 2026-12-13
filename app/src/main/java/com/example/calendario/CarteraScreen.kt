@@ -648,7 +648,7 @@ private fun PassPresentationEditorScreen(
     }
 
     AppScreen(
-        title = "Personalizar pase",
+        title = stringResource(id = R.string.customize_pass_title),
         onBackClick = onBack,
         scrollable = true,
         actions = {

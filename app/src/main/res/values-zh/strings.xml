@@ -285,6 +285,9 @@
     <string name="clear_alarms_menu">清除闹钟</string>
     <string name="clear_log_menu">清除日志</string>
     <string name="copied_to_clipboard_msg">已复制到剪贴板</string>
+    <string name="share_theme_action">分享</string>
+    <string name="import_theme_action">导入</string>
+    <string name="save_theme_action">保存</string>
     <string name="more_options">更多选项</string>
 
 

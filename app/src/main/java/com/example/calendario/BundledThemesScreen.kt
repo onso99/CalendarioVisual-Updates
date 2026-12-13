@@ -19,6 +19,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.outlined.Save
 import androidx.compose.material.icons.outlined.Share
 import kotlin.math.roundToInt
@@ -177,35 +178,49 @@ fun BundledThemesScreen(
         onBackClick = onBackPress,
         scrollable = true,
         actions = {
-            if (!isCurrentBundled) {
-                IconButton(onClick = shareThemeAction) {
+            var showThemeMenu by remember { mutableStateOf(false) }
+            Box {
+                IconButton(onClick = { showThemeMenu = true }) {
                     Icon(
-                        imageVector = Icons.Outlined.Share,
-                        contentDescription = "Compartir tema",
+                        imageVector = Icons.Default.MoreVert,
+                        contentDescription = stringResource(id = R.string.more_options),
                         tint = Color.White
                     )
                 }
-            }
-            IconButton(onClick = {
-                importLauncher.launch(Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
-                    addCategory(Intent.CATEGORY_OPENABLE)
-                    type = "application/json"
-                })
-            }) {
-                Icon(
-                    painter = painterResource(id = R.drawable.ic_folder_open_custom),
-                    contentDescription = stringResource(id = R.string.cargar_label),
-                    tint = Color.White
-                )
-            }
-            IconButton(onClick = {
-                showExportDialog = true
-            }) {
-                Icon(
-                    imageVector = Icons.Outlined.Save,
-                    contentDescription = stringResource(id = R.string.guardar_label),
-                    tint = Color.White
-                )
+                AppOverflowMenu(
+                    expanded = showThemeMenu,
+                    onDismissRequest = { showThemeMenu = false }
+                ) {
+                    if (!isCurrentBundled) {
+                        DropdownMenuItem(
+                            text = { Text(stringResource(id = R.string.share_theme_action), color = CalendarioTheme.colors.textSystem) },
+                            leadingIcon = { Icon(imageVector = Icons.Outlined.Share, contentDescription = null, tint = CalendarioTheme.colors.textSystem) },
+                            onClick = {
+                                showThemeMenu = false
+                                shareThemeAction()
+                            }
+                        )
+                    }
+                    DropdownMenuItem(
+                        text = { Text(stringResource(id = R.string.import_theme_action), color = CalendarioTheme.colors.textSystem) },
+                        leadingIcon = { Icon(painter = painterResource(id = R.drawable.ic_folder_open_custom), contentDescription = null, tint = CalendarioTheme.colors.textSystem) },
+                        onClick = {
+                            showThemeMenu = false
+                            importLauncher.launch(Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                                addCategory(Intent.CATEGORY_OPENABLE)
+                                type = "application/json"
+                            })
+                        }
+                    )
+                    DropdownMenuItem(
+                        text = { Text(stringResource(id = R.string.save_theme_action), color = CalendarioTheme.colors.textSystem) },
+                        leadingIcon = { Icon(imageVector = Icons.Outlined.Save, contentDescription = null, tint = CalendarioTheme.colors.textSystem) },
+                        onClick = {
+                            showThemeMenu = false
+                            showExportDialog = true
+                        }
+                    )
+                }
             }
         }
     ) {

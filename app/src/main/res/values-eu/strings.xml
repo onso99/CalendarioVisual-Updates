@@ -284,6 +284,9 @@
     <string name="clear_alarms_menu">Garbitu alarmak</string>
     <string name="clear_log_menu">Ezabatu erregistroa</string>
     <string name="copied_to_clipboard_msg">Klip-batzarrera kopiatuta</string>
+    <string name="share_theme_action">Partekatu</string>
+    <string name="import_theme_action">Inportatu</string>
+    <string name="save_theme_action">Gorde</string>
     <string name="more_options">Aukera gehiago</string>
 
 

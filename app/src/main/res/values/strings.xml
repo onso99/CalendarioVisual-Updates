@@ -296,6 +296,9 @@
     <string name="clear_alarms_menu">Limpiar alarmas</string>
     <string name="clear_log_menu">Borrar log</string>
     <string name="copied_to_clipboard_msg">Copiado al portapapeles</string>
+    <string name="share_theme_action">Compartir</string>
+    <string name="import_theme_action">Importar</string>
+    <string name="save_theme_action">Guardar</string>
     <string name="more_options">Más opciones</string>
 
 

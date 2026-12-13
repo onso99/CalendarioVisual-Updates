@@ -285,6 +285,9 @@
     <string name="clear_alarms_menu">Alarme zurücksetzen</string>
     <string name="clear_log_menu">Protokoll löschen</string>
     <string name="copied_to_clipboard_msg">In die Zwischenablage kopiert</string>
+    <string name="share_theme_action">Teilen</string>
+    <string name="import_theme_action">Importieren</string>
+    <string name="save_theme_action">Speichern</string>
     <string name="more_options">Weitere Optionen</string>
 
 
