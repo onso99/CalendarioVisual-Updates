@@ -592,30 +592,63 @@ private fun PassCardItem(
                     }
                 }
             }
+        }
 
-            if (isReordering) {
-                Spacer(modifier = Modifier.width(8.dp))
+        if (isReordering) {
+            Box(
+                modifier = Modifier
+                    .fillMaxHeight()
+                    .align(Alignment.CenterEnd)
+                    .padding(vertical = 4.dp, horizontal = 4.dp),
+                contentAlignment = Alignment.CenterEnd
+            ) {
                 Row(
+                    modifier = Modifier
+                        .fillMaxHeight()
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(
+                            (if (cardBg == Color.Transparent) CalendarioTheme.colors.fondoSecciones else cardBg).copy(alpha = 0.90f)
+                        ),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(2.dp)
+                    horizontalArrangement = Arrangement.spacedBy(0.dp)
                 ) {
                     if (onMoveUp != null) {
-                        IconButton(onClick = onMoveUp, modifier = Modifier.size(32.dp)) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxHeight()
+                                .width(48.dp)
+                                .clickable(onClick = onMoveUp),
+                            contentAlignment = Alignment.Center
+                        ) {
                             Icon(
                                 imageVector = Icons.Default.ArrowUpward,
                                 contentDescription = "Mover arriba",
                                 tint = cardTextColor,
-                                modifier = Modifier.size(18.dp)
+                                modifier = Modifier.size(20.dp)
                             )
                         }
                     }
+                    if (onMoveUp != null && onMoveDown != null) {
+                        HorizontalDivider(
+                            modifier = Modifier
+                                .fillMaxHeight(0.6f)
+                                .width(1.dp),
+                            color = cardTextColor.copy(alpha = 0.2f)
+                        )
+                    }
                     if (onMoveDown != null) {
-                        IconButton(onClick = onMoveDown, modifier = Modifier.size(32.dp)) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxHeight()
+                                .width(48.dp)
+                                .clickable(onClick = onMoveDown),
+                            contentAlignment = Alignment.Center
+                        ) {
                             Icon(
                                 imageVector = Icons.Default.ArrowDownward,
                                 contentDescription = "Mover abajo",
                                 tint = cardTextColor,
-                                modifier = Modifier.size(18.dp)
+                                modifier = Modifier.size(20.dp)
                             )
                         }
                     }
