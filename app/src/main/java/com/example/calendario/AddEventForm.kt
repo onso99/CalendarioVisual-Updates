@@ -122,16 +122,16 @@ fun AddEventForm(
                     focusedTextColor = CalendarioTheme.colors.textSystem,
                     unfocusedTextColor = CalendarioTheme.colors.textSystem
                 ),
-                singleLine = false,
-                maxLines = 5,
+                singleLine = true,
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences)
             )
-            HorizontalDivider(color = CalendarioTheme.colors.textSystem.copy(alpha = 0.2f))
+            HorizontalDivider(color = CalendarioTheme.colors.settingsBackground, thickness = 1.dp)
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .height(52.dp)
                     .clickable(onClick = onCalendarClick)
-                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                    .padding(horizontal = 16.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
