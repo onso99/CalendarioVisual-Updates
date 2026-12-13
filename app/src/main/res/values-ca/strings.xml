@@ -246,6 +246,27 @@
     <string name="wallet_in_toolbar">Cartera a la capçalera</string>
     <string name="show_pass_json">Mostra les dades del passi</string>
     <string name="hide_pass_json">Amaga les dades del passi</string>
+    <string name="create_pass_title">Crea un passi</string>
+    <string name="section_basic_info">Informació bàsica</string>
+    <string name="pass_name_hint">Nom del passi / Comerç</string>
+    <string name="pass_holder_hint">Titular (Opcional)</string>
+    <string name="section_barcode">Codi de barres</string>
+    <string name="barcode_number_hint">Número del codi</string>
+    <string name="barcode_option">Codi de barres</string>
+    <string name="qr_code_option">Codi QR</string>
+    <string name="section_appearance">Aparença</string>
+    <string name="color_background">Color de fons</string>
+    <string name="color_text">Color de text</string>
+    <string name="error_enter_pass_name">Introduïu el nom del passi</string>
+    <string name="error_enter_code_number">Introduïu el número del codi</string>
+    <string name="pass_created_success">Passi creat amb èxit</string>
+    <string name="delete_holidays_title">Elimina festius</string>
+    <string name="delete_before_today">Anteriors a avui</string>
+    <string name="delete_previous_years">Anys anteriors</string>
+    <string name="holidays_deleted_success">Festius passats eliminats</string>
+    <string name="scan_code_menu_title">Escaneja el codi</string>
+    <string name="create_pass_menu_title">Crea un passi</string>
+    <string name="import_file_menu_title">Importa un fitxer</string>
 
 
     <string name="pdf_print_title">PDF / Imprimir</string>

@@ -256,6 +256,27 @@
     <string name="wallet_in_toolbar">Cartera en cabecera</string>
     <string name="show_pass_json">Mostrar datos del pase</string>
     <string name="hide_pass_json">Ocultar datos del pase</string>
+    <string name="create_pass_title">Crear pase</string>
+    <string name="section_basic_info">Información básica</string>
+    <string name="pass_name_hint">Nombre del pase / Comercio</string>
+    <string name="pass_holder_hint">Titular (Opcional)</string>
+    <string name="section_barcode">Código de barras</string>
+    <string name="barcode_number_hint">Número del código</string>
+    <string name="barcode_option">Código de barras</string>
+    <string name="qr_code_option">Código QR</string>
+    <string name="section_appearance">Apariencia</string>
+    <string name="color_background">Color de fondo</string>
+    <string name="color_text">Color de texto</string>
+    <string name="error_enter_pass_name">Introduce el nombre del pase</string>
+    <string name="error_enter_code_number">Introduce el número del código</string>
+    <string name="pass_created_success">Pase creado con éxito</string>
+    <string name="delete_holidays_title">Eliminar festivos</string>
+    <string name="delete_before_today">Anteriores a hoy</string>
+    <string name="delete_previous_years">Años anteriores</string>
+    <string name="holidays_deleted_success">Festivos pasados eliminados</string>
+    <string name="scan_code_menu_title">Escanear código</string>
+    <string name="create_pass_menu_title">Crear pase</string>
+    <string name="import_file_menu_title">Importar archivo</string>
 
 
     <string name="pdf_print_title">PDF / Imprimir</string>

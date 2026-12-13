@@ -245,6 +245,27 @@
     <string name="wallet_in_toolbar">ヘッダーにウォレットを表示</string>
     <string name="show_pass_json">パスのデータを表示</string>
     <string name="hide_pass_json">パスのデータを非表示</string>
+    <string name="create_pass_title">パスを作成</string>
+    <string name="section_basic_info">基本情報</string>
+    <string name="pass_name_hint">パス名 / 店舗名</string>
+    <string name="pass_holder_hint">保有者（任意）</string>
+    <string name="section_barcode">バーコード</string>
+    <string name="barcode_number_hint">コード番号</string>
+    <string name="barcode_option">バーコード</string>
+    <string name="qr_code_option">QRコード</string>
+    <string name="section_appearance">外観</string>
+    <string name="color_background">背景色</string>
+    <string name="color_text">文字色</string>
+    <string name="error_enter_pass_name">パス名を入力してください</string>
+    <string name="error_enter_code_number">コード番号を入力してください</string>
+    <string name="pass_created_success">パスが正常に作成されました</string>
+    <string name="delete_holidays_title">休日を削除</string>
+    <string name="delete_before_today">今日以前</string>
+    <string name="delete_previous_years">前年以前</string>
+    <string name="holidays_deleted_success">過去の休日を削除しました</string>
+    <string name="scan_code_menu_title">コードをスキャン</string>
+    <string name="create_pass_menu_title">パスを作成</string>
+    <string name="import_file_menu_title">ファイルをインポート</string>
 
 
     <string name="drive_label">Drive</string>

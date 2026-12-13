@@ -244,6 +244,27 @@
     <string name="wallet_in_toolbar">Diru-zorroa goiburuan</string>
     <string name="show_pass_json">Erakutsi pasearen datuak</string>
     <string name="hide_pass_json">Ezkutatu pasearen datuak</string>
+    <string name="create_pass_title">Sortu pasea</string>
+    <string name="section_basic_info">Oinarrizko informazioa</string>
+    <string name="pass_name_hint">Pasearen izena / Denda</string>
+    <string name="pass_holder_hint">Titularra (Aukerakoa)</string>
+    <string name="section_barcode">Barra-kodea</string>
+    <string name="barcode_number_hint">Kodearen zenbakia</string>
+    <string name="barcode_option">Barra-kodea</string>
+    <string name="qr_code_option">QR kodea</string>
+    <string name="section_appearance">Itxura</string>
+    <string name="color_background">Atzeko planoko kolorea</string>
+    <string name="color_text">Testuaren kolorea</string>
+    <string name="error_enter_pass_name">Sartu pasearen izena</string>
+    <string name="error_enter_code_number">Sartu kodearen zenbakia</string>
+    <string name="pass_created_success">Pasea arrakastaz sortu da</string>
+    <string name="delete_holidays_title">Ezabatu jaiegunak</string>
+    <string name="delete_before_today">Gaur baino lehenagokoak</string>
+    <string name="delete_previous_years">Aurreko urteak</string>
+    <string name="holidays_deleted_success">Iraganeko jaiegunak ezabatuta</string>
+    <string name="scan_code_menu_title">Eskaneatu kodea</string>
+    <string name="create_pass_menu_title">Sortu pasea</string>
+    <string name="import_file_menu_title">Inportatu fitxategia</string>
 
 
     <string name="drive_label">Drive</string>

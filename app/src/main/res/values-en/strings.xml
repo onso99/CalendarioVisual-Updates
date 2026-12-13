@@ -238,14 +238,32 @@
     <string name="backup_section_title_label">Backup</string>
     <string name="data_center_screen_title">System Utilities</string>
     <string name="wallet_title">Wallet</string>
-
-
-
     <string name="wallet_presentation_saved">Presentation saved</string>
     <string name="pass_expired">EXPIRED</string>
     <string name="wallet_in_toolbar">Wallet in app bar</string>
     <string name="show_pass_json">Show pass data</string>
     <string name="hide_pass_json">Hide pass data</string>
+    <string name="create_pass_title">Create pass</string>
+    <string name="section_basic_info">Basic information</string>
+    <string name="pass_name_hint">Pass name / Store</string>
+    <string name="pass_holder_hint">Holder (Optional)</string>
+    <string name="section_barcode">Barcode</string>
+    <string name="barcode_number_hint">Code number</string>
+    <string name="barcode_option">Barcode</string>
+    <string name="qr_code_option">QR code</string>
+    <string name="section_appearance">Appearance</string>
+    <string name="color_background">Background color</string>
+    <string name="color_text">Text color</string>
+    <string name="error_enter_pass_name">Enter the pass name</string>
+    <string name="error_enter_code_number">Enter the code number</string>
+    <string name="pass_created_success">Pass created successfully</string>
+    <string name="delete_holidays_title">Delete holidays</string>
+    <string name="delete_before_today">Before today</string>
+    <string name="delete_previous_years">Previous years</string>
+    <string name="holidays_deleted_success">Past holidays deleted</string>
+    <string name="scan_code_menu_title">Scan code</string>
+    <string name="create_pass_menu_title">Create pass</string>
+    <string name="import_file_menu_title">Import file</string>
 
 
     <string name="drive_label">Drive</string>

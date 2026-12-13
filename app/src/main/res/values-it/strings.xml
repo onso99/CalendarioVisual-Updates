@@ -246,6 +246,27 @@
     <string name="wallet_in_toolbar">Portafoglio nell\'intestazione</string>
     <string name="show_pass_json">Mostra i dati del pass</string>
     <string name="hide_pass_json">Nascondi i dati del pass</string>
+    <string name="create_pass_title">Crea pass</string>
+    <string name="section_basic_info">Informazioni di base</string>
+    <string name="pass_name_hint">Nome pass / Negozio</string>
+    <string name="pass_holder_hint">Titolare (Opzionale)</string>
+    <string name="section_barcode">Codice a barre</string>
+    <string name="barcode_number_hint">Numero codice</string>
+    <string name="barcode_option">Codice a barre</string>
+    <string name="qr_code_option">Codice QR</string>
+    <string name="section_appearance">Aspetto</string>
+    <string name="color_background">Colore di sfondo</string>
+    <string name="color_text">Colore del testo</string>
+    <string name="error_enter_pass_name">Inserisci il nome del pass</string>
+    <string name="error_enter_code_number">Inserisci il numero del codice</string>
+    <string name="pass_created_success">Pass creato con successo</string>
+    <string name="delete_holidays_title">Elimina festività</string>
+    <string name="delete_before_today">Precedenti a oggi</string>
+    <string name="delete_previous_years">Anni precedenti</string>
+    <string name="holidays_deleted_success">Festività passate eliminate</string>
+    <string name="scan_code_menu_title">Scansiona codice</string>
+    <string name="create_pass_menu_title">Crea pass</string>
+    <string name="import_file_menu_title">Importa file</string>
 
 
     <string name="drive_label">Drive</string>

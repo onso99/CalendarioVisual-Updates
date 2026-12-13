@@ -245,6 +245,27 @@
     <string name="wallet_in_toolbar">Portefeuille dans l’en-tête</string>
     <string name="show_pass_json">Afficher les données du pass</string>
     <string name="hide_pass_json">Masquer les données du pass</string>
+    <string name="create_pass_title">Créer un pass</string>
+    <string name="section_basic_info">Informations de base</string>
+    <string name="pass_name_hint">Nom du pass / Commerce</string>
+    <string name="pass_holder_hint">Titulaire (Optionnel)</string>
+    <string name="section_barcode">Code-barres</string>
+    <string name="barcode_number_hint">Numéro de code</string>
+    <string name="barcode_option">Code-barres</string>
+    <string name="qr_code_option">Code QR</string>
+    <string name="section_appearance">Apparence</string>
+    <string name="color_background">Couleur de fond</string>
+    <string name="color_text">Couleur du texte</string>
+    <string name="error_enter_pass_name">Entrez le nom du pass</string>
+    <string name="error_enter_code_number">Entrez le numéro du code</string>
+    <string name="pass_created_success">Pass créé avec succès</string>
+    <string name="delete_holidays_title">Supprimer les jours fériés</string>
+    <string name="delete_before_today">Antérieurs à aujourd\'hui</string>
+    <string name="delete_previous_years">Années précédentes</string>
+    <string name="holidays_deleted_success">Jours fériés passés supprimés</string>
+    <string name="scan_code_menu_title">Scanner le code</string>
+    <string name="create_pass_menu_title">Créer un pass</string>
+    <string name="import_file_menu_title">Importer un fichier</string>
 
 
     <string name="drive_label">Drive</string>

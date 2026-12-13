@@ -246,6 +246,27 @@
     <string name="wallet_in_toolbar">Carteira no cabeçalho</string>
     <string name="show_pass_json">Mostrar dados do passe</string>
     <string name="hide_pass_json">Ocultar dados do passe</string>
+    <string name="create_pass_title">Criar passe</string>
+    <string name="section_basic_info">Informação básica</string>
+    <string name="pass_name_hint">Nome do passe / Loja</string>
+    <string name="pass_holder_hint">Titular (Opcional)</string>
+    <string name="section_barcode">Código de barras</string>
+    <string name="barcode_number_hint">Número do código</string>
+    <string name="barcode_option">Código de barras</string>
+    <string name="qr_code_option">Código QR</string>
+    <string name="section_appearance">Aparência</string>
+    <string name="color_background">Cor de fondo</string>
+    <string name="color_text">Cor do texto</string>
+    <string name="error_enter_pass_name">Introduza o nome do passe</string>
+    <string name="error_enter_code_number">Introduza o número do código</string>
+    <string name="pass_created_success">Passe criado com sucesso</string>
+    <string name="delete_holidays_title">Eliminar feriados</string>
+    <string name="delete_before_today">Anteriores a hoje</string>
+    <string name="delete_previous_years">Anos anteriores</string>
+    <string name="holidays_deleted_success">Feriados passados eliminados</string>
+    <string name="scan_code_menu_title">Escanear código</string>
+    <string name="create_pass_menu_title">Criar passe</string>
+    <string name="import_file_menu_title">Importar ficheiro</string>
 
 
     <string name="drive_label">Drive</string>

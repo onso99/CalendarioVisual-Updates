@@ -245,6 +245,27 @@
     <string name="wallet_in_toolbar">Wallet in der Kopfzeile</string>
     <string name="show_pass_json">Passdaten anzeigen</string>
     <string name="hide_pass_json">Passdaten ausblenden</string>
+    <string name="create_pass_title">Pass erstellen</string>
+    <string name="section_basic_info">Basisinformationen</string>
+    <string name="pass_name_hint">Passname / Geschäft</string>
+    <string name="pass_holder_hint">Inhaber (Optional)</string>
+    <string name="section_barcode">Barcode</string>
+    <string name="barcode_number_hint">Codenummer</string>
+    <string name="barcode_option">Barcode</string>
+    <string name="qr_code_option">QR-Code</string>
+    <string name="section_appearance">Erscheinungsbild</string>
+    <string name="color_background">Hintergrundfarbe</string>
+    <string name="color_text">Textfarbe</string>
+    <string name="error_enter_pass_name">Geben Sie den Passnamen ein</string>
+    <string name="error_enter_code_number">Geben Sie die Codenummer ein</string>
+    <string name="pass_created_success">Pass erfolgreich erstellt</string>
+    <string name="delete_holidays_title">Feiertage löschen</string>
+    <string name="delete_before_today">Vor heute</string>
+    <string name="delete_previous_years">Vorherige Jahre</string>
+    <string name="holidays_deleted_success">Vergangene Feiertage gelöscht</string>
+    <string name="scan_code_menu_title">Code scannen</string>
+    <string name="create_pass_menu_title">Pass erstellen</string>
+    <string name="import_file_menu_title">Datei importieren</string>
 
 
     <string name="pdf_print_title">PDF / Drucken</string>

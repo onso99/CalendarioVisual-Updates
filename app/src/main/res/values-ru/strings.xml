@@ -245,6 +245,27 @@
     <string name="wallet_in_toolbar">Кошелёк в верхней панели</string>
     <string name="show_pass_json">Показать данные пропуска</string>
     <string name="hide_pass_json">Скрыть данные пропуска</string>
+    <string name="create_pass_title">Создать пропуск</string>
+    <string name="section_basic_info">Основная информация</string>
+    <string name="pass_name_hint">Название пропуска / Магазин</string>
+    <string name="pass_holder_hint">Владелец (необязательно)</string>
+    <string name="section_barcode">Штрих-код</string>
+    <string name="barcode_number_hint">Номер кода</string>
+    <string name="barcode_option">Штрих-код</string>
+    <string name="qr_code_option">QR-код</string>
+    <string name="section_appearance">Внешний вид</string>
+    <string name="color_background">Цвет фона</string>
+    <string name="color_text">Цвет текста</string>
+    <string name="error_enter_pass_name">Введите название пропуска</string>
+    <string name="error_enter_code_number">Введите номер кода</string>
+    <string name="pass_created_success">Пропуск успешно создан</string>
+    <string name="delete_holidays_title">Удалить праздники</string>
+    <string name="delete_before_today">Раньше сегодня</string>
+    <string name="delete_previous_years">Прошлые годы</string>
+    <string name="holidays_deleted_success">Прошлые праздники удалены</string>
+    <string name="scan_code_menu_title">Сканировать код</string>
+    <string name="create_pass_menu_title">Создать пропуск</string>
+    <string name="import_file_menu_title">Импортировать файл</string>
 
 
     <string name="drive_label">Drive</string>
