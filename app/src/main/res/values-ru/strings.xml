@@ -266,6 +266,11 @@
     <string name="scan_code_menu_title">Сканировать код</string>
     <string name="create_pass_menu_title">Создать пропуск</string>
     <string name="import_file_menu_title">Импортировать файл</string>
+    <string name="copy_log_content">Скопировать содержимое</string>
+    <string name="clear_alarms_menu">Сбросить будильники</string>
+    <string name="clear_log_menu">Очистить журнал</string>
+    <string name="copied_to_clipboard_msg">Скопировано в буфер обмена</string>
+    <string name="more_options">Другие параметры</string>
 
 
     <string name="drive_label">Drive</string>

@@ -266,6 +266,11 @@
     <string name="scan_code_menu_title">Code scannen</string>
     <string name="create_pass_menu_title">Pass erstellen</string>
     <string name="import_file_menu_title">Datei importieren</string>
+    <string name="copy_log_content">Inhalt kopieren</string>
+    <string name="clear_alarms_menu">Alarme zurücksetzen</string>
+    <string name="clear_log_menu">Protokoll löschen</string>
+    <string name="copied_to_clipboard_msg">In die Zwischenablage kopiert</string>
+    <string name="more_options">Weitere Optionen</string>
 
 
     <string name="pdf_print_title">PDF / Drucken</string>

@@ -266,6 +266,11 @@
     <string name="scan_code_menu_title">コードをスキャン</string>
     <string name="create_pass_menu_title">パスを作成</string>
     <string name="import_file_menu_title">ファイルをインポート</string>
+    <string name="copy_log_content">内容をコピー</string>
+    <string name="clear_alarms_menu">アラームを消去</string>
+    <string name="clear_log_menu">ログを消去</string>
+    <string name="copied_to_clipboard_msg">クリップボードにコピーしました</string>
+    <string name="more_options">その他のオプション</string>
 
 
     <string name="drive_label">Drive</string>

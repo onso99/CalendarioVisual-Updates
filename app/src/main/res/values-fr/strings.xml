@@ -266,6 +266,11 @@
     <string name="scan_code_menu_title">Scanner le code</string>
     <string name="create_pass_menu_title">Créer un pass</string>
     <string name="import_file_menu_title">Importer un fichier</string>
+    <string name="copy_log_content">Copier le contenu</string>
+    <string name="clear_alarms_menu">Effacer les alarmes</string>
+    <string name="clear_log_menu">Effacer le journal</string>
+    <string name="copied_to_clipboard_msg">Copié dans le presse-papiers</string>
+    <string name="more_options">Plus d\'options</string>
 
 
     <string name="drive_label">Drive</string>
