@@ -78,9 +78,9 @@ fun CarteraScreen(
                     if (parsedPass != null) {
                         PassManager.savePass(context, parsedPass)
                         passes = PassManager.getSavedPasses(context)
-                        context.showToast("Pase importado con éxito")
+                        context.showToast(R.string.pass_imported_success)
                     } else {
-                        context.showToast("No se pudo leer el archivo de pase")
+                        context.showToast(R.string.error_reading_pass_file)
                     }
                 }
             }
@@ -107,7 +107,7 @@ fun CarteraScreen(
                 passes = PassManager.getSavedPasses(context)
                 showCreatePassScreen = false
                 scannedCodeForCreate = ""
-                context.showToast("Pase creado con éxito")
+                context.showToast(R.string.pass_created_success)
             }
         )
         return
@@ -144,7 +144,7 @@ fun CarteraScreen(
                 PassManager.deletePass(context, passId)
                 passes = PassManager.getSavedPasses(context)
                 selectedPassToView = null
-                context.showToast("Pase eliminado")
+                context.showToast(R.string.pass_deleted_msg)
             }
         )
         return
@@ -169,7 +169,7 @@ fun CarteraScreen(
                     onDismissRequest = { showWalletMenu = false }
                 ) {
                     DropdownMenuItem(
-                        text = { Text("Importar archivo", color = CalendarioTheme.colors.textSystem) },
+                        text = { Text(stringResource(id = R.string.import_file_menu_title), color = CalendarioTheme.colors.textSystem) },
                         leadingIcon = { Icon(painter = painterResource(id = R.drawable.ic_folder_open_custom), contentDescription = null, tint = CalendarioTheme.colors.textSystem) },
                         onClick = {
                             showWalletMenu = false
@@ -177,7 +177,7 @@ fun CarteraScreen(
                         }
                     )
                     DropdownMenuItem(
-                        text = { Text("Crear pase", color = CalendarioTheme.colors.textSystem) },
+                        text = { Text(stringResource(id = R.string.create_pass_menu_title), color = CalendarioTheme.colors.textSystem) },
                         leadingIcon = { Icon(imageVector = Icons.Default.AddCard, contentDescription = null, tint = CalendarioTheme.colors.textSystem) },
                         onClick = {
                             showWalletMenu = false
@@ -185,7 +185,7 @@ fun CarteraScreen(
                         }
                     )
                     DropdownMenuItem(
-                        text = { Text("Escanear código", color = CalendarioTheme.colors.textSystem) },
+                        text = { Text(stringResource(id = R.string.scan_code_menu_title), color = CalendarioTheme.colors.textSystem) },
                         leadingIcon = { Icon(imageVector = Icons.Default.QrCodeScanner, contentDescription = null, tint = CalendarioTheme.colors.textSystem) },
                         onClick = {
                             showWalletMenu = false
@@ -201,10 +201,10 @@ fun CarteraScreen(
                                         showCreatePassScreen = true
                                     }
                                     .addOnFailureListener { e ->
-                                        context.showToast("Error al escanear: ${e.localizedMessage}")
+                                        context.showToast("Error: ${e.localizedMessage}")
                                     }
                             } catch (e: Exception) {
-                                context.showToast("Escáner no disponible: ${e.localizedMessage}")
+                                context.showToast("Error: ${e.localizedMessage}")
                             }
                         }
                     )
@@ -286,7 +286,7 @@ fun CarteraScreen(
                                     tint = Color.White
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
-                                Text("Importar pase (.pkpass / .cvo)")
+                                Text(stringResource(id = R.string.import_pass_button))
                             }
                         }
                     }
@@ -308,7 +308,7 @@ fun CarteraScreen(
                     if (sortedTrips.isNotEmpty()) {
                         item(key = "section_eventos") {
                             PassSectionGroup(
-                                title = "Eventos",
+                                title = stringResource(id = R.string.category_events),
                                 isFirst = true,
                                 passes = sortedTrips,
                                 reorderPassId = null,
@@ -322,7 +322,7 @@ fun CarteraScreen(
                     if (localCards.isNotEmpty()) {
                         item(key = "section_permanentes") {
                             PassSectionGroup(
-                                title = "Permanentes",
+                                title = stringResource(id = R.string.category_permanent),
                                 isFirst = sortedTrips.isEmpty(),
                                 passes = localCards,
                                 reorderPassId = reorderPassId,
@@ -384,7 +384,7 @@ private fun DeletePassDialog(
 ) {
     AppDialog(
         onDismissRequest = onDismissRequest,
-        title = "Eliminar pase",
+        title = stringResource(id = R.string.delete_pass_title),
         confirmButton = {
             DialogConfirmButton(
                 text = stringResource(id = R.string.delete),
@@ -397,7 +397,7 @@ private fun DeletePassDialog(
         }
     ) {
         Text(
-            text = "¿Eliminar el pase \"$passTitle\"?",
+            text = stringResource(id = R.string.delete_pass_confirm, passTitle),
             fontSize = 15.sp,
             color = CalendarioTheme.colors.textSystem
         )
@@ -907,19 +907,22 @@ private fun CreatePassScreen(
         else defaultTextColor
     }
 
+    val passNameErr = stringResource(R.string.error_enter_pass_name)
+    val passCodeErr = stringResource(R.string.error_enter_code_number)
+
     AppScreen(
-        title = "Crear pase",
+        title = stringResource(R.string.create_pass_title),
         onBackClick = backAction,
         scrollable = true,
         actions = {
             IconButton(
                 onClick = {
                     if (title.isBlank()) {
-                        context.showToast("Introduce el nombre del pase")
+                        context.showToast(passNameErr)
                         return@IconButton
                     }
                     if (codeNumber.isBlank()) {
-                        context.showToast("Introduce el número del código")
+                        context.showToast(passCodeErr)
                         return@IconButton
                     }
                     val jsonRaw = "{\"generic\": {\"primaryFields\": [{\"key\": \"code\", \"label\": \"$title\", \"value\": \"$codeNumber\"}]}}"
@@ -964,7 +967,7 @@ private fun CreatePassScreen(
             verticalArrangement = Arrangement.spacedBy(0.dp)
         ) {
             // Sección 1: Información básica
-            SectionTitle(text = "Información básica", isFirst = true, topPadding = 0.dp)
+            SectionTitle(text = stringResource(R.string.section_basic_info), isFirst = true, topPadding = 0.dp)
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -975,7 +978,7 @@ private fun CreatePassScreen(
                 TextField(
                     value = title,
                     onValueChange = { title = it },
-                    placeholder = { Text("Nombre del pase / Comercio", color = CalendarioTheme.colors.textSystem.copy(alpha = 0.5f)) },
+                    placeholder = { Text(stringResource(R.string.pass_name_hint), color = CalendarioTheme.colors.textSystem.copy(alpha = 0.5f)) },
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true,
                     colors = TextFieldDefaults.colors(
@@ -990,7 +993,7 @@ private fun CreatePassScreen(
                 TextField(
                     value = cardholder,
                     onValueChange = { cardholder = it },
-                    placeholder = { Text("Titular (Opcional)", color = CalendarioTheme.colors.textSystem.copy(alpha = 0.5f)) },
+                    placeholder = { Text(stringResource(R.string.pass_holder_hint), color = CalendarioTheme.colors.textSystem.copy(alpha = 0.5f)) },
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true,
                     colors = TextFieldDefaults.colors(
@@ -1004,7 +1007,7 @@ private fun CreatePassScreen(
             }
 
             // Sección 2: Código de barras
-            SectionTitle(text = "Código de barras", topPadding = 32.dp)
+            SectionTitle(text = stringResource(R.string.section_barcode), topPadding = 32.dp)
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -1015,7 +1018,7 @@ private fun CreatePassScreen(
                 TextField(
                     value = codeNumber,
                     onValueChange = { codeNumber = it },
-                    placeholder = { Text("Número del código", color = CalendarioTheme.colors.textSystem.copy(alpha = 0.5f)) },
+                    placeholder = { Text(stringResource(R.string.barcode_number_hint), color = CalendarioTheme.colors.textSystem.copy(alpha = 0.5f)) },
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true,
                     colors = TextFieldDefaults.colors(
@@ -1041,7 +1044,7 @@ private fun CreatePassScreen(
                     Spacer(modifier = Modifier.width(12.dp))
                     Icon(painter = painterResource(id = R.drawable.ic_barcode_outlined), contentDescription = null, tint = CalendarioTheme.colors.textSystem, modifier = Modifier.size(20.dp))
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Código de barras", color = CalendarioTheme.colors.textSystem, fontSize = 16.sp)
+                    Text(stringResource(R.string.barcode_option), color = CalendarioTheme.colors.textSystem, fontSize = 16.sp)
                 }
                 HorizontalDivider(color = CalendarioTheme.colors.settingsBackground, thickness = 1.dp)
 
@@ -1058,12 +1061,12 @@ private fun CreatePassScreen(
                     Spacer(modifier = Modifier.width(12.dp))
                     Icon(imageVector = Icons.Default.QrCode, contentDescription = null, tint = CalendarioTheme.colors.textSystem, modifier = Modifier.size(20.dp))
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Código QR", color = CalendarioTheme.colors.textSystem, fontSize = 16.sp)
+                    Text(stringResource(R.string.qr_code_option), color = CalendarioTheme.colors.textSystem, fontSize = 16.sp)
                 }
             }
 
             // Sección 3: Apariencia
-            SectionTitle(text = "Apariencia", topPadding = 32.dp)
+            SectionTitle(text = stringResource(R.string.section_appearance), topPadding = 32.dp)
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -1080,10 +1083,10 @@ private fun CreatePassScreen(
                         .padding(horizontal = 16.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("Color de fondo", color = CalendarioTheme.colors.textSystem, fontSize = 16.sp)
+                    Text(stringResource(R.string.color_background), color = CalendarioTheme.colors.textSystem, fontSize = 16.sp)
                     Spacer(modifier = Modifier.weight(1f))
                     if (bgHex.isNotBlank()) {
-                        TextButton(onClick = { bgHex = "" }) { Text("Restaurar", fontSize = 13.sp) }
+                        TextButton(onClick = { bgHex = "" }) { Text(stringResource(R.string.reset_color), fontSize = 13.sp) }
                         Spacer(modifier = Modifier.width(8.dp))
                     }
                     ColorBox(color = previewBg, onClick = { showColorPickerType = "bg" })
@@ -1099,10 +1102,10 @@ private fun CreatePassScreen(
                         .padding(horizontal = 16.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("Color de texto", color = CalendarioTheme.colors.textSystem, fontSize = 16.sp)
+                    Text(stringResource(R.string.color_text), color = CalendarioTheme.colors.textSystem, fontSize = 16.sp)
                     Spacer(modifier = Modifier.weight(1f))
                     if (textHex.isNotBlank()) {
-                        TextButton(onClick = { textHex = "" }) { Text("Restaurar", fontSize = 13.sp) }
+                        TextButton(onClick = { textHex = "" }) { Text(stringResource(R.string.reset_color), fontSize = 13.sp) }
                         Spacer(modifier = Modifier.width(8.dp))
                     }
                     ColorBox(color = previewTextColor, onClick = { showColorPickerType = "text" })

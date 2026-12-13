@@ -166,7 +166,7 @@ fun PdfExportScreen(
                                 if (file != null && file.exists()) {
                                     sharePdf(context, file)
                                 } else {
-                                    context.showToast("Error al generar PDF para compartir")
+                                    context.showToast(R.string.pdf_share_error)
                                 }
                             }
                         }
@@ -197,7 +197,7 @@ fun PdfExportScreen(
                                 if (file != null && file.exists()) {
                                     savePdfToDownloads(context, file, displayTitle.replace(" ", "_"))
                                 } else {
-                                    context.showToast("Error al generar PDF")
+                                    context.showToast(R.string.pdf_generate_error)
                                 }
                             }
                         }
@@ -228,7 +228,7 @@ fun PdfExportScreen(
                                 if (file != null && file.exists()) {
                                     printPdf(context, file, displayTitle)
                                 } else {
-                                    context.showToast("Error al generar PDF para imprimir")
+                                    context.showToast(R.string.pdf_print_error)
                                 }
                             }
                         }
@@ -474,9 +474,9 @@ private fun savePdfToDownloads(context: Context, sourceFile: File, displayName: 
                     input.copyTo(output)
                 }
             }
-            context.showToast("PDF guardado en Descargas")
+            context.showToast(R.string.pdf_saved_downloads)
         } else {
-            context.showToast("Error al guardar PDF en Descargas")
+            context.showToast(R.string.pdf_save_error)
         }
     } catch (e: Exception) {
         context.showToast("Error al guardar PDF: ${e.message}")

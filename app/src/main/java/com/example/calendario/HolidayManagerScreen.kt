@@ -556,12 +556,13 @@ fun HolidayManagerScreen(
     }
 
     if (showDeletePastDialog) {
+        val holidaysDeletedMsg = stringResource(id = R.string.holidays_deleted_success)
         AppDialog(
             onDismissRequest = { showDeletePastDialog = false },
-            title = "Eliminar festivos",
+            title = stringResource(id = R.string.delete_holidays_title),
             confirmButton = {
                 DialogConfirmButton(
-                    text = "Eliminar",
+                    text = stringResource(id = R.string.delete),
                     color = Color.Red,
                     onClick = {
                         showDeletePastDialog = false
@@ -576,7 +577,7 @@ fun HolidayManagerScreen(
                         SettingsManager.saveHolidayAdjustments(context, filtered)
                         adjustments = filtered
                         onRefresh()
-                        context.showToast("Festivos pasados eliminados")
+                        context.showToast(holidaysDeletedMsg)
                     }
                 )
             },
@@ -597,7 +598,7 @@ fun HolidayManagerScreen(
                         onClick = { deletePastOption = "before_today" }
                     )
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("Anteriores a hoy", color = CalendarioTheme.colors.textSystem, fontSize = 14.sp)
+                    Text(stringResource(id = R.string.delete_before_today), color = CalendarioTheme.colors.textSystem, fontSize = 14.sp)
                 }
                 Row(
                     modifier = Modifier
@@ -611,7 +612,7 @@ fun HolidayManagerScreen(
                         onClick = { deletePastOption = "previous_years" }
                     )
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("Años anteriores", color = CalendarioTheme.colors.textSystem, fontSize = 14.sp)
+                    Text(stringResource(id = R.string.delete_previous_years), color = CalendarioTheme.colors.textSystem, fontSize = 14.sp)
                 }
             }
         }

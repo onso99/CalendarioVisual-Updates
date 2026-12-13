@@ -1,3 +1,4 @@
+2026-12-13 - v3.10.05.04e Strings propagados al resto de idiomas
 2026-12-13 - v3.10.05.04d Depuración con menú 3 puntos
 2026-12-13 - v3.10.05.04c Strings traducidas al resto de idiomas
 2026-12-13 - v3.10.05.04b Escanear código

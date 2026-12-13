@@ -89,6 +89,7 @@ fun PassDetailScreen(
     )
     val passFieldSpacing = (-8).dp
     val scrollState = rememberScrollState()
+    val shareTitle = stringResource(id = R.string.share_pass_menu_title)
     var showAddEventScreen by remember { mutableStateOf(false) }
     var editableCalendars by remember { mutableStateOf<List<CalendarInfo>>(emptyList()) }
     var initialCalendar by remember { mutableStateOf<CalendarInfo?>(null) }
@@ -194,7 +195,7 @@ fun PassDetailScreen(
                         onDismissRequest = { showPassMenu = false }
                     ) {
                         DropdownMenuItem(
-                            text = { Text("Compartir pase", color = CalendarioTheme.colors.textSystem) },
+                            text = { Text(stringResource(id = R.string.share_pass_menu_title), color = CalendarioTheme.colors.textSystem) },
                             leadingIcon = { Icon(painter = painterResource(id = R.drawable.ic_share_outlined), contentDescription = null, tint = CalendarioTheme.colors.textSystem) },
                             onClick = {
                                 showPassMenu = false
@@ -216,12 +217,12 @@ fun PassDetailScreen(
                                     addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                                     clipData = android.content.ClipData.newRawUri(pass.title, contentUri)
                                 }
-                                context.startActivity(Intent.createChooser(intent, "Compartir pase"))
+                                context.startActivity(Intent.createChooser(intent, shareTitle))
                             }
                         )
                         if (!pass.isTripPass()) {
                             DropdownMenuItem(
-                                text = { Text("Personalizar pase", color = CalendarioTheme.colors.textSystem) },
+                                text = { Text(stringResource(id = R.string.customize_pass_menu_title), color = CalendarioTheme.colors.textSystem) },
                                 leadingIcon = { Icon(imageVector = Icons.Default.Edit, contentDescription = null, tint = CalendarioTheme.colors.textSystem) },
                                 onClick = {
                                     showPassMenu = false
@@ -230,7 +231,7 @@ fun PassDetailScreen(
                             )
                         }
                         DropdownMenuItem(
-                            text = { Text("Eliminar pase", color = CalendarioTheme.colors.textSystem) },
+                            text = { Text(stringResource(id = R.string.delete_pass_menu_title), color = CalendarioTheme.colors.textSystem) },
                             leadingIcon = { Icon(painter = painterResource(id = R.drawable.ic_delete_outlined), contentDescription = null, tint = Color.Red) },
                             onClick = {
                                 showPassMenu = false
@@ -704,7 +705,7 @@ fun PassDetailScreen(
             onBackPress = { showAddEventScreen = false },
             onSave = {
                 showAddEventScreen = false
-                context.showToast("Evento añadido al calendario")
+                context.showToast(R.string.event_added_to_calendar)
             },
             onDelete = { showAddEventScreen = false },
             editableCalendars = editableCalendars,
@@ -718,7 +719,7 @@ fun PassDetailScreen(
     if (showDeleteConfirmation) {
         AppDialog(
             onDismissRequest = { showDeleteConfirmation = false },
-            title = "Eliminar pase",
+            title = stringResource(id = R.string.delete_pass_title),
             confirmButton = {
                 DialogConfirmButton(
                     text = stringResource(id = R.string.delete),
@@ -734,7 +735,7 @@ fun PassDetailScreen(
             }
         ) {
             Text(
-                text = "¿Eliminar el pase \"${pass.title}\"?",
+                text = stringResource(id = R.string.delete_pass_confirm, pass.title),
                 fontSize = 15.sp,
                 color = CalendarioTheme.colors.textSystem
             )
