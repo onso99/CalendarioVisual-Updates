@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -23,7 +24,7 @@ import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -367,13 +368,14 @@ fun HolidayManagerScreen(
                     }
                 )
 
-                HorizontalDivider(color = CalendarioTheme.colors.textSystem.copy(alpha = 0.2f))
+                HorizontalDivider(color = CalendarioTheme.colors.settingsBackground, thickness = 1.dp)
 
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .height(52.dp)
                         .clickable(enabled = !isFromExistingGoogleEvent) { showDatePicker = true }
-                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                        .padding(horizontal = 16.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     val locale = LocalConfiguration.current.locales[0]
@@ -392,12 +394,13 @@ fun HolidayManagerScreen(
                 
 
 
-                HorizontalDivider(color = CalendarioTheme.colors.textSystem.copy(alpha = 0.2f))
+                HorizontalDivider(color = CalendarioTheme.colors.settingsBackground, thickness = 1.dp)
 
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                        .height(52.dp)
+                        .padding(horizontal = 16.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
@@ -420,80 +423,96 @@ fun HolidayManagerScreen(
                 modifier = Modifier.fillMaxWidth()
             )
             
-            LazyColumn(
-                state = listState,
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(4.dp)
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(getThemeCardBackground())
+                    .border(1.dp, CalendarioTheme.colors.textSystem.copy(alpha = 0.15f), RoundedCornerShape(16.dp))
             ) {
-                items(sortedAdjustments) { adj ->
-                    val isGoogleAdjustment = adj.originalEventId != null
-                    val isSelected = selectedAdjustments.contains(adj)
-                    val isEditing = editingAdjustment == adj
+                LazyColumn(
+                    state = listState,
+                    modifier = Modifier.fillMaxSize(),
+                    verticalArrangement = Arrangement.spacedBy(0.dp)
+                ) {
+                    itemsIndexed(sortedAdjustments) { index, adj ->
+                        val isGoogleAdjustment = adj.originalEventId != null
+                        val isSelected = selectedAdjustments.contains(adj)
+                        val isEditing = editingAdjustment == adj
 
-                    val calendarName = remember(adj, uiState.eventsByDate, uiState.availableCalendars) {
-                        if (adj.isManual) {
-                            null // Creado explícitamente a mano -> Sin calendario
-                        } else if (adj.originalEventId != null) {
-                            // Tiene ID original de Google explícito
-                            val allEvents = uiState.eventsByDate.values.flatten()
-                            val matchingEvent = allEvents.find { it.id == adj.originalEventId }
-                            val cal = if (matchingEvent != null) {
-                                uiState.availableCalendars.find { it.id == matchingEvent.calendarId }
-                            } else {
-                                uiState.availableCalendars.find { 
-                                    it.accountName.contains("holiday", ignoreCase = true) || 
-                                    it.displayName.contains("Festivo", ignoreCase = true) || 
-                                    it.displayName.contains("Holiday", ignoreCase = true) 
+                        val calendarName = remember(adj, uiState.eventsByDate, uiState.availableCalendars) {
+                            if (adj.isManual) {
+                                null // Creado explícitamente a mano -> Sin calendario
+                            } else if (adj.originalEventId != null) {
+                                // Tiene ID original de Google explícito
+                                val allEvents = uiState.eventsByDate.values.flatten()
+                                val matchingEvent = allEvents.find { it.id == adj.originalEventId }
+                                val cal = if (matchingEvent != null) {
+                                    uiState.availableCalendars.find { it.id == matchingEvent.calendarId }
+                                } else {
+                                    uiState.availableCalendars.find { 
+                                        it.accountName.contains("holiday", ignoreCase = true) || 
+                                        it.displayName.contains("Festivo", ignoreCase = true) || 
+                                        it.displayName.contains("Holiday", ignoreCase = true) 
+                                    }
                                 }
-                            }
-                            cal?.displayName ?: "Google Calendar"
-                        } else {
-                            // Registros antiguos sin marcas nuevas -> Sin información de origen por seguridad
-                            null
-                        }
-                    }
-
-                    HolidayAdjustmentItem(
-                        adjustment = adj,
-                        isSelected = isSelected,
-                        isEditing = isEditing,
-                        calendarName = calendarName,
-                        onSelectToggle = {
-                            selectedAdjustments = if (isSelected) {
-                                selectedAdjustments - adj
+                                cal?.displayName ?: "Google Calendar"
                             } else {
-                                selectedAdjustments + adj
+                                // Registros antiguos sin marcas nuevas -> Sin información de origen por seguridad
+                                null
                             }
-                        },
-                        onClick = {
-                            if (isSelectionMode) {
+                        }
+
+                        HolidayAdjustmentItem(
+                            adjustment = adj,
+                            isSelected = isSelected,
+                            isEditing = isEditing,
+                            calendarName = calendarName,
+                            onSelectToggle = {
                                 selectedAdjustments = if (isSelected) {
                                     selectedAdjustments - adj
                                 } else {
                                     selectedAdjustments + adj
                                 }
-                            } else {
-                                title = adj.title
-                                val isPastYear = adj.date.year < LocalDate.now().year
-                                if (isPastYear && !isGoogleAdjustment) {
-                                    date = adj.date.withYear(LocalDate.now().year)
-                                    isHoliday = true
-                                    currentOriginalEventId = null
-                                    editingAdjustment = null
-                                    showDatePicker = true
+                            },
+                            onClick = {
+                                if (isSelectionMode) {
+                                    selectedAdjustments = if (isSelected) {
+                                        selectedAdjustments - adj
+                                    } else {
+                                        selectedAdjustments + adj
+                                    }
                                 } else {
-                                    date = adj.date
-                                    isHoliday = adj.type == HolidayAdjustmentType.HOLIDAY
-                                    currentOriginalEventId = adj.originalEventId
-                                    editingAdjustment = adj
+                                    title = adj.title
+                                    val isPastYear = adj.date.year < LocalDate.now().year
+                                    if (isPastYear && !isGoogleAdjustment) {
+                                        date = adj.date.withYear(LocalDate.now().year)
+                                        isHoliday = true
+                                        currentOriginalEventId = null
+                                        editingAdjustment = null
+                                        showDatePicker = true
+                                    } else {
+                                        date = adj.date
+                                        isHoliday = adj.type == HolidayAdjustmentType.HOLIDAY
+                                        currentOriginalEventId = adj.originalEventId
+                                        editingAdjustment = adj
+                                    }
+                                    refTitle = title
+                                    refDate = date
+                                    refIsHoliday = isHoliday
                                 }
-                                refTitle = title
-                                refDate = date
-                                refIsHoliday = isHoliday
-                            }
-                        },
-                        festivoColor = festivoColor
-                    )
+                            },
+                            festivoColor = festivoColor
+                        )
+
+                        if (index < sortedAdjustments.size - 1) {
+                            HorizontalDivider(
+                                color = CalendarioTheme.colors.settingsBackground,
+                                thickness = 1.dp
+                            )
+                        }
+                    }
                 }
             }
         }
