@@ -282,6 +282,7 @@
     <string name="copy_log_content">Copy content</string>
     <string name="clear_alarms_menu">Clear alarms</string>
     <string name="clear_log_menu">Clear log</string>
+    <string name="long_press_to_move_passes">Long press to move passes</string>
     <string name="copied_to_clipboard_msg">Copied to clipboard</string>
     <string name="share_theme_action">Share</string>
     <string name="import_theme_action">Import</string>

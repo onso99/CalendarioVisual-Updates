@@ -21,7 +21,10 @@ import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material.icons.filled.CardMembership
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.MoreVert
+import kotlinx.coroutines.delay
+import kotlin.time.Duration.Companion.milliseconds
 import androidx.compose.material.icons.filled.QrCode
 import androidx.compose.material.icons.filled.QrCodeScanner
 import androidx.compose.material.icons.filled.Refresh
@@ -60,6 +63,20 @@ fun CarteraScreen(
     var scannedCodeForCreate by remember { mutableStateOf("") }
     var scannedIsQrForCreate by remember { mutableStateOf(false) }
     var reorderPassId by remember { mutableStateOf<String?>(null) }
+
+    var infoMessage by remember { mutableStateOf<String?>(null) }
+    val hintMsg = stringResource(id = R.string.long_press_to_move_passes)
+
+    LaunchedEffect(Unit) {
+        infoMessage = hintMsg
+    }
+
+    LaunchedEffect(infoMessage) {
+        if (infoMessage != null) {
+            delay(5000.milliseconds)
+            infoMessage = null
+        }
+    }
 
     LaunchedEffect(initialPass) {
         if (initialPass != null) {
@@ -153,6 +170,10 @@ fun CarteraScreen(
     AppScreen(
         title = stringResource(id = R.string.wallet_title),
         onBackClick = onBackPress,
+        bannerMessage = infoMessage,
+        isBannerVisible = infoMessage != null,
+        bannerIcon = Icons.Default.Info,
+        bannerIconColor = CalendarioTheme.colors.cabecera,
         scrollable = false,
         actions = {
             var showWalletMenu by remember { mutableStateOf(false) }

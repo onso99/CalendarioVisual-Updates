@@ -284,6 +284,7 @@
     <string name="copy_log_content">Скопировать содержимое</string>
     <string name="clear_alarms_menu">Сбросить будильники</string>
     <string name="clear_log_menu">Очистить журнал</string>
+    <string name="long_press_to_move_passes">Долгое нажатие для перемещения пропусков</string>
     <string name="copied_to_clipboard_msg">Скопировано в буфер обмена</string>
     <string name="share_theme_action">Поделиться</string>
     <string name="import_theme_action">Импортировать</string>

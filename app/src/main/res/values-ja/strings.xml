@@ -284,6 +284,7 @@
     <string name="copy_log_content">内容をコピー</string>
     <string name="clear_alarms_menu">アラームを消去</string>
     <string name="clear_log_menu">ログを消去</string>
+    <string name="long_press_to_move_passes">長押ししてパスを移動</string>
     <string name="copied_to_clipboard_msg">クリップボードにコピーしました</string>
     <string name="share_theme_action">共有</string>
     <string name="import_theme_action">インポート</string>

@@ -285,6 +285,7 @@
     <string name="copy_log_content">Copiar contingut</string>
     <string name="clear_alarms_menu">Netejar alarmes</string>
     <string name="clear_log_menu">Esborrar registre</string>
+    <string name="long_press_to_move_passes">Prement llargament per moure passis</string>
     <string name="copied_to_clipboard_msg">Copiat al porta-retalls</string>
     <string name="share_theme_action">Compartir</string>
     <string name="import_theme_action">Importar</string>

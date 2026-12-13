@@ -284,6 +284,7 @@
     <string name="copy_log_content">Inhalt kopieren</string>
     <string name="clear_alarms_menu">Alarme zurücksetzen</string>
     <string name="clear_log_menu">Protokoll löschen</string>
+    <string name="long_press_to_move_passes">Langes Drücken zum Verschieben von Pässen</string>
     <string name="copied_to_clipboard_msg">In die Zwischenablage kopiert</string>
     <string name="share_theme_action">Teilen</string>
     <string name="import_theme_action">Importieren</string>

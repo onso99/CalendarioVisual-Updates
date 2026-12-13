@@ -284,6 +284,7 @@
     <string name="copy_log_content">Copier le contenu</string>
     <string name="clear_alarms_menu">Effacer les alarmes</string>
     <string name="clear_log_menu">Effacer le journal</string>
+    <string name="long_press_to_move_passes">Appui long pour déplacer les pass</string>
     <string name="copied_to_clipboard_msg">Copié dans le presse-papiers</string>
     <string name="share_theme_action">Partager</string>
     <string name="import_theme_action">Importer</string>
