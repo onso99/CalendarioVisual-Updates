@@ -38,6 +38,14 @@ object WidgetStateManager {
     
     private val gson = Gson()
     private val scope = CoroutineScope(Dispatchers.Main + SupervisorJob())
+    private val REGEX_EMOJI = Regex("[\\p{So}\\p{Cn}\\p{Cs}\\p{Cf}]|[\\uD83C-\\uDBFF][\\uDC00-\\uDFFF]")
+
+    private fun String.stripEmojis(): String {
+        val cleaned = REGEX_EMOJI.replace(this, "")
+            .replace(Regex("\\s+"), " ")
+            .trim()
+        return cleaned.ifBlank { this }
+    }
 
     fun refreshWithCurrentEvents(context: Context, providedEvents: List<Festivo>? = null) {
         scheduleWidgetRefreshWorker(context)
@@ -122,7 +130,7 @@ object WidgetStateManager {
                 val isDismissed = AlarmUtils.isAlarmPassedOrDismissed(context, event)
                 WidgetEvent(
                     id = event.id,
-                    title = event.title,
+                    title = event.title.stripEmojis(),
                     dateEpochDay = event.date.toEpochDay(),
                     startTimeStr = event.startTime?.toString(),
                     isAllDay = event.isAllDay,
