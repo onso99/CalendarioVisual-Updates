@@ -249,7 +249,7 @@
     <string name="section_barcode">バーコード</string>
     <string name="barcode_number_hint">コード番号</string>
     <string name="barcode_option">バーコード</string>
-    <string name="qr_code_option">QRコード</string>
+    <string name="qr_code_option">QR</string>
     <string name="section_appearance">外観</string>
     <string name="color_background">背景色</string>
     <string name="color_text">文字色</string>

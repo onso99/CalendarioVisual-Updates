@@ -247,7 +247,7 @@
     <string name="section_barcode">Barcode</string>
     <string name="barcode_number_hint">Code number</string>
     <string name="barcode_option">Barcode</string>
-    <string name="qr_code_option">QR code</string>
+    <string name="qr_code_option">QR</string>
     <string name="section_appearance">Appearance</string>
     <string name="color_background">Background color</string>
     <string name="color_text">Text color</string>

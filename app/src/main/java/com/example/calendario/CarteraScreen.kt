@@ -1085,37 +1085,94 @@ private fun CreatePassScreen(
                 )
                 HorizontalDivider(color = CalendarioTheme.colors.settingsBackground, thickness = 1.dp)
 
-                // Opción Código de barras
+                // Fila de Chips: Barras vs QR
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(52.dp)
-                        .clickable { isQrCode = false }
-                        .padding(horizontal = 16.dp),
+                        .padding(horizontal = 12.dp, vertical = 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    RadioButton(selected = !isQrCode, onClick = { isQrCode = false })
-                    Spacer(modifier = Modifier.width(12.dp))
-                    Icon(painter = painterResource(id = R.drawable.ic_barcode_outlined), contentDescription = null, tint = CalendarioTheme.colors.textSystem, modifier = Modifier.size(20.dp))
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(stringResource(R.string.barcode_option), color = CalendarioTheme.colors.textSystem, fontSize = 16.sp)
-                }
-                HorizontalDivider(color = CalendarioTheme.colors.settingsBackground, thickness = 1.dp)
+                    val brandColor = CalendarioTheme.colors.cabecera
+                    
+                    // Chip 1: Barras
+                    val chip1Bg = if (!isQrCode) brandColor.copy(alpha = 0.12f) else Color.Transparent
+                    val chip1Border = if (!isQrCode) brandColor else CalendarioTheme.colors.textSystem.copy(alpha = 0.15f)
+                    val chip1ContentColor = if (!isQrCode) brandColor else CalendarioTheme.colors.textSystem.copy(alpha = 0.7f)
 
-                // Opción Código QR
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(52.dp)
-                        .clickable { isQrCode = true }
-                        .padding(horizontal = 16.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    RadioButton(selected = isQrCode, onClick = { isQrCode = true })
-                    Spacer(modifier = Modifier.width(12.dp))
-                    Icon(imageVector = Icons.Default.QrCode, contentDescription = null, tint = CalendarioTheme.colors.textSystem, modifier = Modifier.size(20.dp))
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(stringResource(R.string.qr_code_option), color = CalendarioTheme.colors.textSystem, fontSize = 16.sp)
+                    Surface(
+                        onClick = { isQrCode = false },
+                        shape = RoundedCornerShape(10.dp),
+                        color = chip1Bg,
+                        border = androidx.compose.foundation.BorderStroke(1.dp, chip1Border),
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(36.dp)
+                    ) {
+                        Box(
+                            contentAlignment = Alignment.Center,
+                            modifier = Modifier.fillMaxSize()
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.Center
+                            ) {
+                                Icon(
+                                    painter = painterResource(id = R.drawable.ic_barcode_outlined),
+                                    contentDescription = null,
+                                    tint = chip1ContentColor,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text(
+                                    text = stringResource(R.string.barcode_option),
+                                    fontSize = 14.sp,
+                                    fontWeight = FontWeight.Medium,
+                                    color = chip1ContentColor
+                                )
+                            }
+                        }
+                    }
+
+                    // Chip 2: QR
+                    val chip2Bg = if (isQrCode) brandColor.copy(alpha = 0.12f) else Color.Transparent
+                    val chip2Border = if (isQrCode) brandColor else CalendarioTheme.colors.textSystem.copy(alpha = 0.15f)
+                    val chip2ContentColor = if (isQrCode) brandColor else CalendarioTheme.colors.textSystem.copy(alpha = 0.7f)
+
+                    Surface(
+                        onClick = { isQrCode = true },
+                        shape = RoundedCornerShape(10.dp),
+                        color = chip2Bg,
+                        border = androidx.compose.foundation.BorderStroke(1.dp, chip2Border),
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(36.dp)
+                    ) {
+                        Box(
+                            contentAlignment = Alignment.Center,
+                            modifier = Modifier.fillMaxSize()
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.Center
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.QrCode,
+                                    contentDescription = null,
+                                    tint = chip2ContentColor,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text(
+                                    text = stringResource(R.string.qr_code_option),
+                                    fontSize = 14.sp,
+                                    fontWeight = FontWeight.Medium,
+                                    color = chip2ContentColor
+                                )
+                            }
+                        }
+                    }
                 }
             }
 

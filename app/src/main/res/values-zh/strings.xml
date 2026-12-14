@@ -249,7 +249,7 @@
     <string name="section_barcode">条形码</string>
     <string name="barcode_number_hint">代码编号</string>
     <string name="barcode_option">条形码</string>
-    <string name="qr_code_option">二维码</string>
+    <string name="qr_code_option">QR</string>
     <string name="section_appearance">外观</string>
     <string name="color_background">背景颜色</string>
     <string name="color_text">文本颜色</string>

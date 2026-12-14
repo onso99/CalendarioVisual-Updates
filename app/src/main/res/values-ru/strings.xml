@@ -249,7 +249,7 @@
     <string name="section_barcode">Штрих-код</string>
     <string name="barcode_number_hint">Номер кода</string>
     <string name="barcode_option">Штрих-код</string>
-    <string name="qr_code_option">QR-код</string>
+    <string name="qr_code_option">QR</string>
     <string name="section_appearance">Внешний вид</string>
     <string name="color_background">Цвет фона</string>
     <string name="color_text">Цвет текста</string>

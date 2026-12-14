@@ -1,3 +1,5 @@
+2026-12-14 - v3.10.08 Crear pase: botones chips
+2026-12-14 - v3.10.07 Cartera: Iconos de movimiento de tarjetas con ancho 48.dp y opacidad 90%
 2026-12-13 - v3.10.06 Cartera: mensaje "Pulsación larga para mover pases"
 2026-12-13 - v3.10.05.04h Nuevo evento: aspecto mejorado
 2026-12-13 - v3.10.05.04g Gestor de festivos: aspecto mejorado
