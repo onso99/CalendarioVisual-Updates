@@ -259,6 +259,7 @@
     <string name="delete_before_today">Gaur baino lehenagokoak</string>
     <string name="delete_previous_years">Aurreko urteak</string>
     <string name="holidays_deleted_success">Iraganeko jaiegunak ezabatuta</string>
+    <string name="past_holidays_label">Iraganekoak</string>
     <string name="scan_code_menu_title">Eskaneatu kodea</string>
     <string name="create_pass_menu_title">Sortu pasea</string>
     <string name="import_file_menu_title">Inportatu pasea</string>

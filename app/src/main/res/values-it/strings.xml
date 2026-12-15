@@ -261,6 +261,7 @@
     <string name="delete_before_today">Precedenti a oggi</string>
     <string name="delete_previous_years">Anni precedenti</string>
     <string name="holidays_deleted_success">Festività passate eliminate</string>
+    <string name="past_holidays_label">Passati</string>
     <string name="scan_code_menu_title">Scansiona codice</string>
     <string name="create_pass_menu_title">Crea pass</string>
     <string name="import_file_menu_title">Importa pass</string>

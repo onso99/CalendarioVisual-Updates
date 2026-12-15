@@ -1,8 +1,10 @@
 package com.example.calendario
 
+import com.example.calendario.database.AppDatabase
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.milliseconds
-import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -210,29 +212,18 @@ fun HolidayManagerScreen(
     val isSelectionMode = selectedAdjustments.isNotEmpty()
     val allSelected = selectedAdjustments.size == adjustments.size && adjustments.isNotEmpty()
 
-    val listState = rememberLazyListState()
+    val activeListState = rememberLazyListState()
+    val pastListState = rememberLazyListState()
+    val today = remember { LocalDate.now() }
     val sortedAdjustments = remember(adjustments) { adjustments.sortedByDescending { it.date } }
-
-    LaunchedEffect(sortedAdjustments) {
-        if (sortedAdjustments.isNotEmpty()) {
-            val today = LocalDate.now()
-            val idx = sortedAdjustments.indexOfFirst { it.date <= today }
-            val targetIndex = if (idx != -1) idx else 0
-            if (targetIndex >= 0 && targetIndex < sortedAdjustments.size) {
-                listState.scrollToItem(targetIndex)
-            }
-        }
+    val (activeAdjustments, pastAdjustments) = remember(sortedAdjustments, today) {
+        sortedAdjustments.partition { !it.date.isBefore(today) }
     }
 
-    // Efecto de rebote sutil en píxeles (scroll hint) si la lista es larga
-    LaunchedEffect(Unit) {
-        if (sortedAdjustments.size > 2) {
-            delay(800.milliseconds)
-            try {
-                listState.animateScrollBy(50f)
-                delay(300.milliseconds)
-                listState.animateScrollBy(-50f)
-            } catch (_: Exception) {}
+    LaunchedEffect(activeAdjustments) {
+        if (activeAdjustments.isNotEmpty()) {
+            val targetIndex = activeAdjustments.size - 1
+            activeListState.scrollToItem(targetIndex)
         }
     }
 
@@ -299,7 +290,7 @@ fun HolidayManagerScreen(
                                 leadingIcon = { Icon(painter = painterResource(id = R.drawable.ic_save_outlined), contentDescription = null, tint = CalendarioTheme.colors.textSystem) },
                                 onClick = {
                                     showHolidayMenu = false
-                                    CvoHelper.shareHolidaysPackage(context, adjustments)
+                                    CvoHelper.shareHolidaysPackage(context, activeAdjustments)
                                 }
                             )
                             DropdownMenuItem(
@@ -417,7 +408,7 @@ fun HolidayManagerScreen(
                 }
             }
 
-            // --- SECCIÓN LISTADO ---
+            // --- SECCIÓN 1: FESTIVOS LOCALES ---
             SectionTitle(
                 text = stringResource(id = R.string.local_holidays_label), 
                 modifier = Modifier.fillMaxWidth()
@@ -426,26 +417,25 @@ fun HolidayManagerScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .weight(1f)
+                    .weight(if (pastAdjustments.isEmpty()) 6f else 4f)
                     .clip(RoundedCornerShape(16.dp))
                     .background(getThemeCardBackground())
                     .border(1.dp, CalendarioTheme.colors.textSystem.copy(alpha = 0.15f), RoundedCornerShape(16.dp))
             ) {
                 LazyColumn(
-                    state = listState,
+                    state = activeListState,
                     modifier = Modifier.fillMaxSize(),
                     verticalArrangement = Arrangement.spacedBy(0.dp)
                 ) {
-                    itemsIndexed(sortedAdjustments) { index, adj ->
+                    itemsIndexed(activeAdjustments) { index, adj ->
                         val isGoogleAdjustment = adj.originalEventId != null
                         val isSelected = selectedAdjustments.contains(adj)
                         val isEditing = editingAdjustment == adj
 
                         val calendarName = remember(adj, uiState.eventsByDate, uiState.availableCalendars) {
                             if (adj.isManual) {
-                                null // Creado explícitamente a mano -> Sin calendario
+                                null
                             } else if (adj.originalEventId != null) {
-                                // Tiene ID original de Google explícito
                                 val allEvents = uiState.eventsByDate.values.flatten()
                                 val matchingEvent = allEvents.find { it.id == adj.originalEventId }
                                 val cal = if (matchingEvent != null) {
@@ -459,7 +449,6 @@ fun HolidayManagerScreen(
                                 }
                                 cal?.displayName ?: "Google Calendar"
                             } else {
-                                // Registros antiguos sin marcas nuevas -> Sin información de origen por seguridad
                                 null
                             }
                         }
@@ -506,11 +495,111 @@ fun HolidayManagerScreen(
                             festivoColor = festivoColor
                         )
 
-                        if (index < sortedAdjustments.size - 1) {
+                        if (index < activeAdjustments.size - 1) {
                             HorizontalDivider(
                                 color = CalendarioTheme.colors.settingsBackground,
                                 thickness = 1.dp
                             )
+                        }
+                    }
+                }
+            }
+
+            // --- SECCIÓN 2: PASADOS ---
+            if (pastAdjustments.isNotEmpty()) {
+                SectionTitle(
+                    text = stringResource(id = R.string.past_holidays_label), 
+                    modifier = Modifier.fillMaxWidth(),
+                    topPadding = 32.dp
+                )
+                
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(2f)
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(getThemeCardBackground())
+                        .border(1.dp, CalendarioTheme.colors.textSystem.copy(alpha = 0.15f), RoundedCornerShape(16.dp))
+                ) {
+                    LazyColumn(
+                        state = pastListState,
+                        modifier = Modifier.fillMaxSize(),
+                        verticalArrangement = Arrangement.spacedBy(0.dp)
+                    ) {
+                        itemsIndexed(pastAdjustments) { index, adj ->
+                            val isGoogleAdjustment = adj.originalEventId != null
+                            val isSelected = selectedAdjustments.contains(adj)
+                            val isEditing = editingAdjustment == adj
+
+                            val calendarName = remember(adj, uiState.eventsByDate, uiState.availableCalendars) {
+                                if (adj.isManual) {
+                                    null
+                                } else if (adj.originalEventId != null) {
+                                    val allEvents = uiState.eventsByDate.values.flatten()
+                                    val matchingEvent = allEvents.find { it.id == adj.originalEventId }
+                                    val cal = if (matchingEvent != null) {
+                                        uiState.availableCalendars.find { it.id == matchingEvent.calendarId }
+                                    } else {
+                                        uiState.availableCalendars.find { 
+                                            it.accountName.contains("holiday", ignoreCase = true) || 
+                                            it.displayName.contains("Festivo", ignoreCase = true) || 
+                                            it.displayName.contains("Holiday", ignoreCase = true) 
+                                        }
+                                    }
+                                    cal?.displayName ?: "Google Calendar"
+                                } else {
+                                    null
+                                }
+                            }
+
+                            HolidayAdjustmentItem(
+                                adjustment = adj,
+                                isSelected = isSelected,
+                                isEditing = isEditing,
+                                calendarName = calendarName,
+                                onSelectToggle = {
+                                    selectedAdjustments = if (isSelected) {
+                                        selectedAdjustments - adj
+                                    } else {
+                                        selectedAdjustments + adj
+                                    }
+                                },
+                                onClick = {
+                                    if (isSelectionMode) {
+                                        selectedAdjustments = if (isSelected) {
+                                            selectedAdjustments - adj
+                                        } else {
+                                            selectedAdjustments + adj
+                                        }
+                                    } else {
+                                        title = adj.title
+                                        val isPastYear = adj.date.year < LocalDate.now().year
+                                        if (isPastYear && !isGoogleAdjustment) {
+                                            date = adj.date.withYear(LocalDate.now().year)
+                                            isHoliday = true
+                                            currentOriginalEventId = null
+                                            editingAdjustment = null
+                                            showDatePicker = true
+                                        } else {
+                                            date = adj.date
+                                            isHoliday = adj.type == HolidayAdjustmentType.HOLIDAY
+                                            currentOriginalEventId = adj.originalEventId
+                                            editingAdjustment = adj
+                                        }
+                                        refTitle = title
+                                        refDate = date
+                                        refIsHoliday = isHoliday
+                                    }
+                                },
+                                festivoColor = festivoColor
+                            )
+
+                            if (index < pastAdjustments.size - 1) {
+                                HorizontalDivider(
+                                    color = CalendarioTheme.colors.settingsBackground,
+                                    thickness = 1.dp
+                                )
+                            }
                         }
                     }
                 }
@@ -586,15 +675,54 @@ fun HolidayManagerScreen(
                     onClick = {
                         showDeletePastDialog = false
                         val current = SettingsManager.getHolidayAdjustments(context).toMutableList()
-                        val today = LocalDate.now()
                         val currentYear = today.year
-                        val filtered = if (deletePastOption == "before_today") {
-                            current.filter { !it.date.isBefore(today) }
+                        val (toRemove, toKeep) = if (deletePastOption == "before_today") {
+                            current.partition { it.date.isBefore(today) }
                         } else {
-                            current.filter { it.date.year >= currentYear }
+                            current.partition { it.date.year < currentYear }
                         }
-                        SettingsManager.saveHolidayAdjustments(context, filtered)
-                        adjustments = filtered
+
+                        val db = AppDatabase.getDatabase(context)
+                        val entitiesToArchive = toRemove.filter { it.type == HolidayAdjustmentType.HOLIDAY && it.isManual }.map { adj ->
+                            com.example.calendario.database.EventEntity(
+                                adn = Festivo.generateAdn(adj.date, adj.title, null),
+                                googleId = 0L,
+                                title = adj.title,
+                                description = null,
+                                date = adj.date.toString(),
+                                startTime = null,
+                                endTime = null,
+                                isAllDay = true,
+                                calendarId = -1L,
+                                isFromHolidaySource = true,
+                                rrule = null,
+                                age = null,
+                                isBirthday = false,
+                                originalBirthDate = null,
+                                isLongPeriod = false,
+                                lane = null,
+                                totalDays = 1,
+                                currentDay = 1,
+                                customColor = null,
+                                fullStartMillis = null,
+                                fullEndMillis = null,
+                                repeatCount = null,
+                                repeatIndex = null,
+                                hasIncident = false,
+                                originalId = null,
+                                lastModified = System.currentTimeMillis(),
+                                isDeleted = false,
+                                isGhost = false
+                            )
+                        }
+                        if (entitiesToArchive.isNotEmpty()) {
+                            kotlinx.coroutines.CoroutineScope(Dispatchers.IO).launch {
+                                db.calendarDao().upsertEvents(entitiesToArchive)
+                            }
+                        }
+
+                        SettingsManager.saveHolidayAdjustments(context, toKeep)
+                        adjustments = toKeep
                         onRefresh()
                         context.showToast(holidaysDeletedMsg)
                     }

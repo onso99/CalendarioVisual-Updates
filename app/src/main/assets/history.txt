@@ -1,3 +1,4 @@
+2026-12-15 - v3.10.10 Gestor de festivos: secciones Festivos locales y Pasados
 2026-12-14 - v3.10.09 Widget: filtrado Unicode que elimina caracteres surogados 4bytes y Emojis del título de los eventos
 2026-12-14 - v3.10.08 Crear pase: botones chips
 2026-12-14 - v3.10.07 Cartera: Iconos de movimiento de tarjetas con ancho 48.dp y opacidad 90%

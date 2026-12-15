@@ -260,6 +260,7 @@
     <string name="delete_before_today">Antérieurs à aujourd\'hui</string>
     <string name="delete_previous_years">Années précédentes</string>
     <string name="holidays_deleted_success">Jours fériés passés supprimés</string>
+    <string name="past_holidays_label">Passés</string>
     <string name="scan_code_menu_title">Scanner le code</string>
     <string name="create_pass_menu_title">Créer un pass</string>
     <string name="import_file_menu_title">Importer un pass</string>

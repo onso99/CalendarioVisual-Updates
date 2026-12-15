@@ -260,6 +260,7 @@
     <string name="delete_before_today">今日以前</string>
     <string name="delete_previous_years">前年以前</string>
     <string name="holidays_deleted_success">過去の休日を削除しました</string>
+    <string name="past_holidays_label">過去</string>
     <string name="scan_code_menu_title">コードをスキャン</string>
     <string name="create_pass_menu_title">パスを作成</string>
     <string name="import_file_menu_title">パスをインポート</string>

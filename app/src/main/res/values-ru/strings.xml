@@ -260,6 +260,7 @@
     <string name="delete_before_today">Раньше сегодня</string>
     <string name="delete_previous_years">Прошлые годы</string>
     <string name="holidays_deleted_success">Прошлые праздники удалены</string>
+    <string name="past_holidays_label">Прошедшие</string>
     <string name="scan_code_menu_title">Сканировать код</string>
     <string name="create_pass_menu_title">Создать пропуск</string>
     <string name="import_file_menu_title">Импортировать пропуск</string>

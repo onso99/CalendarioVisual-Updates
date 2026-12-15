@@ -261,6 +261,7 @@
     <string name="delete_before_today">Anteriors a avui</string>
     <string name="delete_previous_years">Anys anteriors</string>
     <string name="holidays_deleted_success">Festius passats eliminats</string>
+    <string name="past_holidays_label">Passats</string>
     <string name="scan_code_menu_title">Escaneja el codi</string>
     <string name="create_pass_menu_title">Crea un passi</string>
     <string name="import_file_menu_title">Importa el passi</string>
