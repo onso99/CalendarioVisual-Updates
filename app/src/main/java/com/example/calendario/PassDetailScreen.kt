@@ -29,6 +29,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.res.painterResource
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.KeyboardDoubleArrowUp
 import androidx.compose.material.icons.filled.MoreVert
@@ -540,6 +541,49 @@ fun PassDetailScreen(
                                 }
                             }
                         }
+
+                        if (!pass.barcodeMessage.isNullOrBlank()) {
+                            val codeToDisplay = pass.barcodeAltText?.takeIf { it.isNotBlank() } ?: pass.barcodeMessage
+                            HorizontalDivider(color = cardTextColor.copy(alpha = 0.15f), thickness = 0.5.dp)
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Column(
+                                    horizontalAlignment = Alignment.Start,
+                                    verticalArrangement = Arrangement.spacedBy(passFieldSpacing)
+                                ) {
+                                    Text(
+                                        text = stringResource(id = R.string.barcode_code_label).uppercase(),
+                                        fontSize = 10.sp,
+                                        fontWeight = FontWeight.Normal,
+                                        color = cardTextColor.copy(alpha = 0.6f)
+                                    )
+                                    Text(
+                                        text = codeToDisplay,
+                                        fontSize = 13.sp,
+                                        fontWeight = FontWeight.Medium,
+                                        color = cardTextColor
+                                    )
+                                }
+                                IconButton(
+                                    onClick = {
+                                        val clipboardManager = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager
+                                        clipboardManager?.setPrimaryClip(android.content.ClipData.newPlainText("barcode", codeToDisplay))
+                                        context.showToast(R.string.copied_to_clipboard_msg)
+                                    },
+                                    modifier = Modifier.size(32.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.ContentCopy,
+                                        contentDescription = stringResource(id = R.string.copy_log_content),
+                                        tint = cardTextColor,
+                                        modifier = Modifier.size(18.dp)
+                                    )
+                                }
+                            }
+                        }
                     }
 
                     if (isExpired) {
@@ -582,11 +626,58 @@ fun PassDetailScreen(
                             )
                         }
 
-                        HorizontalDivider(color = cardTextColor.copy(alpha = 0.15f), thickness = 0.5.dp)
-
                         val detailVal = pass.expiryDateText ?: pass.headerValue ?: pass.primaryFieldValue
-                        if (!detailVal.isNullOrBlank()) {
+                        val showDetail = !detailVal.isNullOrBlank() && detailVal != pass.barcodeMessage
+                        val showBarcode = !pass.barcodeMessage.isNullOrBlank()
+
+                        if (showDetail || showBarcode) {
+                            HorizontalDivider(color = cardTextColor.copy(alpha = 0.15f), thickness = 0.5.dp)
+                        }
+
+                        if (showDetail) {
                             PassFieldRow(label = pass.headerLabel ?: "Detalle", value = detailVal, textColor = cardTextColor)
+                        }
+
+                        if (showBarcode) {
+                            val codeToDisplay = pass.barcodeAltText?.takeIf { it.isNotBlank() } ?: pass.barcodeMessage
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Column(
+                                    horizontalAlignment = Alignment.Start,
+                                    verticalArrangement = Arrangement.spacedBy(passFieldSpacing)
+                                ) {
+                                    Text(
+                                        text = stringResource(id = R.string.barcode_code_label).uppercase(),
+                                        fontSize = 10.sp,
+                                        fontWeight = FontWeight.Normal,
+                                        color = cardTextColor.copy(alpha = 0.6f)
+                                    )
+                                    Text(
+                                        text = codeToDisplay,
+                                        fontSize = 13.sp,
+                                        fontWeight = FontWeight.Medium,
+                                        color = cardTextColor
+                                    )
+                                }
+                                IconButton(
+                                    onClick = {
+                                        val clipboardManager = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager
+                                        clipboardManager?.setPrimaryClip(android.content.ClipData.newPlainText("barcode", codeToDisplay))
+                                        context.showToast(R.string.copied_to_clipboard_msg)
+                                    },
+                                    modifier = Modifier.size(32.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.ContentCopy,
+                                        contentDescription = stringResource(id = R.string.copy_log_content),
+                                        tint = cardTextColor,
+                                        modifier = Modifier.size(18.dp)
+                                    )
+                                }
+                            }
                         }
                     }
                 }

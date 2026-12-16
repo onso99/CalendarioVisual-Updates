@@ -246,6 +246,7 @@
     <string name="pass_holder_hint">Holder (Optional)</string>
     <string name="section_barcode">Barcode</string>
     <string name="barcode_number_hint">Code number</string>
+    <string name="barcode_code_label">Code</string>
     <string name="barcode_option">Barcode</string>
     <string name="qr_code_option">QR</string>
     <string name="section_appearance">Appearance</string>

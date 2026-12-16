@@ -248,6 +248,7 @@
     <string name="pass_holder_hint">Inhaber (Optional)</string>
     <string name="section_barcode">Barcode</string>
     <string name="barcode_number_hint">Codenummer</string>
+    <string name="barcode_code_label">Code</string>
     <string name="barcode_option">Barcode</string>
     <string name="qr_code_option">QR</string>
     <string name="section_appearance">Erscheinungsbild</string>

@@ -249,6 +249,7 @@
     <string name="pass_holder_hint">Titular (Opcional)</string>
     <string name="section_barcode">Codi de barres</string>
     <string name="barcode_number_hint">Número del codi</string>
+    <string name="barcode_code_label">Codi</string>
     <string name="barcode_option">Barres</string>
     <string name="qr_code_option">QR</string>
     <string name="section_appearance">Aparença</string>

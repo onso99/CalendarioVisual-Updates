@@ -248,6 +248,7 @@
     <string name="pass_holder_hint">Titulaire (Optionnel)</string>
     <string name="section_barcode">Code-barres</string>
     <string name="barcode_number_hint">Numéro de code</string>
+    <string name="barcode_code_label">Code</string>
     <string name="barcode_option">Code-barres</string>
     <string name="qr_code_option">QR</string>
     <string name="section_appearance">Apparence</string>

@@ -247,6 +247,7 @@
     <string name="pass_holder_hint">Titularra (Aukerakoa)</string>
     <string name="section_barcode">Barra-kodea</string>
     <string name="barcode_number_hint">Kodearen zenbakia</string>
+    <string name="barcode_code_label">Kodea</string>
     <string name="barcode_option">Barra-kodea</string>
     <string name="qr_code_option">QR</string>
     <string name="section_appearance">Itxura</string>

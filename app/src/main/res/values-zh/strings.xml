@@ -248,6 +248,7 @@
     <string name="pass_holder_hint">持有人（可选）</string>
     <string name="section_barcode">条形码</string>
     <string name="barcode_number_hint">代码编号</string>
+    <string name="barcode_code_label">代码</string>
     <string name="barcode_option">条形码</string>
     <string name="qr_code_option">QR</string>
     <string name="section_appearance">外观</string>

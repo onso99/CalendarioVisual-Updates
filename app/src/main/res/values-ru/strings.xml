@@ -248,6 +248,7 @@
     <string name="pass_holder_hint">Владелец (необязательно)</string>
     <string name="section_barcode">Штрих-код</string>
     <string name="barcode_number_hint">Номер кода</string>
+    <string name="barcode_code_label">Код</string>
     <string name="barcode_option">Штрих-код</string>
     <string name="qr_code_option">QR</string>
     <string name="section_appearance">Внешний вид</string>
