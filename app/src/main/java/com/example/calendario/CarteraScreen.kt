@@ -528,7 +528,8 @@ private fun PassCardItem(
     onClick: () -> Unit,
     onLongClick: () -> Unit,
     onMoveUp: (() -> Unit)?,
-    onMoveDown: (() -> Unit)?
+    onMoveDown: (() -> Unit)?,
+    onLogoClick: (() -> Unit)? = null
 ) {
     val themeCardBg = Color.Transparent
     val hasCustomBackground = !pass.isTripPass() && !pass.backgroundColorHex.isNullOrBlank()
@@ -569,10 +570,11 @@ private fun PassCardItem(
         modifier = Modifier
             .fillMaxWidth()
             .height(52.dp)
+            .clip(RoundedCornerShape(16.dp))
             .background(cardBg)
             .then(
                 if (isReordering) {
-                    Modifier.border(2.dp, CalendarioTheme.colors.cabecera)
+                    Modifier.border(2.dp, CalendarioTheme.colors.cabecera, RoundedCornerShape(16.dp))
                 } else Modifier
             )
             .combinedClickable(
@@ -602,17 +604,22 @@ private fun PassCardItem(
                         .width(calculatedWidth)
                         .height(30.dp)
                         .clip(RoundedCornerShape(6.dp))
+                        .then(if (onLogoClick != null) Modifier.clickable(onClick = onLogoClick) else Modifier)
                 )
             } else {
                 Box(
-                    modifier = Modifier.size(30.dp),
+                    modifier = Modifier
+                        .size(30.dp)
+                        .clip(RoundedCornerShape(6.dp))
+                        .background(CalendarioTheme.colors.cabecera)
+                        .then(if (onLogoClick != null) Modifier.clickable(onClick = onLogoClick) else Modifier),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = Icons.Default.CardMembership,
                         contentDescription = null,
-                        tint = cardTextColor,
-                        modifier = Modifier.size(24.dp)
+                        tint = Color.White,
+                        modifier = Modifier.size(18.dp)
                     )
                 }
             }
@@ -775,6 +782,37 @@ private fun PassPresentationEditorScreen(
 ) {
     var bgHex by remember(pass.id) { mutableStateOf(pass.backgroundColorHex ?: "") }
     var textHex by remember(pass.id) { mutableStateOf(pass.labelColorHex ?: "") }
+    var currentLogoPath by remember(pass.id) { mutableStateOf(pass.logoPath) }
+
+    val context = LocalContext.current
+    val logoLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument(),
+        onResult = { uri ->
+            uri?.let {
+                try {
+                    val inputStream = context.contentResolver.openInputStream(uri)
+                    val bitmap = android.graphics.BitmapFactory.decodeStream(inputStream)
+                    inputStream?.close()
+                    if (bitmap != null) {
+                        val maxH = 100f
+                        val scale = if (bitmap.height > maxH) maxH / bitmap.height else 1f
+                        val w = (bitmap.width * scale).toInt().coerceAtLeast(1)
+                        val h = (bitmap.height * scale).toInt().coerceAtLeast(1)
+                        val scaled = android.graphics.Bitmap.createScaledBitmap(bitmap, w, h, true)
+
+                        val logoFile = java.io.File(context.filesDir, "pass_logo_${pass.id}.png")
+                        java.io.FileOutputStream(logoFile).use { fos ->
+                            scaled.compress(android.graphics.Bitmap.CompressFormat.PNG, 90, fos)
+                        }
+                        currentLogoPath = logoFile.absolutePath
+                        context.showToast("Logotipo actualizado")
+                    }
+                } catch (_: Exception) {
+                    context.showToast("Error al procesar la imagen")
+                }
+            }
+        }
+    )
 
     var showColorPickerType by remember { mutableStateOf<String?>(null) } // "bg" or "text"
 
@@ -790,10 +828,11 @@ private fun PassPresentationEditorScreen(
         else defaultTextColor
     }
 
-    val previewPass = remember(pass, bgHex, textHex) {
+    val previewPass = remember(pass, bgHex, textHex, currentLogoPath) {
         pass.copy(
             backgroundColorHex = bgHex.takeIf { it.isNotBlank() },
-            labelColorHex = textHex.takeIf { it.isNotBlank() }
+            labelColorHex = textHex.takeIf { it.isNotBlank() },
+            logoPath = currentLogoPath
         )
     }
 
@@ -807,7 +846,8 @@ private fun PassPresentationEditorScreen(
                     onSave(
                         pass.copy(
                             backgroundColorHex = bgHex.takeIf { it.isNotBlank() },
-                            labelColorHex = textHex.takeIf { it.isNotBlank() }
+                            labelColorHex = textHex.takeIf { it.isNotBlank() },
+                            logoPath = currentLogoPath
                         )
                     )
                 }
@@ -834,7 +874,10 @@ private fun PassPresentationEditorScreen(
                 onClick = {},
                 onLongClick = {},
                 onMoveUp = null,
-                onMoveDown = null
+                onMoveDown = null,
+                onLogoClick = {
+                    logoLauncher.launch(arrayOf("image/jpeg", "image/png"))
+                }
             )
 
             // 2. Tarjeta Grande de Detalle (Previa 2)

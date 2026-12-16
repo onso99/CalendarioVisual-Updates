@@ -29,6 +29,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.res.painterResource
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CardMembership
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.KeyboardDoubleArrowUp
@@ -315,28 +316,23 @@ fun PassDetailScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     Column(
-                        modifier = Modifier.padding(20.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                        modifier = Modifier.padding(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
                         horizontalAlignment = Alignment.Start
                     ) {
                         // Fila 1: Logo a la izquierda + Cabecera y Fecha a la derecha
                         Row(
                             modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
+                            verticalAlignment = Alignment.Top,
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             if (bitmap != null) {
-                                val bWidth = bitmap.width.toFloat()
-                                val bHeight = bitmap.height.toFloat()
-                                val aspectRatio = if (bHeight > 0) bWidth / bHeight else 1f
-                                val calculatedWidth = (42f * aspectRatio).dp
-
                                 Image(
                                     bitmap = bitmap.asImageBitmap(),
                                     contentDescription = null,
-                                    contentScale = ContentScale.FillHeight,
+                                    contentScale = ContentScale.Fit,
                                     modifier = Modifier
-                                        .width(calculatedWidth)
+                                        .widthIn(max = 90.dp)
                                         .height(42.dp)
                                         .clip(RoundedCornerShape(6.dp))
                                 )
@@ -611,19 +607,60 @@ fun PassDetailScreen(
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                         horizontalAlignment = Alignment.Start
                     ) {
-                        Text(
-                            text = pass.title,
-                            fontSize = 18.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = cardTextColor
-                        )
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.Top,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            if (bitmap != null) {
+                                Image(
+                                    bitmap = bitmap.asImageBitmap(),
+                                    contentDescription = null,
+                                    contentScale = ContentScale.Fit,
+                                    modifier = Modifier
+                                        .widthIn(max = 80.dp)
+                                        .height(36.dp)
+                                        .clip(RoundedCornerShape(6.dp))
+                                )
+                            } else {
+                                Box(
+                                    modifier = Modifier
+                                        .size(36.dp)
+                                        .clip(RoundedCornerShape(6.dp))
+                                        .background(cardTextColor.copy(alpha = 0.1f)),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.CardMembership,
+                                        contentDescription = null,
+                                        tint = cardTextColor,
+                                        modifier = Modifier.size(20.dp)
+                                    )
+                                }
+                            }
 
-                        if (!pass.description.isNullOrBlank()) {
-                            Text(
-                                text = pass.description,
-                                fontSize = 14.sp,
-                                color = cardTextColor.copy(alpha = 0.7f)
-                            )
+                            Column(
+                                modifier = Modifier.weight(1f),
+                                verticalArrangement = Arrangement.spacedBy(2.dp)
+                            ) {
+                                Text(
+                                    text = pass.title,
+                                    fontSize = 18.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = cardTextColor,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                                if (!pass.description.isNullOrBlank()) {
+                                    Text(
+                                        text = pass.description,
+                                        fontSize = 13.sp,
+                                        color = cardTextColor.copy(alpha = 0.7f),
+                                        maxLines = 2,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
+                            }
                         }
 
                         val detailVal = pass.expiryDateText ?: pass.headerValue ?: pass.primaryFieldValue
