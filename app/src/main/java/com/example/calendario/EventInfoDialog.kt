@@ -175,6 +175,26 @@ fun EventDetailsContent(
                     lineHeight = if (isLongDesc) 18.sp else 22.sp
                 )
             }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.Start
+            ) {
+                IconButton(
+                    onClick = {
+                        val clipboardManager = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager
+                        clipboardManager?.setPrimaryClip(android.content.ClipData.newPlainText("description", cleanedDesc))
+                        context.showToast(R.string.copied_to_clipboard_msg)
+                    },
+                    modifier = Modifier.size(32.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.ContentCopy,
+                        contentDescription = stringResource(id = R.string.copy_log_content),
+                        tint = CalendarioTheme.colors.textSystem.copy(alpha = 0.7f),
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
+            }
         }
     }
 }

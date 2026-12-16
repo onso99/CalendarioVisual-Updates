@@ -19,6 +19,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.StickyNote2
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.outlined.NotificationsActive
 import androidx.compose.material.icons.outlined.NotificationsOff
@@ -407,7 +408,6 @@ fun DayEventsDialog(
                         )
                         Row(
                             modifier = Modifier.fillMaxWidth().padding(top = 2.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             IconButton(
@@ -419,6 +419,29 @@ fun DayEventsDialog(
                             ) {
                                 Icon(Icons.Default.Delete, stringResource(id = R.string.delete), tint = Color.Red, modifier = Modifier.size(20.dp))
                             }
+
+                            Spacer(Modifier.weight(1f))
+
+                            IconButton(
+                                onClick = {
+                                    if (noteText.isNotBlank()) {
+                                        val clipboardManager = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager
+                                        clipboardManager?.setPrimaryClip(android.content.ClipData.newPlainText("note", noteText))
+                                        context.showToast(R.string.copied_to_clipboard_msg)
+                                    }
+                                },
+                                enabled = noteText.isNotBlank(),
+                                modifier = Modifier.size(24.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.ContentCopy,
+                                    contentDescription = stringResource(id = R.string.copy_log_content),
+                                    tint = CalendarioTheme.colors.textSystem.copy(alpha = if (noteText.isNotBlank()) 0.8f else 0.35f),
+                                    modifier = Modifier.size(20.dp)
+                                )
+                            }
+
+                            Spacer(Modifier.width(4.dp))
 
                             Text(
                                 text = "${noteText.length}/$charLimit",
