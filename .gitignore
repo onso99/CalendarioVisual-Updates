@@ -16,5 +16,7 @@ local.properties
 /app/build/
 *.jks
 *.keystore
+*.p12
+*.pkcs12
 *.apk
 !app/release/app-release.apk

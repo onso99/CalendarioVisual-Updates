@@ -70,9 +70,9 @@ extensions.configure<com.android.build.api.dsl.ApplicationExtension> {
         if (releaseSigningConfigured) {
             create("releaseKey") {
                 storeFile = file(requireNotNull(releaseSigningStoreFile))
-                storePassword = providers.gradleProperty("CALENDARIO_SIGNING_STORE_PASSWORD").orElse(providers.environmentVariable("CALENDARIO_SIGNING_STORE_PASSWORD")).orNull ?: ""
+                storePassword = requireNotNull(releaseSigningStorePassword)
                 keyAlias = requireNotNull(releaseSigningKeyAlias)
-                keyPassword = providers.gradleProperty("CALENDARIO_SIGNING_KEY_PASSWORD").orElse(providers.environmentVariable("CALENDARIO_SIGNING_KEY_PASSWORD")).orNull ?: ""
+                keyPassword = requireNotNull(releaseSigningKeyPassword)
             }
         }
     }
