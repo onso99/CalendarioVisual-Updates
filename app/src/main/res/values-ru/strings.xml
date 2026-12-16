@@ -266,6 +266,11 @@
     <string name="import_file_menu_title">Импортировать пропуск</string>
     <string name="category_events">События</string>
     <string name="category_permanent">Постоянные</string>
+    <string name="category_expired">Истёкшие</string>
+    <string name="delete_expired_menu_title">Удалить истёкшие</string>
+    <string name="delete_expired_dialog_title">Удалить истёкшие пропуски</string>
+    <string name="delete_expired_confirm">Удалить все истёкшие пропуски?</string>
+    <string name="expired_passes_deleted_msg">Истёкшие пропуски удалены</string>
     <string name="import_pass_button">Импортировать пропуск (.pkpass / .cvo)</string>
     <string name="delete_pass_title">Удалить пропуск</string>
     <string name="delete_pass_confirm">Удалить пропуск \"%1$s\"?</string>

@@ -62,6 +62,7 @@ fun CarteraScreen(
     var showCreatePassScreen by remember { mutableStateOf(false) }
     var scannedCodeForCreate by remember { mutableStateOf("") }
     var scannedIsQrForCreate by remember { mutableStateOf(false) }
+    var showDeleteExpiredDialog by remember { mutableStateOf(false) }
     var reorderPassId by remember { mutableStateOf<String?>(null) }
 
     var infoMessage by remember { mutableStateOf<String?>(null) }
@@ -229,6 +230,16 @@ fun CarteraScreen(
                             }
                         }
                     )
+                    if (passes.any { it.isExpired() }) {
+                        DropdownMenuItem(
+                            text = { Text(stringResource(id = R.string.delete_expired_menu_title), color = CalendarioTheme.colors.textSystem) },
+                            leadingIcon = { Icon(painter = painterResource(id = R.drawable.ic_delete_outlined), contentDescription = null, tint = Color.Red) },
+                            onClick = {
+                                showWalletMenu = false
+                                showDeleteExpiredDialog = true
+                            }
+                        )
+                    }
                 }
             }
         }
@@ -313,11 +324,15 @@ fun CarteraScreen(
                     }
                 }
             } else {
-                val (trips, cards) = passes.partition { it.isTripPass() }
+                val (expired, active) = passes.partition { it.isExpired() }
+                val (trips, cards) = active.partition { it.isTripPass() }
                 val sortedTrips = trips.sortedBy { it.headerValue ?: it.title }
-                var localCards by remember(passes) { mutableStateOf(cards) }
-                LaunchedEffect(passes) {
-                    localCards = passes.filter { !it.isTripPass() }
+                val expiredPasses = remember(expired) {
+                    expired.sortedByDescending { it.getParsedExpiryDate()?.toString() ?: it.title }
+                }
+                var localCards by remember(active) { mutableStateOf(cards) }
+                LaunchedEffect(active) {
+                    localCards = active.filter { !it.isTripPass() }
                 }
 
                 LazyColumn(
@@ -326,8 +341,8 @@ fun CarteraScreen(
                         .padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
                     verticalArrangement = Arrangement.spacedBy(0.dp)
                 ) {
-                    if (sortedTrips.isNotEmpty()) {
-                        item(key = "section_eventos") {
+                    item(key = "section_eventos") {
+                        if (sortedTrips.isNotEmpty()) {
                             PassSectionGroup(
                                 title = stringResource(id = R.string.category_events),
                                 isFirst = true,
@@ -338,13 +353,48 @@ fun CarteraScreen(
                                 onMoveUp = null,
                                 onMoveDown = null
                             )
+                        } else {
+                            Column(modifier = Modifier.fillMaxWidth()) {
+                                SectionTitle(
+                                    text = stringResource(id = R.string.category_events),
+                                    isFirst = true,
+                                    topPadding = 32.dp
+                                )
+                                Column(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .clip(RoundedCornerShape(16.dp))
+                                        .background(getThemeCardBackground())
+                                        .border(1.dp, CalendarioTheme.colors.textSystem.copy(alpha = 0.15f), RoundedCornerShape(16.dp))
+                                        .padding(16.dp),
+                                    horizontalAlignment = Alignment.CenterHorizontally
+                                ) {
+                                    Button(
+                                        onClick = launchImport,
+                                        colors = ButtonDefaults.buttonColors(
+                                            containerColor = CalendarioTheme.colors.cabecera,
+                                            contentColor = Color.White
+                                        ),
+                                        shape = RoundedCornerShape(12.dp)
+                                    ) {
+                                        Icon(
+                                            painter = painterResource(id = R.drawable.ic_folder_open_custom),
+                                            contentDescription = null,
+                                            modifier = Modifier.size(18.dp),
+                                            tint = Color.White
+                                        )
+                                        Spacer(modifier = Modifier.width(8.dp))
+                                        Text(stringResource(id = R.string.import_pass_button))
+                                    }
+                                }
+                            }
                         }
                     }
                     if (localCards.isNotEmpty()) {
                         item(key = "section_permanentes") {
                             PassSectionGroup(
                                 title = stringResource(id = R.string.category_permanent),
-                                isFirst = sortedTrips.isEmpty(),
+                                isFirst = false,
                                 passes = localCards,
                                 reorderPassId = reorderPassId,
                                 onClick = { pass ->
@@ -362,7 +412,7 @@ fun CarteraScreen(
                                     val item = mutable.removeAt(index)
                                     mutable.add(index - 1, item)
                                     localCards = mutable
-                                    val newPasses = sortedTrips + localCards
+                                    val newPasses = sortedTrips + localCards + expiredPasses
                                     PassManager.savePassesOrder(context, newPasses)
                                     passes = PassManager.getSavedPasses(context)
                                 },
@@ -371,15 +421,61 @@ fun CarteraScreen(
                                     val item = mutable.removeAt(index)
                                     mutable.add(index + 1, item)
                                     localCards = mutable
-                                    val newPasses = sortedTrips + localCards
+                                    val newPasses = sortedTrips + localCards + expiredPasses
                                     PassManager.savePassesOrder(context, newPasses)
                                     passes = PassManager.getSavedPasses(context)
                                 }
                             )
                         }
                     }
+                    if (expiredPasses.isNotEmpty()) {
+                        item(key = "section_caducados") {
+                            PassSectionGroup(
+                                title = stringResource(id = R.string.category_expired),
+                                isFirst = false,
+                                passes = expiredPasses,
+                                reorderPassId = null,
+                                onClick = { pass -> selectedPassToView = pass },
+                                onLongClick = {},
+                                onMoveUp = null,
+                                onMoveDown = null
+                            )
+                        }
+                    }
                 }
             }
+        }
+    }
+
+    if (showDeleteExpiredDialog) {
+        val deletedMsg = stringResource(id = R.string.expired_passes_deleted_msg)
+        AppDialog(
+            onDismissRequest = { showDeleteExpiredDialog = false },
+            title = stringResource(id = R.string.delete_expired_dialog_title),
+            confirmButton = {
+                DialogConfirmButton(
+                    text = stringResource(id = R.string.delete),
+                    color = Color.Red,
+                    onClick = {
+                        showDeleteExpiredDialog = false
+                        val expiredList = passes.filter { it.isExpired() }
+                        expiredList.forEach { pass ->
+                            PassManager.deletePass(context, pass.id)
+                        }
+                        passes = PassManager.getSavedPasses(context)
+                        context.showToast(deletedMsg)
+                    }
+                )
+            },
+            dismissButton = {
+                DialogDismissButton(onDismiss = { showDeleteExpiredDialog = false })
+            }
+        ) {
+            Text(
+                text = stringResource(id = R.string.delete_expired_confirm),
+                fontSize = 15.sp,
+                color = CalendarioTheme.colors.textSystem
+            )
         }
     }
 

@@ -267,6 +267,11 @@
     <string name="import_file_menu_title">Importar pase</string>
     <string name="category_events">Eventos</string>
     <string name="category_permanent">Permanentes</string>
+    <string name="category_expired">Caducados</string>
+    <string name="delete_expired_menu_title">Eliminar caducados</string>
+    <string name="delete_expired_dialog_title">Eliminar pases caducados</string>
+    <string name="delete_expired_confirm">Desexas eliminar todos os pases caducados?</string>
+    <string name="expired_passes_deleted_msg">Pases caducados eliminados</string>
     <string name="import_pass_button">Importar pase (.pkpass / .cvo)</string>
     <string name="delete_pass_title">Eliminar pase</string>
     <string name="delete_pass_confirm">Eliminar o pase \"%1$s\"?</string>

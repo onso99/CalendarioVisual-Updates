@@ -267,6 +267,11 @@
     <string name="import_file_menu_title">Importa el passi</string>
     <string name="category_events">Esdeveniments</string>
     <string name="category_permanent">Permanents</string>
+    <string name="category_expired">Caducats</string>
+    <string name="delete_expired_menu_title">Elimina caducats</string>
+    <string name="delete_expired_dialog_title">Elimina els passis caducats</string>
+    <string name="delete_expired_confirm">Vols eliminar tots els passis caducats?</string>
+    <string name="expired_passes_deleted_msg">Passis caducats eliminats</string>
     <string name="import_pass_button">Importa el passi (.pkpass / .cvo)</string>
     <string name="delete_pass_title">Elimina el passi</string>
     <string name="delete_pass_confirm">Eliminar el passi \"%1$s\"?</string>

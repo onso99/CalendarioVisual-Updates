@@ -266,6 +266,11 @@
     <string name="import_file_menu_title">パスをインポート</string>
     <string name="category_events">イベント</string>
     <string name="category_permanent">常時</string>
+    <string name="category_expired">期限切れ</string>
+    <string name="delete_expired_menu_title">期限切れを削除</string>
+    <string name="delete_expired_dialog_title">期限切れのパスを削除</string>
+    <string name="delete_expired_confirm">期限切れのパスをすべて削除しますか？</string>
+    <string name="expired_passes_deleted_msg">期限切れのパスを削除しました</string>
     <string name="import_pass_button">パスをインポート (.pkpass / .cvo)</string>
     <string name="delete_pass_title">パスを削除</string>
     <string name="delete_pass_confirm">パス「%1$s」を削除しますか？</string>

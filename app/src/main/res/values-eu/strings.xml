@@ -265,6 +265,11 @@
     <string name="import_file_menu_title">Inportatu pasea</string>
     <string name="category_events">Gertaerak</string>
     <string name="category_permanent">Iraunkorrak</string>
+    <string name="category_expired">Iraungita</string>
+    <string name="delete_expired_menu_title">Ezabatu iraungitak</string>
+    <string name="delete_expired_dialog_title">Ezabatu iraungitako paseak</string>
+    <string name="delete_expired_confirm">Iraungitako pase guztiak ezabatu nahi dituzu?</string>
+    <string name="expired_passes_deleted_msg">Iraungitako paseak ezabatu dira</string>
     <string name="import_pass_button">Inportatu pasea (.pkpass / .cvo)</string>
     <string name="delete_pass_title">Ezabatu pasea</string>
     <string name="delete_pass_confirm">Ezabatu \"%1$s\" pasea?</string>

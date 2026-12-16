@@ -266,6 +266,11 @@
     <string name="import_file_menu_title">导入通行证</string>
     <string name="category_events">活动</string>
     <string name="category_permanent">永久</string>
+    <string name="category_expired">已过期</string>
+    <string name="delete_expired_menu_title">删除已过期</string>
+    <string name="delete_expired_dialog_title">删除已过期的通行证</string>
+    <string name="delete_expired_confirm">确定要删除所有已过期的通行证吗？</string>
+    <string name="expired_passes_deleted_msg">已过期的通行证已删除</string>
     <string name="import_pass_button">导入通行证 (.pkpass / .cvo)</string>
     <string name="delete_pass_title">删除通行证</string>
     <string name="delete_pass_confirm">确定要删除通行证“%1$s”吗？</string>
