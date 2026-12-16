@@ -145,7 +145,7 @@ fun HolidayImportPreviewDialog(
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
             Text(
-                text = stringResource(R.string.import_summary, adjustments.size, 0).replace("0 notas.", ""),
+                text = stringResource(R.string.holiday_import_summary, adjustments.size),
                 fontSize = 14.sp,
                 color = CalendarioTheme.colors.textSystem.copy(alpha = 0.7f)
             )

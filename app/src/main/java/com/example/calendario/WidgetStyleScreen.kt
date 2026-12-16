@@ -108,7 +108,7 @@ fun WidgetStyleScreen(
                         // Evento de Hoy simulado (Sin punto, formato Lun 23/11 Reunión importante)
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
-                                text = "Lun 23/11 Reunión importante",
+                                text = stringResource(id = R.string.widget_style_preview_today),
                                 color = todayEventColor,
                                 fontSize = calculatedFontSize,
                                 fontFamily = previewFontFamily,
@@ -121,7 +121,7 @@ fun WidgetStyleScreen(
                         // Evento normal simulado (Sin punto, formato Mar 24/11 Gimnasio y natación)
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
-                                text = "Mar 24/11 Gimnasio y natación",
+                                text = stringResource(id = R.string.widget_style_preview_other),
                                 color = eventColor,
                                 fontSize = calculatedFontSize,
                                 fontFamily = previewFontFamily,

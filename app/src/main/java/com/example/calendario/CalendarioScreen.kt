@@ -203,8 +203,9 @@ fun CalendarioScreen(
 
     var isSyncingDrive by remember { mutableStateOf(false) }
     var syncStatusMessage by remember { mutableStateOf<String?>(null) }
-    val syncingMsg = "Sincronizando con Drive..."
-    val syncFinishedMsg = "Sincronización completada"
+    val syncingMsg = stringResource(R.string.syncing_with_drive)
+    val syncFinishedMsg = stringResource(R.string.sync_completed)
+    val syncErrorMessage = stringResource(R.string.sync_error)
 
     LaunchedEffect(isScanningCleaning) {
         if (isScanningCleaning) {
@@ -221,7 +222,7 @@ fun CalendarioScreen(
             syncStatusMessage = syncingMsg
             viewModel.syncHistoryToDrive(context) { result ->
                 isSyncingDrive = false
-                syncStatusMessage = if (result.success) syncFinishedMsg else "Error en la sincronización"
+                syncStatusMessage = if (result.success) syncFinishedMsg else syncErrorMessage
             }
         }
     }
@@ -247,7 +248,7 @@ fun CalendarioScreen(
     }
 
     LaunchedEffect(syncStatusMessage) {
-        if (syncStatusMessage == syncFinishedMsg || syncStatusMessage?.startsWith("Error") == true) {
+        if (syncStatusMessage == syncFinishedMsg || syncStatusMessage == syncErrorMessage) {
             delay(2000.milliseconds)
             syncStatusMessage = null
         }
@@ -328,7 +329,7 @@ fun CalendarioScreen(
                     }
                 } catch (_: Exception) {
                     withContext(Dispatchers.Main) {
-                        context.showToast("Error al guardar localmente")
+                        context.showToast(R.string.error_saving_locally)
                     }
                 }
             }
@@ -593,7 +594,7 @@ fun CalendarioScreen(
                 }
                 showDeleteSelectionDialog = false
             },
-            title = if (selectedMainEvents.size == 1) selectedMainEvents.first().title else "${selectedMainEvents.size} eventos"
+            title = if (selectedMainEvents.size == 1) selectedMainEvents.first().title else stringResource(R.string.events_count, selectedMainEvents.size)
         )
     }
 

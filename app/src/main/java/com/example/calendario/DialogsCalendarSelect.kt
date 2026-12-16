@@ -114,7 +114,7 @@ fun SelectCalendarsDialog(
                         ) {
                             Icon(
                                 imageVector = if (isFav) Icons.Default.Star else Icons.Outlined.StarBorder,
-                                contentDescription = "Favorito",
+                                contentDescription = stringResource(id = R.string.favorite_label),
                                 tint = if (isFav) Color(0xFFFFB300) else CalendarioTheme.colors.textSystem.copy(alpha = 0.4f),
                                 modifier = Modifier.size(20.dp)
                             )
@@ -190,7 +190,7 @@ fun SelectWidgetCalendarsDialog(
                         if (isFav) {
                             Icon(
                                 imageVector = Icons.Default.Star,
-                                contentDescription = "Favorito",
+                                contentDescription = stringResource(id = R.string.favorite_label),
                                 tint = Color(0xFFFFB300),
                                 modifier = Modifier.size(18.dp).padding(end = 4.dp)
                             )

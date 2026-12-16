@@ -52,9 +52,9 @@ object GlobalCrashHandler {
             val timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss"))
             val fileName = "crash_report_$timestamp.txt"
             val reportContent = buildString {
-                appendLine("=== CALENDARIO VISUAL - CRASH REPORT ===")
-                appendLine("Fecha: $timestamp")
-                appendLine("Mensaje: ${throwable.localizedMessage}")
+                appendLine(context.getString(R.string.crash_report_header))
+                appendLine(context.getString(R.string.crash_report_date_label, timestamp))
+                appendLine(context.getString(R.string.crash_report_message_label, throwable.localizedMessage ?: ""))
                 appendLine("----------------------------------------")
                 appendLine(throwable.stackTraceToString())
             }

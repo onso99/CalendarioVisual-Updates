@@ -1,5 +1,6 @@
 package com.example.calendario
 
+import android.content.Context
 import org.json.JSONObject
 
 data class PassDisplayField(
@@ -187,7 +188,7 @@ data class CalendarPassData(
     val endTime: String? // HH:mm
 )
 
-fun PassItem.generateCalendarPassData(): CalendarPassData {
+fun PassItem.generateCalendarPassData(context: Context): CalendarPassData {
     val raw = rawJsonData
     var timeStr: String? = null
     var endTimeStr: String? = null
@@ -357,18 +358,18 @@ fun PassItem.generateCalendarPassData(): CalendarPassData {
     val fieldsList = (getAuxiliaryFieldsList() + getSecondaryFieldsList())
         .filter { (l, v) -> l.isNotBlank() || v.isNotBlank() }
     val descBuilder = StringBuilder()
-    descBuilder.append("Pase: $title\n")
-    if (!organizationName.isNullOrBlank()) descBuilder.append("Organizador: $organizationName\n")
+    descBuilder.append(context.getString(R.string.pass_share_title_prefix, title))
+    if (!organizationName.isNullOrBlank()) descBuilder.append(context.getString(R.string.pass_share_organizer_prefix, organizationName))
     if (!expiryDateText.isNullOrBlank()) {
         val expiryTrim = expiryDateText.trim()
         if (expiryTrim.startsWith("fecha", ignoreCase = true)) {
             descBuilder.append("$expiryTrim\n")
         } else {
-            descBuilder.append("Fecha/Caducidad: $expiryTrim\n")
+            descBuilder.append(context.getString(R.string.pass_share_expiry_prefix, expiryTrim))
         }
     }
     if (fieldsList.isNotEmpty()) {
-        descBuilder.append("\nDetalles:\n")
+        descBuilder.append(context.getString(R.string.pass_share_details_header))
         fieldsList.forEach { pair ->
             val l = pair.first.trim()
             val v = pair.second.trim()
@@ -389,8 +390,8 @@ fun PassItem.generateCalendarPassData(): CalendarPassData {
     )
 }
 
-fun PassItem.toPreFilledFestivo(targetCalendarId: Long = -1L): Festivo {
-    val calendarData = generateCalendarPassData()
+fun PassItem.toPreFilledFestivo(targetCalendarId: Long = -1L, context: Context): Festivo {
+    val calendarData = generateCalendarPassData(context)
     val parsedDate = try {
         java.time.LocalDate.parse(calendarData.dateStr)
     } catch (_: Exception) {

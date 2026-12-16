@@ -182,7 +182,7 @@ fun CarteraScreen(
                 IconButton(onClick = { showWalletMenu = true }) {
                     Icon(
                         imageVector = Icons.Default.MoreVert,
-                        contentDescription = "Más opciones",
+                        contentDescription = stringResource(id = R.string.more_options),
                         tint = Color.White
                     )
                 }
@@ -223,10 +223,10 @@ fun CarteraScreen(
                                         showCreatePassScreen = true
                                     }
                                     .addOnFailureListener { e ->
-                                        context.showToast("Error: ${e.localizedMessage}")
+                                        context.showToast(context.getString(R.string.error_with_message, e.localizedMessage ?: ""))
                                     }
                             } catch (e: Exception) {
-                                context.showToast("Error: ${e.localizedMessage}")
+                                context.showToast(context.getString(R.string.error_with_message, e.localizedMessage ?: ""))
                             }
                         }
                     )
@@ -286,7 +286,7 @@ fun CarteraScreen(
                             )
 
                             Text(
-                                text = "Tu Cartera está vacía",
+                                text = stringResource(id = R.string.wallet_empty_title),
                                 fontSize = 20.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = CalendarioTheme.colors.textSystem,
@@ -294,7 +294,7 @@ fun CarteraScreen(
                             )
 
                             Text(
-                                text = "Guarda aquí tus billetes de transporte, entradas y tarjetas digitales para tenerlos siempre accesibles en 1 toque.",
+                                text = stringResource(id = R.string.wallet_empty_description),
                                 fontSize = 14.sp,
                                 color = CalendarioTheme.colors.textSystem.copy(alpha = 0.7f),
                                 textAlign = TextAlign.Center,
@@ -487,7 +487,7 @@ fun CarteraScreen(
                 PassManager.deletePass(context, passToDelete!!.id)
                 passes = PassManager.getSavedPasses(context)
                 passToDelete = null
-                context.showToast("Pase eliminado")
+                context.showToast(R.string.pass_deleted_msg)
             }
         )
     }
@@ -725,7 +725,7 @@ private fun PassCardItem(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.ArrowUpward,
-                                contentDescription = "Mover arriba",
+                                contentDescription = stringResource(id = R.string.move_pass_up),
                                 tint = cardTextColor,
                                 modifier = Modifier.size(20.dp)
                             )
@@ -749,7 +749,7 @@ private fun PassCardItem(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.ArrowDownward,
-                                contentDescription = "Mover abajo",
+                                contentDescription = stringResource(id = R.string.move_pass_down),
                                 tint = cardTextColor,
                                 modifier = Modifier.size(20.dp)
                             )
@@ -805,10 +805,10 @@ private fun PassPresentationEditorScreen(
                             scaled.compress(android.graphics.Bitmap.CompressFormat.PNG, 90, fos)
                         }
                         currentLogoPath = logoFile.absolutePath
-                        context.showToast("Logotipo actualizado")
+                        context.showToast(R.string.logo_updated)
                     }
                 } catch (_: Exception) {
-                    context.showToast("Error al procesar la imagen")
+                    context.showToast(R.string.error_processing_image)
                 }
             }
         }
@@ -925,12 +925,12 @@ private fun PassPresentationEditorScreen(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Column {
-                            Text(text = "TITULAR", fontSize = 11.sp, color = previewTextColor.copy(alpha = 0.6f))
-                            Text(text = "Usuario", fontSize = 15.sp, fontWeight = FontWeight.Medium, color = previewTextColor)
+                            Text(text = stringResource(id = R.string.pass_preview_holder_label), fontSize = 11.sp, color = previewTextColor.copy(alpha = 0.6f))
+                            Text(text = stringResource(id = R.string.pass_preview_holder_name), fontSize = 15.sp, fontWeight = FontWeight.Medium, color = previewTextColor)
                         }
                         Column(horizontalAlignment = Alignment.End) {
-                            Text(text = "CADUCIDAD", fontSize = 11.sp, color = previewTextColor.copy(alpha = 0.6f))
-                            Text(text = previewPass.expiryDateText ?: "30/11/2029", fontSize = 15.sp, fontWeight = FontWeight.Medium, color = previewTextColor)
+                            Text(text = stringResource(id = R.string.pass_preview_expiry_label), fontSize = 11.sp, color = previewTextColor.copy(alpha = 0.6f))
+                            Text(text = previewPass.expiryDateText ?: stringResource(id = R.string.pass_preview_expiry_date), fontSize = 15.sp, fontWeight = FontWeight.Medium, color = previewTextColor)
                         }
                     }
                 }
@@ -951,7 +951,7 @@ private fun PassPresentationEditorScreen(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Text("Texto", fontSize = 14.sp, color = CalendarioTheme.colors.textSystem, fontWeight = FontWeight.Medium)
+                    Text(stringResource(id = R.string.preview_color_text), fontSize = 14.sp, color = CalendarioTheme.colors.textSystem, fontWeight = FontWeight.Medium)
                     ColorBox(color = if (textHex.isNotBlank()) parseHexOrRgbColor(textHex, Color.Gray) else previewTextColor, onClick = { showColorPickerType = "text" })
                 }
 
@@ -964,7 +964,7 @@ private fun PassPresentationEditorScreen(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Text("Fondo", fontSize = 14.sp, color = CalendarioTheme.colors.textSystem, fontWeight = FontWeight.Medium)
+                    Text(stringResource(id = R.string.preview_color_background), fontSize = 14.sp, color = CalendarioTheme.colors.textSystem, fontWeight = FontWeight.Medium)
                     ColorBox(color = if (bgHex.isNotBlank()) parseHexOrRgbColor(bgHex, Color.Gray) else previewBg, onClick = { showColorPickerType = "bg" })
                 }
 

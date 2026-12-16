@@ -515,7 +515,7 @@ fun SyncDriveDialog(
 ) {
     AppDialog(
         onDismissRequest = onDismiss,
-        title = "Sincronizar",
+        title = stringResource(id = R.string.sincronizar_label),
         confirmButton = {
             DialogDismissButton(
                 text = stringResource(id = R.string.close),
@@ -589,7 +589,7 @@ fun CleaningAssistantDialog(
 
     AppDialog(
         onDismissRequest = onDismiss,
-        title = "Optimizar", 
+        title = stringResource(id = R.string.optimize_title), 
         confirmButton = {
             // Botón Cerrar en modo texto (v3.3.06.6)
             DialogDismissButton(
@@ -669,7 +669,7 @@ fun CleaningAssistantDialog(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "${uiState.cleaningCandidates.size} elementos encontrados",
+                            text = stringResource(R.string.cleaning_elements_found, uiState.cleaningCandidates.size),
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Medium,
                             color = CalendarioTheme.colors.textSystem.copy(alpha = 0.7f)
@@ -936,7 +936,7 @@ fun SingleColorThemeRow(
             IconButton(onClick = onPulseClick, modifier = Modifier.size(32.dp)) {
                 Icon(
                     imageVector = Icons.Default.WbSunny, 
-                    contentDescription = "Activar parpadeo",
+                    contentDescription = stringResource(id = R.string.activate_blinking),
                     tint = if (isPulsing) CalendarioTheme.colors.cabecera else Color.Gray.copy(alpha = 0.4f),
                     modifier = Modifier.size(20.dp)
                 )
@@ -1042,7 +1042,7 @@ fun CompactGradientEffectRow(
             ) {
                 Icon(
                     imageVector = Icons.Default.SwapVert,
-                    contentDescription = "Invertir colores",
+                    contentDescription = stringResource(id = R.string.invert_colors),
                     tint = if (effectType != "none") CalendarioTheme.colors.textSystem else CalendarioTheme.colors.textSystem.copy(alpha = 0.3f),
                     modifier = Modifier.size(22.dp)
                 )

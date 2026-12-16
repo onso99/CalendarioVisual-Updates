@@ -31,7 +31,6 @@ import java.time.Year
 import java.util.Locale
 
 object AboutInfo {
-    const val LINE_3_AUTHOR = "Onso"
     
     private val RELEASE_DATE: LocalDate = try {
         LocalDate.parse(BuildConfig.GIT_COMMIT_DATE)
@@ -51,7 +50,7 @@ object AboutInfo {
             val packageInfo = context.packageManager.getPackageInfo(context.packageName, 0)
             "v${packageInfo.versionName}"
         } catch (_: PackageManager.NameNotFoundException) {
-            "v N/A"
+            context.getString(R.string.version_unavailable)
         }
     }
 }
@@ -63,7 +62,7 @@ fun AboutDetailDialog(
     val context = LocalContext.current
     val currentYear = remember { Year.now().value }
     val versionName = remember { AboutInfo.getVersionName(context) }
-    val displayVersion = remember { "Versión ${versionName.removePrefix("v")}" }
+    val displayVersion = stringResource(R.string.about_version, versionName.removePrefix("v"))
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -103,7 +102,7 @@ fun AboutDetailDialog(
 
                 // 2. Título "Calendario Visual"
                 Text(
-                    text = "Calendario Visual",
+                    text = stringResource(id = R.string.app_name),
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold,
                     color = CalendarioTheme.colors.textSystem,
@@ -120,7 +119,7 @@ fun AboutDetailDialog(
 
                 // 4. Texto: "Onso [año en curso]" (tamaño reducido 13sp y peso Normal)
                 Text(
-                    text = "Onso $currentYear",
+                    text = stringResource(id = R.string.about_author_year, currentYear),
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Normal,
                     color = CalendarioTheme.colors.textSystem,
@@ -131,7 +130,7 @@ fun AboutDetailDialog(
                 IconButton(
                     onClick = {
                         val recipient = "calendariovisual26@gmail.com"
-                        val subject = "Calendario Visual $versionName"
+                        val subject = "${context.getString(R.string.app_name)} $versionName"
                         val mailtoUri = "mailto:$recipient?subject=${Uri.encode(subject)}".toUri()
                         val emailIntent = Intent(Intent.ACTION_SENDTO, mailtoUri).apply {
                             putExtra(Intent.EXTRA_EMAIL, arrayOf(recipient))
@@ -142,7 +141,7 @@ fun AboutDetailDialog(
                         } catch (_: Exception) {
                             Toast.makeText(
                                 context,
-                                "No se encontró ninguna aplicación de correo",
+                                context.getString(R.string.no_email_app_found),
                                 Toast.LENGTH_SHORT
                             ).show()
                         }
@@ -151,7 +150,7 @@ fun AboutDetailDialog(
                 ) {
                     Icon(
                         imageVector = Icons.Outlined.Email,
-                        contentDescription = "Enviar Correo",
+                        contentDescription = stringResource(id = R.string.send_email),
                         tint = CalendarioTheme.colors.textSystem,
                         modifier = Modifier.size(24.dp)
                     )

@@ -65,7 +65,7 @@ class AlarmActivity : ComponentActivity() {
             ContextCompat.RECEIVER_NOT_EXPORTED,
         )
 
-        currentEventTitle = intent.getStringExtra("event_title") ?: "Evento"
+        currentEventTitle = intent.getStringExtra("event_title") ?: getString(R.string.default_event_title)
         currentEventId = intent.getLongExtra("event_id", -1L)
 
         handleAlarmTrigger(currentEventId)
@@ -106,7 +106,7 @@ class AlarmActivity : ComponentActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         
-        val newTitle = intent.getStringExtra("event_title") ?: "Evento"
+        val newTitle = intent.getStringExtra("event_title") ?: getString(R.string.default_event_title)
         val newId = intent.getLongExtra("event_id", -1L)
         
         LogCollector.addLog("ALARMA: Recibida nueva alarma en cola: '$newTitle'")

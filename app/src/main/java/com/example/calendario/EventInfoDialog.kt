@@ -277,6 +277,7 @@ fun EventInfoDialog(
     onOpenHolidayManager: () -> Unit
 ) {
     val context = LocalContext.current
+    val seriesPrefix = stringResource(R.string.series_prefix)
     var showDeleteConfirmation by remember(event) { mutableStateOf(false) }
     val isRecurring = event.rrule != null || event.originalId != null
 
@@ -336,7 +337,7 @@ fun EventInfoDialog(
         if (showDeleteConfirmation) {
             val displayString = if (isRecurring) {
                 buildAnnotatedString {
-                    withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) { append("Serie: ") }
+                    withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) { append(seriesPrefix) }
                     withStyle(style = SpanStyle(fontWeight = FontWeight.Normal)) { append(event.title) }
                 }
             } else {

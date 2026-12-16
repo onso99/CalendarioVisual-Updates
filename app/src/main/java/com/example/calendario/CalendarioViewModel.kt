@@ -449,10 +449,10 @@ class CalendarioViewModel(application: Application) : AndroidViewModel(applicati
                         pass
                     }
                     if (parsedPass != null) {
-                        context.showToast("Pase importado con éxito")
+                        context.showToast(R.string.pass_imported_success)
                         _uiState.update { it.copy(importedPass = parsedPass) }
                     } else {
-                        onError("No se pudo leer el archivo de pase")
+                        onError(context.getString(R.string.error_reading_pass_file))
                     }
                 }
                 "CVO" -> {
@@ -469,7 +469,7 @@ class CalendarioViewModel(application: Application) : AndroidViewModel(applicati
                     if (event != null) {
                         setImportedEvent(event)
                     } else {
-                        onError("No se pudo abrir el archivo")
+                        onError(context.getString(R.string.error_opening_file))
                     }
                 }
             }
@@ -724,7 +724,7 @@ class CalendarioViewModel(application: Application) : AndroidViewModel(applicati
                 }
             }
             // Importante: No refrescamos datos aquí, esperamos a la confirmación del diálogo (v3.1.34)
-            onResult(success, if (success) null else "Error al procesar archivo", isAgenda)
+            onResult(success, if (success) null else context.getString(R.string.error_processing_file), isAgenda)
         }
     }
 
@@ -826,7 +826,7 @@ class CalendarioViewModel(application: Application) : AndroidViewModel(applicati
                 context.showToast(R.string.import_success)
             } catch (e: Exception) {
                 Log.e("CalendarioVM", "Error en applyAgendaImport", e)
-                context.showToast("Error crítico durante la importación")
+                context.showToast(R.string.error_critical_import)
             }
         }
     }

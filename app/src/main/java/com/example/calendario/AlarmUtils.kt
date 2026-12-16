@@ -59,7 +59,7 @@ object AlarmUtils {
             val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             val channel = NotificationChannel(
                 "event_alarms_v3",
-                "Alarmas del Calendario",
+                context.getString(R.string.notification_channel_events_name),
                 NotificationManager.IMPORTANCE_HIGH,
             ).apply {
                 val audioAttributes = AudioAttributes.Builder()
@@ -130,7 +130,7 @@ object AlarmUtils {
                 val channelId = "upcoming_alarm_channel_v8"
                 val preAlarmChannel = NotificationChannel(
                     channelId,
-                    "Avisos de Alarma Próxima",
+                    context.getString(R.string.notification_channel_upcoming_name),
                     NotificationManager.IMPORTANCE_HIGH
                 ).apply {
                     setSound(null, null)

@@ -123,7 +123,7 @@ fun BundledThemesScreen(
             if (result.resultCode == Activity.RESULT_OK) {
                 result.data?.data?.let { uri ->
                     try {
-                        val newName = SettingsManager.getPrefs(context, AppConstants.APP_SETTINGS_PREFS_NAME).getString("temp_export_name", "nuevo_tema") ?: "nuevo_tema"
+                        val newName = SettingsManager.getPrefs(context, AppConstants.APP_SETTINGS_PREFS_NAME).getString("temp_export_name", context.getString(R.string.default_theme_name)) ?: context.getString(R.string.default_theme_name)
                         if (ThemePersistence.exportThemeToJson(context, uri, newName)) {
                             SettingsManager.saveLightThemeName(context, newName)
                             SettingsManager.saveDarkThemeName(context, newName)
@@ -514,7 +514,7 @@ fun BundledThemesScreen(
             !isCurrentBundled -> cleanId
             else -> BundledThemes.themes.find { (it["themeManifest"] as Map<*, *>)["id"] == tempSelectionId }?.let {
                 stringResource(id = (it["themeManifest"] as Map<*, *>)["nameRes"] as Int)
-            } ?: "MiTema"
+            } ?: stringResource(R.string.default_theme_display_name)
         }
         ExportThemeDialog(
             initialName = suggestedName,
@@ -643,10 +643,11 @@ private fun PresetThemesDialog(
 @Composable
 private fun ExportThemeDialog(initialName: String, onDismissRequest: () -> Unit, onConfirm: (String) -> Unit) {
     var text by remember { mutableStateOf(initialName) }
+    val defaultThemeName = stringResource(R.string.default_theme_name)
     AppDialog(
         onDismissRequest = onDismissRequest,
         title = stringResource(id = R.string.export_theme_title),
-        confirmButton = { DialogConfirmButton(text = stringResource(id = R.string.export), onClick = { onConfirm(text.ifBlank { "nuevo_tema" }) }, enabled = text.isNotBlank()) },
+        confirmButton = { DialogConfirmButton(text = stringResource(id = R.string.export), onClick = { onConfirm(text.ifBlank { defaultThemeName }) }, enabled = text.isNotBlank()) },
         dismissButton = { DialogDismissButton(onDismiss = onDismissRequest) }
     ) {
         OutlinedTextField(
@@ -722,7 +723,7 @@ private fun parseHexColor(hex: String?, fallback: Color): Color {
 }
 
 private fun getFileName(context: Context, uri: Uri): String {
-    var fileName = "nombre_desconocido"
+    var fileName = context.getString(R.string.unknown_file_name)
     context.contentResolver.query(uri, null, null, null, null)?.use { cursor ->
         if (cursor.moveToFirst()) {
             val nameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)

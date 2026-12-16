@@ -113,7 +113,7 @@ fun BackupScreen(
                     if (success) {
                         context.showToast(R.string.import_success)
                     } else {
-                        context.showToast(error ?: "Error al importar archivo .cvo")
+                        context.showToast(error ?: context.getString(R.string.error_importing_cvo_file))
                     }
                 }
             }

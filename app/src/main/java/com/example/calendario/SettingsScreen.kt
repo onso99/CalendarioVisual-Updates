@@ -135,7 +135,7 @@ fun SettingsScreen(
 
     val currentUpdateLabel = when {
         isCheckingUpdates -> stringResource(R.string.checking_updates)
-        isUpdateAvailable && !latestVersionName.isNullOrBlank() -> "v$latestVersionName disponible ●"
+        isUpdateAvailable && !latestVersionName.isNullOrBlank() -> stringResource(R.string.version_available_badge, latestVersionName.orEmpty())
         else -> stringResource(R.string.check_updates_label)
     }
 
@@ -211,7 +211,7 @@ fun SettingsScreen(
             if (result.resultCode == Activity.RESULT_OK) {
                 result.data?.data?.let { uri ->
                     try {
-                        val newName = SettingsManager.getPrefs(context, AppConstants.APP_SETTINGS_PREFS_NAME).getString("temp_export_name", "nuevo_tema") ?: "nuevo_tema"
+                        val newName = SettingsManager.getPrefs(context, AppConstants.APP_SETTINGS_PREFS_NAME).getString("temp_export_name", context.getString(R.string.default_theme_name)) ?: context.getString(R.string.default_theme_name)
                         if (ThemePersistence.exportThemeToJson(context, uri, newName)) {
                             SettingsManager.saveLightThemeName(context, newName)
                             SettingsManager.saveDarkThemeName(context, newName)
@@ -287,7 +287,7 @@ fun SettingsScreen(
                     Text(stringResource(id = R.string.semana_label), color = CalendarioTheme.colors.textSystem, fontSize = 16.sp)
                     Spacer(modifier = Modifier.weight(1f))
                     val startDayName = stringResource(id = StartOfWeekOption.fromKey(pendingStartOfWeekKey).displayNameRes)
-                    Text(text = "$startDayName${if (pendingShowWeekNumber) " (123)" else ""}", color = CalendarioTheme.colors.textSystem, fontSize = 15.sp, fontWeight = FontWeight.Medium, textAlign = TextAlign.End)
+                    Text(text = startDayName + if (pendingShowWeekNumber) stringResource(id = R.string.week_number_preview) else "", color = CalendarioTheme.colors.textSystem, fontSize = 15.sp, fontWeight = FontWeight.Medium, textAlign = TextAlign.End)
                 }
                 HorizontalDivider(color = CalendarioTheme.colors.settingsBackground, thickness = 1.dp)
 
@@ -477,7 +477,7 @@ fun SettingsScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "${AboutInfo.LINE_3_AUTHOR} > ${AboutInfo.getFormattedDate()}", 
+                        text = "${stringResource(id = R.string.about_author_name)} > ${AboutInfo.getFormattedDate()}", 
                         fontSize = 16.sp, 
                         color = CalendarioTheme.colors.textSystem, 
                         modifier = Modifier
@@ -740,10 +740,11 @@ fun SettingsScreen(
 @Composable
 private fun ExportThemeDialog(initialName: String, onDismissRequest: () -> Unit, onConfirm: (String) -> Unit) {
     var text by remember { mutableStateOf(initialName) }
+    val defaultThemeName = stringResource(R.string.default_theme_name)
     AppDialog(
         onDismissRequest = onDismissRequest,
         title = stringResource(id = R.string.export_theme_title),
-        confirmButton = { DialogConfirmButton(text = stringResource(id = R.string.export), onClick = { onConfirm(text.ifBlank { "nuevo_tema" }) }, enabled = text.isNotBlank()) },
+        confirmButton = { DialogConfirmButton(text = stringResource(id = R.string.export), onClick = { onConfirm(text.ifBlank { defaultThemeName }) }, enabled = text.isNotBlank()) },
         dismissButton = { DialogDismissButton(onDismiss = onDismissRequest) }
     ) {
         OutlinedTextField(
@@ -1060,7 +1061,7 @@ private fun ThemeChip(name: String, isSelected: Boolean, onClick: () -> Unit) {
 }
 
 private fun getFileName(context: Context, uri: Uri): String {
-    var fileName = "nombre_desconocido"; context.contentResolver.query(uri, null, null, null, null)?.use { cursor -> if (cursor.moveToFirst()) { val nameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME); if (nameIndex != -1) fileName = cursor.getString(nameIndex) } }; return fileName.substringBeforeLast('.')
+    var fileName = context.getString(R.string.unknown_file_name); context.contentResolver.query(uri, null, null, null, null)?.use { cursor -> if (cursor.moveToFirst()) { val nameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME); if (nameIndex != -1) fileName = cursor.getString(nameIndex) } }; return fileName.substringBeforeLast('.')
 }
 
 fun truncateThemeName(name: String, limit: Int): String = if (name.length > limit) name.take(limit - 3) + "..." else name

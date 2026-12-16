@@ -385,7 +385,7 @@ internal fun NoteRow(
                 ) {
                     Icon(
                         imageVector = if (isExpanded) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
-                        contentDescription = "Previsualizar nota",
+                        contentDescription = stringResource(id = R.string.preview_note),
                         tint = CalendarioTheme.colors.textSystem.copy(alpha = 0.4f),
                         modifier = Modifier.size(20.dp)
                     )

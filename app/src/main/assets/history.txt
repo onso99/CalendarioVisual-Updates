@@ -1,3 +1,4 @@
+2026-12-16 - v3.10.13 Icono copiar en Descripción de evento y Nota del día (OpenCode/DeepSeek)
 2026-12-16 - v3.10.12 Unificación y mejora de la información del diálogo detalle de un evento
 2026-12-16 - v3.10.11c Cartera: Edición de pases con importación de logo
 2026-12-16 - v3.10.11b Cartera: detalle de pases no viaje con campo código copiable al portapapeles

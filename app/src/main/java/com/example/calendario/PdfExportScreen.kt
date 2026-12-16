@@ -132,7 +132,7 @@ fun PdfExportScreen(
                 IconButton(onClick = { showMenu = true }) {
                     Icon(
                         imageVector = Icons.Default.MoreVert,
-                        contentDescription = "Más opciones",
+                        contentDescription = stringResource(id = R.string.more_options),
                         tint = Color.White
                     )
                 }
@@ -141,7 +141,7 @@ fun PdfExportScreen(
                     onDismissRequest = { showMenu = false }
                 ) {
                     DropdownMenuItem(
-                        text = { Text("Compartir PDF", color = CalendarioTheme.colors.textSystem) },
+                        text = { Text(stringResource(id = R.string.share_pdf_title), color = CalendarioTheme.colors.textSystem) },
                         leadingIcon = {
                             Icon(
                                 painter = painterResource(id = R.drawable.ic_share_outlined),
@@ -172,7 +172,7 @@ fun PdfExportScreen(
                         }
                     )
                     DropdownMenuItem(
-                        text = { Text("Guardar archivo", color = CalendarioTheme.colors.textSystem) },
+                        text = { Text(stringResource(id = R.string.save_file_menu), color = CalendarioTheme.colors.textSystem) },
                         leadingIcon = {
                             Icon(
                                 painter = painterResource(id = R.drawable.ic_save_outlined),
@@ -203,7 +203,7 @@ fun PdfExportScreen(
                         }
                     )
                     DropdownMenuItem(
-                        text = { Text("Imprimir documento", color = CalendarioTheme.colors.textSystem) },
+                        text = { Text(stringResource(id = R.string.print_document_menu), color = CalendarioTheme.colors.textSystem) },
                         leadingIcon = {
                             Icon(
                                 painter = painterResource(id = R.drawable.ic_print_outlined),
@@ -248,7 +248,7 @@ fun PdfExportScreen(
             OutlinedTextField(
                 value = displayTitle,
                 onValueChange = { customTitleText = it },
-                placeholder = { Text("Título del PDF", color = CalendarioTheme.colors.textSystem.copy(alpha = 0.5f)) },
+                placeholder = { Text(stringResource(id = R.string.pdf_title_placeholder), color = CalendarioTheme.colors.textSystem.copy(alpha = 0.5f)) },
                 singleLine = true,
                 shape = RoundedCornerShape(16.dp),
                 modifier = Modifier.fillMaxWidth(),
@@ -335,7 +335,7 @@ fun PdfExportScreen(
             // 4. LEYENDA Y PREVISUALIZACIÓN A ANCHO COMPLETO
             Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
                 Text(
-                    text = "* Se muestra un máximo de 7 eventos/día.",
+                    text = stringResource(id = R.string.pdf_max_events_note),
                     fontSize = 11.sp,
                     color = CalendarioTheme.colors.textSystem.copy(alpha = 0.6f),
                     modifier = Modifier.padding(start = 4.dp, bottom = 0.dp)
@@ -358,7 +358,7 @@ fun PdfExportScreen(
                         } else if (pdfBitmap != null) {
                             androidx.compose.foundation.Image(
                                 bitmap = pdfBitmap!!.asImageBitmap(),
-                                contentDescription = "Previsualización del PDF",
+                                contentDescription = stringResource(id = R.string.pdf_preview_description),
                                 contentScale = androidx.compose.ui.layout.ContentScale.Fit,
                                 modifier = Modifier
                                     .fillMaxSize()
@@ -456,7 +456,7 @@ private fun sharePdf(context: Context, pdfFile: File) {
         putExtra(Intent.EXTRA_STREAM, uri)
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     }
-    context.startActivity(Intent.createChooser(intent, "Compartir PDF"))
+    context.startActivity(Intent.createChooser(intent, context.getString(R.string.share_pdf_title)))
 }
 
 private fun savePdfToDownloads(context: Context, sourceFile: File, displayName: String) {
@@ -479,6 +479,6 @@ private fun savePdfToDownloads(context: Context, sourceFile: File, displayName: 
             context.showToast(R.string.pdf_save_error)
         }
     } catch (e: Exception) {
-        context.showToast("Error al guardar PDF: ${e.message}")
+        context.showToast(context.getString(R.string.error_saving_pdf, e.message ?: ""))
     }
 }

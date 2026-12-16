@@ -122,7 +122,7 @@ object PdfExportEngine {
             textAlign = Paint.Align.RIGHT
             isAntiAlias = true
         }
-        canvas.drawText("CalendarioVisual — PDF", pageWidth - margin, currentY, appSignaturePaint)
+        canvas.drawText(context.getString(R.string.pdf_signature), pageWidth - margin, currentY, appSignaturePaint)
 
         currentY += 10f
 
@@ -131,7 +131,15 @@ object PdfExportEngine {
         val colWidth = gridWidth / 7f
         val headerHeight = 18f
 
-        val daysOfWeek = listOf("LUN", "MAR", "MIÉ", "JUE", "VIE", "SÁB", "DOM")
+        val daysOfWeek = listOf(
+            context.getString(R.string.pdf_weekday_mon),
+            context.getString(R.string.pdf_weekday_tue),
+            context.getString(R.string.pdf_weekday_wed),
+            context.getString(R.string.pdf_weekday_thu),
+            context.getString(R.string.pdf_weekday_fri),
+            context.getString(R.string.pdf_weekday_sat),
+            context.getString(R.string.pdf_weekday_sun)
+        )
         val headerRect = RectF(margin, currentY, pageWidth - margin, currentY + headerHeight)
         canvas.drawRect(headerRect, headerPaint)
         canvas.drawRect(headerRect, gridLinePaint)
@@ -205,7 +213,7 @@ object PdfExportEngine {
                         val maxChars = if (options.isMixedLayout) 20 else 29
                         val titleStr = if (rawTitle.length > maxChars) rawTitle.take(maxChars - 3) + "..." else rawTitle
 
-                        canvas.drawText("• $titleStr", cellX + 3f, eventY, eventTextPaint)
+                        canvas.drawText(context.getString(R.string.pdf_bullet_item, titleStr), cellX + 3f, eventY, eventTextPaint)
                         eventY += 8.5f
                     }
 
@@ -234,14 +242,14 @@ object PdfExportEngine {
                     (eventsByDate[date] ?: emptyList()).map { date to it }
                 }
                 if (monthEvents.isNotEmpty()) {
-                    displayItems.add(true to "AGENDA DEL MES:")
+                    displayItems.add(true to context.getString(R.string.pdf_agenda_month_header))
                     for ((date, event) in monthEvents) {
                         val timeStr = if (options.showEventTimes && !event.isAllDay && event.startTime != null) {
                             "${event.startTime.format(AppFormats.TimeShort)} "
                         } else ""
                         val rawLine = "${date.format(AppFormats.DateDayMonth)}: $timeStr${event.title}"
                         val lineStr = if (rawLine.length > 46) rawLine.take(43) + "..." else rawLine
-                        displayItems.add(false to "• $lineStr")
+                        displayItems.add(false to context.getString(R.string.pdf_bullet_item, lineStr))
                     }
                 }
             }
@@ -261,11 +269,11 @@ object PdfExportEngine {
                     if (displayItems.size % maxRowsPerCol == maxRowsPerCol - 1) {
                         displayItems.add(false to "") // Salto preventivo a la siguiente columna
                     }
-                    displayItems.add(true to "NOTAS DEL MES:")
+                    displayItems.add(true to context.getString(R.string.pdf_notes_month_header))
                     for ((date, note) in monthNotes) {
                         val rawLine = "${date.dayOfMonth}/${options.targetMonth.monthValue}: ${note.content}"
                         val lineStr = if (rawLine.length > 46) rawLine.take(43) + "..." else rawLine
-                        displayItems.add(false to "• $lineStr")
+                        displayItems.add(false to context.getString(R.string.pdf_bullet_item, lineStr))
                     }
                 }
             }
@@ -308,7 +316,7 @@ object PdfExportEngine {
                         isFakeBoldText = true
                         isAntiAlias = true
                     }
-                    canvas.drawText("NOTAS DEL MES:", margin, currentY, notesTitlePaint)
+                    canvas.drawText(context.getString(R.string.pdf_notes_month_header), margin, currentY, notesTitlePaint)
                     currentY += 12f
 
                     val colWidth3 = gridWidth / 3f
@@ -333,7 +341,7 @@ object PdfExportEngine {
                             else -> col3X
                         }
                         val currentYPos = startNotesY + (rowIndex * 11f)
-                        canvas.drawText("• $noteSnippet", currentX, currentYPos, eventTextPaint)
+                        canvas.drawText(context.getString(R.string.pdf_bullet_item, noteSnippet), currentX, currentYPos, eventTextPaint)
                     }
                 }
             }

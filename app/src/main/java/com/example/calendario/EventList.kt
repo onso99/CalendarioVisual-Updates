@@ -252,7 +252,7 @@ fun MonthlyEventList(
                                                         ) {
                                                             Icon(
                                                                 imageVector = Icons.Outlined.NotificationsOff,
-                                                                contentDescription = "Alarma apagada",
+                                                                contentDescription = stringResource(id = R.string.alarm_dismissed),
                                                                 tint = Color.Gray.copy(alpha = 0.6f),
                                                                 modifier = Modifier.size(14.dp)
                                                             )

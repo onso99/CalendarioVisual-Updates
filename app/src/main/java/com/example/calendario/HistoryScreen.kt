@@ -68,7 +68,7 @@ fun HistoryScreen(onBack: () -> Unit) {
             try {
                 context.assets.open("history.txt").bufferedReader().use { it.readText() }
             } catch (e: Exception) {
-                "Error: ${e.message}"
+                context.getString(R.string.error_with_message, e.message ?: "")
             }
         }
         historyText = text

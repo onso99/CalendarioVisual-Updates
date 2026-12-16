@@ -212,6 +212,7 @@ fun ConfirmDeleteDialog(
     isRecurring: Boolean = false,
     icon: (@Composable () -> Unit)? = null
 ) {
+    val seriesPrefix = stringResource(R.string.series_prefix)
     AppDialog(
         onDismissRequest = onDismissRequest,
         title = stringResource(id = R.string.confirm_deletion_title),
@@ -232,7 +233,7 @@ fun ConfirmDeleteDialog(
             val displayString = if (isRecurring) {
                 buildAnnotatedString {
                     withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) {
-                        append("Serie: ")
+                        append(seriesPrefix)
                     }
                     withStyle(style = SpanStyle(fontWeight = FontWeight.Normal)) {
                         append(title)

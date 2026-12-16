@@ -243,24 +243,24 @@ fun HolidayManagerScreen(
                 }) {
                     Icon(
                         imageVector = if (allSelected) Icons.Default.LibraryAddCheck else Icons.Default.SelectAll,
-                        contentDescription = "Seleccionar todo",
+                        contentDescription = stringResource(id = R.string.select_all),
                         tint = Color.White
                     )
                 }
                 IconButton(onClick = {
                     CvoHelper.shareHolidaysPackage(context, selectedAdjustments.toList())
                 }) {
-                    Icon(imageVector = Icons.Outlined.Share, contentDescription = "Compartir", tint = Color.White)
+                    Icon(imageVector = Icons.Outlined.Share, contentDescription = stringResource(id = R.string.share_theme_action), tint = Color.White)
                 }
                 val defaultExportFilename = stringResource(id = R.string.export_filename_local_holidays)
                 IconButton(onClick = {
                     itemsToExport = selectedAdjustments.toList()
                     exportCvoLauncher.launch("$defaultExportFilename.cvo")
                 }) {
-                    Icon(painter = painterResource(id = R.drawable.ic_save_outlined), contentDescription = "Guardar", tint = Color.White)
+                    Icon(painter = painterResource(id = R.drawable.ic_save_outlined), contentDescription = stringResource(id = R.string.save), tint = Color.White)
                 }
                 IconButton(onClick = { showDeleteSelectedDialog = true }) {
-                    Icon(painter = painterResource(id = R.drawable.ic_delete_outlined), contentDescription = "Borrar", tint = Color.White)
+                    Icon(painter = painterResource(id = R.drawable.ic_delete_outlined), contentDescription = stringResource(id = R.string.delete), tint = Color.White)
                 }
             } else {
                 if (!hasChanges) {
@@ -269,7 +269,7 @@ fun HolidayManagerScreen(
                         IconButton(onClick = { showHolidayMenu = true }) {
                             Icon(
                                 imageVector = Icons.Default.MoreVert,
-                                contentDescription = "Más opciones",
+                                contentDescription = stringResource(id = R.string.more_options),
                                 tint = Color.White
                             )
                         }
@@ -278,7 +278,7 @@ fun HolidayManagerScreen(
                             onDismissRequest = { showHolidayMenu = false }
                         ) {
                             DropdownMenuItem(
-                                text = { Text("Importar", color = CalendarioTheme.colors.textSystem) },
+                                text = { Text(stringResource(id = R.string.import_button), color = CalendarioTheme.colors.textSystem) },
                                 leadingIcon = { Icon(painter = painterResource(id = R.drawable.ic_folder_open_custom), contentDescription = null, tint = CalendarioTheme.colors.textSystem) },
                                 onClick = {
                                     showHolidayMenu = false
@@ -286,7 +286,7 @@ fun HolidayManagerScreen(
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("Exportar", color = CalendarioTheme.colors.textSystem) },
+                                text = { Text(stringResource(id = R.string.export), color = CalendarioTheme.colors.textSystem) },
                                 leadingIcon = { Icon(painter = painterResource(id = R.drawable.ic_save_outlined), contentDescription = null, tint = CalendarioTheme.colors.textSystem) },
                                 onClick = {
                                     showHolidayMenu = false
@@ -294,7 +294,7 @@ fun HolidayManagerScreen(
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("Eliminar pasados", color = CalendarioTheme.colors.textSystem) },
+                                text = { Text(stringResource(id = R.string.delete_past_holidays), color = CalendarioTheme.colors.textSystem) },
                                 leadingIcon = { Icon(painter = painterResource(id = R.drawable.ic_delete_outlined), contentDescription = null, tint = Color.Red) },
                                 onClick = {
                                     showHolidayMenu = false
@@ -305,7 +305,7 @@ fun HolidayManagerScreen(
                     }
                 }
                 if (hasChanges && (editingAdjustment != null || isFromExistingGoogleEvent)) {
-                    IconButton(onClick = { resetForm() }) { Icon(Icons.Default.Close, contentDescription = "Cancelar edición", tint = Color.White) }
+                    IconButton(onClick = { resetForm() }) { Icon(Icons.Default.Close, contentDescription = stringResource(id = R.string.cancel_edit), tint = Color.White) }
                 }
                 if (title.isNotBlank() && hasChanges) {
                     IconButton(onClick = saveAction) { Icon(Icons.Default.Check, stringResource(id = R.string.save), tint = Color.White) }
@@ -447,7 +447,7 @@ fun HolidayManagerScreen(
                                         it.displayName.contains("Holiday", ignoreCase = true) 
                                     }
                                 }
-                                cal?.displayName ?: "Google Calendar"
+                                cal?.displayName ?: context.getString(R.string.google_calendar_default_name)
                             } else {
                                 null
                             }
@@ -546,7 +546,7 @@ fun HolidayManagerScreen(
                                             it.displayName.contains("Holiday", ignoreCase = true) 
                                         }
                                     }
-                                    cal?.displayName ?: "Google Calendar"
+                                    cal?.displayName ?: context.getString(R.string.google_calendar_default_name)
                                 } else {
                                     null
                                 }
@@ -803,7 +803,7 @@ fun HolidayManagerScreen(
                 onRefresh()
                 resetForm()
             },
-            title = if (selectedAdjustments.size == 1) selectedAdjustments.first().title else "${selectedAdjustments.size} festivos"
+            title = if (selectedAdjustments.size == 1) selectedAdjustments.first().title else stringResource(R.string.holidays_count, selectedAdjustments.size)
         )
     }
 }

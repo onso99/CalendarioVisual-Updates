@@ -27,7 +27,7 @@ class AlarmReceiver : BroadcastReceiver() {
         }
 
         val eventId = intent.getLongExtra("event_id", -1L)
-        val eventTitle = intent.getStringExtra("event_title") ?: "Evento"
+        val eventTitle = intent.getStringExtra("event_title") ?: context.getString(R.string.default_event_title)
 
         when (intent.action) {
             ACTION_PRE_ALARM_NOTICE -> {
@@ -159,10 +159,10 @@ class AlarmReceiver : BroadcastReceiver() {
 
         val channel = NotificationChannel(
             channelId,
-            "Alarmas del Calendario",
+            context.getString(R.string.notification_channel_events_name),
             NotificationManager.IMPORTANCE_HIGH,
         ).apply {
-            description = "Canal crítico para alarmas de eventos"
+            description = context.getString(R.string.notification_channel_events_desc)
             val audioAttributes = AudioAttributes.Builder()
                 .setUsage(AudioAttributes.USAGE_ALARM)
                 .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
@@ -236,7 +236,7 @@ class AlarmReceiver : BroadcastReceiver() {
         val channelId = "upcoming_alarm_channel_v8"
         val channel = NotificationChannel(
             channelId,
-            "Avisos de Alarma Próxima",
+            context.getString(R.string.notification_channel_upcoming_name),
             NotificationManager.IMPORTANCE_HIGH
         ).apply {
             setSound(null, null)

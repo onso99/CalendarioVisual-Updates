@@ -45,21 +45,25 @@ object IcsHelper {
 
             val shareMessage = if (events.size == 1) {
                 val event = events.first()
-                "📅 Evento: ${event.title}\n🗓️ ${event.date.format(DateTimeFormatter.ofPattern("EEEE, d 'de' MMMM", Locale.getDefault()))}"
+                context.getString(
+                    R.string.ics_share_event_text,
+                    event.title,
+                    event.date.format(DateTimeFormatter.ofPattern("EEEE, d 'de' MMMM", Locale.getDefault()))
+                )
             } else {
-                shareMultipleMessage ?: "Eventos de Calendario"
+                shareMultipleMessage ?: context.getString(R.string.events_of_calendar)
             }
 
             val shareIntent = Intent(Intent.ACTION_SEND).apply {
                 type = "text/calendar"
                 putExtra(Intent.EXTRA_STREAM, contentUri)
                 putExtra(Intent.EXTRA_TEXT, shareMessage)
-                val subject = if (events.size == 1) events.first().title else calendarEventsSubject ?: "Calendario"
+                val subject = if (events.size == 1) events.first().title else calendarEventsSubject ?: context.getString(R.string.calendar_default_subject)
                 putExtra(Intent.EXTRA_SUBJECT, subject)
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
 
-            val chooserTitle = shareEventTitle ?: "Compartir"
+            val chooserTitle = shareEventTitle ?: context.getString(R.string.share_theme_action)
             context.startActivity(Intent.createChooser(shareIntent, chooserTitle))
 
         } catch (e: Exception) {

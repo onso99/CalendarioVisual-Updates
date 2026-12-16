@@ -29,7 +29,7 @@ object PassParser {
                     val jsonStr = reader.readText()
                     val json = JSONObject(jsonStr)
                     LogCollector.addLog("PASES: JSON genérico leído con éxito")
-                    jsonToPassItem(json, fileName).copy(originalFilePath = saveImportedFile(context, uri, fileName))
+                    jsonToPassItem(context, json, fileName).copy(originalFilePath = saveImportedFile(context, uri, fileName))
                 }
             }
         } catch (e: Exception) {
@@ -84,7 +84,7 @@ object PassParser {
 
             if (passJsonStr != null) {
                 val json = JSONObject(passJsonStr)
-                return pkpassToJsonPassItem(json, logoPath).copy(originalFilePath = originalFilePath)
+                return pkpassToJsonPassItem(context, json, logoPath).copy(originalFilePath = originalFilePath)
             } else {
                 LogCollector.addLog("PASES: ERROR -> pass.json no encontrado dentro del archivo .pkpass")
             }
@@ -102,12 +102,12 @@ object PassParser {
         val target = File(directory, "${java.util.UUID.randomUUID()}_$safeName")
         context.contentResolver.openInputStream(uri)?.use { input ->
             FileOutputStream(target).use { output -> input.copyTo(output) }
-        } ?: throw IllegalStateException("No se pudo leer el archivo importado")
+        } ?: throw IllegalStateException(context.getString(R.string.error_reading_pass_file))
         return target.absolutePath
     }
 
-    private fun pkpassToJsonPassItem(json: JSONObject, logoPath: String?): PassItem {
-        val orgName = json.optString("organizationName", "Pase")
+    private fun pkpassToJsonPassItem(context: Context, json: JSONObject, logoPath: String?): PassItem {
+        val orgName = json.optString("organizationName", context.getString(R.string.pass_header_label))
         val desc = json.optString("description", "")
 
         val barcode = json.optJSONObject("barcode") ?: json.optJSONArray("barcodes")?.optJSONObject(0)
@@ -220,27 +220,27 @@ object PassParser {
         }
     }
 
-    private fun jsonToPassItem(json: JSONObject, fileName: String): PassItem {
+    private fun jsonToPassItem(context: Context, json: JSONObject, fileName: String): PassItem {
         val manifest = json.optJSONObject("themeManifest")
         val title = manifest?.optString("name") ?: fileName
         LogCollector.addLog("PASES: Mapeo JSON genérico -> title='$title'")
         return PassItem(
             title = title,
-            organizationName = "Calendario Pass",
-            description = "Pase importado",
+            organizationName = context.getString(R.string.pass_default_organization),
+            description = context.getString(R.string.pass_imported_description),
             barcodeMessage = title,
             barcodeFormat = "QR",
             barcodeAltText = null,
-            headerLabel = "Pase",
+            headerLabel = context.getString(R.string.pass_header_label),
             headerValue = title,
-            primaryFieldLabel = "Origen",
+            primaryFieldLabel = context.getString(R.string.pass_label_origin),
             primaryFieldValue = title,
-            destinationFieldLabel = "Destino",
+            destinationFieldLabel = context.getString(R.string.pass_label_destination),
             destinationFieldValue = title,
-            secondaryFieldLabel = "Pasajero",
-            secondaryFieldValue = "Usuario",
-            auxiliaryFieldLabel = "Localizador",
-            auxiliaryFieldValue = "REF",
+            secondaryFieldLabel = context.getString(R.string.pass_label_passenger),
+            secondaryFieldValue = context.getString(R.string.pass_preview_holder_name),
+            auxiliaryFieldLabel = context.getString(R.string.pass_label_booking_reference),
+            auxiliaryFieldValue = context.getString(R.string.pass_default_reference),
             expiryDateText = null,
             logoPath = null,
             backgroundColorHex = null,

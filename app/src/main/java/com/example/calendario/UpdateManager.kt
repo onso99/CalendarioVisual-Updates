@@ -117,7 +117,7 @@ object UpdateManager {
             }
         } catch (e: Exception) {
             Log.e(TAG, "Error consultando actualizaciones en GitHub: ${e.message}", e)
-            UpdateCheckResult.Error(e.message ?: "Error desconocido")
+            UpdateCheckResult.Error(e.message ?: context.getString(R.string.unknown_error))
         }
     }
 

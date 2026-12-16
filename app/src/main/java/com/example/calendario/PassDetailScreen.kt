@@ -1,11 +1,11 @@
 package com.example.calendario
 
 import android.app.Activity
+import android.content.Context
 import android.content.Intent
 import androidx.core.content.FileProvider
 import java.io.File
 import androidx.activity.compose.BackHandler
-import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.SharedTransitionLayout
@@ -49,7 +49,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
@@ -71,17 +70,11 @@ fun PassDetailScreen(
 ) {
     val context = LocalContext.current
     val activity = context as? Activity
-    val configuredAppLocales = AppCompatDelegate.getApplicationLocales()
-    val appLanguage = if (configuredAppLocales.isEmpty) {
-        LocalConfiguration.current.locales[0].language
-    } else {
-        configuredAppLocales.get(0)?.language ?: LocalConfiguration.current.locales[0].language
-    }
     var isBarcodeExpanded by remember(pass.id) { mutableStateOf(false) }
     var showPassJson by remember(pass.id) { mutableStateOf(false) }
     var showDeleteConfirmation by remember { mutableStateOf(false) }
-    val allAdditionalPassFields = remember(pass.id, pass.rawJsonData, appLanguage) {
-        extractUsefulPassFields(pass, translateLabelsToSpanish = appLanguage == "es")
+    val allAdditionalPassFields = remember(pass.id, pass.rawJsonData) {
+        extractUsefulPassFields(context, pass)
     }
     val additionalPassFields = allAdditionalPassFields.filterNot { it.id in pass.hiddenDetailFieldIds }
     val jsonToggleRotation by animateFloatAsState(
@@ -114,7 +107,7 @@ fun PassDetailScreen(
     }
 
     val preFilledFestivo = remember(pass.id, initialCalendar) {
-        pass.toPreFilledFestivo(initialCalendar?.id ?: -1L)
+        pass.toPreFilledFestivo(initialCalendar?.id ?: -1L, context)
     }
 
     BackHandler(enabled = isBarcodeExpanded) {
@@ -177,7 +170,7 @@ fun PassDetailScreen(
                 IconButton(onClick = { showAddEventScreen = true }) {
                     Icon(
                         painter = painterResource(id = R.drawable.ic_calendar_add_on),
-                        contentDescription = "Añadir al calendario",
+                        contentDescription = stringResource(id = R.string.add_to_calendar),
                         tint = Color.White
                     )
                 }
@@ -188,7 +181,7 @@ fun PassDetailScreen(
                     IconButton(onClick = { showPassMenu = true }) {
                         Icon(
                             imageVector = Icons.Default.MoreVert,
-                            contentDescription = "Más opciones",
+                            contentDescription = stringResource(id = R.string.more_options),
                             tint = Color.White
                         )
                     }
@@ -672,7 +665,7 @@ fun PassDetailScreen(
                         }
 
                         if (showDetail) {
-                            PassFieldRow(label = pass.headerLabel ?: "Detalle", value = detailVal, textColor = cardTextColor)
+                            PassFieldRow(label = pass.headerLabel ?: stringResource(id = R.string.pass_field_detail_default), value = detailVal, textColor = cardTextColor)
                         }
 
                         if (showBarcode) {
@@ -904,7 +897,7 @@ private fun SharedBarcodeContent(
                 if (barcodeBitmap != null) {
                     Image(
                         bitmap = barcodeBitmap.asImageBitmap(),
-                        contentDescription = "Código de barras / QR",
+                        contentDescription = stringResource(id = R.string.barcode_qr_description),
                         filterQuality = FilterQuality.None,
                         modifier = Modifier
                             .fillMaxWidth()
@@ -940,8 +933,8 @@ private fun SharedBarcodeContent(
 }
 
 internal fun extractUsefulPassFields(
-    pass: PassItem,
-    translateLabelsToSpanish: Boolean
+    context: Context,
+    pass: PassItem
 ): List<PassDisplayField> {
     return try {
         val root = org.json.JSONObject(pass.rawJsonData)
@@ -973,7 +966,7 @@ internal fun extractUsefulPassFields(
 
         if (!pass.organizationName.isNullOrBlank()) {
             if (fields.none { it.value.equals(pass.organizationName, ignoreCase = true) }) {
-                fields.add(0, PassDisplayField("organizationName", if (translateLabelsToSpanish) "Titular" else "Holder", pass.organizationName))
+                fields.add(0, PassDisplayField("organizationName", context.getString(R.string.pass_holder_label), pass.organizationName))
             }
         }
 
@@ -998,11 +991,8 @@ internal fun extractUsefulPassFields(
 
         fields.mapNotNull { field ->
             if (field.value.trim().lowercase() in valuesAlreadyShown) return@mapNotNull null
-            val displayLabel = if (translateLabelsToSpanish) {
-                spanishPassFieldLabel(field.label, field.id.substringAfter(':'))
-            } else {
-                field.label.takeIf { it.isNotBlank() }
-            } ?: return@mapNotNull null
+            val displayLabel = localizedPassFieldLabel(context, field.label, field.id.substringAfter(':'))
+                ?: return@mapNotNull null
             field.copy(label = displayLabel)
         }
     } catch (_: Exception) {
@@ -1010,7 +1000,7 @@ internal fun extractUsefulPassFields(
     }
 }
 
-private fun spanishPassFieldLabel(label: String, key: String): String? {
+private fun localizedPassFieldLabel(context: Context, label: String, key: String): String? {
     fun normalize(text: String): String =
         java.text.Normalizer.normalize(text.lowercase(), java.text.Normalizer.Form.NFD)
             .replace(Regex("\\p{Mn}+"), "")
@@ -1018,64 +1008,63 @@ private fun spanishPassFieldLabel(label: String, key: String): String? {
             .trim()
 
     val translations = mapOf(
-        "passenger" to "Pasajero",
-        "traveler" to "Viajero",
-        "passenger name" to "Pasajero",
-        "ticket number" to "Número de billete",
-        "number of ticket" to "Número de billete",
-        "numbil" to "Número de billete",
-        "numero de billete" to "Número de billete",
-        "card number" to "Número de tarjeta",
-        "number of card" to "Número de tarjeta",
-        "numtarjeta" to "Número de tarjeta",
-        "numtarjetabf" to "Número de tarjeta",
-        "numero de tarjeta" to "Número de tarjeta",
-        "booking reference" to "Localizador",
-        "reservation" to "Localizador",
-        "localizador" to "Localizador",
-        "seat" to "Asiento",
-        "asiento" to "Asiento",
-        "carriage" to "Coche",
-        "car" to "Coche",
-        "coche" to "Coche",
-        "train" to "Tren",
-        "tren" to "Tren",
-        "departure" to "Salida",
-        "origin" to "Origen",
-        "destination" to "Destino",
-        "date of birth" to "Fecha de nacimiento",
-        "fechanac" to "Fecha de nacimiento",
-        "document" to "Documento de identidad",
-        "identity document" to "Documento de identidad",
-        "doc" to "Documento de identidad",
-        "price" to "Precio",
-        "precio" to "Precio",
-        "purchase date" to "Fecha de compra",
-        "fechacompra" to "Fecha de compra",
-        "fechaventa" to "Fecha de compra",
-        "fare" to "Tarifa",
-        "tarifa" to "Tarifa",
-        "product" to "Producto",
-        "producto" to "Producto",
-        "conditions" to "Condiciones",
-        "condiciones" to "Condiciones",
-        "contact" to "Contacto",
-        "contacto" to "Contacto",
-        "email" to "Correo electrónico",
-        "phone" to "Teléfono",
-        "name" to "Nombre",
-        "nombre" to "Nombre",
-        "surname" to "Apellidos",
-        "apellidos" to "Apellidos",
-        "expiration date" to "Fecha de caducidad",
-        "caduca" to "Fecha de caducidad",
-        "valid until" to "Válido hasta"
+        "passenger" to R.string.pass_label_passenger,
+        "traveler" to R.string.pass_label_passenger,
+        "passenger name" to R.string.pass_label_passenger,
+        "ticket number" to R.string.pass_label_ticket_number,
+        "number of ticket" to R.string.pass_label_ticket_number,
+        "numbil" to R.string.pass_label_ticket_number,
+        "numero de billete" to R.string.pass_label_ticket_number,
+        "card number" to R.string.pass_label_card_number,
+        "number of card" to R.string.pass_label_card_number,
+        "numtarjeta" to R.string.pass_label_card_number,
+        "numtarjetabf" to R.string.pass_label_card_number,
+        "numero de tarjeta" to R.string.pass_label_card_number,
+        "booking reference" to R.string.pass_label_booking_reference,
+        "reservation" to R.string.pass_label_booking_reference,
+        "localizador" to R.string.pass_label_booking_reference,
+        "seat" to R.string.pass_label_seat,
+        "asiento" to R.string.pass_label_seat,
+        "carriage" to R.string.pass_label_carriage,
+        "car" to R.string.pass_label_carriage,
+        "coche" to R.string.pass_label_carriage,
+        "train" to R.string.pass_label_train,
+        "tren" to R.string.pass_label_train,
+        "departure" to R.string.pass_label_departure,
+        "origin" to R.string.pass_label_origin,
+        "destination" to R.string.pass_label_destination,
+        "date of birth" to R.string.pass_label_date_of_birth,
+        "fechanac" to R.string.pass_label_date_of_birth,
+        "document" to R.string.pass_label_document,
+        "identity document" to R.string.pass_label_document,
+        "doc" to R.string.pass_label_document,
+        "price" to R.string.pass_label_price,
+        "precio" to R.string.pass_label_price,
+        "purchase date" to R.string.pass_label_purchase_date,
+        "fechacompra" to R.string.pass_label_purchase_date,
+        "fechaventa" to R.string.pass_label_purchase_date,
+        "fare" to R.string.pass_label_fare,
+        "tarifa" to R.string.pass_label_fare,
+        "product" to R.string.pass_label_product,
+        "producto" to R.string.pass_label_product,
+        "conditions" to R.string.pass_label_conditions,
+        "condiciones" to R.string.pass_label_conditions,
+        "contact" to R.string.pass_label_contact,
+        "contacto" to R.string.pass_label_contact,
+        "email" to R.string.pass_label_email,
+        "phone" to R.string.pass_label_phone,
+        "name" to R.string.pass_label_name,
+        "nombre" to R.string.pass_label_name,
+        "surname" to R.string.pass_label_surname,
+        "apellidos" to R.string.pass_label_surname,
+        "expiration date" to R.string.pass_label_expiration_date,
+        "caduca" to R.string.pass_label_expiration_date,
+        "valid until" to R.string.pass_label_valid_until
     )
 
     val normalizedLabel = normalize(label)
-    return translations[normalizedLabel]
-        ?: translations[normalize(key)]
-        ?: label.takeIf { it.isNotBlank() }
+    val resId = translations[normalizedLabel] ?: translations[normalize(key)]
+    return resId?.let { context.getString(it) } ?: label.takeIf { it.isNotBlank() }
 }
 
 @Composable

@@ -284,7 +284,7 @@ private fun SpecialEventThemeRow(
             IconButton(onClick = onClearKeyword, modifier = Modifier.size(32.dp)) {
                 Icon(
                     imageVector = Icons.Default.Close,
-                    contentDescription = "Limpiar palabra clave",
+                    contentDescription = stringResource(id = R.string.clear_keyword),
                     tint = CalendarioTheme.colors.textSystem.copy(alpha = 0.5f),
                     modifier = Modifier.size(18.dp)
                 )
@@ -299,7 +299,7 @@ private fun SpecialEventThemeRow(
             ) {
                 Icon(
                     imageVector = Icons.Default.WbSunny,
-                    contentDescription = "Activar parpadeo",
+                    contentDescription = stringResource(id = R.string.activate_blinking),
                     tint = if (hasCustomKeyword && isPulsing) CalendarioTheme.colors.cabecera else Color.Gray.copy(alpha = if (hasCustomKeyword) 0.4f else 0.2f),
                     modifier = Modifier.size(20.dp)
                 )

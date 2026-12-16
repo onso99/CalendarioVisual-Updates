@@ -149,7 +149,7 @@ fun ManageCalendarsScreen(
                     CircularProgressIndicator(color = CalendarioTheme.colors.cabecera)
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "Sincronizando calendarios con el dispositivo...",
+                        text = stringResource(id = R.string.syncing_device_calendars),
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Medium,
                         color = CalendarioTheme.colors.textSystem,

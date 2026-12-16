@@ -74,6 +74,7 @@ fun DayEventsDialog(
     onOpenHolidayManager: (Festivo) -> Unit
 ) {
     val context = LocalContext.current
+    val seriesPrefix = stringResource(R.string.series_prefix)
     val eventSettings = rememberEventKeywordSettings()
     val locale = LocalConfiguration.current.locales[0]
 
@@ -230,7 +231,7 @@ fun DayEventsDialog(
             val isRecurring = selectedEvent.rrule != null || selectedEvent.originalId != null
             val displayString = if (isRecurring) {
                 buildAnnotatedString {
-                    withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) { append("Serie: ") }
+                    withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) { append(seriesPrefix) }
                     withStyle(style = SpanStyle(fontWeight = FontWeight.Normal)) { append(selectedEvent.title) }
                 }
             } else {
@@ -323,7 +324,7 @@ fun DayEventsDialog(
                                 if (isAlarmDismissed) {
                                     Icon(
                                         imageVector = Icons.Outlined.NotificationsOff,
-                                        contentDescription = "Alarma apagada",
+                                        contentDescription = stringResource(id = R.string.alarm_dismissed),
                                         tint = Color.Gray.copy(alpha = 0.6f),
                                         modifier = Modifier.size(20.dp).padding(top = 2.dp)
                                     )

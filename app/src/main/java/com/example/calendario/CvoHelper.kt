@@ -47,11 +47,11 @@ object CvoHelper {
             val file = File(context.cacheDir, fileName)
             FileOutputStream(file).use { it.write(jsonContent.toByteArray()) }
 
-            shareFile(context, file, "Exportar Agenda", "Te comparto una selección de mi Agenda Visual (${events.size} eventos, ${notes.size} notas).")
+            shareFile(context, file, context.getString(R.string.export_agenda_title), context.getString(R.string.share_agenda_text, events.size, notes.size))
 
         } catch (e: Exception) {
             Log.e("CvoHelper", "Error generando paquete CVO: ${e.message}")
-            context.showToast("Error al generar el archivo de agenda")
+            context.showToast(R.string.error_generating_agenda_file)
         }
     }
 
@@ -81,11 +81,11 @@ object CvoHelper {
             val file = File(context.cacheDir, fileName)
             FileOutputStream(file).use { it.write(root.toString(4).toByteArray()) }
 
-            shareFile(context, file, "Exportar Festivos", "Te comparto mis festivos locales (${exportable.size} ajustes).")
+            shareFile(context, file, context.getString(R.string.export_holidays_title), context.getString(R.string.share_holidays_text, exportable.size))
 
         } catch (e: Exception) {
             Log.e("CvoHelper", "Error generando paquete CVO: ${e.message}")
-            context.showToast("Error al generar el archivo de festivos")
+            context.showToast(R.string.error_generating_holidays_file)
         }
     }
 
@@ -111,10 +111,10 @@ object CvoHelper {
             context.contentResolver.openOutputStream(uri)?.use { outputStream ->
                 outputStream.write(root.toString(4).toByteArray())
             }
-            context.showToast("Exportación completada")
+            context.showToast(R.string.export_completed)
         } catch (e: Exception) {
             Log.e("CvoHelper", "Error exportando CVO: ${e.message}")
-            context.showToast("Error al exportar archivo")
+            context.showToast(R.string.error_exporting_file)
         }
     }
 
