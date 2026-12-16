@@ -1,3 +1,4 @@
+2026-12-16 - v3.10.11 Cartera: Sección Caducados. Sección Eventos sin pases muestra botón Importar. Opción Eliminar caducados
 2026-12-15 - v3.10.10 Gestor de festivos: secciones Festivos locales y Pasados
 2026-12-14 - v3.10.09 Widget: filtrado Unicode que elimina caracteres surogados 4bytes y Emojis del título de los eventos
 2026-12-14 - v3.10.08 Crear pase: botones chips

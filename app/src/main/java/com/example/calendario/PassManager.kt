@@ -54,15 +54,52 @@ object PassManager {
                     )
                 )
             }
-            list
+            val uniqueList = mutableListOf<PassItem>()
+            val seenKeys = mutableSetOf<String>()
+            for (item in list) {
+                val isTrip = item.isTripPass()
+                val barcode = item.barcodeMessage?.trim() ?: ""
+                val key = if (isTrip) item.id else "card_${item.title.trim().lowercase()}_${barcode}_${item.organizationName?.trim()?.lowercase() ?: ""}"
+                if (isTrip || barcode.isBlank() || seenKeys.add(key)) {
+                    uniqueList.add(item)
+                }
+            }
+            if (uniqueList.size < list.size) {
+                persistPasses(context, uniqueList)
+            }
+            uniqueList
         } catch (_: Exception) {
             emptyList()
         }
     }
 
+    private fun getPassFingerprint(passObj: JSONObject): String {
+        val rawJson = passObj.optString("rawJsonData", "{}")
+        val isTrip = rawJson.contains("boardingPass") || rawJson.contains("eventTicket") ||
+                    passObj.optString("headerValue").contains(":")
+        if (isTrip) {
+            return passObj.optString("id")
+        }
+        val title = passObj.optString("title").trim().lowercase()
+        val barcode = passObj.optString("barcodeMessage").trim()
+        val org = passObj.optString("organizationName").trim().lowercase()
+        return if (barcode.isNotBlank()) {
+            "content_${title}_${barcode}_${org}"
+        } else {
+            passObj.optString("id")
+        }
+    }
+
     fun savePass(context: Context, pass: PassItem) {
         val current = getSavedPasses(context).toMutableList()
-        current.removeAll { it.id == pass.id }
+        current.removeAll { existing ->
+            existing.id == pass.id || (
+                !existing.isTripPass() && !pass.isTripPass() &&
+                existing.title.trim().equals(pass.title.trim(), ignoreCase = true) &&
+                (existing.barcodeMessage ?: "").trim() == (pass.barcodeMessage ?: "").trim() &&
+                (existing.barcodeMessage ?: "").isNotBlank()
+            )
+        }
         current.add(0, pass)
         persistPasses(context, current)
     }
@@ -109,9 +146,15 @@ object PassManager {
     fun restorePassesFromBackup(context: Context, backup: JSONArray) {
         val oldPasses = getSavedPasses(context)
         val restored = JSONArray()
+        val seenFingerprints = mutableSetOf<String>()
 
         for (index in 0 until backup.length()) {
             val pass = backup.optJSONObject(index)?.let { JSONObject(it.toString()) } ?: continue
+            val fingerprint = getPassFingerprint(pass)
+            if (fingerprint.isNotBlank() && fingerprint.startsWith("content_") && !seenFingerprints.add(fingerprint)) {
+                continue
+            }
+
             val safeId = pass.optString("id").ifBlank { java.util.UUID.randomUUID().toString() }
             val originalName = pass.optString("originalFileName")
             val originalExtension = originalName.substringAfterLast('.', "").replace(Regex("[^A-Za-z0-9]"), "")
@@ -148,11 +191,17 @@ object PassManager {
 
     fun mergePassesFromBackup(context: Context, remoteBackup: JSONArray) {
         val merged = exportPassesForBackup(context)
+        val seenFingerprints = (0 until merged.length()).mapNotNull { index ->
+            merged.optJSONObject(index)?.let { getPassFingerprint(it) }
+        }.filter { it.isNotBlank() && it.startsWith("content_") }.toMutableSet()
         val localIds = (0 until merged.length()).mapNotNull { merged.optJSONObject(it)?.optString("id") }.toMutableSet()
+
         for (index in 0 until remoteBackup.length()) {
             val pass = remoteBackup.optJSONObject(index) ?: continue
             val id = pass.optString("id")
-            if (id.isNotBlank() && localIds.add(id)) {
+            val fingerprint = getPassFingerprint(pass)
+            val isDuplicateFingerprint = fingerprint.startsWith("content_") && !seenFingerprints.add(fingerprint)
+            if (!isDuplicateFingerprint && (id.isBlank() || localIds.add(id))) {
                 merged.put(JSONObject(pass.toString()))
             }
         }
