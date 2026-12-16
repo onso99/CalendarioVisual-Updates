@@ -5,6 +5,20 @@ plugins {
     alias(libs.plugins.google.devtools.ksp)
 }
 
+fun signingValue(name: String): String? =
+    providers.gradleProperty(name).orElse(providers.environmentVariable(name)).orNull
+
+val releaseSigningStoreFile = signingValue("CALENDARIO_SIGNING_STORE_FILE")
+val releaseSigningStorePassword = signingValue("CALENDARIO_SIGNING_STORE_PASSWORD")
+val releaseSigningKeyAlias = signingValue("CALENDARIO_SIGNING_KEY_ALIAS")
+val releaseSigningKeyPassword = signingValue("CALENDARIO_SIGNING_KEY_PASSWORD")
+val releaseSigningConfigured = listOf(
+    releaseSigningStoreFile,
+    releaseSigningStorePassword,
+    releaseSigningKeyAlias,
+    releaseSigningKeyPassword
+).all { !it.isNullOrBlank() }
+
 // Configuración de Kotlin
 kotlin {
     compilerOptions {
@@ -53,17 +67,21 @@ extensions.configure<com.android.build.api.dsl.ApplicationExtension> {
     }
 
     signingConfigs {
-        create("releaseKey") {
-            storeFile = file("onso.jks")
-            storePassword = providers.gradleProperty("CALENDARIO_SIGNING_STORE_PASSWORD").orElse(providers.environmentVariable("CALENDARIO_SIGNING_STORE_PASSWORD")).orNull ?: ""
-            keyAlias = "key0"
-            keyPassword = providers.gradleProperty("CALENDARIO_SIGNING_KEY_PASSWORD").orElse(providers.environmentVariable("CALENDARIO_SIGNING_KEY_PASSWORD")).orNull ?: ""
+        if (releaseSigningConfigured) {
+            create("releaseKey") {
+                storeFile = file(requireNotNull(releaseSigningStoreFile))
+                storePassword = providers.gradleProperty("CALENDARIO_SIGNING_STORE_PASSWORD").orElse(providers.environmentVariable("CALENDARIO_SIGNING_STORE_PASSWORD")).orNull ?: ""
+                keyAlias = requireNotNull(releaseSigningKeyAlias)
+                keyPassword = providers.gradleProperty("CALENDARIO_SIGNING_KEY_PASSWORD").orElse(providers.environmentVariable("CALENDARIO_SIGNING_KEY_PASSWORD")).orNull ?: ""
+            }
         }
     }
 
     buildTypes {
         getByName("release") {
-            signingConfig = signingConfigs.getByName("releaseKey")
+            if (releaseSigningConfigured) {
+                signingConfig = signingConfigs.getByName("releaseKey")
+            }
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
@@ -72,7 +90,7 @@ extensions.configure<com.android.build.api.dsl.ApplicationExtension> {
             )
         }
         getByName("debug") {
-            signingConfig = signingConfigs.getByName("releaseKey")
+            // Debug builds use the standard debug signing key.
         }
     }
 
@@ -95,6 +113,20 @@ extensions.configure<com.android.build.api.dsl.ApplicationExtension> {
     @Suppress("UnstableApiUsage")
     androidResources {
         localeFilters.addAll(listOf("es", "gl", "eu", "ca", "en", "fr", "de", "it", "pt", "zh", "ru", "ja"))
+    }
+}
+
+if (!releaseSigningConfigured) {
+    tasks.configureEach {
+        if (name == "preReleaseBuild") {
+            doFirst {
+                throw GradleException(
+                    "Release signing is not configured. Set CALENDARIO_SIGNING_STORE_FILE, " +
+                        "CALENDARIO_SIGNING_STORE_PASSWORD, CALENDARIO_SIGNING_KEY_ALIAS, and " +
+                        "CALENDARIO_SIGNING_KEY_PASSWORD as Gradle properties or environment variables."
+                )
+            }
+        }
     }
 }
 

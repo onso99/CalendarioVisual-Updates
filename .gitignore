@@ -14,5 +14,7 @@
 .cxx
 local.properties
 /app/build/
+*.jks
+*.keystore
 *.apk
 !app/release/app-release.apk
