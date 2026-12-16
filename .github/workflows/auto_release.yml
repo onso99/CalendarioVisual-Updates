@@ -112,7 +112,7 @@ jobs:
           CALENDARIO_SIGNING_STORE_PASSWORD: ${{ secrets.CALENDARIO_SIGNING_STORE_PASSWORD }}
           CALENDARIO_SIGNING_KEY_ALIAS: ${{ secrets.CALENDARIO_SIGNING_KEY_ALIAS }}
           CALENDARIO_SIGNING_KEY_PASSWORD: ${{ secrets.CALENDARIO_SIGNING_KEY_PASSWORD }}
-        run: ./gradlew app:assembleRelease
+        run: bash ./gradlew app:assembleRelease
 
       - name: Firmar APK con certificate lineage
         env:
