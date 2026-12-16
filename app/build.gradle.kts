@@ -42,7 +42,7 @@ extensions.configure<com.android.build.api.dsl.ApplicationExtension> {
         minSdk = 29
         targetSdk = 35
         versionCode = getGitCommitCount()
-        versionName = "3.10.14"
+        versionName = "3.10.15"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "GIT_COMMIT_DATE", "\"${getGitCommitDate()}\"")
@@ -155,7 +155,7 @@ dependencies {
     implementation(libs.zxing.core)
 
     // Google Play Services Code Scanner
-    implementation("com.google.android.gms:play-services-code-scanner:16.1.0")
+    implementation(libs.play.services.code.scanner)
 }
 
 // Tarea para automatizar la generación del historial de commits

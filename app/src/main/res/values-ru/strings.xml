@@ -125,7 +125,6 @@
     <string name="calendar_background">Фон календаря</string>
     <string name="effect">Эффект</string>
     <string name="current_month_cell">Месяц</string>
-    <string name="calendar_source">Календарь: %1$s</string>
     <string name="predefined_themes">Темы</string>
     <string name="themes_v6">Темы</string>
 
@@ -514,8 +513,8 @@
     <string name="share_pdf_title">Поделиться PDF</string>
     <string name="sync_completed">Синхронизация завершена</string>
     <string name="sync_error">Ошибка синхронизации</string>
-    <string name="syncing_device_calendars">Синхронизация календарей с устройством...</string>
-    <string name="syncing_with_drive">Синхронизация с Drive...</string>
+    <string name="syncing_device_calendars">Синхронизация календарей с устройством…</string>
+    <string name="syncing_with_drive">Синхронизация с Drive…</string>
     <string name="unknown_error">Неизвестная ошибка</string>
     <string name="unknown_file_name">неизвестное_имя</string>
     <string name="version_available_badge">Доступна версия v%1$s ●</string>

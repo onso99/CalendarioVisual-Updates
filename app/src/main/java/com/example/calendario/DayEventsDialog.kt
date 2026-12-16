@@ -34,6 +34,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -50,6 +51,7 @@ import androidx.core.graphics.ColorUtils
 import com.example.calendario.ui.theme.CalendarioTheme
 import java.time.LocalDate
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.milliseconds
 import java.time.LocalTime
 
@@ -74,6 +76,8 @@ fun DayEventsDialog(
     onOpenHolidayManager: (Festivo) -> Unit
 ) {
     val context = LocalContext.current
+    val clipboard = LocalClipboard.current
+    val scope = rememberCoroutineScope()
     val seriesPrefix = stringResource(R.string.series_prefix)
     val eventSettings = rememberEventKeywordSettings()
     val locale = LocalConfiguration.current.locales[0]
@@ -426,8 +430,13 @@ fun DayEventsDialog(
                             IconButton(
                                 onClick = {
                                     if (noteText.isNotBlank()) {
-                                        val clipboardManager = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager
-                                        clipboardManager?.setPrimaryClip(android.content.ClipData.newPlainText("note", noteText))
+                                        scope.launch {
+                                            clipboard.setClipEntry(
+                                                androidx.compose.ui.platform.ClipEntry(
+                                                    android.content.ClipData.newPlainText("note", noteText)
+                                                )
+                                            )
+                                        }
                                         context.showToast(R.string.copied_to_clipboard_msg)
                                     }
                                 },

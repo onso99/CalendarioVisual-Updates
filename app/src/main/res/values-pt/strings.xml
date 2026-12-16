@@ -125,7 +125,6 @@
     <string name="calendar_background">Fundo calendário</string>
     <string name="effect">Efeito</string>
     <string name="current_month_cell">Mês</string>
-    <string name="calendar_source">Calendário: %1$s</string>
     <string name="predefined_themes">Temas</string>
     <string name="themes_v6">Temas</string>
 
@@ -515,8 +514,8 @@
     <string name="share_pdf_title">Compartilhar PDF</string>
     <string name="sync_completed">Sincronização concluída</string>
     <string name="sync_error">Erro na sincronização</string>
-    <string name="syncing_device_calendars">Sincronizando calendários com o dispositivo...</string>
-    <string name="syncing_with_drive">Sincronizando com o Drive...</string>
+    <string name="syncing_device_calendars">Sincronizando calendários com o dispositivo…</string>
+    <string name="syncing_with_drive">Sincronizando com o Drive…</string>
     <string name="unknown_error">Erro desconhecido</string>
     <string name="unknown_file_name">nome_desconhecido</string>
     <string name="version_available_badge">v%1$s disponível ●</string>

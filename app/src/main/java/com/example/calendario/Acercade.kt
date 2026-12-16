@@ -63,6 +63,8 @@ fun AboutDetailDialog(
     val currentYear = remember { Year.now().value }
     val versionName = remember { AboutInfo.getVersionName(context) }
     val displayVersion = stringResource(R.string.about_version, versionName.removePrefix("v"))
+    val appName = stringResource(id = R.string.app_name)
+    val noEmailAppFound = stringResource(id = R.string.no_email_app_found)
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -130,7 +132,7 @@ fun AboutDetailDialog(
                 IconButton(
                     onClick = {
                         val recipient = "calendariovisual26@gmail.com"
-                        val subject = "${context.getString(R.string.app_name)} $versionName"
+                        val subject = "$appName $versionName"
                         val mailtoUri = "mailto:$recipient?subject=${Uri.encode(subject)}".toUri()
                         val emailIntent = Intent(Intent.ACTION_SENDTO, mailtoUri).apply {
                             putExtra(Intent.EXTRA_EMAIL, arrayOf(recipient))
@@ -141,7 +143,7 @@ fun AboutDetailDialog(
                         } catch (_: Exception) {
                             Toast.makeText(
                                 context,
-                                context.getString(R.string.no_email_app_found),
+                                noEmailAppFound,
                                 Toast.LENGTH_SHORT
                             ).show()
                         }

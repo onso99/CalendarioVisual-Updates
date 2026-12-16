@@ -54,6 +54,7 @@ fun BundledThemesScreen(
     onThemeImported: () -> Unit
 ) {
     val context = LocalContext.current
+    val defaultThemeName = stringResource(id = R.string.default_theme_name)
     val themeSetting = SettingsManager.getThemeSetting(context)
     val systemDark = androidx.compose.foundation.isSystemInDarkTheme()
     val isDark = when (themeSetting) {
@@ -123,7 +124,7 @@ fun BundledThemesScreen(
             if (result.resultCode == Activity.RESULT_OK) {
                 result.data?.data?.let { uri ->
                     try {
-                        val newName = SettingsManager.getPrefs(context, AppConstants.APP_SETTINGS_PREFS_NAME).getString("temp_export_name", context.getString(R.string.default_theme_name)) ?: context.getString(R.string.default_theme_name)
+                        val newName = SettingsManager.getPrefs(context, AppConstants.APP_SETTINGS_PREFS_NAME).getString("temp_export_name", defaultThemeName) ?: defaultThemeName
                         if (ThemePersistence.exportThemeToJson(context, uri, newName)) {
                             SettingsManager.saveLightThemeName(context, newName)
                             SettingsManager.saveDarkThemeName(context, newName)

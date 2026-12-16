@@ -38,6 +38,7 @@ import com.example.calendario.database.AppDatabase
 import com.example.calendario.database.toFestivo
 import java.time.LocalDate
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -49,6 +50,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
@@ -69,6 +71,8 @@ fun PassDetailScreen(
     onDeletePass: (String) -> Unit
 ) {
     val context = LocalContext.current
+    val clipboard = LocalClipboard.current
+    val scope = rememberCoroutineScope()
     val activity = context as? Activity
     var isBarcodeExpanded by remember(pass.id) { mutableStateOf(false) }
     var showPassJson by remember(pass.id) { mutableStateOf(false) }
@@ -558,8 +562,13 @@ fun PassDetailScreen(
                                 }
                                 IconButton(
                                     onClick = {
-                                        val clipboardManager = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager
-                                        clipboardManager?.setPrimaryClip(android.content.ClipData.newPlainText("barcode", codeToDisplay))
+                                        scope.launch {
+                                            clipboard.setClipEntry(
+                                                androidx.compose.ui.platform.ClipEntry(
+                                                    android.content.ClipData.newPlainText("barcode", codeToDisplay)
+                                                )
+                                            )
+                                        }
                                         context.showToast(R.string.copied_to_clipboard_msg)
                                     },
                                     modifier = Modifier.size(32.dp)
@@ -694,8 +703,13 @@ fun PassDetailScreen(
                                 }
                                 IconButton(
                                     onClick = {
-                                        val clipboardManager = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager
-                                        clipboardManager?.setPrimaryClip(android.content.ClipData.newPlainText("barcode", codeToDisplay))
+                                        scope.launch {
+                                            clipboard.setClipEntry(
+                                                androidx.compose.ui.platform.ClipEntry(
+                                                    android.content.ClipData.newPlainText("barcode", codeToDisplay)
+                                                )
+                                            )
+                                        }
                                         context.showToast(R.string.copied_to_clipboard_msg)
                                     },
                                     modifier = Modifier.size(32.dp)

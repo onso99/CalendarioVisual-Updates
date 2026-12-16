@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.graphics.toArgb
+import androidx.core.graphics.scale
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AddCard
 import androidx.compose.material.icons.filled.ArrowDownward
@@ -40,6 +41,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -55,6 +57,7 @@ fun CarteraScreen(
     onConsumeInitialPass: () -> Unit = {}
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     var passes by remember { mutableStateOf(PassManager.getSavedPasses(context)) }
     var passToDelete by remember { mutableStateOf<PassItem?>(null) }
     var selectedPassToView by remember { mutableStateOf(initialPass) }
@@ -223,10 +226,10 @@ fun CarteraScreen(
                                         showCreatePassScreen = true
                                     }
                                     .addOnFailureListener { e ->
-                                        context.showToast(context.getString(R.string.error_with_message, e.localizedMessage ?: ""))
+                                        context.showToast(resources.getString(R.string.error_with_message, e.localizedMessage ?: ""))
                                     }
                             } catch (e: Exception) {
-                                context.showToast(context.getString(R.string.error_with_message, e.localizedMessage ?: ""))
+                                context.showToast(resources.getString(R.string.error_with_message, e.localizedMessage ?: ""))
                             }
                         }
                     )
@@ -798,7 +801,7 @@ private fun PassPresentationEditorScreen(
                         val scale = if (bitmap.height > maxH) maxH / bitmap.height else 1f
                         val w = (bitmap.width * scale).toInt().coerceAtLeast(1)
                         val h = (bitmap.height * scale).toInt().coerceAtLeast(1)
-                        val scaled = android.graphics.Bitmap.createScaledBitmap(bitmap, w, h, true)
+                        val scaled = bitmap.scale(w, h, filter = true)
 
                         val logoFile = java.io.File(context.filesDir, "pass_logo_${pass.id}.png")
                         java.io.FileOutputStream(logoFile).use { fos ->

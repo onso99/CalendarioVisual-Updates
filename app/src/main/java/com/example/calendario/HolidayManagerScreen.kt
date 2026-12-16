@@ -77,6 +77,7 @@ fun HolidayManagerScreen(
     viewModel: CalendarioViewModel
 ) {
     val context = LocalContext.current
+    val defaultCalendarName = stringResource(id = R.string.google_calendar_default_name)
     
     val uiState by viewModel.uiState.collectAsState()
     var adjustments by remember { mutableStateOf(SettingsManager.getHolidayAdjustments(context)) }
@@ -432,7 +433,7 @@ fun HolidayManagerScreen(
                         val isSelected = selectedAdjustments.contains(adj)
                         val isEditing = editingAdjustment == adj
 
-                        val calendarName = remember(adj, uiState.eventsByDate, uiState.availableCalendars) {
+                        val calendarName = remember(adj, uiState.eventsByDate, uiState.availableCalendars, defaultCalendarName) {
                             if (adj.isManual) {
                                 null
                             } else if (adj.originalEventId != null) {
@@ -447,7 +448,7 @@ fun HolidayManagerScreen(
                                         it.displayName.contains("Holiday", ignoreCase = true) 
                                     }
                                 }
-                                cal?.displayName ?: context.getString(R.string.google_calendar_default_name)
+                                cal?.displayName ?: defaultCalendarName
                             } else {
                                 null
                             }
@@ -531,7 +532,7 @@ fun HolidayManagerScreen(
                             val isSelected = selectedAdjustments.contains(adj)
                             val isEditing = editingAdjustment == adj
 
-                            val calendarName = remember(adj, uiState.eventsByDate, uiState.availableCalendars) {
+                            val calendarName = remember(adj, uiState.eventsByDate, uiState.availableCalendars, defaultCalendarName) {
                                 if (adj.isManual) {
                                     null
                                 } else if (adj.originalEventId != null) {
@@ -546,7 +547,7 @@ fun HolidayManagerScreen(
                                             it.displayName.contains("Holiday", ignoreCase = true) 
                                         }
                                     }
-                                    cal?.displayName ?: context.getString(R.string.google_calendar_default_name)
+                                    cal?.displayName ?: defaultCalendarName
                                 } else {
                                     null
                                 }

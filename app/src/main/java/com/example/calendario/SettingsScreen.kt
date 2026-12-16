@@ -98,6 +98,7 @@ fun SettingsScreen(
     val uiState by viewModel.uiState.collectAsState()
 
     val context = LocalContext.current
+    val defaultThemeName = stringResource(id = R.string.default_theme_name)
     val scope = rememberCoroutineScope()
     var permissionsUpdateTrigger by remember { mutableIntStateOf(0) }
 
@@ -135,7 +136,7 @@ fun SettingsScreen(
 
     val currentUpdateLabel = when {
         isCheckingUpdates -> stringResource(R.string.checking_updates)
-        isUpdateAvailable && !latestVersionName.isNullOrBlank() -> stringResource(R.string.version_available_badge, latestVersionName.orEmpty())
+        isUpdateAvailable && !latestVersionName.isNullOrBlank() -> stringResource(R.string.version_available_badge, latestVersionName)
         else -> stringResource(R.string.check_updates_label)
     }
 
@@ -211,7 +212,7 @@ fun SettingsScreen(
             if (result.resultCode == Activity.RESULT_OK) {
                 result.data?.data?.let { uri ->
                     try {
-                        val newName = SettingsManager.getPrefs(context, AppConstants.APP_SETTINGS_PREFS_NAME).getString("temp_export_name", context.getString(R.string.default_theme_name)) ?: context.getString(R.string.default_theme_name)
+                        val newName = SettingsManager.getPrefs(context, AppConstants.APP_SETTINGS_PREFS_NAME).getString("temp_export_name", defaultThemeName) ?: defaultThemeName
                         if (ThemePersistence.exportThemeToJson(context, uri, newName)) {
                             SettingsManager.saveLightThemeName(context, newName)
                             SettingsManager.saveDarkThemeName(context, newName)

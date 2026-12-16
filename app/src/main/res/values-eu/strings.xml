@@ -125,7 +125,6 @@
     <string name="calendar_background">Egutegiaren atzeko planoa</string>
     <string name="effect">Efektua</string>
     <string name="current_month_cell">Hilabetea</string>
-    <string name="calendar_source">Egutegia: %1$s</string>
     <string name="predefined_themes">Gaiak</string>
     <string name="themes_v6">Gaiak</string>
 
@@ -513,8 +512,8 @@
     <string name="share_pdf_title">PDFa partekatu</string>
     <string name="sync_completed">Sinkronizazioa osatuta</string>
     <string name="sync_error">Errorea sinkronizazioan</string>
-    <string name="syncing_device_calendars">Egutegiak gailuarekin sinkronizatzen...</string>
-    <string name="syncing_with_drive">Drive-rekin sinkronizatzen...</string>
+    <string name="syncing_device_calendars">Egutegiak gailuarekin sinkronizatzen…</string>
+    <string name="syncing_with_drive">Drive-rekin sinkronizatzen…</string>
     <string name="unknown_error">Errore ezezaguna</string>
     <string name="unknown_file_name">izen_ezezaguna</string>
     <string name="version_available_badge">v%1$s eskuragarri ●</string>

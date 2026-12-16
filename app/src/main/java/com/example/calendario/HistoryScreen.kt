@@ -41,6 +41,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -58,6 +59,7 @@ import kotlinx.coroutines.withContext
 @Composable
 fun HistoryScreen(onBack: () -> Unit) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     val scrollState = rememberScrollState()
     
@@ -68,7 +70,7 @@ fun HistoryScreen(onBack: () -> Unit) {
             try {
                 context.assets.open("history.txt").bufferedReader().use { it.readText() }
             } catch (e: Exception) {
-                context.getString(R.string.error_with_message, e.message ?: "")
+                resources.getString(R.string.error_with_message, e.message ?: "")
             }
         }
         historyText = text

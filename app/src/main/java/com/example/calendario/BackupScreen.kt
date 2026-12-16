@@ -55,6 +55,7 @@ fun BackupScreen(
     val isRestoring = uiState.isRestoring
 
     val context = LocalContext.current
+    val errorImportingCvoFile = stringResource(id = R.string.error_importing_cvo_file)
     val locale = LocalConfiguration.current.locales[0]
     var permissionsUpdateTrigger by remember { mutableIntStateOf(0) }
 
@@ -113,7 +114,7 @@ fun BackupScreen(
                     if (success) {
                         context.showToast(R.string.import_success)
                     } else {
-                        context.showToast(error ?: context.getString(R.string.error_importing_cvo_file))
+                        context.showToast(error ?: errorImportingCvoFile)
                     }
                 }
             }

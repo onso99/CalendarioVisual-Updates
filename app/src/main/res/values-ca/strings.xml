@@ -125,7 +125,6 @@
     <string name="calendar_background">Fons calendari</string>
     <string name="effect">Efecte</string>
     <string name="current_month_cell">Mes</string>
-    <string name="calendar_source">Calendari: %1$s</string>
     <string name="predefined_themes">Temes</string>
     <string name="themes_v6">Temes</string>
 
@@ -515,8 +514,8 @@
     <string name="share_pdf_title">Compartir PDF</string>
     <string name="sync_completed">Sincronització completada</string>
     <string name="sync_error">Error en la sincronització</string>
-    <string name="syncing_device_calendars">Sincronitzant calendaris amb el dispositiu...</string>
-    <string name="syncing_with_drive">Sincronitzant amb Drive...</string>
+    <string name="syncing_device_calendars">Sincronitzant calendaris amb el dispositiu…</string>
+    <string name="syncing_with_drive">Sincronitzant amb Drive…</string>
     <string name="unknown_error">Error desconegut</string>
     <string name="unknown_file_name">nom_desconegut</string>
     <string name="version_available_badge">v%1$s disponible ●</string>

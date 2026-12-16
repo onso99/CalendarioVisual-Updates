@@ -125,7 +125,6 @@
     <string name="calendar_background">日历背景</string>
     <string name="effect">效果</string>
     <string name="current_month_cell">月</string>
-    <string name="calendar_source">日历：%1$s</string>
     <string name="predefined_themes">主题</string>
     <string name="themes_v6">主题</string>
 
@@ -514,8 +513,8 @@
     <string name="share_pdf_title">分享 PDF</string>
     <string name="sync_completed">同步完成</string>
     <string name="sync_error">同步出错</string>
-    <string name="syncing_device_calendars">正在与设备同步日历...</string>
-    <string name="syncing_with_drive">正在与云端硬盘同步...</string>
+    <string name="syncing_device_calendars">正在与设备同步日历…</string>
+    <string name="syncing_with_drive">正在与云端硬盘同步…</string>
     <string name="unknown_error">未知错误</string>
     <string name="unknown_file_name">未知名称</string>
     <string name="version_available_badge">v%1$s 可用 ●</string>

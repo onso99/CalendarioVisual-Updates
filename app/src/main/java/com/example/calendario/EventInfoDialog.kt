@@ -22,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -37,17 +38,20 @@ import androidx.compose.ui.unit.sp
 import androidx.core.graphics.ColorUtils
 import androidx.core.net.toUri
 import com.example.calendario.ui.theme.CalendarioTheme
+import kotlinx.coroutines.launch
 
 @Composable
 fun EventDetailsContent(
     event: Festivo,
     calendar: CalendarInfo?,
+    modifier: Modifier = Modifier,
     isHolidaySource: Boolean = event.isFromHolidaySource,
     titleOverride: String? = null,
-    colorOverride: Color? = null,
-    modifier: Modifier = Modifier
+    colorOverride: Color? = null
 ) {
     val context = LocalContext.current
+    val clipboard = LocalClipboard.current
+    val scope = rememberCoroutineScope()
     val eventSettings = rememberEventKeywordSettings()
     val eventColor = colorOverride ?: event.resolveDisplayColor(eventSettings, CalendarioTheme.colors)
     val displayTitle = titleOverride ?: event.title
@@ -82,7 +86,7 @@ fun EventDetailsContent(
         if (calendar != null) {
             Spacer(modifier = Modifier.height(2.dp))
             val isReadOnly = !calendar.canModify
-            val calendarName = calendar.displayName ?: "-"
+            val calendarName = calendar.displayName
             val calendarInfoText = if (isReadOnly && !isHolidaySource) {
                 calendarName + " " + stringResource(id = R.string.read_only).lowercase()
             } else {
@@ -181,8 +185,13 @@ fun EventDetailsContent(
             ) {
                 IconButton(
                     onClick = {
-                        val clipboardManager = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager
-                        clipboardManager?.setPrimaryClip(android.content.ClipData.newPlainText("description", cleanedDesc))
+                        scope.launch {
+                            clipboard.setClipEntry(
+                                androidx.compose.ui.platform.ClipEntry(
+                                    android.content.ClipData.newPlainText("description", cleanedDesc)
+                                )
+                            )
+                        }
                         context.showToast(R.string.copied_to_clipboard_msg)
                     },
                     modifier = Modifier.size(32.dp)

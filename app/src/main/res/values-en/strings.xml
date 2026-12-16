@@ -125,7 +125,6 @@
     <string name="calendar_background">Calendar background</string>
     <string name="effect">Effect</string>
     <string name="current_month_cell">Month</string>
-    <string name="calendar_source">Calendar: %1$s</string>
     <string name="predefined_themes">Themes</string>
     <string name="themes_v6">Themes</string>
 
@@ -512,8 +511,8 @@
     <string name="share_pdf_title">Share PDF</string>
     <string name="sync_completed">Sync completed</string>
     <string name="sync_error">Sync error</string>
-    <string name="syncing_device_calendars">Syncing calendars with the device...</string>
-    <string name="syncing_with_drive">Syncing with Drive...</string>
+    <string name="syncing_device_calendars">Syncing calendars with the device…</string>
+    <string name="syncing_with_drive">Syncing with Drive…</string>
     <string name="unknown_error">Unknown error</string>
     <string name="unknown_file_name">unknown_name</string>
     <string name="version_available_badge">v%1$s available ●</string>
