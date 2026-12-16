@@ -1,3 +1,5 @@
+2026-12-16 - v3.10.17 Corregida la numeración de versiones en el historial
+2026-12-16 - v3.10.16 Cartera: Permanente con límite de 6 pases con scroll y Caducados con límite de 3 pases y scroll
 2026-12-16 - v3.10.15 Corrección de warnings y errores
 2026-12-16 - v3.10.14 Cadenas Hardcoded eliminadas y reubicadas en strings en todos los idiomas
 2026-12-16 - v3.10.13 Icono copiar en Descripción de evento y Nota del día (OpenCode/DeepSeek)

@@ -121,8 +121,8 @@ fun HistoryScreen(onBack: () -> Unit) {
             ) {
                 val annotatedHistory = buildAnnotatedString {
                     historyText.lineSequence().forEach { line ->
-                        // Buscamos el patrÃ³n " - v" que separa la fecha de la versiÃ³n
-                        val sepIndex = line.indexOf(" - v")
+                        // Buscamos el patrón " - v" o " - V" que separa la fecha de la versión
+                        val sepIndex = line.indexOf(" - v", ignoreCase = true)
                         if (sepIndex != -1) {
                             // Buscamos el final de la versiÃ³n (primer espacio tras el "v...")
                             val endOfVersion = line.indexOf(' ', sepIndex + 4)

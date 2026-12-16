@@ -22,6 +22,26 @@ jobs:
         run: |
           python3 -c "
           import re, urllib.request, json
+
+          def parse_version(v_str):
+              parts = []
+              for p in v_str.split('.'):
+                  nums = re.findall(r'^\d+', p)
+                  if nums:
+                      parts.append(int(nums[0]))
+              return parts
+
+          def is_version_newer(remote, local):
+              r_parts = parse_version(remote)
+              l_parts = parse_version(local)
+              max_len = max(len(r_parts), len(l_parts))
+              for i in range(max_len):
+                  r = r_parts[i] if i < len(r_parts) else 0
+                  l = l_parts[i] if i < len(l_parts) else 0
+                  if r > l: return True
+                  if r < l: return False
+              return remote.strip().lower() > local.strip().lower()
+
           latest_url = 'https://api.github.com/repos/onso99/CalendarioVisual-Updates/releases/latest'
           prev_tag = ''
           try:
@@ -29,10 +49,7 @@ jobs:
               with urllib.request.urlopen(req) as resp:
                   data = json.loads(resp.read().decode('utf-8'))
                   raw_tag = data.get('tag_name', '').strip()
-                  if raw_tag.startswith('v') or raw_tag.startswith('V'):
-                      prev_tag = raw_tag[1:]
-                  else:
-                      prev_tag = raw_tag
+                  prev_tag = raw_tag.lstrip('v').lstrip('V')
           except Exception as e:
               print(f'Aviso: No se pudo consultar release previa: {e}')
 
@@ -41,15 +58,20 @@ jobs:
               with open('app/src/main/assets/history.txt', 'r', encoding='utf-8') as f:
                   lines = f.readlines()
 
+              version_regex = re.compile(r'\bv?(\d+\.\d+(?:\.[\w]+)*)', re.IGNORECASE)
+
               for line in lines:
                   line_str = line.strip()
                   if not line_str:
                       continue
 
-                  if prev_tag and (f'v{prev_tag}' in line_str or f'v.{prev_tag}' in line_str):
-                      break
+                  match = version_regex.search(line_str)
+                  if match and prev_tag:
+                      line_ver = match.group(1)
+                      if not is_version_newer(line_ver, prev_tag):
+                          break
 
-                  clean_text = re.sub(r'^\d{4}-\d{2}-\d{2}\s*-\s*(?:v[\d\.]+\s*)?', '', line_str).strip()
+                  clean_text = re.sub(r'^\d{4}-\d{2}-\d{2}\s*-\s*', '', line_str).strip()
                   if clean_text:
                       changes.append(f'• {clean_text}')
 

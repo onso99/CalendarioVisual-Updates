@@ -105,10 +105,11 @@ object UpdateManager {
             }
 
             if (isNewer) {
-                SettingsManager.setUpdateAvailable(context, true, remoteVersionName, changelog, apkDownloadUrl, remoteVersionCode)
+                val filteredChangelog = filterChangelogForLocalVersion(changelog, currentVersionName)
+                SettingsManager.setUpdateAvailable(context, true, remoteVersionName, filteredChangelog, apkDownloadUrl, remoteVersionCode)
                 UpdateCheckResult.UpdateAvailable(
                     versionName = remoteVersionName,
-                    changelog = changelog,
+                    changelog = filteredChangelog,
                     downloadUrl = apkDownloadUrl
                 )
             } else {
@@ -205,12 +206,15 @@ object UpdateManager {
     }
 
     /**
-     * Compara dos números de versión semánticos (ej: "3.5.0" vs "3.4.08").
+     * Compara dos números de versión semánticos (ej: "3.5.0" vs "3.4.08", "3.10.11c" vs "3.10.11").
      */
     fun isVersionNewer(remote: String, local: String): Boolean {
         return try {
-            val remoteParts = remote.split(".").mapNotNull { it.takeWhile { char -> char.isDigit() }.toIntOrNull() }
-            val localParts = local.split(".").mapNotNull { it.takeWhile { char -> char.isDigit() }.toIntOrNull() }
+            val remoteClean = remote.trim().removePrefix("v").removePrefix("V")
+            val localClean = local.trim().removePrefix("v").removePrefix("V")
+
+            val remoteParts = remoteClean.split(".").mapNotNull { it.takeWhile { char -> char.isDigit() }.toIntOrNull() }
+            val localParts = localClean.split(".").mapNotNull { it.takeWhile { char -> char.isDigit() }.toIntOrNull() }
 
             val maxLen = maxOf(remoteParts.size, localParts.size)
             for (i in 0 until maxLen) {
@@ -219,9 +223,48 @@ object UpdateManager {
                 if (r > l) return true
                 if (r < l) return false
             }
+
+            if (remoteClean != localClean) {
+                return remoteClean.compareTo(localClean, ignoreCase = true) > 0
+            }
             false
         } catch (_: Exception) {
             false
+        }
+    }
+
+    /**
+     * Filtra las líneas del changelog para mostrar únicamente aquellas correspondientes
+     * a versiones estrictamente superiores a la versión local instalada.
+     */
+    fun filterChangelogForLocalVersion(rawChangelog: String, currentVersion: String): String {
+        if (rawChangelog.isBlank() || currentVersion.isBlank()) return rawChangelog
+
+        val lines = rawChangelog.lines()
+        val versionRegex = Regex("""\bv?(\d+\.\d+(?:\.[\w]+)*)""", RegexOption.IGNORE_CASE)
+
+        val filteredLines = mutableListOf<String>()
+        var currentLineVersionIsNewer = true
+
+        for (line in lines) {
+            val trimmed = line.trim()
+            if (trimmed.isBlank()) continue
+
+            val match = versionRegex.find(trimmed)
+            if (match != null) {
+                val lineVersion = match.groupValues[1]
+                currentLineVersionIsNewer = isVersionNewer(lineVersion, currentVersion)
+            }
+
+            if (currentLineVersionIsNewer) {
+                filteredLines.add(line)
+            }
+        }
+
+        return if (filteredLines.isNotEmpty()) {
+            filteredLines.joinToString("\n")
+        } else {
+            rawChangelog
         }
     }
 
