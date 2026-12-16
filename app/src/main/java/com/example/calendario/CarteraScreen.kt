@@ -13,7 +13,10 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.graphics.scale
 import androidx.compose.material.icons.Icons
@@ -427,7 +430,8 @@ fun CarteraScreen(
                                     val newPasses = sortedTrips + localCards + expiredPasses
                                     PassManager.savePassesOrder(context, newPasses)
                                     passes = PassManager.getSavedPasses(context)
-                                }
+                                },
+                                maxVisibleItems = 6
                             )
                         }
                     }
@@ -441,7 +445,8 @@ fun CarteraScreen(
                                 onClick = { pass -> selectedPassToView = pass },
                                 onLongClick = {},
                                 onMoveUp = null,
-                                onMoveDown = null
+                                onMoveDown = null,
+                                maxVisibleItems = 3
                             )
                         }
                     }
@@ -532,7 +537,8 @@ private fun PassCardItem(
     onLongClick: () -> Unit,
     onMoveUp: (() -> Unit)?,
     onMoveDown: (() -> Unit)?,
-    onLogoClick: (() -> Unit)? = null
+    onLogoClick: (() -> Unit)? = null,
+    shape: Shape = RoundedCornerShape(16.dp)
 ) {
     val themeCardBg = Color.Transparent
     val hasCustomBackground = !pass.isTripPass() && !pass.backgroundColorHex.isNullOrBlank()
@@ -573,11 +579,11 @@ private fun PassCardItem(
         modifier = Modifier
             .fillMaxWidth()
             .height(52.dp)
-            .clip(RoundedCornerShape(16.dp))
+            .clip(shape)
             .background(cardBg)
             .then(
                 if (isReordering) {
-                    Modifier.border(2.dp, CalendarioTheme.colors.cabecera, RoundedCornerShape(16.dp))
+                    Modifier.border(2.dp, CalendarioTheme.colors.cabecera, shape)
                 } else Modifier
             )
             .combinedClickable(
@@ -1022,9 +1028,14 @@ private fun PassSectionGroup(
     onClick: (PassItem) -> Unit,
     onLongClick: (PassItem) -> Unit,
     onMoveUp: ((Int) -> Unit)?,
-    onMoveDown: ((Int) -> Unit)?
+    onMoveDown: ((Int) -> Unit)?,
+    maxVisibleItems: Int? = null
 ) {
     if (passes.isEmpty()) return
+
+    val maxHeight = maxVisibleItems?.takeIf { passes.size > it }?.let { count ->
+        (52.dp * count) + (1.dp * (count - 1))
+    }
 
     Column(
         modifier = Modifier.fillMaxWidth()
@@ -1046,22 +1057,42 @@ private fun PassSectionGroup(
                     RoundedCornerShape(16.dp)
                 )
         ) {
-            passes.forEachIndexed { index, pass ->
-                Box(modifier = Modifier.fillMaxWidth()) {
-                    PassCardItem(
-                        pass = pass,
-                        isReordering = reorderPassId == pass.id,
-                        onClick = { onClick(pass) },
-                        onLongClick = { onLongClick(pass) },
-                        onMoveUp = if (onMoveUp != null && index > 0) { { onMoveUp(index) } } else null,
-                        onMoveDown = if (onMoveDown != null && index < passes.size - 1) { { onMoveDown(index) } } else null
+            val scrollState = rememberScrollState()
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .then(
+                        if (maxHeight != null) {
+                            Modifier
+                                .heightIn(max = maxHeight)
+                                .verticalScroll(scrollState)
+                        } else Modifier
                     )
-                }
-    if (index < passes.size - 1) {
-                    HorizontalDivider(
-                        color = CalendarioTheme.colors.settingsBackground,
-                        thickness = 1.dp
-                    )
+            ) {
+                passes.forEachIndexed { index, pass ->
+                    val itemShape = when {
+                        passes.size == 1 -> RoundedCornerShape(16.dp)
+                        index == 0 -> RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp, bottomStart = 0.dp, bottomEnd = 0.dp)
+                        index == passes.size - 1 -> RoundedCornerShape(topStart = 0.dp, topEnd = 0.dp, bottomStart = 16.dp, bottomEnd = 16.dp)
+                        else -> RoundedCornerShape(0.dp)
+                    }
+                    Box(modifier = Modifier.fillMaxWidth()) {
+                        PassCardItem(
+                            pass = pass,
+                            isReordering = reorderPassId == pass.id,
+                            onClick = { onClick(pass) },
+                            onLongClick = { onLongClick(pass) },
+                            onMoveUp = if (onMoveUp != null && index > 0) { { onMoveUp(index) } } else null,
+                            onMoveDown = if (onMoveDown != null && index < passes.size - 1) { { onMoveDown(index) } } else null,
+                            shape = itemShape
+                        )
+                    }
+                    if (index < passes.size - 1) {
+                        HorizontalDivider(
+                            color = CalendarioTheme.colors.settingsBackground,
+                            thickness = 1.dp
+                        )
+                    }
                 }
             }
         }
