@@ -5,7 +5,6 @@ import android.content.Context
 import android.os.Environment
 import android.provider.MediaStore
 import android.util.Log
-import androidx.core.content.edit
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
@@ -24,22 +23,8 @@ object GlobalCrashHandler {
                     // 1. Exportar informe de crash a la carpeta Descargas (Downloads) con fecha y hora
                     exportCrashReportToDownloads(context, throwable)
 
-                    // 2. AUTO-SANACIÓN (SELF-HEALING): Limpiar preferencias corruptas
-                    val prefsNames = listOf(
-                        AppConstants.APP_SETTINGS_PREFS_NAME,
-                        AppConstants.ALARM_PREFS_NAME,
-                        AppConstants.HOLIDAY_PREFS_NAME,
-                        WidgetConstants.GLOBAL_WIDGET_PREFS_NAME,
-                        "calendar_prefs",
-                    )
-                    for (prefName in prefsNames) {
-                        try {
-                            context.getSharedPreferences(prefName, Context.MODE_PRIVATE).edit { clear() }
-                        } catch (_: Exception) {}
-                    }
-
                 } catch (e: Exception) {
-                    Log.e(TAG, "Error en exportación o auto-sanación de crash: ${e.message}", e)
+                    Log.e(TAG, "Error en exportación de crash: ${e.message}", e)
                 } finally {
                     defaultHandler?.uncaughtException(thread, throwable)
                 }
