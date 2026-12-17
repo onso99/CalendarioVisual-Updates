@@ -37,8 +37,8 @@ abstract class AppDatabase : RoomDatabase() {
                     "calendario_database"
                 )
                 .addMigrations(MIGRATION_7_8, MIGRATION_8_9)
-                // Eliminamos la migración destructiva automática para proteger los datos (Fase 4.2)
-                // .fallbackToDestructiveMigration() 
+                // Permitir migración destructiva solo para versiones muy antiguas (v1 a v6) para evitar crashear la app
+                .fallbackToDestructiveMigrationFrom(true, 1, 2, 3, 4, 5, 6)
                 .allowMainThreadQueries() 
                 .build()
                 INSTANCE = instance
