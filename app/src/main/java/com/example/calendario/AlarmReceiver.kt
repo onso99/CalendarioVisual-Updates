@@ -21,11 +21,6 @@ class AlarmReceiver : BroadcastReceiver() {
     }
 
     override fun onReceive(context: Context, intent: Intent) {
-        if (intent.action == Intent.ACTION_BOOT_COMPLETED) {
-            AlarmUtils.rescheduleAllAlarms(context)
-            return
-        }
-
         val eventId = intent.getLongExtra("event_id", -1L)
         val eventTitle = intent.getStringExtra("event_title") ?: context.getString(R.string.default_event_title)
 
