@@ -538,7 +538,8 @@ private fun PassCardItem(
     onMoveUp: (() -> Unit)?,
     onMoveDown: (() -> Unit)?,
     onLogoClick: (() -> Unit)? = null,
-    shape: Shape = RoundedCornerShape(16.dp)
+    shape: Shape = RoundedCornerShape(16.dp),
+    logoVersion: Long = 0L
 ) {
     val themeCardBg = Color.Transparent
     val hasCustomBackground = !pass.isTripPass() && !pass.backgroundColorHex.isNullOrBlank()
@@ -565,7 +566,16 @@ private fun PassCardItem(
             defaultTextColor
         }
     }
-    val bitmap = remember(pass.logoPath) {
+    val bitmap = remember(
+        pass.logoPath,
+        logoVersion,
+        pass.logoPath?.let { path ->
+            try {
+                val file = java.io.File(path)
+                if (file.exists()) file.lastModified() else 0L
+            } catch (_: Exception) { 0L }
+        } ?: 0L
+    ) {
         pass.logoPath?.let { path ->
             try {
                 android.graphics.BitmapFactory.decodeFile(path)
@@ -792,6 +802,32 @@ private fun PassPresentationEditorScreen(
     var bgHex by remember(pass.id) { mutableStateOf(pass.backgroundColorHex ?: "") }
     var textHex by remember(pass.id) { mutableStateOf(pass.labelColorHex ?: "") }
     var currentLogoPath by remember(pass.id) { mutableStateOf(pass.logoPath) }
+    var tempLogoPath by remember(pass.id) { mutableStateOf<String?>(null) }
+    var logoVersion by remember(pass.id) { mutableLongStateOf(0L) }
+    var showDiscardChangesDialog by remember { mutableStateOf(false) }
+
+    val cancelAction = {
+        tempLogoPath?.let { path ->
+            try { java.io.File(path).delete() } catch (_: Exception) {}
+        }
+        onBack()
+    }
+
+    val hasChanges = bgHex != (pass.backgroundColorHex ?: "") ||
+                     textHex != (pass.labelColorHex ?: "") ||
+                     tempLogoPath != null
+
+    val backAction = {
+        if (hasChanges) {
+            showDiscardChangesDialog = true
+        } else {
+            cancelAction()
+        }
+    }
+
+    BackHandler {
+        backAction()
+    }
 
     val context = LocalContext.current
     val logoLauncher = rememberLauncherForActivityResult(
@@ -809,11 +845,14 @@ private fun PassPresentationEditorScreen(
                         val h = (bitmap.height * scale).toInt().coerceAtLeast(1)
                         val scaled = bitmap.scale(w, h, filter = true)
 
-                        val logoFile = java.io.File(context.filesDir, "pass_logo_${pass.id}.png")
-                        java.io.FileOutputStream(logoFile).use { fos ->
+                        val tempFile = java.io.File(context.filesDir, "pass_logo_${pass.id}_temp.png")
+                        if (tempFile.exists()) tempFile.delete()
+                        java.io.FileOutputStream(tempFile).use { fos ->
                             scaled.compress(android.graphics.Bitmap.CompressFormat.PNG, 90, fos)
                         }
-                        currentLogoPath = logoFile.absolutePath
+                        currentLogoPath = tempFile.absolutePath
+                        tempLogoPath = tempFile.absolutePath
+                        logoVersion = System.currentTimeMillis()
                         context.showToast(R.string.logo_updated)
                     }
                 } catch (_: Exception) {
@@ -837,7 +876,7 @@ private fun PassPresentationEditorScreen(
         else defaultTextColor
     }
 
-    val previewPass = remember(pass, bgHex, textHex, currentLogoPath) {
+    val previewPass = remember(pass, bgHex, textHex, currentLogoPath, logoVersion) {
         pass.copy(
             backgroundColorHex = bgHex.takeIf { it.isNotBlank() },
             labelColorHex = textHex.takeIf { it.isNotBlank() },
@@ -845,21 +884,36 @@ private fun PassPresentationEditorScreen(
         )
     }
 
+    val saveAction = {
+        var finalLogoPath = currentLogoPath
+        tempLogoPath?.let { tempPath ->
+            try {
+                val tempFile = java.io.File(tempPath)
+                if (tempFile.exists()) {
+                    val permanentFile = java.io.File(context.filesDir, "pass_logo_${pass.id}.png")
+                    if (permanentFile.exists()) permanentFile.delete()
+                    tempFile.copyTo(permanentFile, overwrite = true)
+                    tempFile.delete()
+                    finalLogoPath = permanentFile.absolutePath
+                }
+            } catch (_: Exception) {}
+        }
+        onSave(
+            pass.copy(
+                backgroundColorHex = bgHex.takeIf { it.isNotBlank() },
+                labelColorHex = textHex.takeIf { it.isNotBlank() },
+                logoPath = finalLogoPath
+            )
+        )
+    }
+
     AppScreen(
         title = stringResource(id = R.string.customize_pass_title),
-        onBackClick = onBack,
+        onBackClick = backAction,
         scrollable = true,
         actions = {
             IconButton(
-                onClick = {
-                    onSave(
-                        pass.copy(
-                            backgroundColorHex = bgHex.takeIf { it.isNotBlank() },
-                            labelColorHex = textHex.takeIf { it.isNotBlank() },
-                            logoPath = currentLogoPath
-                        )
-                    )
-                }
+                onClick = saveAction
             ) {
                 Icon(
                     imageVector = Icons.Default.Check,
@@ -884,6 +938,7 @@ private fun PassPresentationEditorScreen(
                 onLongClick = {},
                 onMoveUp = null,
                 onMoveDown = null,
+                logoVersion = logoVersion,
                 onLogoClick = {
                     logoLauncher.launch(arrayOf("image/jpeg", "image/png"))
                 }
@@ -1016,6 +1071,32 @@ private fun PassPresentationEditorScreen(
                 showColorPickerType = null
             }
         )
+    }
+
+    if (showDiscardChangesDialog) {
+        AppDialog(
+            onDismissRequest = { showDiscardChangesDialog = false },
+            title = stringResource(id = R.string.discard_changes_title),
+            confirmButton = {
+                DialogConfirmButton(
+                    text = stringResource(id = R.string.discard),
+                    color = Color.Red,
+                    onClick = {
+                        showDiscardChangesDialog = false
+                        cancelAction()
+                    }
+                )
+            },
+            dismissButton = {
+                DialogDismissButton(onDismiss = { showDiscardChangesDialog = false })
+            }
+        ) {
+            Text(
+                text = stringResource(id = R.string.discard_changes_confirmation),
+                fontSize = 15.sp,
+                color = CalendarioTheme.colors.textSystem
+            )
+        }
     }
 }
 

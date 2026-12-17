@@ -149,7 +149,15 @@ fun PassDetailScreen(
         rawTitle.toCapitalizedWords()
     }
 
-    val bitmap = remember(pass.logoPath) {
+    val bitmap = remember(
+        pass.logoPath,
+        pass.logoPath?.let { path ->
+            try {
+                val file = File(path)
+                if (file.exists()) file.lastModified() else 0L
+            } catch (_: Exception) { 0L }
+        } ?: 0L
+    ) {
         pass.logoPath?.let { path ->
             try {
                 android.graphics.BitmapFactory.decodeFile(path)

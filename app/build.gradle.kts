@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -8,10 +10,16 @@ plugins {
 fun signingValue(name: String): String? =
     providers.gradleProperty(name).orElse(providers.environmentVariable(name)).orNull
 
-val releaseSigningStoreFile = signingValue("CALENDARIO_SIGNING_STORE_FILE")
-val releaseSigningStorePassword = signingValue("CALENDARIO_SIGNING_STORE_PASSWORD")
-val releaseSigningKeyAlias = signingValue("CALENDARIO_SIGNING_KEY_ALIAS")
-val releaseSigningKeyPassword = signingValue("CALENDARIO_SIGNING_KEY_PASSWORD")
+val userHome: String = System.getProperty("user.home") ?: ""
+val defaultReleaseSigningStoreFile: String =
+    File(userHome, ".android/keystores/calendario-release-v2.p12").absolutePath
+val releaseSigningStoreFile: String = signingValue("CALENDARIO_SIGNING_STORE_FILE")
+    ?: defaultReleaseSigningStoreFile
+val releaseSigningStorePassword: String? = signingValue("CALENDARIO_SIGNING_STORE_PASSWORD")
+val releaseSigningKeyAlias: String = signingValue("CALENDARIO_SIGNING_KEY_ALIAS")
+    ?: "calendario-release-v2"
+val releaseSigningKeyPassword: String? = signingValue("CALENDARIO_SIGNING_KEY_PASSWORD")
+    ?: releaseSigningStorePassword
 val releaseSigningConfigured = listOf(
     releaseSigningStoreFile,
     releaseSigningStorePassword,
@@ -28,8 +36,8 @@ kotlin {
 
 fun getGitCommitCount(): Int {
     return try {
-        val process = ProcessBuilder("git", "rev-list", "--count", "HEAD").start()
-        val countStr = process.inputStream.bufferedReader().readText().trim()
+        val process: Process = ProcessBuilder("git", "rev-list", "--count", "HEAD").start()
+        val countStr: String = process.inputStream.bufferedReader().use { it.readText() }.trim()
         countStr.toIntOrNull() ?: 100
     } catch (_: Exception) {
         100
@@ -38,8 +46,8 @@ fun getGitCommitCount(): Int {
 
 fun getGitCommitDate(): String {
     return try {
-        val process = ProcessBuilder("git", "log", "-1", "--format=%cd", "--date=format:%Y-%m-%d").start()
-        val dateStr = process.inputStream.bufferedReader().readText().trim()
+        val process: Process = ProcessBuilder("git", "log", "-1", "--format=%cd", "--date=format:%Y-%m-%d").start()
+        val dateStr: String = process.inputStream.bufferedReader().use { it.readText() }.trim()
         dateStr.ifEmpty { "2026-09-01" }
     } catch (_: Exception) {
         "2026-09-01"
@@ -56,7 +64,7 @@ extensions.configure<com.android.build.api.dsl.ApplicationExtension> {
         minSdk = 29
         targetSdk = 35
         versionCode = getGitCommitCount()
-        versionName = "3.10.17"
+        versionName = "3.10.18"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "GIT_COMMIT_DATE", "\"${getGitCommitDate()}\"")
@@ -69,9 +77,9 @@ extensions.configure<com.android.build.api.dsl.ApplicationExtension> {
     signingConfigs {
         if (releaseSigningConfigured) {
             create("releaseKey") {
-                storeFile = file(requireNotNull(releaseSigningStoreFile))
+                storeFile = file(releaseSigningStoreFile)
                 storePassword = requireNotNull(releaseSigningStorePassword)
-                keyAlias = requireNotNull(releaseSigningKeyAlias)
+                keyAlias = releaseSigningKeyAlias
                 keyPassword = requireNotNull(releaseSigningKeyPassword)
             }
         }
@@ -127,6 +135,145 @@ if (!releaseSigningConfigured) {
                 )
             }
         }
+    }
+}
+
+fun resolveAndroidSdkDirectory(): File? {
+    val localProperties: File = rootProject.file("local.properties")
+    val localSdkPath: String? = if (localProperties.isFile) {
+        localProperties.inputStream().use { stream ->
+            val props = Properties()
+            props.load(stream)
+            val sdkDir: String? = props.getProperty("sdk.dir")
+            sdkDir
+        }
+    } else {
+        null
+    }
+
+    val androidSdkRoot: String? = System.getenv("ANDROID_SDK_ROOT")
+    val androidHome: String? = System.getenv("ANDROID_HOME")
+
+    val paths: List<String?> = listOf(
+        androidSdkRoot,
+        androidHome,
+        localSdkPath
+    )
+
+    return paths
+        .filterNotNull()
+        .firstOrNull { it.isNotBlank() && file(it).isDirectory }
+        ?.let(::file)
+}
+
+fun compareNumericVersionNames(left: String, right: String): Int {
+    val leftParts: List<Int> = left.split('.').map { it.toInt() }
+    val rightParts: List<Int> = right.split('.').map { it.toInt() }
+    val partCount: Int = maxOf(leftParts.size, rightParts.size)
+
+    for (index in 0 until partCount) {
+        val comparison: Int = leftParts.getOrElse(index) { 0 }
+            .compareTo(rightParts.getOrElse(index) { 0 })
+        if (comparison != 0) return comparison
+    }
+    return 0
+}
+
+tasks.register("assembleLineagedRelease") {
+    group = "other"
+    description = "Builds a release APK, applies certificate lineage, and verifies its signature."
+    dependsOn("assembleRelease")
+
+    doLast {
+        val signingStoreFile = file(releaseSigningStoreFile)
+        if (!signingStoreFile.isFile) {
+            throw GradleException("Release keystore not found: ${signingStoreFile.absolutePath}")
+        }
+
+        val lineageFile = rootProject.file("app/signing/certificate-lineage.bin")
+        if (!lineageFile.isFile) {
+            throw GradleException("Certificate lineage not found: ${lineageFile.absolutePath}")
+        }
+
+        val inputApk = layout.buildDirectory.file("outputs/apk/release/app-release.apk").get().asFile
+        if (!inputApk.isFile) {
+            throw GradleException("Release APK not found: ${inputApk.absolutePath}")
+        }
+
+        val androidSdkDirectory = resolveAndroidSdkDirectory()
+            ?: throw GradleException("Android SDK not found. Set ANDROID_SDK_ROOT or sdk.dir in local.properties.")
+        val buildToolsDir: File = androidSdkDirectory.resolve("build-tools")
+        val buildToolsFiles: Array<File>? = buildToolsDir.listFiles()
+        val buildToolsDirectory: File = buildToolsFiles
+            ?.asSequence()
+            ?.filter { it.isDirectory && it.name.matches(Regex("""\d+(\.\d+)*""")) }
+            ?.maxWithOrNull { left, right ->
+                compareNumericVersionNames(left.name, right.name)
+            }
+            ?: throw GradleException("No stable Android Build Tools installation was found.")
+
+        val apksignerJar = buildToolsDirectory.resolve("lib/apksigner.jar")
+        if (!apksignerJar.isFile) {
+            throw GradleException("apksigner.jar not found: ${apksignerJar.absolutePath}")
+        }
+
+        val osName: String = System.getProperty("os.name") ?: ""
+        val isWindows: Boolean = osName.startsWith("Windows", ignoreCase = true)
+        val javaHome: String = System.getProperty("java.home") ?: ""
+        val javaExecutable = File(
+            javaHome,
+            if (isWindows) "bin/java.exe" else "bin/java"
+        )
+        if (!javaExecutable.isFile) {
+            throw GradleException("Java executable not found: ${javaExecutable.absolutePath}")
+        }
+
+        val outputApk = rootProject.file("app/release/app-release.apk")
+        outputApk.parentFile.mkdirs()
+        if (outputApk.exists() && !outputApk.delete()) {
+            throw GradleException("Could not replace the previous lineaged APK.")
+        }
+
+        fun runApksigner(arguments: List<String>, includeSigningPasswords: Boolean) {
+            val processBuilder = ProcessBuilder(
+                listOf(javaExecutable.absolutePath, "-jar", apksignerJar.absolutePath) + arguments
+            ).inheritIO()
+            if (includeSigningPasswords) {
+                processBuilder.environment()["CALENDARIO_SIGNING_STORE_PASSWORD"] =
+                    requireNotNull(releaseSigningStorePassword)
+                processBuilder.environment()["CALENDARIO_SIGNING_KEY_PASSWORD"] =
+                    requireNotNull(releaseSigningKeyPassword)
+            }
+
+            val exitCode = processBuilder.start().waitFor()
+            if (exitCode != 0) {
+                throw GradleException("apksigner failed with exit code $exitCode.")
+            }
+        }
+
+        runApksigner(
+            listOf(
+                "sign",
+                "--ks", signingStoreFile.absolutePath,
+                "--ks-pass", "env:CALENDARIO_SIGNING_STORE_PASSWORD",
+                "--ks-key-alias", releaseSigningKeyAlias,
+                "--key-pass", "env:CALENDARIO_SIGNING_KEY_PASSWORD",
+                "--lineage", lineageFile.absolutePath,
+                "--rotation-min-sdk-version", "28",
+                "--v1-signing-enabled", "false",
+                "--v2-signing-enabled", "false",
+                "--v3-signing-enabled", "true",
+                "--out", outputApk.absolutePath,
+                inputApk.absolutePath
+            ),
+            includeSigningPasswords = true
+        )
+        runApksigner(
+            listOf("verify", "--verbose", "--min-sdk-version", "29", outputApk.absolutePath),
+            includeSigningPasswords = false
+        )
+
+        println("Lineage-signed APK ready to commit and publish: ${outputApk.absolutePath}")
     }
 }
 

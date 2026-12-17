@@ -1,3 +1,8 @@
+2026-12-17 - v3.10.18 Edición de pase: corregido el cambio de logo
+2026-12-17 - Run Gradle wrapper through bash in CI
+2026-12-17 - Fix Android SDK setup in release workflow
+2026-12-16 - Complete release signing key rotation
+2026-12-16 - Externalize release signing credentials
 2026-12-16 - v3.10.17 Corregida la numeración de versiones en el historial
 2026-12-16 - v3.10.16 Cartera: Permanente con límite de 6 pases con scroll y Caducados con límite de 3 pases y scroll
 2026-12-16 - v3.10.15 Corrección de warnings y errores

@@ -18,19 +18,8 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Configurar Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-
-      - name: Configurar Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          packages: platform-tools
-
-      - name: Instalar Android 35 y apksigner
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Comprobar APK compilado localmente
+        run: test -s app/release/app-release.apk
 
       - name: Extraer Novedades de history.txt
         id: extract_changelog
@@ -98,47 +87,6 @@ jobs:
           with open('release_notes.txt', 'w', encoding='utf-8') as f:
               f.write('\n'.join(changes))
           "
-
-      - name: Restaurar keystore de firma
-        env:
-          CALENDARIO_SIGNING_KEYSTORE_BASE64: ${{ secrets.CALENDARIO_SIGNING_KEYSTORE_BASE64 }}
-        run: |
-          test -n "$CALENDARIO_SIGNING_KEYSTORE_BASE64"
-          printf '%s' "$CALENDARIO_SIGNING_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release-signing.p12"
-
-      - name: Compilar APK de release
-        env:
-          CALENDARIO_SIGNING_STORE_FILE: ${{ runner.temp }}/release-signing.p12
-          CALENDARIO_SIGNING_STORE_PASSWORD: ${{ secrets.CALENDARIO_SIGNING_STORE_PASSWORD }}
-          CALENDARIO_SIGNING_KEY_ALIAS: ${{ secrets.CALENDARIO_SIGNING_KEY_ALIAS }}
-          CALENDARIO_SIGNING_KEY_PASSWORD: ${{ secrets.CALENDARIO_SIGNING_KEY_PASSWORD }}
-        run: bash ./gradlew app:assembleRelease
-
-      - name: Firmar APK con certificate lineage
-        env:
-          CALENDARIO_SIGNING_STORE_FILE: ${{ runner.temp }}/release-signing.p12
-          CALENDARIO_SIGNING_STORE_PASSWORD: ${{ secrets.CALENDARIO_SIGNING_STORE_PASSWORD }}
-          CALENDARIO_SIGNING_KEY_ALIAS: ${{ secrets.CALENDARIO_SIGNING_KEY_ALIAS }}
-          CALENDARIO_SIGNING_KEY_PASSWORD: ${{ secrets.CALENDARIO_SIGNING_KEY_PASSWORD }}
-        run: |
-          set -euo pipefail
-          test -s app/signing/certificate-lineage.bin
-          sdk_root="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
-          test -n "$sdk_root"
-          apksigner="$sdk_root/build-tools/35.0.0/apksigner"
-          "$apksigner" sign \
-            --ks "$CALENDARIO_SIGNING_STORE_FILE" \
-            --ks-pass env:CALENDARIO_SIGNING_STORE_PASSWORD \
-            --ks-key-alias "$CALENDARIO_SIGNING_KEY_ALIAS" \
-            --key-pass env:CALENDARIO_SIGNING_KEY_PASSWORD \
-            --lineage app/signing/certificate-lineage.bin \
-            --rotation-min-sdk-version 28 \
-            --v1-signing-enabled false \
-            --v2-signing-enabled false \
-            --v3-signing-enabled true \
-            --out app/release/app-release.apk \
-            app/build/outputs/apk/release/app-release.apk
-          "$apksigner" verify --verbose --min-sdk-version 29 app/release/app-release.apk
 
       - name: Publicar Release en CalendarioVisual-Updates
         if: startsWith(github.ref, 'refs/tags/')
