@@ -244,7 +244,7 @@
     <string name="create_pass_title">パスを作成</string>
     <string name="section_basic_info">基本情報</string>
     <string name="pass_name_hint">パス名 / 店舗名</string>
-    <string name="pass_holder_hint">保有者（任意）</string>
+    <string name="pass_additional_text_hint">追加テキスト (オプション)</string>
     <string name="section_barcode">バーコード</string>
     <string name="barcode_number_hint">コード番号</string>
     <string name="barcode_code_label">コード</string>
@@ -524,6 +524,9 @@
     <string name="week_number_preview">\u0020(123)</string>
     <string name="widget_style_preview_other">火 24/11 ジムと水泳</string>
     <string name="widget_style_preview_today">月 23/11 重要な会議</string>
+    <string name="logo_option">ロゴ</string>
+    <string name="select">選択</string>
+    <string name="pass_additional_text_label">追加テキスト</string>
 </resources>
 
 

@@ -242,7 +242,7 @@
     <string name="create_pass_title">Create pass</string>
     <string name="section_basic_info">Basic information</string>
     <string name="pass_name_hint">Pass name / Store</string>
-    <string name="pass_holder_hint">Holder (Optional)</string>
+    <string name="pass_additional_text_hint">Additional text (Optional)</string>
     <string name="section_barcode">Barcode</string>
     <string name="barcode_number_hint">Code number</string>
     <string name="barcode_code_label">Code</string>
@@ -522,6 +522,9 @@
     <string name="week_number_preview">\u0020(123)</string>
     <string name="widget_style_preview_other">Tue 24/11 Gym and swimming</string>
     <string name="widget_style_preview_today">Mon 23/11 Important meeting</string>
+    <string name="logo_option">Logo</string>
+    <string name="select">Select</string>
+    <string name="pass_additional_text_label">Additional text</string>
 </resources>
 
 

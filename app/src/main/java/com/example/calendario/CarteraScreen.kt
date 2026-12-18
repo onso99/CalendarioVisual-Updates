@@ -69,6 +69,8 @@ fun CarteraScreen(
     var scannedCodeForCreate by remember { mutableStateOf("") }
     var scannedIsQrForCreate by remember { mutableStateOf(false) }
     var showDeleteExpiredDialog by remember { mutableStateOf(false) }
+    var showImportDuplicateDialog by remember { mutableStateOf(false) }
+    var pendingImportPass by remember { mutableStateOf<PassItem?>(null) }
     var reorderPassId by remember { mutableStateOf<String?>(null) }
 
     var infoMessage by remember { mutableStateOf<String?>(null) }
@@ -100,9 +102,18 @@ fun CarteraScreen(
                 result.data?.data?.let { uri ->
                     val parsedPass = PassParser.parsePass(context, uri)
                     if (parsedPass != null) {
-                        PassManager.savePass(context, parsedPass)
-                        passes = PassManager.getSavedPasses(context)
-                        context.showToast(R.string.pass_imported_success)
+                        val existingPasses = PassManager.getSavedPasses(context)
+                        val duplicate = existingPasses.firstOrNull { 
+                            !it.isTripPass() && it.title.trim().equals(parsedPass.title.trim(), ignoreCase = true) 
+                        }
+                        if (duplicate != null) {
+                            pendingImportPass = parsedPass
+                            showImportDuplicateDialog = true
+                        } else {
+                            PassManager.savePass(context, parsedPass)
+                            passes = PassManager.getSavedPasses(context)
+                            context.showToast(R.string.pass_imported_success)
+                        }
                     } else {
                         context.showToast(R.string.error_reading_pass_file)
                     }
@@ -498,6 +509,50 @@ fun CarteraScreen(
                 context.showToast(R.string.pass_deleted_msg)
             }
         )
+    }
+
+    if (showImportDuplicateDialog && pendingImportPass != null) {
+        val passToSave = pendingImportPass!!
+        AppDialog(
+            onDismissRequest = { showImportDuplicateDialog = false },
+            title = "Pase existente",
+            confirmButton = {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(
+                        onClick = {
+                            showImportDuplicateDialog = false
+                            val newPass = passToSave.copy(id = java.util.UUID.randomUUID().toString())
+                            PassManager.savePassForceNew(context, newPass)
+                            passes = PassManager.getSavedPasses(context)
+                            pendingImportPass = null
+                            context.showToast(R.string.pass_imported_success)
+                        }
+                    ) {
+                        Text("Crear nuevo", color = CalendarioTheme.colors.cabecera)
+                    }
+                    DialogConfirmButton(
+                        text = "Reemplazar",
+                        color = Color.Red,
+                        onClick = {
+                            showImportDuplicateDialog = false
+                            PassManager.savePass(context, passToSave)
+                            passes = PassManager.getSavedPasses(context)
+                            pendingImportPass = null
+                            context.showToast(R.string.pass_imported_success)
+                        }
+                    )
+                }
+            },
+            dismissButton = {
+                DialogDismissButton(onDismiss = { showImportDuplicateDialog = false })
+            }
+        ) {
+            Text(
+                text = "Ya existe un pase con el nombre \"${passToSave.title}\". ¿Qué deseas hacer al importar?",
+                fontSize = 15.sp,
+                color = CalendarioTheme.colors.textSystem
+            )
+        }
     }
 }
 
@@ -1188,17 +1243,53 @@ private fun CreatePassScreen(
     onSave: (PassItem) -> Unit
 ) {
     val context = LocalContext.current
+    val passId = remember { java.util.UUID.randomUUID().toString() }
     var title by remember { mutableStateOf("") }
-    var cardholder by remember { mutableStateOf("") }
+    var additionalText by remember { mutableStateOf("") }
     var codeNumber by remember { mutableStateOf(initialCodeNumber) }
     var isQrCode by remember { mutableStateOf(initialIsQr) }
     var bgHex by remember { mutableStateOf("") }
     var textHex by remember { mutableStateOf("") }
+    var logoPath by remember { mutableStateOf<String?>(null) }
+    var logoVersion by remember { mutableLongStateOf(0L) }
+
+    val logoLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument(),
+        onResult = { uri ->
+            uri?.let {
+                try {
+                    val inputStream = context.contentResolver.openInputStream(uri)
+                    val bitmap = android.graphics.BitmapFactory.decodeStream(inputStream)
+                    inputStream?.close()
+                    if (bitmap != null) {
+                        val maxH = 100f
+                        val scale = if (bitmap.height > maxH) maxH / bitmap.height else 1f
+                        val w = (bitmap.width * scale).toInt().coerceAtLeast(1)
+                        val h = (bitmap.height * scale).toInt().coerceAtLeast(1)
+                        val scaled = bitmap.scale(w, h, filter = true)
+
+                        val logoFile = java.io.File(context.filesDir, "pass_logo_${passId}.png")
+                        if (logoFile.exists()) logoFile.delete()
+                        java.io.FileOutputStream(logoFile).use { fos ->
+                            scaled.compress(android.graphics.Bitmap.CompressFormat.PNG, 90, fos)
+                        }
+                        logoPath = logoFile.absolutePath
+                        logoVersion = System.currentTimeMillis()
+                        context.showToast(R.string.logo_updated)
+                    }
+                } catch (_: Exception) {
+                    context.showToast(R.string.error_processing_image)
+                }
+            }
+        }
+    )
 
     var showColorPickerType by remember { mutableStateOf<String?>(null) } // "bg" or "text"
     var showDiscardChangesDialog by remember { mutableStateOf(false) }
+    var showDuplicatePassDialog by remember { mutableStateOf(false) }
+    var pendingPassToSave by remember { mutableStateOf<PassItem?>(null) }
 
-    val hasChanges = title.isNotBlank() || cardholder.isNotBlank() || codeNumber.isNotBlank() || bgHex.isNotBlank() || textHex.isNotBlank()
+    val hasChanges = title.isNotBlank() || additionalText.isNotBlank() || codeNumber.isNotBlank() || bgHex.isNotBlank() || textHex.isNotBlank() || logoPath != null
     val backAction = { if (hasChanges) showDiscardChangesDialog = true else onBack() }
 
     BackHandler {
@@ -1236,7 +1327,7 @@ private fun CreatePassScreen(
                     val jsonRaw = "{\"generic\": {\"primaryFields\": [{\"key\": \"code\", \"label\": \"$title\", \"value\": \"$codeNumber\"}]}}"
                     val pass = PassItem(
                         title = title,
-                        organizationName = cardholder.takeIf { it.isNotBlank() },
+                        organizationName = additionalText.takeIf { it.isNotBlank() },
                         description = null,
                         barcodeMessage = codeNumber,
                         barcodeFormat = if (isQrCode) "PKBarcodeFormatQR" else "PKBarcodeFormatCode128",
@@ -1252,12 +1343,22 @@ private fun CreatePassScreen(
                         auxiliaryFieldLabel = null,
                         auxiliaryFieldValue = null,
                         expiryDateText = null,
-                        logoPath = null,
+                        logoPath = logoPath,
                         backgroundColorHex = bgHex.takeIf { it.isNotBlank() },
                         labelColorHex = textHex.takeIf { it.isNotBlank() },
                         rawJsonData = jsonRaw
                     )
-                    onSave(pass)
+                    val existingPasses = PassManager.getSavedPasses(context)
+                    val duplicate = existingPasses.firstOrNull { 
+                        !it.isTripPass() && it.title.trim().equals(pass.title.trim(), ignoreCase = true) 
+                    }
+
+                    if (duplicate != null) {
+                        pendingPassToSave = pass
+                        showDuplicatePassDialog = true
+                    } else {
+                        onSave(pass)
+                    }
                 }
             ) {
                 Icon(
@@ -1298,20 +1399,35 @@ private fun CreatePassScreen(
                     )
                 )
                 HorizontalDivider(color = CalendarioTheme.colors.settingsBackground, thickness = 1.dp)
-                TextField(
-                    value = cardholder,
-                    onValueChange = { cardholder = it },
-                    placeholder = { Text(stringResource(R.string.pass_holder_hint), color = CalendarioTheme.colors.textSystem.copy(alpha = 0.5f)) },
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true,
-                    colors = TextFieldDefaults.colors(
-                        focusedContainerColor = Color.Transparent,
-                        unfocusedContainerColor = Color.Transparent,
-                        disabledContainerColor = Color.Transparent,
-                        focusedIndicatorColor = Color.Transparent,
-                        unfocusedIndicatorColor = Color.Transparent
+                Column(
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    TextField(
+                        value = additionalText,
+                        onValueChange = { if (it.length <= 200) additionalText = it },
+                        placeholder = { Text(stringResource(R.string.pass_additional_text_hint), color = CalendarioTheme.colors.textSystem.copy(alpha = 0.5f)) },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 80.dp),
+                        singleLine = false,
+                        maxLines = 5,
+                        colors = TextFieldDefaults.colors(
+                            focusedContainerColor = Color.Transparent,
+                            unfocusedContainerColor = Color.Transparent,
+                            disabledContainerColor = Color.Transparent,
+                            focusedIndicatorColor = Color.Transparent,
+                            unfocusedIndicatorColor = Color.Transparent
+                        )
                     )
-                )
+                    Text(
+                        text = "${additionalText.length}/200",
+                        fontSize = 11.sp,
+                        color = CalendarioTheme.colors.textSystem.copy(alpha = 0.5f),
+                        modifier = Modifier
+                            .align(Alignment.End)
+                            .padding(end = 12.dp, bottom = 6.dp)
+                    )
+                }
             }
 
             // Sección 2: Código de barras
@@ -1475,6 +1591,58 @@ private fun CreatePassScreen(
                     }
                     ColorBox(color = previewTextColor, onClick = { showColorPickerType = "text" })
                 }
+                HorizontalDivider(color = CalendarioTheme.colors.settingsBackground, thickness = 1.dp)
+
+                // Logotipo
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(52.dp)
+                        .clickable { logoLauncher.launch(arrayOf("image/jpeg", "image/png")) }
+                        .padding(horizontal = 16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(stringResource(R.string.logo_option), color = CalendarioTheme.colors.textSystem, fontSize = 16.sp)
+                    Spacer(modifier = Modifier.weight(1f))
+                    if (logoPath != null) {
+                        val bitmap = remember(logoPath, logoVersion) {
+                            try {
+                                android.graphics.BitmapFactory.decodeFile(logoPath)
+                            } catch (_: Exception) { null }
+                        }
+                        if (bitmap != null) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(16.dp)
+                            ) {
+                                IconButton(
+                                    onClick = { logoPath = null },
+                                    modifier = Modifier.size(32.dp)
+                                ) {
+                                    Icon(
+                                        painter = painterResource(id = R.drawable.ic_delete_outlined),
+                                        contentDescription = stringResource(id = R.string.delete),
+                                        tint = Color.Red,
+                                        modifier = Modifier.size(20.dp)
+                                    )
+                                }
+                                Image(
+                                    bitmap = bitmap.asImageBitmap(),
+                                    contentDescription = null,
+                                    modifier = Modifier
+                                        .height(30.dp)
+                                        .clip(RoundedCornerShape(6.dp)),
+                                    contentScale = ContentScale.Fit
+                                )
+                            }
+                        }
+                    } else {
+                        TextButton(onClick = { logoLauncher.launch(arrayOf("image/jpeg", "image/png")) }) {
+                            Text(stringResource(R.string.select), fontSize = 13.sp)
+                        }
+                    }
+                }
             }
         }
     }
@@ -1524,6 +1692,45 @@ private fun CreatePassScreen(
                 showColorPickerType = null
             }
         )
+    }
+
+    if (showDuplicatePassDialog && pendingPassToSave != null) {
+        val passToSave = pendingPassToSave!!
+        AppDialog(
+            onDismissRequest = { showDuplicatePassDialog = false },
+            title = "Pase existente",
+            confirmButton = {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(
+                        onClick = {
+                            showDuplicatePassDialog = false
+                            val newPass = passToSave.copy(id = java.util.UUID.randomUUID().toString())
+                            PassManager.savePassForceNew(context, newPass)
+                            onBack()
+                        }
+                    ) {
+                        Text("Crear nuevo", color = CalendarioTheme.colors.cabecera)
+                    }
+                    DialogConfirmButton(
+                        text = "Reemplazar",
+                        color = Color.Red,
+                        onClick = {
+                            showDuplicatePassDialog = false
+                            onSave(passToSave)
+                        }
+                    )
+                }
+            },
+            dismissButton = {
+                DialogDismissButton(onDismiss = { showDuplicatePassDialog = false })
+            }
+        ) {
+            Text(
+                text = "Ya existe un pase con el nombre \"${passToSave.title}\". ¿Qué deseas hacer?",
+                fontSize = 15.sp,
+                color = CalendarioTheme.colors.textSystem
+            )
+        }
     }
 }
 

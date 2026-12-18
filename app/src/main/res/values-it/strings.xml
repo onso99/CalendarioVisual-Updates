@@ -245,7 +245,7 @@
     <string name="create_pass_title">Crea pass</string>
     <string name="section_basic_info">Informazioni di base</string>
     <string name="pass_name_hint">Nome pass / Negozio</string>
-    <string name="pass_holder_hint">Titolare (Opzionale)</string>
+    <string name="pass_additional_text_hint">Testo aggiuntivo (Opzionale)</string>
     <string name="section_barcode">Codice a barre</string>
     <string name="barcode_number_hint">Numero codice</string>
     <string name="barcode_code_label">Codice</string>
@@ -525,6 +525,9 @@
     <string name="week_number_preview">\u0020(123)</string>
     <string name="widget_style_preview_other">Mar 24/11 Palestra e nuoto</string>
     <string name="widget_style_preview_today">Lun 23/11 Riunione importante</string>
+    <string name="logo_option">Logo</string>
+    <string name="select">Seleziona</string>
+    <string name="pass_additional_text_label">Testo aggiuntivo</string>
 </resources>
 
 

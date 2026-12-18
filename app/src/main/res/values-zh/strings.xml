@@ -244,7 +244,7 @@
     <string name="create_pass_title">创建通行证</string>
     <string name="section_basic_info">基本信息</string>
     <string name="pass_name_hint">通行证名称 / 商店</string>
-    <string name="pass_holder_hint">持有人（可选）</string>
+    <string name="pass_additional_text_hint">附加文本 (可选)</string>
     <string name="section_barcode">条形码</string>
     <string name="barcode_number_hint">代码编号</string>
     <string name="barcode_code_label">代码</string>
@@ -524,6 +524,9 @@
     <string name="week_number_preview">\u0020(123)</string>
     <string name="widget_style_preview_other">周二 24/11 健身房和游泳</string>
     <string name="widget_style_preview_today">周一 23/11 重要会议</string>
+    <string name="logo_option">标志</string>
+    <string name="select">选择</string>
+    <string name="pass_additional_text_label">附加文本</string>
 </resources>
 
 

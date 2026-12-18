@@ -245,7 +245,7 @@
     <string name="create_pass_title">Crear pase</string>
     <string name="section_basic_info">Información básica</string>
     <string name="pass_name_hint">Nome do pase / Comercio</string>
-    <string name="pass_holder_hint">Titular (Opcional)</string>
+    <string name="pass_additional_text_hint">Texto adicional (Opcional)</string>
     <string name="section_barcode">Código de barras</string>
     <string name="barcode_number_hint">Número do código</string>
     <string name="barcode_code_label">Código</string>
@@ -525,6 +525,9 @@
     <string name="week_number_preview">\u0020(123)</string>
     <string name="widget_style_preview_other">Mar 24/11 Ximnasio e natación</string>
     <string name="widget_style_preview_today">Lun 23/11 Reunión importante</string>
+    <string name="logo_option">Logotipo</string>
+    <string name="select">Seleccionar</string>
+    <string name="pass_additional_text_label">Texto adicional</string>
 </resources>
 
 

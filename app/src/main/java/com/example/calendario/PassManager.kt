@@ -104,6 +104,13 @@ object PassManager {
         persistPasses(context, current)
     }
 
+    fun savePassForceNew(context: Context, pass: PassItem) {
+        val current = getSavedPasses(context).toMutableList()
+        current.removeAll { existing -> existing.id == pass.id }
+        current.add(0, pass)
+        persistPasses(context, current)
+    }
+
     fun deletePass(context: Context, passId: String) {
         val current = getSavedPasses(context).toMutableList()
         val removed = current.filter { it.id == passId }

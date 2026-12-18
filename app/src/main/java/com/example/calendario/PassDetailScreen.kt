@@ -144,9 +144,8 @@ fun PassDetailScreen(
         }
     }
 
-    val rawTitle = pass.organizationName ?: pass.title
-    val formattedTitle = remember(rawTitle) {
-        rawTitle.toCapitalizedWords()
+    val formattedTitle = remember(pass.title) {
+        pass.title.toCapitalizedWords()
     }
 
     val bitmap = remember(
@@ -796,8 +795,10 @@ fun PassDetailScreen(
                                                 additionalPassFields.forEach { field ->
                                                     Text(
                                                         text = buildAnnotatedString {
-                                                            withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
-                                                                append("${field.label}: ")
+                                                            if (field.label.isNotBlank()) {
+                                                                withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
+                                                                    append("${field.label}: ")
+                                                                }
                                                             }
                                                             append(field.value)
                                                         },
@@ -988,7 +989,8 @@ internal fun extractUsefulPassFields(
 
         if (!pass.organizationName.isNullOrBlank()) {
             if (fields.none { it.value.equals(pass.organizationName, ignoreCase = true) }) {
-                fields.add(0, PassDisplayField("organizationName", context.getString(R.string.pass_holder_label), pass.organizationName))
+                val label = if (pass.isTripPass()) context.getString(R.string.pass_holder_label) else ""
+                fields.add(0, PassDisplayField("organizationName", label, pass.organizationName))
             }
         }
 
@@ -1013,8 +1015,15 @@ internal fun extractUsefulPassFields(
 
         fields.mapNotNull { field ->
             if (field.value.trim().lowercase() in valuesAlreadyShown) return@mapNotNull null
-            val displayLabel = localizedPassFieldLabel(context, field.label, field.id.substringAfter(':'))
-                ?: return@mapNotNull null
+            if (field.label.trim().equals(pass.title.trim(), ignoreCase = true)) return@mapNotNull null
+            if (!pass.barcodeMessage.isNullOrBlank() && field.value.trim().equals(pass.barcodeMessage.trim(), ignoreCase = true)) return@mapNotNull null
+
+            val displayLabel = if (field.id == "organizationName" && field.label.isEmpty()) {
+                ""
+            } else {
+                localizedPassFieldLabel(context, field.label, field.id.substringAfter(':'))
+                    ?: return@mapNotNull null
+            }
             field.copy(label = displayLabel)
         }
     } catch (_: Exception) {

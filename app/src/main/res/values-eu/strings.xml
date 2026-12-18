@@ -243,7 +243,7 @@
     <string name="create_pass_title">Sortu pasea</string>
     <string name="section_basic_info">Oinarrizko informazioa</string>
     <string name="pass_name_hint">Pasearen izena / Denda</string>
-    <string name="pass_holder_hint">Titularra (Aukerakoa)</string>
+    <string name="pass_additional_text_hint">Testu gehigarria (Aukerakoa)</string>
     <string name="section_barcode">Barra-kodea</string>
     <string name="barcode_number_hint">Kodearen zenbakia</string>
     <string name="barcode_code_label">Kodea</string>
@@ -523,6 +523,9 @@
     <string name="week_number_preview">\u0020(123)</string>
     <string name="widget_style_preview_other">Art 24/11 Gimnasioa eta igeriketa</string>
     <string name="widget_style_preview_today">Al 23/11 Bilera garrantzitsua</string>
+    <string name="logo_option">Logotipoa</string>
+    <string name="select">Hautatu</string>
+    <string name="pass_additional_text_label">Testu gehigarria</string>
 </resources>
 
 

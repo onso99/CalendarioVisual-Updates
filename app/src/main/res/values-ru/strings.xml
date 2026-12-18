@@ -244,7 +244,7 @@
     <string name="create_pass_title">Создать пропуск</string>
     <string name="section_basic_info">Основная информация</string>
     <string name="pass_name_hint">Название пропуска / Магазин</string>
-    <string name="pass_holder_hint">Владелец (необязательно)</string>
+    <string name="pass_additional_text_hint">Дополнительный текст (Необязательно)</string>
     <string name="section_barcode">Штрих-код</string>
     <string name="barcode_number_hint">Номер кода</string>
     <string name="barcode_code_label">Код</string>
@@ -524,6 +524,9 @@
     <string name="week_number_preview">\u0020(123)</string>
     <string name="widget_style_preview_other">Вт 24/11 Спортзал и плавание</string>
     <string name="widget_style_preview_today">Пн 23/11 Важная встреча</string>
+    <string name="logo_option">Логотип</string>
+    <string name="select">Выбрать</string>
+    <string name="pass_additional_text_label">Дополнительный текст</string>
 </resources>
 
 

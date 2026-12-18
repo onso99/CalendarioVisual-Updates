@@ -186,7 +186,13 @@ private fun ColorPreview(initialColor: Color, newColor: Color, isHexError: Boole
 @Composable
 private fun ColorSliders(state: AdvancedColorPickerState) {
     Column {
-        ColorSlider(label = stringResource(id = R.string.color_alpha_label), value = state.currentColor.alpha * 255, onValueChange = { state.onColorPartChanged(alpha = it / 255f) })
+        ColorSlider(
+            label = stringResource(id = R.string.color_alpha_label),
+            value = state.currentColor.alpha * 100,
+            onValueChange = { state.onColorPartChanged(alpha = it / 100f) },
+            valueRange = 0f..100f,
+            suffix = "%"
+        )
         ColorSlider(label = stringResource(id = R.string.color_red_label), value = state.currentColor.red * 255, onValueChange = { state.onColorPartChanged(red = it / 255f) })
         ColorSlider(label = stringResource(id = R.string.color_green_label), value = state.currentColor.green * 255, onValueChange = { state.onColorPartChanged(green = it / 255f) })
         ColorSlider(label = stringResource(id = R.string.color_blue_label), value = state.currentColor.blue * 255, onValueChange = { state.onColorPartChanged(blue = it / 255f) })
@@ -194,7 +200,8 @@ private fun ColorSliders(state: AdvancedColorPickerState) {
             label = stringResource(id = R.string.color_lightness_label),
             value = state.lightness * 100,
             onValueChange = { state.onLightnessChanged(it) },
-            valueRange = 0f..100f
+            valueRange = 0f..100f,
+            suffix = "%"
         )
     }
 }
@@ -289,14 +296,15 @@ fun ColorSlider(
     label: String,
     value: Float,
     onValueChange: (Float) -> Unit,
-    valueRange: ClosedFloatingPointRange<Float> = 0f..255f
+    valueRange: ClosedFloatingPointRange<Float> = 0f..255f,
+    suffix: String = ""
 ) {
     val fontScale = LocalConfiguration.current.fontScale
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(label, modifier = Modifier.width(24.dp), color = CalendarioTheme.colors.textSystem)
+        Text(label, modifier = Modifier.width(36.dp), color = CalendarioTheme.colors.textSystem)
         Slider(
             value = value,
             onValueChange = onValueChange,
@@ -304,8 +312,8 @@ fun ColorSlider(
             modifier = Modifier.weight(1f)
         )
         Text(
-            text = value.roundToInt().toString(),
-            modifier = Modifier.width((40 * fontScale).dp.coerceAtLeast(40.dp)),
+            text = "${value.roundToInt()}$suffix",
+            modifier = Modifier.width((48 * fontScale).dp.coerceAtLeast(48.dp)),
             textAlign = TextAlign.End,
             fontSize = 14.sp,
             color = CalendarioTheme.colors.textSystem

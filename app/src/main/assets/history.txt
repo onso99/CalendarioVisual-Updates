@@ -1,3 +1,5 @@
+2026-12-18 - v3.10.22 Crear pase: aviso sobre Sustitución/Nuevo. Añadir Logo
+2026-12-17 - v3.10.21 Corregido GlobalCrashHandler.kt para que no borre SharedPreferences en excepciones no controladas
 2026-12-17 - v3.10.20 Corregido AppDatabase.kt para incorporar .fallbackToDestructiveMigrationFrom(true, 1, 2, 3, 4, 5, 6)
 2026-12-17 - v3.10.19 Corregido AlarmReceiver como privado
 2026-12-17 - v3.10.18 Edición de pase: corregido el cambio de logo

@@ -245,7 +245,7 @@
     <string name="create_pass_title">Crea un passi</string>
     <string name="section_basic_info">Informació bàsica</string>
     <string name="pass_name_hint">Nom del passi / Comerç</string>
-    <string name="pass_holder_hint">Titular (Opcional)</string>
+    <string name="pass_additional_text_hint">Text addicional (Opcional)</string>
     <string name="section_barcode">Codi de barres</string>
     <string name="barcode_number_hint">Número del codi</string>
     <string name="barcode_code_label">Codi</string>
@@ -525,6 +525,9 @@
     <string name="week_number_preview">\u0020(123)</string>
     <string name="widget_style_preview_other">Dim 24/11 Gimnàs i natació</string>
     <string name="widget_style_preview_today">Dl 23/11 Reunió important</string>
+    <string name="logo_option">Logotip</string>
+    <string name="select">Seleccionar</string>
+    <string name="pass_additional_text_label">Text addicional</string>
 </resources>
 
 
