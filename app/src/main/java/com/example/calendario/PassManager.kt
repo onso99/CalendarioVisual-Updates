@@ -92,15 +92,19 @@ object PassManager {
 
     fun savePass(context: Context, pass: PassItem) {
         val current = getSavedPasses(context).toMutableList()
-        current.removeAll { existing ->
-            existing.id == pass.id || (
+        val existingIndex = current.indexOfFirst { it.id == pass.id }
+
+        if (existingIndex != -1) {
+            current[existingIndex] = pass
+        } else {
+            current.removeAll { existing ->
                 !existing.isTripPass() && !pass.isTripPass() &&
                 existing.title.trim().equals(pass.title.trim(), ignoreCase = true) &&
                 (existing.barcodeMessage ?: "").trim() == (pass.barcodeMessage ?: "").trim() &&
                 (existing.barcodeMessage ?: "").isNotBlank()
-            )
+            }
+            current.add(0, pass)
         }
-        current.add(0, pass)
         persistPasses(context, current)
     }
 
