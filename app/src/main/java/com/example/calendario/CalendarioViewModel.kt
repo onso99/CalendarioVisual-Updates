@@ -434,7 +434,20 @@ class CalendarioViewModel(application: Application) : AndroidViewModel(applicati
                     displayName.endsWith(".cvo") || path.endsWith(".cvo") ||
                         uriStr.contains(".cvo") || mime == "application/cvo" -> "CVO"
                     PassParser.isZipUri(context, uri) -> "PKPASS"
-                    mime == "application/octet-stream" || mime == "application/json" -> "CVO"
+                    displayName.endsWith(".json") || path.endsWith(".json") ||
+                        mime == "application/octet-stream" || mime == "application/json" -> {
+                        try {
+                            val content = context.contentResolver.openInputStream(uri)?.use { it.bufferedReader().readText() } ?: ""
+                            val jsonObj = org.json.JSONObject(content)
+                            if (jsonObj.has("themeManifest") || jsonObj.has("lightTheme") || jsonObj.has("darkTheme")) {
+                                "THEME"
+                            } else {
+                                "CVO"
+                            }
+                        } catch (_: Exception) {
+                            "CVO"
+                        }
+                    }
                     else -> "ICS"
                 }
             }
@@ -453,6 +466,19 @@ class CalendarioViewModel(application: Application) : AndroidViewModel(applicati
                         _uiState.update { it.copy(importedPass = parsedPass) }
                     } else {
                         onError(context.getString(R.string.error_reading_pass_file))
+                    }
+                }
+                "THEME" -> {
+                    val result = withContext(Dispatchers.IO) {
+                        ThemeImportManager.processThemeImport(context, uri)
+                    }
+                    when (result) {
+                        is ImportResult.Success -> {
+                            context.showToast(R.string.theme_imported_successfully)
+                        }
+                        is ImportResult.Failure -> {
+                            onError(result.errorMessage)
+                        }
                     }
                 }
                 "CVO" -> {

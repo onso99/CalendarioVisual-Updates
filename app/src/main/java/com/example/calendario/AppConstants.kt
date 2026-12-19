@@ -83,22 +83,22 @@ object AppConstants {
         val textEvent3 = Color(0xFFC963EE)
         val textEvent4 = Color(0xFF4781FD)
         val textEvent5 = Color(0xFFD0A005)
-        val todayHighlightColor = Color(0x260077C2) // 15% opacidad
+        val todayHighlightColor = Color(0x49EEBF09)
         val noteIconColor = Color(0xFFFFB300)
         val monthlyCalendarGridBackground = Color(0xFF0077C2)
-        val monthlyCalendarGridEffect = Color(0xFF38A391)
+        val monthlyCalendarGridEffect = Color(0xFF3DB1A7)
         val monthlyCalendarDayCellBackground = Color(0xFFFFFFFF)
-        val monthlyCalendarTodayCellBackground = Color(0xFFFFFFFF)
+        val monthlyCalendarTodayCellBackground = Color(0xFFF8EFBA)
         val todayBorderColor = Color(0xFF000000)
     }
 
     object DarkColors {
-        val cabecera = Color(0xFF0288D1)
-        val settingsBackground = Color(0xFF001F29)
-        val todayHighlightColor = Color(0x4D4FC3F7) // 30% opacidad
-        val monthlyCalendarGridBackground = Color(0xFF006064)
-        val monthlyCalendarGridEffect = Color(0xFF01579B)
-        val monthlyCalendarDayCellBackground = Color(0xFF003341)
+        val cabecera = Color(0xFF015094)
+        val settingsBackground = Color(0xFF00005A)
+        val todayHighlightColor = Color(0x79869FB1)
+        val monthlyCalendarGridBackground = Color(0xFF015094)
+        val monthlyCalendarGridEffect = Color(0xFF015457)
+        val monthlyCalendarDayCellBackground = Color(0xFF002765)
         val monthlyCalendarTodayCellBackground = Color(0xFF003341)
         val todayBorderColor = Color(0xFFFFFFFF)
     }
