@@ -526,8 +526,6 @@
     <string name="widget_style_preview_other">Dim 24/11 Gimnàs i natació</string>
     <string name="widget_style_preview_today">Dl 23/11 Reunió important</string>
     <string name="logo_option">Logotip</string>
-    <string name="select">Seleccionar</string>
-    <string name="pass_additional_text_label">Text addicional</string>
     <string name="edit_pass_menu_title">Editar passi</string>
 </resources>
 

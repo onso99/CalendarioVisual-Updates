@@ -524,8 +524,6 @@
     <string name="widget_style_preview_other">Art 24/11 Gimnasioa eta igeriketa</string>
     <string name="widget_style_preview_today">Al 23/11 Bilera garrantzitsua</string>
     <string name="logo_option">Logotipoa</string>
-    <string name="select">Hautatu</string>
-    <string name="pass_additional_text_label">Testu gehigarria</string>
     <string name="edit_pass_menu_title">Editatu pasea</string>
 </resources>
 

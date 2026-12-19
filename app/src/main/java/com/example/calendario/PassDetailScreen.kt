@@ -153,7 +153,7 @@ fun PassDetailScreen(
         pass.logoPath?.let { path ->
             try {
                 val file = File(path)
-                if (file.exists()) file.lastModified() else 0L
+                file.takeIf { it.exists() }?.lastModified() ?: 0L
             } catch (_: Exception) { 0L }
         } ?: 0L
     ) {

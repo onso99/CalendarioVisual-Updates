@@ -525,8 +525,6 @@
     <string name="widget_style_preview_other">Di 24/11 Fitnessstudio und Schwimmen</string>
     <string name="widget_style_preview_today">Mo 23/11 Wichtiges Meeting</string>
     <string name="logo_option">Logo</string>
-    <string name="select">Auswählen</string>
-    <string name="pass_additional_text_label">Zusätzlicher Text</string>
     <string name="edit_pass_menu_title">Pass bearbeiten</string>
 </resources>
 

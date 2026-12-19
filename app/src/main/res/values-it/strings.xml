@@ -526,8 +526,6 @@
     <string name="widget_style_preview_other">Mar 24/11 Palestra e nuoto</string>
     <string name="widget_style_preview_today">Lun 23/11 Riunione importante</string>
     <string name="logo_option">Logo</string>
-    <string name="select">Seleziona</string>
-    <string name="pass_additional_text_label">Testo aggiuntivo</string>
     <string name="edit_pass_menu_title">Modifica pass</string>
 </resources>
 

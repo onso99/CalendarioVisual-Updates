@@ -525,8 +525,6 @@
     <string name="widget_style_preview_other">火 24/11 ジムと水泳</string>
     <string name="widget_style_preview_today">月 23/11 重要な会議</string>
     <string name="logo_option">ロゴ</string>
-    <string name="select">選択</string>
-    <string name="pass_additional_text_label">追加テキスト</string>
     <string name="edit_pass_menu_title">パスを編集</string>
 </resources>
 

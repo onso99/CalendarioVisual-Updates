@@ -392,7 +392,8 @@ fun CarteraScreen(
                                 onClick = { pass -> selectedPassToView = pass },
                                 onLongClick = {},
                                 onMoveUp = null,
-                                onMoveDown = null
+                                onMoveDown = null,
+                                maxVisibleItems = 4
                             )
                         } else {
                             Column(modifier = Modifier.fillMaxWidth()) {
@@ -651,7 +652,7 @@ private fun PassCardItem(
         pass.logoPath?.let { path ->
             try {
                 val file = java.io.File(path)
-                if (file.exists()) file.lastModified() else 0L
+                file.takeIf { it.exists() }?.lastModified() ?: 0L
             } catch (_: Exception) { 0L }
         } ?: 0L
     ) {
@@ -1193,6 +1194,7 @@ private fun PassSectionGroup(
 ) {
     if (passes.isEmpty()) return
 
+    val isScrollable = maxVisibleItems != null && passes.size > maxVisibleItems
     val maxHeight = maxVisibleItems?.takeIf { passes.size > it }?.let { count ->
         (52.dp * count) + (1.dp * (count - 1))
     }
@@ -1206,7 +1208,7 @@ private fun PassSectionGroup(
             topPadding = 32.dp
         )
 
-        Column(
+        Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(16.dp))
@@ -1218,6 +1220,8 @@ private fun PassSectionGroup(
                 )
         ) {
             val scrollState = rememberScrollState()
+            val canScrollUp by remember { derivedStateOf { scrollState.value > 0 } }
+            val canScrollDown by remember { derivedStateOf { scrollState.value < scrollState.maxValue } }
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -1255,6 +1259,14 @@ private fun PassSectionGroup(
                     }
                 }
             }
+
+            if (isScrollable && canScrollUp) {
+                ScrollShadow(isTop = true)
+            }
+
+            if (isScrollable && canScrollDown) {
+                ScrollShadow(isTop = false)
+            }
         }
     }
 }
@@ -1275,7 +1287,7 @@ private fun CreatePassScreen(
     var isQrCode by remember { mutableStateOf(editPass?.barcodeFormat?.contains("QR", ignoreCase = true) == true || initialIsQr) }
     var bgHex by remember { mutableStateOf(editPass?.backgroundColorHex ?: "") }
     var textHex by remember { mutableStateOf(editPass?.labelColorHex ?: "") }
-    var logoPath by remember { mutableStateOf<String?>(editPass?.logoPath) }
+    var logoPath by remember { mutableStateOf(editPass?.logoPath) }
     var logoVersion by remember { mutableLongStateOf(0L) }
     var logoChanged by remember { mutableStateOf(false) }
 
@@ -1294,7 +1306,7 @@ private fun CreatePassScreen(
                         val h = (bitmap.height * scale).toInt().coerceAtLeast(1)
                         val scaled = bitmap.scale(w, h, filter = true)
 
-                        val logoFile = java.io.File(context.filesDir, "pass_logo_${passId}.png")
+                        val logoFile = java.io.File(context.filesDir, "pass_logo_$passId.png")
                         if (logoFile.exists()) logoFile.delete()
                         java.io.FileOutputStream(logoFile).use { fos ->
                             scaled.compress(android.graphics.Bitmap.CompressFormat.PNG, 90, fos)
@@ -1371,11 +1383,7 @@ private fun CreatePassScreen(
                         context.showToast(passCodeErr)
                         return@IconButton
                     }
-                    val jsonRaw = if (editPass != null) {
-                        editPass.rawJsonData
-                    } else {
-                        "{\"generic\": {\"primaryFields\": [{\"key\": \"code\", \"label\": \"$title\", \"value\": \"$codeNumber\"}]}}"
-                    }
+                    val jsonRaw = editPass?.rawJsonData ?: "{\"generic\": {\"primaryFields\": [{\"key\": \"code\", \"label\": \"$title\", \"value\": \"$codeNumber\"}]}}"
                     val pass = PassItem(
                         id = passId,
                         title = title,

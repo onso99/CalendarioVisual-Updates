@@ -523,8 +523,6 @@
     <string name="widget_style_preview_other">Tue 24/11 Gym and swimming</string>
     <string name="widget_style_preview_today">Mon 23/11 Important meeting</string>
     <string name="logo_option">Logo</string>
-    <string name="select">Select</string>
-    <string name="pass_additional_text_label">Additional text</string>
     <string name="edit_pass_menu_title">Edit pass</string>
 </resources>
 
