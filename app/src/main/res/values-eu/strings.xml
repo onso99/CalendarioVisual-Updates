@@ -526,6 +526,7 @@
     <string name="logo_option">Logotipoa</string>
     <string name="select">Hautatu</string>
     <string name="pass_additional_text_label">Testu gehigarria</string>
+    <string name="edit_pass_menu_title">Editatu pasea</string>
 </resources>
 
 

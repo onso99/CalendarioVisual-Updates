@@ -527,6 +527,7 @@
     <string name="logo_option">Logo</string>
     <string name="select">Auswählen</string>
     <string name="pass_additional_text_label">Zusätzlicher Text</string>
+    <string name="edit_pass_menu_title">Pass bearbeiten</string>
 </resources>
 
 

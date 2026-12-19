@@ -527,6 +527,7 @@
     <string name="logo_option">Логотип</string>
     <string name="select">Выбрать</string>
     <string name="pass_additional_text_label">Дополнительный текст</string>
+    <string name="edit_pass_menu_title">Редактировать пропуск</string>
 </resources>
 
 

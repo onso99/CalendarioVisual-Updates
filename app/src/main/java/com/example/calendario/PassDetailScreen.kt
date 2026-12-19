@@ -227,8 +227,9 @@ fun PassDetailScreen(
                             }
                         )
                         if (!pass.isTripPass()) {
+                            val menuTitleRes = if (pass.isManuallyCreated()) R.string.edit_pass_menu_title else R.string.customize_pass_menu_title
                             DropdownMenuItem(
-                                text = { Text(stringResource(id = R.string.customize_pass_menu_title), color = CalendarioTheme.colors.textSystem) },
+                                text = { Text(stringResource(id = menuTitleRes), color = CalendarioTheme.colors.textSystem) },
                                 leadingIcon = { Icon(imageVector = Icons.Default.Edit, contentDescription = null, tint = CalendarioTheme.colors.textSystem) },
                                 onClick = {
                                     showPassMenu = false

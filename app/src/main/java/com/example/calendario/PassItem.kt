@@ -37,6 +37,8 @@ data class PassItem(
     val hiddenDetailFieldIds: Set<String> = emptySet()
 )
 
+fun PassItem.isManuallyCreated(): Boolean = originalFilePath.isNullOrBlank()
+
 fun PassItem.isTripPass(): Boolean {
     val raw = rawJsonData.lowercase()
     val titleLower = title.lowercase()

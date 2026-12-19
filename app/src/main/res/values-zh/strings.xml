@@ -527,6 +527,7 @@
     <string name="logo_option">标志</string>
     <string name="select">选择</string>
     <string name="pass_additional_text_label">附加文本</string>
+    <string name="edit_pass_menu_title">编辑通行证</string>
 </resources>
 
 

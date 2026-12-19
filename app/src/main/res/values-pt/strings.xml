@@ -528,6 +528,7 @@
     <string name="logo_option">Logotipo</string>
     <string name="select">Selecionar</string>
     <string name="pass_additional_text_label">Texto adicional</string>
+    <string name="edit_pass_menu_title">Editar passe</string>
 </resources>
 
 

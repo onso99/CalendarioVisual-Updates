@@ -65,6 +65,7 @@ fun CarteraScreen(
     var passToDelete by remember { mutableStateOf<PassItem?>(null) }
     var selectedPassToView by remember { mutableStateOf(initialPass) }
     var passToEditPresentation by remember { mutableStateOf<PassItem?>(null) }
+    var passToEditManual by remember { mutableStateOf<PassItem?>(null) }
     var showCreatePassScreen by remember { mutableStateOf(false) }
     var scannedCodeForCreate by remember { mutableStateOf("") }
     var scannedIsQrForCreate by remember { mutableStateOf(false) }
@@ -148,6 +149,25 @@ fun CarteraScreen(
         return
     }
 
+    if (passToEditManual != null) {
+        val pass = passToEditManual!!
+        CreatePassScreen(
+            editPass = pass,
+            onBack = {
+                passToEditManual = null
+                selectedPassToView = PassManager.getSavedPasses(context).firstOrNull { it.id == pass.id } ?: pass
+            },
+            onSave = { updatedPass ->
+                PassManager.savePass(context, updatedPass)
+                passes = PassManager.getSavedPasses(context)
+                passToEditManual = null
+                selectedPassToView = updatedPass
+                context.showToast(R.string.pass_created_success)
+            }
+        )
+        return
+    }
+
     if (passToEditPresentation != null) {
         val pass = passToEditPresentation!!
         PassPresentationEditorScreen(
@@ -172,7 +192,11 @@ fun CarteraScreen(
             pass = selectedPassToView!!,
             onBackPress = { selectedPassToView = null },
             onEditPresentation = {
-                passToEditPresentation = selectedPassToView
+                if (selectedPassToView!!.isManuallyCreated()) {
+                    passToEditManual = selectedPassToView
+                } else {
+                    passToEditPresentation = selectedPassToView
+                }
                 selectedPassToView = null
             },
             onDeletePass = { passId ->
@@ -1239,19 +1263,21 @@ private fun PassSectionGroup(
 private fun CreatePassScreen(
     initialCodeNumber: String = "",
     initialIsQr: Boolean = false,
+    editPass: PassItem? = null,
     onBack: () -> Unit,
     onSave: (PassItem) -> Unit
 ) {
     val context = LocalContext.current
-    val passId = remember { java.util.UUID.randomUUID().toString() }
-    var title by remember { mutableStateOf("") }
-    var additionalText by remember { mutableStateOf("") }
-    var codeNumber by remember { mutableStateOf(initialCodeNumber) }
-    var isQrCode by remember { mutableStateOf(initialIsQr) }
-    var bgHex by remember { mutableStateOf("") }
-    var textHex by remember { mutableStateOf("") }
-    var logoPath by remember { mutableStateOf<String?>(null) }
+    val passId = remember { editPass?.id ?: java.util.UUID.randomUUID().toString() }
+    var title by remember { mutableStateOf(editPass?.title ?: "") }
+    var additionalText by remember { mutableStateOf(editPass?.organizationName ?: "") }
+    var codeNumber by remember { mutableStateOf(editPass?.barcodeMessage ?: initialCodeNumber) }
+    var isQrCode by remember { mutableStateOf(editPass?.barcodeFormat?.contains("QR", ignoreCase = true) == true || initialIsQr) }
+    var bgHex by remember { mutableStateOf(editPass?.backgroundColorHex ?: "") }
+    var textHex by remember { mutableStateOf(editPass?.labelColorHex ?: "") }
+    var logoPath by remember { mutableStateOf<String?>(editPass?.logoPath) }
     var logoVersion by remember { mutableLongStateOf(0L) }
+    var logoChanged by remember { mutableStateOf(false) }
 
     val logoLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument(),
@@ -1275,6 +1301,7 @@ private fun CreatePassScreen(
                         }
                         logoPath = logoFile.absolutePath
                         logoVersion = System.currentTimeMillis()
+                        logoChanged = true
                         context.showToast(R.string.logo_updated)
                     }
                 } catch (_: Exception) {
@@ -1289,8 +1316,28 @@ private fun CreatePassScreen(
     var showDuplicatePassDialog by remember { mutableStateOf(false) }
     var pendingPassToSave by remember { mutableStateOf<PassItem?>(null) }
 
-    val hasChanges = title.isNotBlank() || additionalText.isNotBlank() || codeNumber.isNotBlank() || bgHex.isNotBlank() || textHex.isNotBlank() || logoPath != null
-    val backAction = { if (hasChanges) showDiscardChangesDialog = true else onBack() }
+    val cancelAction = {
+        if (logoPath != editPass?.logoPath) {
+            logoPath?.let { path ->
+                try { java.io.File(path).delete() } catch (_: Exception) {}
+            }
+        }
+        onBack()
+    }
+
+    val hasChanges = if (editPass != null) {
+        title != editPass.title ||
+        additionalText != (editPass.organizationName ?: "") ||
+        codeNumber != (editPass.barcodeMessage ?: "") ||
+        isQrCode != (editPass.barcodeFormat?.contains("QR", ignoreCase = true) == true) ||
+        bgHex != (editPass.backgroundColorHex ?: "") ||
+        textHex != (editPass.labelColorHex ?: "") ||
+        logoChanged
+    } else {
+        title.isNotBlank() || additionalText.isNotBlank() || codeNumber.isNotBlank() || bgHex.isNotBlank() || textHex.isNotBlank() || logoPath != null
+    }
+
+    val backAction = { if (hasChanges) showDiscardChangesDialog = true else cancelAction() }
 
     BackHandler {
         backAction()
@@ -1324,38 +1371,50 @@ private fun CreatePassScreen(
                         context.showToast(passCodeErr)
                         return@IconButton
                     }
-                    val jsonRaw = "{\"generic\": {\"primaryFields\": [{\"key\": \"code\", \"label\": \"$title\", \"value\": \"$codeNumber\"}]}}"
+                    val jsonRaw = if (editPass != null) {
+                        editPass.rawJsonData
+                    } else {
+                        "{\"generic\": {\"primaryFields\": [{\"key\": \"code\", \"label\": \"$title\", \"value\": \"$codeNumber\"}]}}"
+                    }
                     val pass = PassItem(
+                        id = passId,
                         title = title,
                         organizationName = additionalText.takeIf { it.isNotBlank() },
-                        description = null,
+                        description = editPass?.description,
                         barcodeMessage = codeNumber,
                         barcodeFormat = if (isQrCode) "PKBarcodeFormatQR" else "PKBarcodeFormatCode128",
-                        barcodeAltText = null,
-                        headerLabel = null,
-                        headerValue = null,
-                        primaryFieldLabel = null,
-                        primaryFieldValue = null,
-                        destinationFieldLabel = null,
-                        destinationFieldValue = null,
-                        secondaryFieldLabel = null,
-                        secondaryFieldValue = null,
-                        auxiliaryFieldLabel = null,
-                        auxiliaryFieldValue = null,
-                        expiryDateText = null,
+                        barcodeAltText = editPass?.barcodeAltText,
+                        headerLabel = editPass?.headerLabel,
+                        headerValue = editPass?.headerValue,
+                        primaryFieldLabel = editPass?.primaryFieldLabel,
+                        primaryFieldValue = editPass?.primaryFieldValue,
+                        destinationFieldLabel = editPass?.destinationFieldLabel,
+                        destinationFieldValue = editPass?.destinationFieldValue,
+                        secondaryFieldLabel = editPass?.secondaryFieldLabel,
+                        secondaryFieldValue = editPass?.secondaryFieldValue,
+                        auxiliaryFieldLabel = editPass?.auxiliaryFieldLabel,
+                        auxiliaryFieldValue = editPass?.auxiliaryFieldValue,
+                        expiryDateText = editPass?.expiryDateText,
                         logoPath = logoPath,
                         backgroundColorHex = bgHex.takeIf { it.isNotBlank() },
                         labelColorHex = textHex.takeIf { it.isNotBlank() },
-                        rawJsonData = jsonRaw
+                        rawJsonData = jsonRaw,
+                        originalFilePath = editPass?.originalFilePath,
+                        cardDisplayFieldId = editPass?.cardDisplayFieldId,
+                        hiddenDetailFieldIds = editPass?.hiddenDetailFieldIds ?: emptySet()
                     )
-                    val existingPasses = PassManager.getSavedPasses(context)
-                    val duplicate = existingPasses.firstOrNull { 
-                        !it.isTripPass() && it.title.trim().equals(pass.title.trim(), ignoreCase = true) 
-                    }
+                    if (editPass == null) {
+                        val existingPasses = PassManager.getSavedPasses(context)
+                        val duplicate = existingPasses.firstOrNull { 
+                            !it.isTripPass() && it.title.trim().equals(pass.title.trim(), ignoreCase = true) 
+                        }
 
-                    if (duplicate != null) {
-                        pendingPassToSave = pass
-                        showDuplicatePassDialog = true
+                        if (duplicate != null) {
+                            pendingPassToSave = pass
+                            showDuplicatePassDialog = true
+                        } else {
+                            onSave(pass)
+                        }
                     } else {
                         onSave(pass)
                     }
@@ -1617,7 +1676,10 @@ private fun CreatePassScreen(
                                 horizontalArrangement = Arrangement.spacedBy(16.dp)
                             ) {
                                 IconButton(
-                                    onClick = { logoPath = null },
+                                    onClick = {
+                                        logoPath = null
+                                        logoChanged = true
+                                    },
                                     modifier = Modifier.size(32.dp)
                                 ) {
                                     Icon(
