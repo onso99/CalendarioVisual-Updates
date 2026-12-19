@@ -1,3 +1,5 @@
+2026-12-19 - v3.10.24 Eventos destacados: ajustados botones Restablecer color y Borrar evento destacado
+2026-12-19 - v3.10.23a Crear pase: iconos Restaurar color y Cargar imagen
 2026-12-19 - v3.10.23 Distinción entre pases Importados y creados. Pantalla de edición completa en los creados
 2026-12-18 - v3.10.22 Crear pase: aviso sobre Sustitución/Nuevo. Añadir Logo
 2026-12-17 - v3.10.21 Corregido GlobalCrashHandler.kt para que no borre SharedPreferences en excepciones no controladas

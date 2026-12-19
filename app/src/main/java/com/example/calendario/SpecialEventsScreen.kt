@@ -162,8 +162,6 @@ fun SpecialEventsScreen(
                         onReset = {
                             prefs.edit {
                                 remove(key)
-                                keywordKey?.let { remove(it) }
-                                pulseKey?.let { remove(it) }
                             }
                             ThemePersistence.markThemeAsModified(prefs)
                             onThemeModified()
