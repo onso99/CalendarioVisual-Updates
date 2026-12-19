@@ -1,3 +1,5 @@
+2026-12-19 - v3.10.27 Corregida importación de Temas .json. Actualizado Tema por defecto
+2026-12-19 - v3.10.27 Corregida importación de Temas .json. Actualizado Tema por defecto
 2026-12-19 - v3.10.26 Sombra dinámica en elementos desplazables
 2026-12-19 - v3.10.25 Editar un pase no lo cambia de orden
 2026-12-19 - v3.10.24 Eventos destacados: ajustados botones Restablecer color y Borrar evento destacado
