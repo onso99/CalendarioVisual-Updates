@@ -1626,7 +1626,17 @@ private fun CreatePassScreen(
                     Text(stringResource(R.string.color_background), color = CalendarioTheme.colors.textSystem, fontSize = 16.sp)
                     Spacer(modifier = Modifier.weight(1f))
                     if (bgHex.isNotBlank()) {
-                        TextButton(onClick = { bgHex = "" }) { Text(stringResource(R.string.reset_color), fontSize = 13.sp) }
+                        IconButton(
+                            onClick = { bgHex = "" },
+                            modifier = Modifier.size(32.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Refresh,
+                                contentDescription = stringResource(id = R.string.reset_color),
+                                tint = CalendarioTheme.colors.cabecera,
+                                modifier = Modifier.size(18.dp)
+                            )
+                        }
                         Spacer(modifier = Modifier.width(8.dp))
                     }
                     ColorBox(color = previewBg, onClick = { showColorPickerType = "bg" })
@@ -1645,7 +1655,17 @@ private fun CreatePassScreen(
                     Text(stringResource(R.string.color_text), color = CalendarioTheme.colors.textSystem, fontSize = 16.sp)
                     Spacer(modifier = Modifier.weight(1f))
                     if (textHex.isNotBlank()) {
-                        TextButton(onClick = { textHex = "" }) { Text(stringResource(R.string.reset_color), fontSize = 13.sp) }
+                        IconButton(
+                            onClick = { textHex = "" },
+                            modifier = Modifier.size(32.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Refresh,
+                                contentDescription = stringResource(id = R.string.reset_color),
+                                tint = CalendarioTheme.colors.cabecera,
+                                modifier = Modifier.size(18.dp)
+                            )
+                        }
                         Spacer(modifier = Modifier.width(8.dp))
                     }
                     ColorBox(color = previewTextColor, onClick = { showColorPickerType = "text" })
@@ -1700,8 +1720,16 @@ private fun CreatePassScreen(
                             }
                         }
                     } else {
-                        TextButton(onClick = { logoLauncher.launch(arrayOf("image/jpeg", "image/png")) }) {
-                            Text(stringResource(R.string.select), fontSize = 13.sp)
+                        IconButton(
+                            onClick = { logoLauncher.launch(arrayOf("image/jpeg", "image/png")) },
+                            modifier = Modifier.size(32.dp)
+                        ) {
+                            Icon(
+                                painter = painterResource(id = R.drawable.ic_folder_open_custom),
+                                contentDescription = stringResource(R.string.import_pass_button),
+                                tint = CalendarioTheme.colors.cabecera,
+                                modifier = Modifier.size(20.dp)
+                            )
                         }
                     }
                 }
