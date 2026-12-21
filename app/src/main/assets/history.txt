@@ -1,3 +1,5 @@
+2026-12-21 - v3.10.31 Cartera: contenedor flexible sin sombras dinámicas
+2026-12-21 - v3.10.30 Gestor de festivos: scroll vertical en secciones
 2026-12-21 - v3.10.29 Comprobación Estándar Universal (Eventos y Permanentes) en la importación. Pases manuales con serialNumber
 2026-12-19 - v3.10.28 Corrección de warnings
 2026-12-19 - v3.10.27 Corregida importación de Temas .json. Actualizado Tema por defecto

@@ -26,7 +26,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.toColorInt
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.Shape
@@ -1098,24 +1097,5 @@ fun AppOverflowMenu(
         shape = RoundedCornerShape(12.dp),
         modifier = Modifier.background(CalendarioTheme.colors.fondoDialogos),
         content = content
-    )
-}
-
-@Composable
-fun BoxScope.ScrollShadow(isTop: Boolean, height: Dp = 24.dp, alpha: Float = 0.7f) {
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(height)
-            .align(if (isTop) Alignment.TopCenter else Alignment.BottomCenter)
-            .background(
-                Brush.verticalGradient(
-                    colors = if (isTop) {
-                        listOf(Color.Black.copy(alpha = alpha), Color.Black.copy(alpha = alpha * 0.4f), Color.Transparent)
-                    } else {
-                        listOf(Color.Transparent, Color.Black.copy(alpha = alpha * 0.4f), Color.Black.copy(alpha = alpha))
-                    }
-                )
-            )
     )
 }

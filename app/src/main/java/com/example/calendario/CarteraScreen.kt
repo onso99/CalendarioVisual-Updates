@@ -1194,7 +1194,6 @@ private fun PassSectionGroup(
 ) {
     if (passes.isEmpty()) return
 
-    val isScrollable = maxVisibleItems != null && passes.size > maxVisibleItems
     val maxHeight = maxVisibleItems?.takeIf { passes.size > it }?.let { count ->
         (52.dp * count) + (1.dp * (count - 1))
     }
@@ -1220,8 +1219,6 @@ private fun PassSectionGroup(
                 )
         ) {
             val scrollState = rememberScrollState()
-            val canScrollUp by remember { derivedStateOf { scrollState.value > 0 } }
-            val canScrollDown by remember { derivedStateOf { scrollState.value < scrollState.maxValue } }
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -1258,14 +1255,6 @@ private fun PassSectionGroup(
                         )
                     }
                 }
-            }
-
-            if (isScrollable && canScrollUp) {
-                ScrollShadow(isTop = true)
-            }
-
-            if (isScrollable && canScrollDown) {
-                ScrollShadow(isTop = false)
             }
         }
     }
