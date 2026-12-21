@@ -22,9 +22,10 @@ object PassManager {
             val list = mutableListOf<PassItem>()
             for (i in 0 until jsonArray.length()) {
                 val obj = jsonArray.getJSONObject(i)
+                val passId = obj.optString("id", java.util.UUID.randomUUID().toString())
                 list.add(
                     PassItem(
-                        id = obj.optString("id", java.util.UUID.randomUUID().toString()),
+                        id = passId,
                         title = obj.optString("title", "Pase"),
                         organizationName = obj.optString("organizationName").takeIf { it.isNotBlank() },
                         description = obj.optString("description").takeIf { it.isNotBlank() },
@@ -50,17 +51,17 @@ object PassManager {
                         cardDisplayFieldId = obj.optString("cardDisplayFieldId").takeIf { it.isNotBlank() },
                         hiddenDetailFieldIds = obj.optJSONArray("hiddenDetailFieldIds")?.let { array ->
                             (0 until array.length()).mapNotNull { array.optString(it).takeIf(String::isNotBlank) }.toSet()
-                        } ?: emptySet()
+                        } ?: emptySet(),
+                        passTypeIdentifier = obj.optString("passTypeIdentifier").takeIf { it.isNotBlank() },
+                        serialNumber = obj.optString("serialNumber").takeIf { it.isNotBlank() } ?: "manual_$passId"
                     )
                 )
             }
             val uniqueList = mutableListOf<PassItem>()
-            val seenKeys = mutableSetOf<String>()
+            val seenFingerprints = mutableSetOf<String>()
             for (item in list) {
-                val isTrip = item.isTripPass()
-                val barcode = item.barcodeMessage?.trim() ?: ""
-                val key = if (isTrip) item.id else "card_${item.title.trim().lowercase()}_${barcode}_${item.organizationName?.trim()?.lowercase() ?: ""}"
-                if (isTrip || barcode.isBlank() || seenKeys.add(key)) {
+                val fp = item.getPassFingerprint()
+                if (seenFingerprints.add(fp)) {
                     uniqueList.add(item)
                 }
             }
@@ -92,17 +93,20 @@ object PassManager {
 
     fun savePass(context: Context, pass: PassItem) {
         val current = getSavedPasses(context).toMutableList()
-        val existingIndex = current.indexOfFirst { it.id == pass.id }
+        val fingerprint = pass.getPassFingerprint()
+        val existingIndex = current.indexOfFirst {
+            it.id == pass.id || it.getPassFingerprint() == fingerprint
+        }
 
         if (existingIndex != -1) {
-            current[existingIndex] = pass
+            val existing = current[existingIndex]
+            val updatedPass = pass.copy(
+                id = existing.id,
+                originalFilePath = pass.originalFilePath ?: existing.originalFilePath
+            )
+            current[existingIndex] = updatedPass
         } else {
-            current.removeAll { existing ->
-                !existing.isTripPass() && !pass.isTripPass() &&
-                existing.title.trim().equals(pass.title.trim(), ignoreCase = true) &&
-                (existing.barcodeMessage ?: "").trim() == (pass.barcodeMessage ?: "").trim() &&
-                (existing.barcodeMessage ?: "").isNotBlank()
-            }
+
             current.add(0, pass)
         }
         persistPasses(context, current)
@@ -285,6 +289,8 @@ object PassManager {
                 put("originalFilePath", pass.originalFilePath ?: "")
                 put("cardDisplayFieldId", pass.cardDisplayFieldId ?: "")
                 put("hiddenDetailFieldIds", JSONArray(pass.hiddenDetailFieldIds))
+                put("passTypeIdentifier", pass.passTypeIdentifier ?: "")
+                put("serialNumber", pass.serialNumber ?: "")
             }
             jsonArray.put(obj)
         }

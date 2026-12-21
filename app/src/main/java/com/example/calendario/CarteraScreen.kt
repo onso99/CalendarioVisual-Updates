@@ -1409,7 +1409,9 @@ private fun CreatePassScreen(
                         rawJsonData = jsonRaw,
                         originalFilePath = editPass?.originalFilePath,
                         cardDisplayFieldId = editPass?.cardDisplayFieldId,
-                        hiddenDetailFieldIds = editPass?.hiddenDetailFieldIds ?: emptySet()
+                        hiddenDetailFieldIds = editPass?.hiddenDetailFieldIds ?: emptySet(),
+                        passTypeIdentifier = editPass?.passTypeIdentifier ?: "com.example.calendario.manual",
+                        serialNumber = editPass?.serialNumber ?: "manual_$passId"
                     )
                     if (editPass == null) {
                         val existingPasses = PassManager.getSavedPasses(context)

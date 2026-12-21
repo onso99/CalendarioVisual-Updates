@@ -34,8 +34,22 @@ data class PassItem(
     val rawJsonData: String,
     val originalFilePath: String? = null,
     val cardDisplayFieldId: String? = null,
-    val hiddenDetailFieldIds: Set<String> = emptySet()
+    val hiddenDetailFieldIds: Set<String> = emptySet(),
+    val passTypeIdentifier: String? = null,
+    val serialNumber: String? = null
 )
+
+fun PassItem.getPassFingerprint(): String {
+    val typeId = passTypeIdentifier?.trim()?.lowercase() ?: ""
+    val serial = serialNumber?.trim() ?: ""
+    if (typeId.isNotBlank() && serial.isNotBlank()) {
+        return "${typeId}_${serial}"
+    }
+    if (serial.isNotBlank()) {
+        return serial
+    }
+    return "manual_$id"
+}
 
 fun PassItem.isManuallyCreated(): Boolean = originalFilePath.isNullOrBlank()
 

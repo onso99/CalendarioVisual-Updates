@@ -160,7 +160,9 @@ object PassParser {
             logoPath = logoPath,
             backgroundColorHex = json.optString("backgroundColor"),
             labelColorHex = json.optString("labelColor"),
-            rawJsonData = json.toString()
+            rawJsonData = json.toString(),
+            passTypeIdentifier = json.optString("passTypeIdentifier").takeIf { it.isNotBlank() },
+            serialNumber = json.optString("serialNumber").takeIf { it.isNotBlank() }
         )
     }
 
