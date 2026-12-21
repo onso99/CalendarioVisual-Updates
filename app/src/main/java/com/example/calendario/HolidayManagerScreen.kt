@@ -25,9 +25,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -213,18 +213,24 @@ fun HolidayManagerScreen(
     val isSelectionMode = selectedAdjustments.isNotEmpty()
     val allSelected = selectedAdjustments.size == adjustments.size && adjustments.isNotEmpty()
 
-    val activeListState = rememberLazyListState()
-    val pastListState = rememberLazyListState()
+    val activeScrollState = rememberScrollState()
+    val pastScrollState = rememberScrollState()
     val today = remember { LocalDate.now() }
     val sortedAdjustments = remember(adjustments) { adjustments.sortedByDescending { it.date } }
     val (activeAdjustments, pastAdjustments) = remember(sortedAdjustments, today) {
         sortedAdjustments.partition { !it.date.isBefore(today) }
     }
 
+    val maxActiveHeight = 325.dp
+    val maxPastHeight = 200.dp
+
+    // Scroll to active (closest upcoming holiday at the bottom)
     LaunchedEffect(activeAdjustments) {
         if (activeAdjustments.isNotEmpty()) {
-            val targetIndex = activeAdjustments.size - 1
-            activeListState.scrollToItem(targetIndex)
+            delay(50.milliseconds)
+            try {
+                activeScrollState.scrollTo(activeScrollState.maxValue)
+            } catch (_: Exception) {}
         }
     }
 
@@ -415,20 +421,21 @@ fun HolidayManagerScreen(
                 modifier = Modifier.fillMaxWidth()
             )
             
-            Column(
+            Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .weight(if (pastAdjustments.isEmpty()) 6f else 4f)
+                    .heightIn(max = maxActiveHeight)
                     .clip(RoundedCornerShape(16.dp))
                     .background(getThemeCardBackground())
                     .border(1.dp, CalendarioTheme.colors.textSystem.copy(alpha = 0.15f), RoundedCornerShape(16.dp))
             ) {
-                LazyColumn(
-                    state = activeListState,
-                    modifier = Modifier.fillMaxSize(),
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .verticalScroll(activeScrollState),
                     verticalArrangement = Arrangement.spacedBy(0.dp)
                 ) {
-                    itemsIndexed(activeAdjustments) { index, adj ->
+                    activeAdjustments.forEachIndexed { index, adj ->
                         val isGoogleAdjustment = adj.originalEventId != null
                         val isSelected = selectedAdjustments.contains(adj)
                         val isEditing = editingAdjustment == adj
@@ -514,20 +521,21 @@ fun HolidayManagerScreen(
                     topPadding = 32.dp
                 )
                 
-                Column(
+                Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .weight(2f)
+                        .heightIn(max = maxPastHeight)
                         .clip(RoundedCornerShape(16.dp))
                         .background(getThemeCardBackground())
                         .border(1.dp, CalendarioTheme.colors.textSystem.copy(alpha = 0.15f), RoundedCornerShape(16.dp))
                 ) {
-                    LazyColumn(
-                        state = pastListState,
-                        modifier = Modifier.fillMaxSize(),
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .verticalScroll(pastScrollState),
                         verticalArrangement = Arrangement.spacedBy(0.dp)
                     ) {
-                        itemsIndexed(pastAdjustments) { index, adj ->
+                        pastAdjustments.forEachIndexed { index, adj ->
                             val isGoogleAdjustment = adj.originalEventId != null
                             val isSelected = selectedAdjustments.contains(adj)
                             val isEditing = editingAdjustment == adj
