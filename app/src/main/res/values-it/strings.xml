@@ -71,20 +71,7 @@
     <string name="export_theme_title">Salva Tema</string>
     <string name="theme_name">Nome del tema</string>
     <string name="export">Salva</string>
-    <string name="help_section_calendar_views">Viste del calendario</string>
-    <string name="help_calendar_views_1">L\'applicazione ha due viste principali: Mensile e Annuale. Puoi passare dall\'una all\'altra dal menu laterale (3 linee).</string>
-    <string name="help_calendar_views_2">Nella vista mensile, scorri a sinistra o a destra per cambiare mese. La freccia in alto a sinistra nell\'intestazione tornerà al mese corrente.</string>
-    <string name="help_section_event_management">Gestione eventi</string>
-    <string name="help_event_management_1">Tocca un giorno del calendario mensile per vedere i suoi eventi o aggiungerne uno nuovo. Gli eventi possono anche essere creati toccando l\'icona flottante (+).</string>
-    <string name="help_event_management_2">Gli eventi (singoli o ripetuti) possono essere modificati ed eliminati in qualsiasi calendario che sia modificabile.</string>
-    <string name="help_section_event_list">Lista eventi</string>
-    <string name="help_event_list_1">Sotto il calendario mensile viene visualizzato l\'elenco degli eventi del mese. Nel mese corrente, puoi alternare tra la visualizzazione dei soli eventi in Sospeso o l\'elenco completo di Tutti premendo il pulsante a freccia centrale situato nell\'intestazione dell\'elenco. Ogni evento può essere modificato ed eliminato cliccandoci sopra.</string>
-    <string name="help_section_customization">Personalizzazione</string>
-    <string name="help_customization_1">Dal menu laterale puoi gestire i tuoi calendari e la manutenzione dei dati. In Impostazioni puoi scegliere la modalità Chiaro/Scuro e personalizzare i colori dell\'interfaccia.</string>
-    <string name="help_section_holiday_manager">Gestore festività</string>
-    <string name="help_holiday_manager_1">Questa funzione permette di contrassegnare manualmente giorni specifici como festivi o lavorativi, indipendentemente da quanto indicato dal calendario di sistema o dagli eventi importati. Contrassegnando un giorno come festivo, il suo numero sarà evidenziato nel colore corrispondente nelle viste mensile e annuale.</string>
-    <string name="help_section_widget">Widget</string>
-    <string name="help_widget_1">L\'applicazione include un Widget per la schermata Home che mostra i prossimi eventi. Puoi personalizzare il suo aspetto scegliendo il numero di eventi da mostrare, cambiando la dimensione del carattere e modificando i suoi colori.</string>
+
     <string name="copied_to_clipboard">Copiato: %1$s</string>
     <string name="select_color_title">Colore</string>
     <string name="hex_argb">Hex (ARGB)</string>
@@ -528,12 +515,6 @@
     <string name="logo_option">Logo</string>
     <string name="edit_pass_menu_title">Modifica pass</string>
     <string name="help_quick_start_title">Avvio rapido</string>
-    <string name="help_quick_start_p1">1. Autorizzazioni di sistema: necessarie affinché il programma possa leggere e mostrare gli eventi e le notifiche degli allarmi.</string>
-    <string name="help_quick_start_p1_sub1">1.1. Indicatori di colore:</string>
-    <string name="help_quick_start_p1_sub1_green">🟢 Autorizzazione concessa correttamente.</string>
-    <string name="help_quick_start_p1_sub1_orange_red">🟠 / 🔴 Autorizzazione in sospeso o critica che devi concedere.</string>
-    <string name="help_quick_start_p2">2. Selezione dei calendari: seleziona il calendario principale (preferito) di Google in cui verranno archiviati i nuovi eventi e gli altri calendari da monitorare.</string>
-    <string name="help_quick_start_p3">3. Verifica: dopo aver concesso le autorizzazioni necessarie, gli eventi del calendario principale di Google apparirá sullo schermo (Lista eventi). Se la lista è vuota, significa che mancano autorizzazioni o non è stato selezionato il calendario principale di Google.</string>
 </resources>
 
 

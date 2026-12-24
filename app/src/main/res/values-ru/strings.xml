@@ -71,20 +71,7 @@
     <string name="export_theme_title">Сохранить Тему</string>
     <string name="theme_name">Название темы</string>
     <string name="export">Сохранить</string>
-    <string name="help_section_calendar_views">Виды календаря</string>
-    <string name="help_calendar_views_1">В приложении есть два основных режима просмотра: Месячный и Годовой. Вы можете переключаться между ними в боковом меню (3 линии).</string>
-    <string name="help_calendar_views_2">В месячном виде проведите пальцем влево или вправо, чтобы сменить месяц. Стрелка в верхнем левом углу заголовка вернет вас к текущему месяцу.</string>
-    <string name="help_section_event_management">Управление событиями</string>
-    <string name="help_event_management_1">Нажмите на день в месячном календаре, чтобы увидеть его события или добавить новое. События также можно создавать, нажимая на плавающую иконку (+).</string>
-    <string name="help_event_management_2">События (одиночные или повторяющиеся) можно редактировать и удалять в любом редактируемом календаре.</string>
-    <string name="help_section_event_list">Список событий</string>
-    <string name="help_event_list_1">Под месячным календарем отображается список событий месяца. Для текущего месяца вы можете переключаться между просмотром только Ожидающих событий или полным списком Всех, нажав на центральную кнопку со стрелками в заголовке списка. Каждое событие можно отредактировать или удалить, нажав на него.</string>
-    <string name="help_section_customization">Персонализация</string>
-    <string name="help_customization_1">В боковом меню вы можете управлять своими календарями и обслуживанием данных. В Настройках можно выбрать Светлую/Темную тему и настроить цвета интерфейса.</string>
-    <string name="help_section_holiday_manager">Менеджер Праздников</string>
-    <string name="help_holiday_manager_1">Эта функция позволяет вручную отмечать определенные дни как праздничные или рабочие, независимо от того, что указано в системном календаре. При отметке дня как праздничного его номер будет выделен соответствующим цветом.</string>
-    <string name="help_section_widget">Виджет</string>
-    <string name="help_widget_1">Приложение включает виджет для главного экрана, показывающий ближайшие события. Можно настроить его внешний вид, выбрав количество отображаемых событий, изменив размер шрифта и цвета.</string>
+
     <string name="copied_to_clipboard">Скопировано: %1$s</string>
     <string name="select_color_title">Цвет</string>
     <string name="hex_argb">Hex (ARGB)</string>
@@ -527,12 +514,6 @@
     <string name="logo_option">Логотип</string>
     <string name="edit_pass_menu_title">Редактировать пропуск</string>
     <string name="help_quick_start_title">Быстрый старт</string>
-    <string name="help_quick_start_p1">1. Системные разрешения: необходимы программе для чтения и отображения событий, а также уведомлений будильника.</string>
-    <string name="help_quick_start_p1_sub1">1.1. Цветовые индикаторы:</string>
-    <string name="help_quick_start_p1_sub1_green">🟢 Разрешение успешно предоставлено.</string>
-    <string name="help_quick_start_p1_sub1_orange_red">🟠 / 🔴 Ожидающее или критическое разрешение, которое необходимо предоставить.</string>
-    <string name="help_quick_start_p2">2. Выбор календарей: выберите основной (избранный) календарь Google, в котором будут сохраняться новые события, а также другие календари для отслеживания.</string>
-    <string name="help_quick_start_p3">3. Проверка: после предоставления необходимых разрешений на экране (Список событий) появятся события основного календаря Google. Если список пуст, значит, не хватает разрешений или не выбран основной календарь Google.</string>
 </resources>
 
 

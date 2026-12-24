@@ -71,20 +71,7 @@
     <string name="export_theme_title">Desar Tema</string>
     <string name="theme_name">Nom del tema</string>
     <string name="export">Desar</string>
-    <string name="help_section_calendar_views">Vista de calendari</string>
-    <string name="help_calendar_views_1">L\'aplicació té dues vistes principals: Mensual i Anual. Pots canviar entre elles des del menú lateral (3 línies).</string>
-    <string name="help_calendar_views_2">En la vista mensual, llisca a esquerra o dreta per canviar de mes. La fletxa superior esquerra de la capçalera tornarà al mes actual.</string>
-    <string name="help_section_event_management">Gestió d\'esdeveniments</string>
-    <string name="help_event_management_1">Prem en un dia del calendari mensual per veure els seus esdeveniments o afegir-ne un de nou. També es poden crear esdeveniments prement la icona flotant (+).</string>
-    <string name="help_event_management_2">Els esdeveniments (únics o repetits) es poden editar i esborrar en qualsevol calendari que sigui editable.</string>
-    <string name="help_section_event_list">Llista d\'esdeveniments</string>
-    <string name="help_event_list_1">A sota del calendari mensual es mostra la llista dels esdeveniments del mes. En el mes actual, pots alternar entre veure només els esdeveniments Pendents o la llista completa de Tots prement el botó central de fletxes situat a la capçalera de la llista. Cada esdeveniment pot ser editat i esborrat prement sobre ell.</string>
-    <string name="help_section_customization">Personalització</string>
-    <string name="help_customization_1">Des del menú lateral pots gestionar els teus calendaris i el manteniment de dades. A Ajustos pots triar el mode Clar/Fosc i personalitzar els colors de la interfície.</string>
-    <string name="help_section_holiday_manager">Gestor de Festius</string>
-    <string name="help_holiday_manager_1">Aquesta funció permet marcar dies específics com a festius o laborables de forma manual, independentment del que indiqui el calendari del sistema o els esdeveniments importats. En marcar un dia com a festiu, el seu número es ressaltarà en el color corresponent en les vistes mensual i anual.</string>
-    <string name="help_section_widget">Widget</string>
-    <string name="help_widget_1">L\'aplicació inclou un Widget per a la pantalla d\'Inici que mostra els propers esdeveniments. Es pot personalitzar la seva aparença triant el nombre d\'esdeveniments a mostrar, canviant la mida de la lletra i modificant els seus colors.</string>
+
     <string name="copied_to_clipboard">Copiat: %1$s</string>
     <string name="select_color_title">Color</string>
     <string name="hex_argb">Hex (ARGB)</string>
@@ -528,12 +515,6 @@
     <string name="logo_option">Logotip</string>
     <string name="edit_pass_menu_title">Editar passi</string>
     <string name="help_quick_start_title">Inici ràpid</string>
-    <string name="help_quick_start_p1">1. Permisos del sistema: necessaris perquè el programa pugui llegir i mostrar els esdeveniments, així com les notificacions de les alarmes.</string>
-    <string name="help_quick_start_p1_sub1">1.1. Indicadors de color:</string>
-    <string name="help_quick_start_p1_sub1_green">🟢 Permís concedit correctament.</string>
-    <string name="help_quick_start_p1_sub1_orange_red">🟠 / 🔴 Permís pendent o crític que has de concedir.</string>
-    <string name="help_quick_start_p2">2. Selecció de Calendaris: seleccionar el calendari principal (favorit) de google on s\'emmagatzemaran els nous esdeveniments i quins altres calendaris s\'han de monitoritzar.</string>
-    <string name="help_quick_start_p3">3. Verificació: després de concedir els permisos necessaris apareixeran en pantalla (Llista d\'esdeveniments) els esdeveniments del calendari principal de google. Si la llista apareix buida es deu a que falten permisos per concedir o no s\'ha seleccionat el calendari principal de google.</string>
 </resources>
 
 

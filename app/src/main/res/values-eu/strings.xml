@@ -71,20 +71,7 @@
     <string name="export_theme_title">Gorde Gaia</string>
     <string name="theme_name">Gaiaren izena</string>
     <string name="export">Gorde</string>
-    <string name="help_section_calendar_views">Egutegiaren ikuspegiak</string>
-    <string name="help_calendar_views_1">Aplikazioak bi ikuspegi nagusi ditu: Hilerokoa eta Urterokoa. Albo-menutik (3 lerro) alda ditzakezu.</string>
-    <string name="help_calendar_views_2">Hileko ikuspegian, lerratu hatza ezker-eskubi hilabetez aldatzeko. Goiburuko goiko ezkerreko geziak uneko hilabetera itzuliko zaitu.</string>
-    <string name="help_section_event_management">Gertaeren kudeaketa</string>
-    <string name="help_event_management_1">Sakatu hileko egutegiko egun batean bere gertaerak ikusteko edo berri bat gehitzeko. (+) ikono flotatzailean sakatuta ere sortu daitezke gertaerak.</string>
-    <string name="help_event_management_2">Gertaerak (bakarrak edo errepikakorrak) editatu eta ezabatu daitezke editagarria den edozein egutegitan.</string>
-    <string name="help_section_event_list">Gertaera zerrenda</string>
-    <string name="help_event_list_1">Hileko egutegiaren azpian hilabeteko ekitaldien zerrenda agertzen da. Uneko hilabetean, Zain dauden ekitaldiak soilik edo Guztien zerrenda osoa ikusteko aukera duzu, zerrendaren goiburuko erdiko gezi-botoia sakatuz. Ekitaldi bakoitza editatu eta ezabatu daiteke gainean sakatuta.</string>
-    <string name="help_section_customization">Pertsonalizazioa</string>
-    <string name="help_customization_1">Albo-menutik zure egutegiak eta datuen mantentze-lana kudea ditzakezu. Ezarpenetan Argi/Ilun modua hauta dezakezu eta interfazearen koloreak pertsonalizatu.</string>
-    <string name="help_section_holiday_manager">Jai-egun kudeatzailea</string>
-    <string name="help_holiday_manager_1">Funtzio honek egun zehatzak jaiegun edo lanegun gisa eskuz markatzeko aukera ematen du, sistemaren egutegiak edo inportatutako gertaerek diotena kontuan hartu gabe. Egun bat jaiegun gisa markatzean, bere zenbakia dagokion kolorean nabarmenduko da hileko eta urteko ikuspegietan.</string>
-    <string name="help_section_widget">Widget-a</string>
-    <string name="help_widget_1">Aplikazioak Widget bat du Hasiera pantailarako, hurrengo gertaerak erakusten dituena. Itxura pertsonalizatu daiteke erakutsiko den gertaera kopurua aukera dezakezu, letraren tamaina aldatuz eta koloreak doituz.</string>
+
     <string name="copied_to_clipboard">Kopiatua: %1$s</string>
     <string name="select_color_title">Kolorea</string>
     <string name="hex_argb">Hex (ARGB)</string>
@@ -526,12 +513,6 @@
     <string name="logo_option">Logotipoa</string>
     <string name="edit_pass_menu_title">Editatu pasea</string>
     <string name="help_quick_start_title">Hasiera azkarra</string>
-    <string name="help_quick_start_p1">1. Sistemaren baimenak: programak gertaerak irakurri eta erakutsi ahal izateko beharrezkoak, baita alarmen jakinarazpenak ere.</string>
-    <string name="help_quick_start_p1_sub1">1.1. Kolore adierazleak:</string>
-    <string name="help_quick_start_p1_sub1_green">🟢 Baimena behar bezala emanda.</string>
-    <string name="help_quick_start_p1_sub1_orange_red">🟠 / 🔴 Eman behar duzun baimen z zain edo kritikoa.</string>
-    <string name="help_quick_start_p2">2. Egutegien hautaketa: hautatu gertaera berriak gordeko diren Google-ko egutegi nagusia (gogokoena) eta monitorizatu beharreko beste egutegi batzuk.</string>
-    <string name="help_quick_start_p3">3. Egiaztapena: beharrezko baimenak eman ondoren, Google-ko egutegi nagusiaren gertaerak pantailan agertuko dira (Gertaera zerrenda). Zerrenda hutsik agertzen bada, baimenak falta direlako edo Google-ko egutegi nagusia hautatu ez delako da.</string>
 </resources>
 
 

@@ -71,20 +71,7 @@
     <string name="export_theme_title">テーマを保存</string>
     <string name="theme_name">テーマ名</string>
     <string name="export">保存</string>
-    <string name="help_section_calendar_views">カレンダー表示</string>
-    <string name="help_calendar_views_1">このアプリには「月間」と「年間」の2つのメインビューがあります。サイドメニュー（3本線）から切り替えることができます。</string>
-    <string name="help_calendar_views_2">月間表示では、左右にスワイプして月を変更できます。ヘッダーの左上の矢印で今月に戻ります。</string>
-    <string name="help_section_event_management">イベント管理</string>
-    <string name="help_event_management_1">月間カレンダーの日付をタップして、イベントを表示したり新規追加したりできます。フローティング（＋）アイコンからも作成可能です。</string>
-    <string name="help_event_management_2">イベント（単発または繰り返し）は、編集可能なカレンダーであれば編集・削除が可能です。</string>
-    <string name="help_section_event_list">イベントリスト</string>
-    <string name="help_event_list_1">月間カレンダーの下に、その月のイベントリストが表示されます。当月では、リストヘッダーにある中央の矢印ボタンを押すことで、「保留中」のイベントのみと「すべて」のリストを切り替えることができます。各イベントは、タップすることで編集や削除が可能です。</string>
-    <string name="help_section_customization">カスタマイズ</string>
-    <string name="help_customization_1">サイドメニューから、カレンダーの管理やデータのメンテナンスが可能です。設定では、ライト/ダークモードの選択やインターフェースの色のカスタマイズができます。</string>
-    <string name="help_section_holiday_manager">祝日管理</string>
-    <string name="help_holiday_manager_1">この機能では、システムカレンダーの設定に関わらず、特定の日を祝日または営業日として手動で設定できます。祝日に設定すると、月間・年間表示で日付が対応する色で強調されます。</string>
-    <string name="help_section_widget">ウィジェット</string>
-    <string name="help_widget_1">ホーム画面用のウィジェットが含まれています。表示するイベント数、フォントサイズ、カラーなどをカスタマイズできます。</string>
+
     <string name="copied_to_clipboard">コピーしました: %1$s</string>
     <string name="select_color_title">色</string>
     <string name="hex_argb">Hex (ARGB)</string>
@@ -527,12 +514,6 @@
     <string name="logo_option">ロゴ</string>
     <string name="edit_pass_menu_title">パスを編集</string>
     <string name="help_quick_start_title">クイックスタート</string>
-    <string name="help_quick_start_p1">1. システム権限：プログラムがイベントやアラーム通知を読み取り、表示するために必要です。</string>
-    <string name="help_quick_start_p1_sub1">1.1. カラーインジケーター：</string>
-    <string name="help_quick_start_p1_sub1_green">🟢 権限が正常に付与されました。</string>
-    <string name="help_quick_start_p1_sub1_orange_red">🟠 / 🔴 付与する必要がある保留中または重大な権限。</string>
-    <string name="help_quick_start_p2">2. カレンダー選択：新しいイベントが保存されるメイン（お気に入り）のGoogleカレンダーと、監視するその他のカレンダーを選択します。</string>
-    <string name="help_quick_start_p3">3. 確認：必要な権限を付与すると、メインのGoogleカレンダーのイベントが画面（イベントリスト）に表示されます。リストが空の場合、権限が不足しているか、メインのGoogleカレンダーが選択されていないことを意味します。</string>
 </resources>
 
 

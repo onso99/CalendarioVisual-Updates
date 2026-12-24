@@ -71,20 +71,7 @@
     <string name="export_theme_title">Save Theme</string>
     <string name="theme_name">Theme name</string>
     <string name="export">Save</string>
-    <string name="help_section_calendar_views">Calendar Views</string>
-    <string name="help_calendar_views_1">The application has two main views: Monthly and Yearly. You can switch between them from the side menu (3 lines).</string>
-    <string name="help_calendar_views_2">In the monthly view, swipe left or right to change the month. The upper left arrow in the header will return to the current month.</string>
-    <string name="help_section_event_management">Event Management</string>
-    <string name="help_event_management_1">Tap on a day in the monthly calendar to see its events or add a new one. Events can also be created by tapping on the floating (+) icon.</string>
-    <string name="help_event_management_2">Events (single or repeated) can be edited and deleted in any calendar that is editable.</string>
-    <string name="help_section_event_list">Event List</string>
-    <string name="help_event_list_1">Below the monthly calendar, the list of events for the month is displayed. In the current month, you can toggle between seeing only Pending events or the full list of All by pressing the central arrow button located in the list header. Each event can be edited and deleted by clicking on it.</string>
-    <string name="help_section_customization">Customization</string>
-    <string name="help_customization_1">From the side menu you can manage your calendars and data maintenance. In Settings you can choose Light/Dark mode and customize the interface colors.</string>
-    <string name="help_section_holiday_manager">Holiday Manager</string>
-    <string name="help_holiday_manager_1">This feature allows you to manually mark specific days as holidays or working days, regardless of what the system calendar or imported events indicate. When marking a day as a holiday, its number will be highlighted in the corresponding color in the monthly and yearly views.</string>
-    <string name="help_section_widget">Widget</string>
-    <string name="help_widget_1">The application includes a Widget for the Home screen that shows upcoming events. You can customize its appearance by choosing the number of events to show, changing the font size and modifying its colors.</string>
+
     <string name="copied_to_clipboard">Copied: %1$s</string>
     <string name="select_color_title">Color</string>
     <string name="hex_argb">Hex (ARGB)</string>
@@ -525,12 +512,6 @@
     <string name="logo_option">Logo</string>
     <string name="edit_pass_menu_title">Edit pass</string>
     <string name="help_quick_start_title">Quick start</string>
-    <string name="help_quick_start_p1">1. System permissions: necessary for the app to read and show events, as well as alarm notifications.</string>
-    <string name="help_quick_start_p1_sub1">1.1. Color indicators:</string>
-    <string name="help_quick_start_p1_sub1_green">🟢 Permission granted correctly.</string>
-    <string name="help_quick_start_p1_sub1_orange_red">🟠 / 🔴 Pending or critical permission that you must grant.</string>
-    <string name="help_quick_start_p2">2. Calendar selection: select the primary (favorite) Google calendar where new events will be stored and any other calendars you want to monitor.</string>
-    <string name="help_quick_start_p3">3. Verification: after granting necessary permissions, events from the primary Google calendar will appear on screen (Event list). If the list is empty, it means permissions are missing or the primary Google calendar has not been selected.</string>
 </resources>
 
 

@@ -64,7 +64,7 @@ fun HelpScreen(
         ) {
             // 1. Inicio rápido
             HelpCard(
-                title = "Inicio rápido",
+                title = stringResource(id = R.string.help_quick_start_title),
                 icon = Icons.Default.RocketLaunch,
                 initiallyExpanded = needsSetup
             ) {
@@ -79,9 +79,10 @@ fun HelpScreen(
                         Text(
                             text = buildAnnotatedString {
                                 withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) {
-                                    append("Permisos del sistema: ")
+                                    append(stringResource(id = R.string.help_quick_start_perm_title))
+                                    append(": ")
                                 }
-                                append("necesarios para que el programa pueda leer y mostrar los eventos, así como las notificaciones de las alarmas.")
+                                append(stringResource(id = R.string.help_quick_start_perm_desc))
                             },
                             fontSize = 13.sp,
                             lineHeight = 18.sp,
@@ -96,17 +97,17 @@ fun HelpScreen(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(6.dp)
                             ) {
-                                Text("Permiso concedido:", fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
+                                Text(stringResource(id = R.string.help_quick_start_perm_granted), fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
                                 Box(modifier = Modifier.size(8.dp).background(Color(0xFF4CAF50), CircleShape))
                             }
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(6.dp)
                             ) {
-                                Text("Permiso pendiente:", fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
+                                Text(stringResource(id = R.string.help_quick_start_perm_pending), fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
                                 Box(modifier = Modifier.size(8.dp).background(Color(0xFFFF9800), CircleShape))
                                 Box(modifier = Modifier.size(8.dp).background(Color(0xFFF44336), CircleShape))
-                                Text("(crítico)", fontSize = 13.sp, color = CalendarioTheme.colors.textSystem)
+                                Text(stringResource(id = R.string.help_quick_start_perm_critical), fontSize = 13.sp, color = CalendarioTheme.colors.textSystem)
                             }
                         }
 
@@ -135,14 +136,15 @@ fun HelpScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(vertical = 2.dp, horizontal = 4.dp),
-                        verticalArrangement = Arrangement.spacedBy(2.dp)
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         Text(
                             text = buildAnnotatedString {
                                 withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) {
-                                    append("Selección de calendarios: ")
+                                    append(stringResource(id = R.string.help_quick_start_cal_title))
+                                    append(": ")
                                 }
-                                append("seleccionar el calendario principal (favorito) de google donde se almacenarán los nuevos eventos y qué otros calendarios deben ser monitorizados.")
+                                append(stringResource(id = R.string.help_quick_start_cal_desc))
                             },
                             fontSize = 13.sp,
                             lineHeight = 18.sp,
@@ -173,9 +175,10 @@ fun HelpScreen(
                     Text(
                         text = buildAnnotatedString {
                             withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) {
-                                append("Verificación: ")
+                                append(stringResource(id = R.string.help_quick_start_ver_title))
+                                append(": ")
                             }
-                            append("tras conceder los permisos se mostrará en la pantalla principal la lista de eventos obtenidos desde el calendario principal de Google. Si la lista aparece vacía pueden ser debido a que falta algún permiso por conceder, no se ha seleccionado el calendario principal de google o bien no hay eventos que mostrar en el calendario.")
+                            append(stringResource(id = R.string.help_quick_start_ver_desc))
                         },
                         fontSize = 13.sp,
                         lineHeight = 18.sp,
@@ -190,13 +193,104 @@ fun HelpScreen(
                 title = "Ajustes y Utilidades",
                 icon = Icons.Default.Settings
             ) {
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("• Permisos del sistema: Comprueba de un vistazo los permisos de calendario y notificaciones.", fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
-                    Text("• Semana y Números: Configura el día de inicio de semana y la visibilidad de los números de semana.", fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
-                    Text("• Alarmas y Avisos: Define la anticipación predeterminada de las alertas y el intervalo de posponer.", fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
-                    Text("• Selección de Calendarios: Elige qué calendarios del dispositivo se muestran y cuál es tu calendario favorito.", fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
-                    Text("• Apariencia y Temas: Cambia entre los temas integrados o importa tus propias paletas de colores (.json).", fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
-                    Text("• Google Drive y Backups: Protege tus datos con copias de seguridad en la nube o paquetes de intercambio (.cvo).", fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    // Permisos del sistema
+                    Text(
+                        text = buildAnnotatedString {
+                            withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) {
+                                append("Permisos del sistema: ")
+                            }
+                            append("permite comprobar y gestionar el acceso al calendario, notificaciones y optimización de batería de Android.")
+                        },
+                        fontSize = 13.sp,
+                        lineHeight = 18.sp,
+                        color = CalendarioTheme.colors.textSystem,
+                        modifier = Modifier.padding(horizontal = 4.dp)
+                    )
+
+                    // Semana y Números
+                    Text(
+                        text = buildAnnotatedString {
+                            withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) {
+                                append("Semana y Números: ")
+                            }
+                            append("permite configurar el día de inicio de la semana (Lunes, Domingo, Sábado o Sistema) y activar la visualización de los números de semana en la vista anual.")
+                        },
+                        fontSize = 13.sp,
+                        lineHeight = 18.sp,
+                        color = CalendarioTheme.colors.textSystem,
+                        modifier = Modifier.padding(horizontal = 4.dp)
+                    )
+
+                    // Alarmas y Avisos
+                    Text(
+                        text = buildAnnotatedString {
+                            withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) {
+                                append("Alarmas y Avisos: ")
+                            }
+                            append("define la anticipación predeterminada con la que sonarán las alarmas y el intervalo de tiempo para posponer (snooze).")
+                        },
+                        fontSize = 13.sp,
+                        lineHeight = 18.sp,
+                        color = CalendarioTheme.colors.textSystem,
+                        modifier = Modifier.padding(horizontal = 4.dp)
+                    )
+
+                    // Contador de Series
+                    Text(
+                        text = buildAnnotatedString {
+                            withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) {
+                                append("Contador de Series: ")
+                            }
+                            append("activa o desactiva el contador numérico de repeticiones en los eventos periódicos o series.")
+                        },
+                        fontSize = 13.sp,
+                        lineHeight = 18.sp,
+                        color = CalendarioTheme.colors.textSystem,
+                        modifier = Modifier.padding(horizontal = 4.dp)
+                    )
+
+                    // Eventos especiales
+                    Text(
+                        text = buildAnnotatedString {
+                            withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) {
+                                append("Eventos especiales: ")
+                            }
+                            append("gestiona palabras clave personalizadas y efectos visuales para festivos, cumpleaños o eventos destacados.")
+                        },
+                        fontSize = 13.sp,
+                        lineHeight = 18.sp,
+                        color = CalendarioTheme.colors.textSystem,
+                        modifier = Modifier.padding(horizontal = 4.dp)
+                    )
+
+                    // Copia de seguridad
+                    Text(
+                        text = buildAnnotatedString {
+                            withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) {
+                                append("Copia de seguridad: ")
+                            }
+                            append("permite realizar y restaurar copias de seguridad completas de tus datos en Google Drive o mediante archivos locales.")
+                        },
+                        fontSize = 13.sp,
+                        lineHeight = 18.sp,
+                        color = CalendarioTheme.colors.textSystem,
+                        modifier = Modifier.padding(horizontal = 4.dp)
+                    )
+
+                    // Herramientas
+                    Text(
+                        text = buildAnnotatedString {
+                            withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) {
+                                append("Herramientas: ")
+                            }
+                            append("utilidades de mantenimiento como la reparación y re-sincronización de la base de datos o limpieza de datos.")
+                        },
+                        fontSize = 13.sp,
+                        lineHeight = 18.sp,
+                        color = CalendarioTheme.colors.textSystem,
+                        modifier = Modifier.padding(horizontal = 4.dp)
+                    )
                 }
             }
 

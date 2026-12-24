@@ -71,20 +71,7 @@
     <string name="export_theme_title">Design speichern</string>
     <string name="theme_name">Designname</string>
     <string name="export">Speichern</string>
-    <string name="help_section_calendar_views">Kalenderansicht</string>
-    <string name="help_calendar_views_1">Die Anwendung hat zwei Hauptansichten: Monatlich und Jährlich. Sie können über das Seitenmenü (3 Linien) zwischen ihnen wechseln.</string>
-    <string name="help_calendar_views_2">Wischen Sie in der Monatsansicht nach links oder rechts, um den Monat zu wechseln. Der Pfeil oben links in der Kopfzeile führt Sie zum aktuellen Monat zurück.</string>
-    <string name="help_section_event_management">Ereignisverwaltung</string>
-    <string name="help_event_management_1">Tippen Sie auf einen Tag im Monatskalender, um dessen Ereignisse anzuzeigen oder ein neues hinzuzufügen. Ereignisse können auch durch Tippen auf das schwebende (+)-Symbol erstellt werden.</string>
-    <string name="help_event_management_2">Ereignisse (einzelne oder wiederkehrende) können in jedem bearbeitbaren Kalender bearbeitet und gelöscht werden.</string>
-    <string name="help_section_event_list">Ereignisliste</string>
-    <string name="help_event_list_1">Unter dem Monatskalender wird die Liste der Ereignisse des Monats angezeigt. Im aktuellen Monat können Sie zwischen der Anzeige nur der anstehenden Ereignisse oder der vollständigen Liste aller Ereignisse wechseln, indem Sie auf die mittlere Pfeilschaltfläche im Listenkopf klicken. Jedes Ereignis kann durch Antippen bearbeitet und gelöscht werden.</string>
-    <string name="help_section_customization">Personalisierung</string>
-    <string name="help_customization_1">Über das Seitenmenü können Sie Ihre Kalender und die Datenwartung verwalten. In den Einstellungen können Sie den Hell/Dunkel-Modus wählen und die Farben der Benutzeroberfläche anpassen.</string>
-    <string name="help_section_holiday_manager">Feiertagsmanager</string>
-    <string name="help_holiday_manager_1">Diese Funktion ermöglicht es Ihnen, bestimmte Tage manuell als Feiertage oder Werktage zu markieren, unabhängig davon, was der Systemkalender oder importierte Ereignisse angeben. Wenn Sie einen Tag als Feiertag markieren, wird seine Nummer in der entsprechenden Farbe in der Monats- und Jahresansicht hervorgehoben.</string>
-    <string name="help_section_widget">Widget</string>
-    <string name="help_widget_1">Die Anwendung enthält ein Widget für den Startbildschirm, das anstehende Ereignisse anzeigt. Sie können das Erscheinungsbild anpassen, indem Sie die Anzahl der anzuzeigenden Ereignisse wählen, die Schriftgröße ändern und die Farben anpassen.</string>
+
     <string name="copied_to_clipboard">Kopiert: %1$s</string>
     <string name="select_color_title">Farbe</string>
     <string name="hex_argb">Hex (ARGB)</string>
@@ -527,12 +514,6 @@
     <string name="logo_option">Logo</string>
     <string name="edit_pass_menu_title">Pass bearbeiten</string>
     <string name="help_quick_start_title">Schnellstart</string>
-    <string name="help_quick_start_p1">1. Systemberechtigungen: erforderlich, damit das Programm Ereignisse sowie Alarmbenachrichtigungen lesen und anzeigen kann.</string>
-    <string name="help_quick_start_p1_sub1">1.1. Farbindikatoren:</string>
-    <string name="help_quick_start_p1_sub1_green">🟢 Berechtigung korrekt erteilt.</string>
-    <string name="help_quick_start_p1_sub1_orange_red">🟠 / 🔴 Ausstehende oder kritische Berechtigung, die Sie erteilen müssen.</string>
-    <string name="help_quick_start_p2">2. Kalenderauswahl: Wählen Sie den primären (favorisierten) Google-Kalender aus, in dem neue Ereignisse gespeichert werden, sowie alle anderen zu überwachenden Kalender.</string>
-    <string name="help_quick_start_p3">3. Überprüfung: Nach Erteilung der erforderlichen Berechtigungen erscheinen die Ereignisse des primären Google-Kalenders auf dem Bildschirm (Ereignisliste). Wenn die Liste leer ist, fehlen Berechtigungen oder der primäre Google-Kalender wurde nicht ausgewählt.</string>
 </resources>
 
 

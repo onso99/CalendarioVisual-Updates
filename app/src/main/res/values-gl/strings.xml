@@ -71,20 +71,7 @@
     <string name="export_theme_title">Gardar Tema</string>
     <string name="theme_name">Nome do tema</string>
     <string name="export">Gardar</string>
-    <string name="help_section_calendar_views">Vistas de calendario</string>
-    <string name="help_calendar_views_1">A aplicación ten dúas vistas principais: Mensual e Anual. Podes cambiar entre elas desde o menú lateral (3 liñas).</string>
-    <string name="help_calendar_views_2">Na vista mensual, desliza á esquerda ou dereita para cambiar de mes. A frecha superior esquerda da cabeceira volverá ao mes actual.</string>
-    <string name="help_section_event_management">Xestión de eventos</string>
-    <string name="help_event_management_1">Preme nun día do calendario mensual para ver os seus eventos ou engadir un novo. Tamén se poden crear eventos premendo na icona flotante (+).</string>
-    <string name="help_event_management_2">Os eventos (únicos ou repetidos) pódense editar e borrar en calquera calendario que sexa editable.</string>
-    <string name="help_section_event_list">Lista de eventos</string>
-    <string name="help_event_list_1">Debaixo do calendario mensual móstrase a lista dos eventos del mes. No mes actual, podes alternar entre ver só os eventos Pendentes ou a lista completa de Todos pulsando o botón central de frechas situado na cabeceira da lista. Cada evento pode ser editado e borrado pulsando sobre el.</string>
-    <string name="help_section_customization">Personalización</string>
-    <string name="help_customization_1">Desde o menú lateral podes xestionar os teus calendarios e o mantemento de datos. En Axustes podes elixir o modo Claro/Escuro e personalizar as cores da interface.</string>
-    <string name="help_section_holiday_manager">Xestor de Festivos</string>
-    <string name="help_holiday_manager_1">Esta función permite marcar días específicos como festivos ou laborables de forma manual, independentemente do que indique o calendario do sistema ou os eventos importados. Ao marcar un día como festivo, o seu número resaltarase na cor correspondente nas vistas mensual e anual.</string>
-    <string name="help_section_widget">Widget</string>
-    <string name="help_widget_1">A aplicación inclúe un Widget para a pantalla de Inicio que amosa os próximos eventos. Pódese personalizar a súa aparencia elixindo o número de eventos a amosar, cambiando o tamaño da letra e modificado as súas cores.</string>
+
     <string name="copied_to_clipboard">Copiado: %1$s</string>
     <string name="select_color_title">Cor</string>
     <string name="hex_argb">Hex (ARGB)</string>
@@ -528,12 +515,6 @@
     <string name="logo_option">Logotipo</string>
     <string name="edit_pass_menu_title">Editar pase</string>
     <string name="help_quick_start_title">Inicio rápido</string>
-    <string name="help_quick_start_p1">1. Permisos do sistema: necesarios para que o programa poida ler e amosar os eventos, así como as notificacións das alarmas.</string>
-    <string name="help_quick_start_p1_sub1">1.1. Indicadores de cor:</string>
-    <string name="help_quick_start_p1_sub1_green">🟢 Permiso concedido correctamente.</string>
-    <string name="help_quick_start_p1_sub1_orange_red">🟠 / 🔴 Permiso pendente ou crítico que debes conceder.</string>
-    <string name="help_quick_start_p2">2. Selección de Calendarios: seleccionar o calendario principal (favorito) de google onde se almacenarán os novos eventos e cales outros calendarios deben ser monitorizados.</string>
-    <string name="help_quick_start_p3">3. Verificación: tras conceder os permisos necesarios aparecerán en pantalla (Lista de eventos) os eventos do calendario principal de google. Se a lista aparece baleira débese a que faltan permisos por conceder ou non se seleccionou o calendario principal de google.</string>
 </resources>
 
 
