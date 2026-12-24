@@ -24,6 +24,7 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -39,6 +40,18 @@ fun HelpScreen(
     onOpenPermissions: () -> Unit = {},
     onOpenCalendars: () -> Unit = {}
 ) {
+    val context = LocalContext.current
+    val hasReadCalendar = remember {
+        android.content.pm.PackageManager.PERMISSION_GRANTED == androidx.core.content.ContextCompat.checkSelfPermission(
+            context,
+            android.Manifest.permission.READ_CALENDAR
+        )
+    }
+    val hasCalendars = remember {
+        loadAvailableCalendarsSync(context).isNotEmpty()
+    }
+    val needsSetup = !hasReadCalendar || !hasCalendars
+
     AppScreen(
         title = stringResource(id = R.string.help),
         onBackClick = onBackPress
@@ -53,7 +66,7 @@ fun HelpScreen(
             HelpCard(
                 title = "Inicio rápido",
                 icon = Icons.Default.RocketLaunch,
-                initiallyExpanded = true
+                initiallyExpanded = needsSetup
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     // 1. Permisos del sistema

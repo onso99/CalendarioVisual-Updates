@@ -10,6 +10,7 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.provider.Settings
 import android.widget.Toast
+import androidx.core.content.edit
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.animateFloatAsState
@@ -203,6 +204,18 @@ fun CalendarioScreen(
     var isScanningCleaning by remember { mutableStateOf(false) }
     var cleaningStatusMessage by remember { mutableStateOf<String?>(null) }
     val analyzingDataMsg = stringResource(id = R.string.analyzing_data)
+
+    LaunchedEffect(Unit) {
+        val hasCalendarPermission = PermissionChecker.getCalendarStatus(context) == PermissionStatus.GRANTED
+        val favoriteCalendarId = SettingsManager.getFavoriteCalendarId(context)
+        val prefs = SettingsManager.getPrefs(context, AppConstants.APP_SETTINGS_PREFS_NAME)
+        val hasShownSetupHelp = prefs.getBoolean("has_shown_setup_help", false)
+
+        if (!hasShownSetupHelp && (!hasCalendarPermission || favoriteCalendarId == null)) {
+            prefs.edit { putBoolean("has_shown_setup_help", true) }
+            showHelpScreen = true
+        }
+    }
     val analysisFinishedMsg = stringResource(id = R.string.analysis_finished)
 
     var isSyncingDrive by remember { mutableStateOf(false) }
