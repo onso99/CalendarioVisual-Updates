@@ -526,6 +526,13 @@
     <string name="widget_style_preview_today">月 23/11 重要な会議</string>
     <string name="logo_option">ロゴ</string>
     <string name="edit_pass_menu_title">パスを編集</string>
+    <string name="help_quick_start_title">クイックスタート</string>
+    <string name="help_quick_start_p1">1. システム権限：プログラムがイベントやアラーム通知を読み取り、表示するために必要です。</string>
+    <string name="help_quick_start_p1_sub1">1.1. カラーインジケーター：</string>
+    <string name="help_quick_start_p1_sub1_green">🟢 権限が正常に付与されました。</string>
+    <string name="help_quick_start_p1_sub1_orange_red">🟠 / 🔴 付与する必要がある保留中または重大な権限。</string>
+    <string name="help_quick_start_p2">2. カレンダー選択：新しいイベントが保存されるメイン（お気に入り）のGoogleカレンダーと、監視するその他のカレンダーを選択します。</string>
+    <string name="help_quick_start_p3">3. 確認：必要な権限を付与すると、メインのGoogleカレンダーのイベントが画面（イベントリスト）に表示されます。リストが空の場合、権限が不足しているか、メインのGoogleカレンダーが選択されていないことを意味します。</string>
 </resources>
 
 

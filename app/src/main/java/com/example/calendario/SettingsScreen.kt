@@ -1068,7 +1068,7 @@ private fun getFileName(context: Context, uri: Uri): String {
 fun truncateThemeName(name: String, limit: Int): String = if (name.length > limit) name.take(limit - 3) + "..." else name
 
 @Composable
-private fun PermissionsDialog(calStatus: PermissionStatus, notifStatus: PermissionStatus, alarmStatus: PermissionStatus, driveStatus: PermissionStatus, batteryStatus: PermissionStatus, installStatus: PermissionStatus, onDismiss: () -> Unit, onFix: (String) -> Unit) {
+internal fun PermissionsDialog(calStatus: PermissionStatus, notifStatus: PermissionStatus, alarmStatus: PermissionStatus, driveStatus: PermissionStatus, batteryStatus: PermissionStatus, installStatus: PermissionStatus, onDismiss: () -> Unit, onFix: (String) -> Unit) {
     AppDialog(
         onDismissRequest = onDismiss,
         title = stringResource(id = R.string.permissions_dialog_title),

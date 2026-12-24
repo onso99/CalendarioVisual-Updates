@@ -526,6 +526,13 @@
     <string name="widget_style_preview_today">Mo 23/11 Wichtiges Meeting</string>
     <string name="logo_option">Logo</string>
     <string name="edit_pass_menu_title">Pass bearbeiten</string>
+    <string name="help_quick_start_title">Schnellstart</string>
+    <string name="help_quick_start_p1">1. Systemberechtigungen: erforderlich, damit das Programm Ereignisse sowie Alarmbenachrichtigungen lesen und anzeigen kann.</string>
+    <string name="help_quick_start_p1_sub1">1.1. Farbindikatoren:</string>
+    <string name="help_quick_start_p1_sub1_green">🟢 Berechtigung korrekt erteilt.</string>
+    <string name="help_quick_start_p1_sub1_orange_red">🟠 / 🔴 Ausstehende oder kritische Berechtigung, die Sie erteilen müssen.</string>
+    <string name="help_quick_start_p2">2. Kalenderauswahl: Wählen Sie den primären (favorisierten) Google-Kalender aus, in dem neue Ereignisse gespeichert werden, sowie alle anderen zu überwachenden Kalender.</string>
+    <string name="help_quick_start_p3">3. Überprüfung: Nach Erteilung der erforderlichen Berechtigungen erscheinen die Ereignisse des primären Google-Kalenders auf dem Bildschirm (Ereignisliste). Wenn die Liste leer ist, fehlen Berechtigungen oder der primäre Google-Kalender wurde nicht ausgewählt.</string>
 </resources>
 
 

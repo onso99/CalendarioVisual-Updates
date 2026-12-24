@@ -527,6 +527,13 @@
     <string name="widget_style_preview_today">Lun 23/11 Riunione importante</string>
     <string name="logo_option">Logo</string>
     <string name="edit_pass_menu_title">Modifica pass</string>
+    <string name="help_quick_start_title">Avvio rapido</string>
+    <string name="help_quick_start_p1">1. Autorizzazioni di sistema: necessarie affinché il programma possa leggere e mostrare gli eventi e le notifiche degli allarmi.</string>
+    <string name="help_quick_start_p1_sub1">1.1. Indicatori di colore:</string>
+    <string name="help_quick_start_p1_sub1_green">🟢 Autorizzazione concessa correttamente.</string>
+    <string name="help_quick_start_p1_sub1_orange_red">🟠 / 🔴 Autorizzazione in sospeso o critica che devi concedere.</string>
+    <string name="help_quick_start_p2">2. Selezione dei calendari: seleziona il calendario principale (preferito) di Google in cui verranno archiviati i nuovi eventi e gli altri calendari da monitorare.</string>
+    <string name="help_quick_start_p3">3. Verifica: dopo aver concesso le autorizzazioni necessarie, gli eventi del calendario principale di Google apparirá sullo schermo (Lista eventi). Se la lista è vuota, significa che mancano autorizzazioni o non è stato selezionato il calendario principale di Google.</string>
 </resources>
 
 

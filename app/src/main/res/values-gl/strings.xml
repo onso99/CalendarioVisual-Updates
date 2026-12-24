@@ -527,6 +527,13 @@
     <string name="widget_style_preview_today">Lun 23/11 Reunión importante</string>
     <string name="logo_option">Logotipo</string>
     <string name="edit_pass_menu_title">Editar pase</string>
+    <string name="help_quick_start_title">Inicio rápido</string>
+    <string name="help_quick_start_p1">1. Permisos do sistema: necesarios para que o programa poida ler e amosar os eventos, así como as notificacións das alarmas.</string>
+    <string name="help_quick_start_p1_sub1">1.1. Indicadores de cor:</string>
+    <string name="help_quick_start_p1_sub1_green">🟢 Permiso concedido correctamente.</string>
+    <string name="help_quick_start_p1_sub1_orange_red">🟠 / 🔴 Permiso pendente ou crítico que debes conceder.</string>
+    <string name="help_quick_start_p2">2. Selección de Calendarios: seleccionar o calendario principal (favorito) de google onde se almacenarán os novos eventos e cales outros calendarios deben ser monitorizados.</string>
+    <string name="help_quick_start_p3">3. Verificación: tras conceder os permisos necesarios aparecerán en pantalla (Lista de eventos) os eventos do calendario principal de google. Se a lista aparece baleira débese a que faltan permisos por conceder ou non se seleccionou o calendario principal de google.</string>
 </resources>
 
 

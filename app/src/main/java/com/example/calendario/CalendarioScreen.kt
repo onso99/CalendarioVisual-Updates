@@ -1,11 +1,14 @@
 package com.example.calendario
 
+import android.annotation.SuppressLint
 import android.Manifest
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
+import android.net.Uri
+import android.provider.Settings
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -173,6 +176,7 @@ fun CalendarioScreen(
     var eventForInfoDialog by remember { mutableStateOf<Festivo?>(null) }
     var showHistoryScreen by remember { mutableStateOf(false) }
     var showManageCalendarsScreen by remember { mutableStateOf(false) }
+    var showHelpPermissionsDialog by remember { mutableStateOf(false) }
     var showPdfExportScreen by remember { mutableStateOf(false) }
     var showBackupScreen by remember { mutableStateOf(false) }
     var updateCheckTrigger by remember { mutableIntStateOf(0) }
@@ -258,7 +262,17 @@ fun CalendarioScreen(
 
     // --- MANEJO DE PANTALLAS (Fase 4 - Optimización) ---
     if (showHelpScreen) {
-        HelpScreen(onBackPress = { showHelpScreen = false })
+        HelpScreen(
+            onBackPress = { showHelpScreen = false },
+            onOpenPermissions = {
+                showHelpScreen = false
+                showHelpPermissionsDialog = true
+            },
+            onOpenCalendars = {
+                showHelpScreen = false
+                showManageCalendarsScreen = true
+            }
+        )
         return
     }
 
@@ -452,6 +466,60 @@ fun CalendarioScreen(
             },
             onSetFavorite = viewModel::setFavoriteCalendar,
             onRefreshCalendars = viewModel::refreshAvailableCalendars
+        )
+    }
+
+    if (showHelpPermissionsDialog) {
+        PermissionsDialog(
+            calStatus = PermissionChecker.getCalendarStatus(context),
+            notifStatus = PermissionChecker.getNotificationsStatus(context),
+            alarmStatus = PermissionChecker.getAlarmsStatus(context),
+            driveStatus = PermissionChecker.getGoogleDriveStatus(context),
+            batteryStatus = PermissionChecker.getBatteryOptimizationStatus(context),
+            installStatus = PermissionChecker.getInstallPackagesStatus(context),
+            onDismiss = { showHelpPermissionsDialog = false },
+            onFix = { type ->
+                when (type) {
+                    "calendar", "notifications" -> {
+                        val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply { data = Uri.fromParts("package", context.packageName, null) }
+                        context.startActivity(intent)
+                    }
+                    "alarms" -> {
+                        val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as? android.app.AlarmManager
+                        val canScheduleExact = android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.S || (alarmManager?.canScheduleExactAlarms() == true)
+
+                        if (!canScheduleExact) {
+                            @SuppressLint("NewApi")
+                            val intent = Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM).apply { data = Uri.fromParts("package", context.packageName, null) }
+                            context.startActivity(intent)
+                        } else {
+                            try {
+                                @SuppressLint("NewApi")
+                                val intent = Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT).apply { data = Uri.fromParts("package", context.packageName, null) }
+                                context.startActivity(intent)
+                            } catch (_: Exception) {
+                                val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply { data = Uri.fromParts("package", context.packageName, null) }
+                                context.startActivity(intent)
+                            }
+                        }
+                    }
+                    "battery" -> {
+                        val powerManager = context.getSystemService(Context.POWER_SERVICE) as android.os.PowerManager
+                        if (powerManager.isIgnoringBatteryOptimizations(context.packageName)) {
+                            val intent = Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
+                            context.startActivity(intent)
+                        } else {
+                            @SuppressLint("BatteryLife")
+                            val intent = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS).apply { data = Uri.parse("package:${context.packageName}") }
+                            context.startActivity(intent)
+                        }
+                    }
+                    else -> {
+                        val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply { data = Uri.fromParts("package", context.packageName, null) }
+                        context.startActivity(intent)
+                    }
+                }
+            }
         )
     }
 

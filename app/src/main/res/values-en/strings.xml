@@ -524,6 +524,13 @@
     <string name="widget_style_preview_today">Mon 23/11 Important meeting</string>
     <string name="logo_option">Logo</string>
     <string name="edit_pass_menu_title">Edit pass</string>
+    <string name="help_quick_start_title">Quick start</string>
+    <string name="help_quick_start_p1">1. System permissions: necessary for the app to read and show events, as well as alarm notifications.</string>
+    <string name="help_quick_start_p1_sub1">1.1. Color indicators:</string>
+    <string name="help_quick_start_p1_sub1_green">🟢 Permission granted correctly.</string>
+    <string name="help_quick_start_p1_sub1_orange_red">🟠 / 🔴 Pending or critical permission that you must grant.</string>
+    <string name="help_quick_start_p2">2. Calendar selection: select the primary (favorite) Google calendar where new events will be stored and any other calendars you want to monitor.</string>
+    <string name="help_quick_start_p3">3. Verification: after granting necessary permissions, events from the primary Google calendar will appear on screen (Event list). If the list is empty, it means permissions are missing or the primary Google calendar has not been selected.</string>
 </resources>
 
 

@@ -526,6 +526,13 @@
     <string name="widget_style_preview_today">Lun 23/11 Réunion importante</string>
     <string name="logo_option">Logo</string>
     <string name="edit_pass_menu_title">Modifier le pass</string>
+    <string name="help_quick_start_title">Démarrage rapide</string>
+    <string name="help_quick_start_p1">1. Autorisations système : nécessaires pour que l\'application puisse lire et afficher les événements ainsi que les notifications d\'alarme.</string>
+    <string name="help_quick_start_p1_sub1">1.1. Indicateurs de couleur :</string>
+    <string name="help_quick_start_p1_sub1_green">🟢 Autorisation accordée correctement.</string>
+    <string name="help_quick_start_p1_sub1_orange_red">🟠 / 🔴 Autorisation en attente ou critique que vous devez accorder.</string>
+    <string name="help_quick_start_p2">2. Sélection des calendriers : sélectionnez le calendrier Google principal (favori) où seront stockés les nouveaux événements et les autres calendriers à surveiller.</string>
+    <string name="help_quick_start_p3">3. Vérification : après avoir accordé les autorisations nécessaires, les événements du calendrier Google principal apparaîtront à l\'écran (Liste des événements). Si la liste est vide, cela signifie que des autorisations manquent ou que le calendrier Google principal n\'a pas été sélectionné.</string>
 </resources>
 
 

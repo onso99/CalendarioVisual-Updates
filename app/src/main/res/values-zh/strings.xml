@@ -526,6 +526,13 @@
     <string name="widget_style_preview_today">周一 23/11 重要会议</string>
     <string name="logo_option">标志</string>
     <string name="edit_pass_menu_title">编辑通行证</string>
+    <string name="help_quick_start_title">快速入门</string>
+    <string name="help_quick_start_p1">1. 系统权限：程序读取和显示事件以及闹钟通知所必需的。</string>
+    <string name="help_quick_start_p1_sub1">1.1. 颜色指示器：</string>
+    <string name="help_quick_start_p1_sub1_green">🟢 权限已正确授予。</string>
+    <string name="help_quick_start_p1_sub1_orange_red">🟠 / 🔴 您必须授予的待处理或关键权限。</string>
+    <string name="help_quick_start_p2">2. 日历选择：选择将存储新事件的主要（收藏）Google 日历以及要监控的其他日历。</string>
+    <string name="help_quick_start_p3">3. 验证：授予必要的 权限后，主要 Google 日历中的事件将显示在屏幕上（事件列表）。如果列表为空，则意味着缺少权限或未选择主要的 Google 日历。</string>
 </resources>
 
 

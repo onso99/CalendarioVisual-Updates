@@ -526,6 +526,13 @@
     <string name="widget_style_preview_today">Пн 23/11 Важная встреча</string>
     <string name="logo_option">Логотип</string>
     <string name="edit_pass_menu_title">Редактировать пропуск</string>
+    <string name="help_quick_start_title">Быстрый старт</string>
+    <string name="help_quick_start_p1">1. Системные разрешения: необходимы программе для чтения и отображения событий, а также уведомлений будильника.</string>
+    <string name="help_quick_start_p1_sub1">1.1. Цветовые индикаторы:</string>
+    <string name="help_quick_start_p1_sub1_green">🟢 Разрешение успешно предоставлено.</string>
+    <string name="help_quick_start_p1_sub1_orange_red">🟠 / 🔴 Ожидающее или критическое разрешение, которое необходимо предоставить.</string>
+    <string name="help_quick_start_p2">2. Выбор календарей: выберите основной (избранный) календарь Google, в котором будут сохраняться новые события, а также другие календари для отслеживания.</string>
+    <string name="help_quick_start_p3">3. Проверка: после предоставления необходимых разрешений на экране (Список событий) появятся события основного календаря Google. Если список пуст, значит, не хватает разрешений или не выбран основной календарь Google.</string>
 </resources>
 
 

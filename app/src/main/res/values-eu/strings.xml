@@ -525,6 +525,13 @@
     <string name="widget_style_preview_today">Al 23/11 Bilera garrantzitsua</string>
     <string name="logo_option">Logotipoa</string>
     <string name="edit_pass_menu_title">Editatu pasea</string>
+    <string name="help_quick_start_title">Hasiera azkarra</string>
+    <string name="help_quick_start_p1">1. Sistemaren baimenak: programak gertaerak irakurri eta erakutsi ahal izateko beharrezkoak, baita alarmen jakinarazpenak ere.</string>
+    <string name="help_quick_start_p1_sub1">1.1. Kolore adierazleak:</string>
+    <string name="help_quick_start_p1_sub1_green">🟢 Baimena behar bezala emanda.</string>
+    <string name="help_quick_start_p1_sub1_orange_red">🟠 / 🔴 Eman behar duzun baimen z zain edo kritikoa.</string>
+    <string name="help_quick_start_p2">2. Egutegien hautaketa: hautatu gertaera berriak gordeko diren Google-ko egutegi nagusia (gogokoena) eta monitorizatu beharreko beste egutegi batzuk.</string>
+    <string name="help_quick_start_p3">3. Egiaztapena: beharrezko baimenak eman ondoren, Google-ko egutegi nagusiaren gertaerak pantailan agertuko dira (Gertaera zerrenda). Zerrenda hutsik agertzen bada, baimenak falta direlako edo Google-ko egutegi nagusia hautatu ez delako da.</string>
 </resources>
 
 
