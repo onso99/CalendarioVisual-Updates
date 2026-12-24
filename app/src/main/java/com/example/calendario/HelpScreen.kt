@@ -38,7 +38,10 @@ import com.example.calendario.ui.theme.CalendarioTheme
 fun HelpScreen(
     onBackPress: () -> Unit,
     onOpenPermissions: () -> Unit = {},
-    onOpenCalendars: () -> Unit = {}
+    onOpenCalendars: () -> Unit = {},
+    onNavigateToSettings: () -> Unit = {},
+    onNavigateToCartera: () -> Unit = {},
+    onNavigateToFestivos: () -> Unit = {}
 ) {
     val context = LocalContext.current
     val hasReadCalendar = remember {
@@ -97,17 +100,17 @@ fun HelpScreen(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(6.dp)
                             ) {
-                                Text(stringResource(id = R.string.help_quick_start_perm_granted), fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
+                                Text(stringResource(id = R.string.help_quick_start_perm_granted_label), fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
                                 Box(modifier = Modifier.size(8.dp).background(Color(0xFF4CAF50), CircleShape))
                             }
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(6.dp)
                             ) {
-                                Text(stringResource(id = R.string.help_quick_start_perm_pending), fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
+                                Text(stringResource(id = R.string.help_quick_start_perm_pending_label), fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
                                 Box(modifier = Modifier.size(8.dp).background(Color(0xFFFF9800), CircleShape))
                                 Box(modifier = Modifier.size(8.dp).background(Color(0xFFF44336), CircleShape))
-                                Text(stringResource(id = R.string.help_quick_start_perm_critical), fontSize = 13.sp, color = CalendarioTheme.colors.textSystem)
+                                Text(stringResource(id = R.string.help_quick_start_perm_critical_tag), fontSize = 13.sp, color = CalendarioTheme.colors.textSystem)
                             }
                         }
 
@@ -121,7 +124,7 @@ fun HelpScreen(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
-                            Text("Abrir Estado de Permisos", fontSize = 12.sp, fontWeight = FontWeight.Medium, color = CalendarioTheme.colors.cabecera)
+                            Text(stringResource(id = R.string.help_action_open_permissions), fontSize = 12.sp, fontWeight = FontWeight.Medium, color = CalendarioTheme.colors.cabecera)
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.OpenInNew,
                                 contentDescription = null,
@@ -161,7 +164,7 @@ fun HelpScreen(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
-                            Text("Abrir Pantalla Calendarios", fontSize = 12.sp, fontWeight = FontWeight.Medium, color = CalendarioTheme.colors.cabecera)
+                            Text(stringResource(id = R.string.help_action_open_calendars), fontSize = 12.sp, fontWeight = FontWeight.Medium, color = CalendarioTheme.colors.cabecera)
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.OpenInNew,
                                 contentDescription = null,
@@ -190,17 +193,17 @@ fun HelpScreen(
 
             // 2. Ajustes y Utilidades
             HelpCard(
-                title = "Ajustes y Utilidades",
+                title = stringResource(id = R.string.help_card_settings_title),
                 icon = Icons.Default.Settings
             ) {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    // Permisos del sistema
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
                         text = buildAnnotatedString {
                             withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) {
-                                append("Permisos del sistema: ")
+                                append(stringResource(id = R.string.help_settings_perm_title))
+                                append(": ")
                             }
-                            append("permite comprobar y gestionar el acceso al calendario, notificaciones y optimización de batería de Android.")
+                            append(stringResource(id = R.string.help_settings_perm_desc))
                         },
                         fontSize = 13.sp,
                         lineHeight = 18.sp,
@@ -208,13 +211,13 @@ fun HelpScreen(
                         modifier = Modifier.padding(horizontal = 4.dp)
                     )
 
-                    // Semana y Números
                     Text(
                         text = buildAnnotatedString {
                             withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) {
-                                append("Semana y Números: ")
+                                append(stringResource(id = R.string.help_settings_week_title))
+                                append(": ")
                             }
-                            append("permite configurar el día de inicio de la semana (Lunes, Domingo, Sábado o Sistema) y activar la visualización de los números de semana en la vista anual.")
+                            append(stringResource(id = R.string.help_settings_week_desc))
                         },
                         fontSize = 13.sp,
                         lineHeight = 18.sp,
@@ -222,13 +225,13 @@ fun HelpScreen(
                         modifier = Modifier.padding(horizontal = 4.dp)
                     )
 
-                    // Alarmas y Avisos
                     Text(
                         text = buildAnnotatedString {
                             withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) {
-                                append("Alarmas y Avisos: ")
+                                append(stringResource(id = R.string.help_settings_alarm_title))
+                                append(": ")
                             }
-                            append("define la anticipación predeterminada con la que sonarán las alarmas y el intervalo de tiempo para posponer (snooze).")
+                            append(stringResource(id = R.string.help_settings_alarm_desc))
                         },
                         fontSize = 13.sp,
                         lineHeight = 18.sp,
@@ -236,13 +239,13 @@ fun HelpScreen(
                         modifier = Modifier.padding(horizontal = 4.dp)
                     )
 
-                    // Contador de Series
                     Text(
                         text = buildAnnotatedString {
                             withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) {
-                                append("Contador de Series: ")
+                                append(stringResource(id = R.string.help_settings_series_title))
+                                append(": ")
                             }
-                            append("activa o desactiva el contador numérico de repeticiones en los eventos periódicos o series.")
+                            append(stringResource(id = R.string.help_settings_series_desc))
                         },
                         fontSize = 13.sp,
                         lineHeight = 18.sp,
@@ -250,13 +253,13 @@ fun HelpScreen(
                         modifier = Modifier.padding(horizontal = 4.dp)
                     )
 
-                    // Eventos especiales
                     Text(
                         text = buildAnnotatedString {
                             withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) {
-                                append("Eventos especiales: ")
+                                append(stringResource(id = R.string.help_settings_special_title))
+                                append(": ")
                             }
-                            append("gestiona palabras clave personalizadas y efectos visuales para festivos, cumpleaños o eventos destacados.")
+                            append(stringResource(id = R.string.help_settings_special_desc))
                         },
                         fontSize = 13.sp,
                         lineHeight = 18.sp,
@@ -264,13 +267,13 @@ fun HelpScreen(
                         modifier = Modifier.padding(horizontal = 4.dp)
                     )
 
-                    // Copia de seguridad
                     Text(
                         text = buildAnnotatedString {
                             withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) {
-                                append("Copia de seguridad: ")
+                                append(stringResource(id = R.string.help_settings_backup_title))
+                                append(": ")
                             }
-                            append("permite realizar y restaurar copias de seguridad completas de tus datos en Google Drive o mediante archivos locales.")
+                            append(stringResource(id = R.string.help_settings_backup_desc))
                         },
                         fontSize = 13.sp,
                         lineHeight = 18.sp,
@@ -278,13 +281,13 @@ fun HelpScreen(
                         modifier = Modifier.padding(horizontal = 4.dp)
                     )
 
-                    // Herramientas
                     Text(
                         text = buildAnnotatedString {
                             withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) {
-                                append("Herramientas: ")
+                                append(stringResource(id = R.string.help_settings_tools_title))
+                                append(": ")
                             }
-                            append("utilidades de mantenimiento como la reparación y re-sincronización de la base de datos o limpieza de datos.")
+                            append(stringResource(id = R.string.help_settings_tools_desc))
                         },
                         fontSize = 13.sp,
                         lineHeight = 18.sp,
@@ -296,57 +299,61 @@ fun HelpScreen(
 
             // 3. Widget de Escritorio
             HelpCard(
-                title = "Widget de Escritorio",
+                title = stringResource(id = R.string.help_card_widget_title),
                 icon = Icons.Default.Widgets
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("• Añade el widget a la pantalla de inicio de tu dispositivo Android para consultar rápidamente los próximos eventos sin abrir la aplicación.", fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
-                    Text("• Personaliza el número de eventos visibles, el tamaño y los colores sincronizados con tu tema actual.", fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
+                    Text(stringResource(id = R.string.help_widget_p1), fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
+                    Text(stringResource(id = R.string.help_widget_p2), fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
                 }
             }
 
             // 4. Eventos y Notas
             HelpCard(
-                title = "Eventos y Notas",
+                title = stringResource(id = R.string.help_card_events_title),
                 icon = Icons.Default.Event
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("• Pulsa sobre cualquier día del calendario mensual para crear un nuevo evento o nota diaria.", fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
-                    Text("• Los eventos pueden ser únicos o repetitivos, y las notas diarias te permiten añadir recordatorios rápidos con formato enriquecido.", fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
+                    Text(stringResource(id = R.string.help_events_p1), fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
+                    Text(stringResource(id = R.string.help_events_p2), fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
                 }
             }
 
             // 5. Gestor de festivos
             HelpCard(
-                title = "Gestor de festivos",
-                icon = Icons.Default.BeachAccess
+                title = stringResource(id = R.string.help_card_holidays_title),
+                icon = Icons.Default.BeachAccess,
+                actionText = stringResource(id = R.string.help_action_festivos),
+                onActionClick = onNavigateToFestivos
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("• Permite marcar días específicos como festivos o laborables, diferenciando entre ajustes manuales y eventos de Google.", fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
-                    Text("• Cuenta con una sección de festivos pasados organizada por años para una consulta rápida.", fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
+                    Text(stringResource(id = R.string.help_holidays_p1), fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
+                    Text(stringResource(id = R.string.help_holidays_p2), fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
                 }
             }
 
             // 6. Generación de PDF
             HelpCard(
-                title = "Generación de PDF",
+                title = stringResource(id = R.string.help_card_pdf_title),
                 icon = Icons.Default.Description
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("• Exporta tu agenda mensual o anual a un documento PDF limpio y estructurado.", fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
-                    Text("• Ideal para imprimir tu planificación o compartirla en formato digital.", fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
+                    Text(stringResource(id = R.string.help_pdf_p1), fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
+                    Text(stringResource(id = R.string.help_pdf_p2), fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
                 }
             }
 
             // 7. Cartera (Wallet)
             HelpCard(
-                title = "Cartera (Wallet)",
-                icon = Icons.Default.CardMembership
+                title = stringResource(id = R.string.help_card_wallet_title),
+                icon = Icons.Default.CardMembership,
+                actionText = stringResource(id = R.string.help_action_cartera),
+                onActionClick = onNavigateToCartera
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("• Almacena entradas, billetes de transporte y tarjetas digitales (.pkpass o creados a mano).", fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
-                    Text("• Permite personalizar colores, logotipos y reordenar las tarjetas con pulsación larga.", fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
-                    Text("• Incorpora el estándar universal de deduplicación para actualizar billetes sin duplicados.", fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
+                    Text(stringResource(id = R.string.help_wallet_p1), fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
+                    Text(stringResource(id = R.string.help_wallet_p2), fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
+                    Text(stringResource(id = R.string.help_wallet_p3), fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
                 }
             }
         }

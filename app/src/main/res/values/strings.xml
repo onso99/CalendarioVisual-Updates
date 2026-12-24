@@ -519,10 +519,55 @@
     <string name="help_quick_start_perm_granted">Permiso concedido</string>
     <string name="help_quick_start_perm_pending">Permiso pendiente</string>
     <string name="help_quick_start_perm_critical">(crítico)</string>
+    <string name="help_quick_start_perm_granted_label">Permiso concedido:</string>
+    <string name="help_quick_start_perm_pending_label">Permiso pendiente:</string>
+    <string name="help_quick_start_perm_critical_tag">(crítico)</string>
+    <string name="help_action_open_permissions">Abrir Estado de Permisos</string>
+    <string name="help_action_open_calendars">Abrir Pantalla Calendarios</string>
     <string name="help_quick_start_cal_title">Selección de calendarios</string>
     <string name="help_quick_start_cal_desc">seleccionar el calendario principal (favorito) de google donde se almacenarán los nuevos eventos y qué otros calendarios deben ser monitorizados.</string>
     <string name="help_quick_start_ver_title">Verificación</string>
     <string name="help_quick_start_ver_desc">tras conceder los permisos se mostrará en la pantalla principal la lista de eventos obtenidos desde el calendario principal de Google. Si la lista aparece vacía pueden ser debido a que falta algún permiso por conceder, no se ha seleccionado el calendario principal de google o bien no hay eventos que mostrar en el calendario.</string>
+
+    <string name="help_card_settings_title">Ajustes y Utilidades</string>
+    <string name="help_settings_perm_title">Permisos del sistema</string>
+    <string name="help_settings_perm_desc">permite comprobar y gestionar el acceso al calendario, notificaciones y optimización de batería de Android.</string>
+    <string name="help_settings_week_title">Semana y Números</string>
+    <string name="help_settings_week_desc">permite configurar el día de inicio de la semana (Lunes, Domingo, Sábado o Sistema) y activar la visualización de los números de semana en la vista anual.</string>
+    <string name="help_settings_alarm_title">Alarmas y Avisos</string>
+    <string name="help_settings_alarm_desc">define la anticipación predeterminada con la que sonarán las alarmas y el intervalo de tiempo para posponer (snooze).</string>
+    <string name="help_settings_series_title">Contador de Series</string>
+    <string name="help_settings_series_desc">activa o desactiva el contador numérico de repeticiones en los eventos periódicos o series.</string>
+    <string name="help_settings_special_title">Eventos especiales</string>
+    <string name="help_settings_special_desc">gestiona palabras clave personalizadas y efectos visuales para festivos, cumpleaños o eventos destacados.</string>
+    <string name="help_settings_backup_title">Copia de seguridad</string>
+    <string name="help_settings_backup_desc">permite realizar y restaurar copias de seguridad completas de tus datos en Google Drive o mediante archivos locales.</string>
+    <string name="help_settings_tools_title">Herramientas</string>
+    <string name="help_settings_tools_desc">utilidades de mantenimiento como la reparación y re-sincronización de la base de datos o limpieza de datos.</string>
+    <string name="help_action_settings">Abrir Ajustes</string>
+
+    <string name="help_card_widget_title">Widget de Escritorio</string>
+    <string name="help_widget_p1">• Añade el widget a la pantalla de inicio de tu dispositivo Android para consultar rápidamente los próximos eventos sin abrir la aplicación.</string>
+    <string name="help_widget_p2">• Personaliza el número de eventos visibles, el tamaño y los colores sincronizados con tu tema actual.</string>
+
+    <string name="help_card_events_title">Eventos y Notas</string>
+    <string name="help_events_p1">• Pulsa sobre cualquier día del calendario mensual para crear un nuevo evento o nota diaria.</string>
+    <string name="help_events_p2">• Los eventos pueden ser únicos o repetitivos, y las notas diarias te permiten añadir recordatorios rápidos con formato enriquecido.</string>
+
+    <string name="help_card_holidays_title">Gestor de festivos</string>
+    <string name="help_holidays_p1">• Permite marcar días específicos como festivos o laborables, diferenciando entre ajustes manuales y eventos de Google.</string>
+    <string name="help_holidays_p2">• Cuenta con una sección de festivos pasados organizada por años para una consulta rápida.</string>
+    <string name="help_action_festivos">Abrir Gestor de festivos</string>
+
+    <string name="help_card_pdf_title">Generación de PDF</string>
+    <string name="help_pdf_p1">• Exporta tu agenda mensual o anual a un documento PDF limpio y estructurado.</string>
+    <string name="help_pdf_p2">• Ideal para imprimir tu planificación o compartirla en formato digital.</string>
+
+    <string name="help_card_wallet_title">Cartera (Wallet)</string>
+    <string name="help_wallet_p1">• Almacena entradas, billetes de transporte y tarjetas digitales (.pkpass o creados a mano).</string>
+    <string name="help_wallet_p2">• Permite personalizar colores, logotipos y reordenar las tarjetas con pulsación larga.</string>
+    <string name="help_wallet_p3">• Incorpora el estándar universal de deduplicación para actualizar billetes sin duplicados.</string>
+    <string name="help_action_cartera">Abrir Cartera</string>
 </resources>
 
 

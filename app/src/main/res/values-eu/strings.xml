@@ -513,6 +513,33 @@
     <string name="logo_option">Logotipoa</string>
     <string name="edit_pass_menu_title">Editatu pasea</string>
     <string name="help_quick_start_title">Hasiera azkarra</string>
+    <string name="help_quick_start_perm_title">Sistemaren baimenak</string>
+    <string name="help_quick_start_perm_desc">programak gertaerak irakurri eta erakutsi ahal izateko beharrezkoak, baita alarmen jakinarazpenak ere.</string>
+    <string name="help_quick_start_perm_granted_label">Baimena emanda:</string>
+    <string name="help_quick_start_perm_pending_label">Zain dagoen baimena:</string>
+    <string name="help_quick_start_perm_critical_tag">(kritikoa)</string>
+    <string name="help_action_open_permissions">Ireki Baimenen Egoera</string>
+    <string name="help_action_open_calendars">Ireki Egutegien Pantaila</string>
+    <string name="help_quick_start_cal_title">Egutegien hautaketa</string>
+    <string name="help_quick_start_cal_desc">hautatu gertaera berriak gordeko diren Google-ko egutegi nagusia (gogokoena) eta monitorizatu beharreko beste egutegi batzuk.</string>
+    <string name="help_quick_start_ver_title">Egiaztapena</string>
+    <string name="help_quick_start_ver_desc">beharrezko baimenak eman ondoren, Google-ko egutegi nagusiaren gertaerak pantailan agertuko dira (Gertaera zerrenda). Zerrenda hutsik agertzen bada, baimenak falta direlako edo Google-ko egutegi nagusia hautatu ez delako da.</string>
+    <string name="help_card_settings_title">Ezarpenak eta Utilitateak</string>
+    <string name="help_settings_perm_title">Sistemaren baimenak</string>
+    <string name="help_settings_perm_desc">egutegirako sarbidea, jakinarazpenak eta Android-en bateria optimizazioa egiaztatu eta kudeatzeko aukera ematen du.</string>
+    <string name="help_settings_week_title">Astea eta Zenbakiak</string>
+    <string name="help_settings_week_desc">astearen hasiera-eguna konfiguratu (Astelehena, Igandea, Larunbata edo Sistema) eta urteko ikuspegian aste-zenbakiak bistaratzea aktibatzeko aukera ematen du.</string>
+    <string name="help_settings_alarm_title">Alarmak eta Abisuak</string>
+    <string name="help_settings_alarm_desc">alarmak zein aldez aurretik jotzen duten eta atzeratzeko tartea zehazten du.</string>
+    <string name="help_settings_series_title">Serieen Kontagailua</string>
+    <string name="help_settings_series_desc">gertaera errepikakorretan edo serieetan errepikapen kontagailu numerikoa aktibatu edo desaktibatzen du.</string>
+    <string name="help_settings_special_title">Gertaera bereziak</string>
+    <string name="help_settings_special_desc">hitz gako pertsonalizatuak eta jai-egunetarako, urtebetetzeetarako edo nabarmendutako gertaeretarako efektu bisualak kudeatzen ditu.</string>
+    <string name="help_settings_backup_title">Babeskopia</string>
+    <string name="help_settings_backup_desc">zure datuen babeskopia osoak Google Drive-n edo tokiko fitxategien bidez egin eta leheneratzeko aukera ematen du.</string>
+    <string name="help_settings_tools_title">Tresnak</string>
+    <string name="help_settings_tools_desc">mantentze-utilitateak, adibidez datu-basea konpontzea, berriro sinkronizatzea edo datuak garbitzea.</string>
+    <string name="help_action_settings">Ireki Ezarpenak</string>
 </resources>
 
 

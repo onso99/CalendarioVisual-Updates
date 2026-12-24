@@ -514,6 +514,33 @@
     <string name="logo_option">标志</string>
     <string name="edit_pass_menu_title">编辑通行证</string>
     <string name="help_quick_start_title">快速入门</string>
+    <string name="help_quick_start_perm_title">系统权限</string>
+    <string name="help_quick_start_perm_desc">程序读取和显示事件以及闹钟通知所必需的。</string>
+    <string name="help_quick_start_perm_granted_label">已授予权限：</string>
+    <string name="help_quick_start_perm_pending_label">待处理权限：</string>
+    <string name="help_quick_start_perm_critical_tag">（关键）</string>
+    <string name="help_action_open_permissions">打开权限状态</string>
+    <string name="help_action_open_calendars">打开日历屏幕</string>
+    <string name="help_quick_start_cal_title">日历选择</string>
+    <string name="help_quick_start_cal_desc">选择将存储新事件的主要（收藏）Google 日历以及要监控的其他日历。</string>
+    <string name="help_quick_start_ver_title">验证</string>
+    <string name="help_quick_start_ver_desc">授予必要的权限后，主要 Google 日历中的事件将显示在屏幕上（事件列表）。如果列表为空，则意味着缺少权限或未选择主要的 Google 日历。</string>
+    <string name="help_card_settings_title">设置与实用程序</string>
+    <string name="help_settings_perm_title">系统权限</string>
+    <string name="help_settings_perm_desc">允许检查和管理日历访问、通知和 Android 电池优化。</string>
+    <string name="help_settings_week_title">星期和周数</string>
+    <string name="help_settings_week_desc">配置一幅开始的天数（星期一、星期日、星期六或系统）并开启年视图中的周数显示。</string>
+    <string name="help_settings_alarm_title">闹钟与提醒</string>
+    <string name="help_settings_alarm_desc">定义默认闹钟提前时间和稍后提醒间隔。</string>
+    <string name="help_settings_series_title">系列计数器</string>
+    <string name="help_settings_series_desc">开启或关闭定期事件或系列的数字重复计数器。</string>
+    <string name="help_settings_special_title">特殊事件</string>
+    <string name="help_settings_special_desc">管理节假日、生日或突出显示的事件的自定义关键字和视觉效果。</string>
+    <string name="help_settings_backup_title">备份</string>
+    <string name="help_settings_backup_desc">允许在 Google Drive 或通过本地文件创建和还原数据的完整备份。</string>
+    <string name="help_settings_tools_title">工具</string>
+    <string name="help_settings_tools_desc">维护实用程序，例如数据库修复、重新同步或数据清理。</string>
+    <string name="help_action_settings">打开设置</string>
 </resources>
 
 

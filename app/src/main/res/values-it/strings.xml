@@ -515,6 +515,33 @@
     <string name="logo_option">Logo</string>
     <string name="edit_pass_menu_title">Modifica pass</string>
     <string name="help_quick_start_title">Avvio rapido</string>
+    <string name="help_quick_start_perm_title">Autorizzazioni di sistema</string>
+    <string name="help_quick_start_perm_desc">necessarie affinché il programma possa leggere e mostrare gli eventi e le notifiche degli allarmi.</string>
+    <string name="help_quick_start_perm_granted_label">Autorizzazione concessa:</string>
+    <string name="help_quick_start_perm_pending_label">Autorizzazione in sospeso:</string>
+    <string name="help_quick_start_perm_critical_tag">(critico)</string>
+    <string name="help_action_open_permissions">Apri Stato dei permessi</string>
+    <string name="help_action_open_calendars">Apri Schermata Calendari</string>
+    <string name="help_quick_start_cal_title">Selezione dei calendari</string>
+    <string name="help_quick_start_cal_desc">seleziona il calendario principale (preferito) di Google in cui verranno archiviati i nuovi eventi e gli altri calendari da monitorare.</string>
+    <string name="help_quick_start_ver_title">Verifica</string>
+    <string name="help_quick_start_ver_desc">dopo aver concesso le autorizzazioni necessarie, gli eventi del calendario principale di Google apparirà sullo schermo (Lista eventi). Se la lista è vuota, significa che mancano autorizzazioni o non è stato selezionato il calendario principale di Google.</string>
+    <string name="help_card_settings_title">Impostazioni e Utilità</string>
+    <string name="help_settings_perm_title">Autorizzazioni di sistema</string>
+    <string name="help_settings_perm_desc">consente di verificare e gestire l\'accesso al calendario, le notifiche e l\'ottimizzazione della batteria di Android.</string>
+    <string name="help_settings_week_title">Settimana e Numeri</string>
+    <string name="help_settings_week_desc">consente di configurare il giorno di inizio della settimana (Lunedì, Domenica, Sabato o Sistema) e di attivare la visualizzazione dei numeri di settimana nella vista annuale.</string>
+    <string name="help_settings_alarm_title">Allarmi e Avvisi</string>
+    <string name="help_settings_alarm_desc">definisce l\'anticipo predefinito per gli allarmi e l\'intervallo di rinvio (snooze).</string>
+    <string name="help_settings_series_title">Contatore di Serie</string>
+    <string name="help_settings_series_desc">attiva o disattiva il contatore numerico delle ripetizioni negli eventi periodici o serie.</string>
+    <string name="help_settings_special_title">Eventi speciali</string>
+    <string name="help_settings_special_desc">gestisce parole chiave personalizzate ed effetti visivi per festività, compleanni o eventi in evidenza.</string>
+    <string name="help_settings_backup_title">Backup</string>
+    <string name="help_settings_backup_desc">consente di creare e ripristinare backup completi dei dati su Google Drive o tramite file locali.</string>
+    <string name="help_settings_tools_title">Strumenti</string>
+    <string name="help_settings_tools_desc">utilità di manutenzione come la riparazione e la risincronizzazione del database o la pulizia dei dati.</string>
+    <string name="help_action_settings">Apri Impostazioni</string>
 </resources>
 
 

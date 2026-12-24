@@ -514,6 +514,33 @@
     <string name="logo_option">ロゴ</string>
     <string name="edit_pass_menu_title">パスを編集</string>
     <string name="help_quick_start_title">クイックスタート</string>
+    <string name="help_quick_start_perm_title">システム権限</string>
+    <string name="help_quick_start_perm_desc">プログラムがイベントやアラーム通知を読み取り、表示するために必要です。</string>
+    <string name="help_quick_start_perm_granted_label">付与された権限：</string>
+    <string name="help_quick_start_perm_pending_label">保留中の権限：</string>
+    <string name="help_quick_start_perm_critical_tag">（重要）</string>
+    <string name="help_action_open_permissions">権限の状態を開く</string>
+    <string name="help_action_open_calendars">カレンダー画面を開く</string>
+    <string name="help_quick_start_cal_title">カレンダー選択</string>
+    <string name="help_quick_start_cal_desc">新しいイベントが保存されるメイン（お気に入り）のGoogleカレンダーと、監視するその他のカレンダーを選択します。</string>
+    <string name="help_quick_start_ver_title">確認</string>
+    <string name="help_quick_start_ver_desc">必要な権限を付与すると、メインのGoogleカレンダーのイベントが画面（イベントリスト）に表示されます。リストが空の場合、権限が不足しているか、メインのGoogleカレンダーが選択されていないことを意味します。</string>
+    <string name="help_card_settings_title">設定とユーティリティ</string>
+    <string name="help_settings_perm_title">システム権限</string>
+    <string name="help_settings_perm_desc">カレンダーへのアクセス、通知、Androidのバッテリー最適化を確認および管理できます。</string>
+    <string name="help_settings_week_title">週と週番号</string>
+    <string name="help_settings_week_desc">週の開始日（月曜日、日曜日、土曜日、システム）を設定し、年表示で週番号を表示するかどうかを切り替えます。</string>
+    <string name="help_settings_alarm_title">アラームと通知</string>
+    <string name="help_settings_alarm_desc">アラームのデフォルトの事前通知時間とスヌーズ間隔を設定します。</string>
+    <string name="help_settings_series_title">シリーズカウンター</string>
+    <string name="help_settings_series_desc">繰り返しイベントまたはシリーズの回数カウンターを有効または無効にします。</string>
+    <string name="help_settings_special_title">特別イベント</string>
+    <string name="help_settings_special_desc">祝日、誕生日、または強調表示されたイベントのカスタムキーワードと視覚効果を管理します。</string>
+    <string name="help_settings_backup_title">バックアップ</string>
+    <string name="help_settings_backup_desc">Google Driveまたはローカルファイルを使用して、データの完全なバックアップを作成および復元します。</string>
+    <string name="help_settings_tools_title">ツール</string>
+    <string name="help_settings_tools_desc">データベースの修復、再同期、データのクリーンアップなどのメンテナンスユーティリティ。</string>
+    <string name="help_action_settings">設定を開く</string>
 </resources>
 
 

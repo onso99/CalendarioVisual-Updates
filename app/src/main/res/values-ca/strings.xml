@@ -515,6 +515,33 @@
     <string name="logo_option">Logotip</string>
     <string name="edit_pass_menu_title">Editar passi</string>
     <string name="help_quick_start_title">Inici ràpid</string>
+    <string name="help_quick_start_perm_title">Permisos del sistema</string>
+    <string name="help_quick_start_perm_desc">necessaris perquè el programa pugui llegir i mostrar els esdeveniments, així com les notificacions de les alarmes.</string>
+    <string name="help_quick_start_perm_granted_label">Permís concedit:</string>
+    <string name="help_quick_start_perm_pending_label">Permís pendent:</string>
+    <string name="help_quick_start_perm_critical_tag">(crític)</string>
+    <string name="help_action_open_permissions">Obrir Estat de Permisos</string>
+    <string name="help_action_open_calendars">Obrir Pantalla Calendaris</string>
+    <string name="help_quick_start_cal_title">Selecció de calendaris</string>
+    <string name="help_quick_start_cal_desc">seleccionar el calendari principal (favorit) de google on s\'emmagatzemaran els nous esdeveniments i quins altres calendaris s\'han de monitoritzar.</string>
+    <string name="help_quick_start_ver_title">Verificació</string>
+    <string name="help_quick_start_ver_desc">després de concedir els permisos necessaris apareixeran en pantalla (Llista d\'esdeveniments) els esdeveniments del calendari principal de Google. Si la llista apareix buida es deu a que falten permisos per concedir o no s\'ha seleccionat el calendari principal de google.</string>
+    <string name="help_card_settings_title">Ajustos i Utilitats</string>
+    <string name="help_settings_perm_title">Permisos del sistema</string>
+    <string name="help_settings_perm_desc">permet comprovar i gestionar l\'accés al calendari, notificacions i optimització de bateria d\'Android.</string>
+    <string name="help_settings_week_title">Setmana i Números</string>
+    <string name="help_settings_week_desc">permet configurar el dia d\'inici de la setmana (Dilluns, Diumenge, Dissabte o Sistema) i activar la visualització dels números de setmana a la vista anual.</string>
+    <string name="help_settings_alarm_title">Alarmes i Avisos</string>
+    <string name="help_settings_alarm_desc">defineix l\'anticipació predeterminada amb què sonaran les alarmes i l\'interval de temps per posposar (snooze).</string>
+    <string name="help_settings_series_title">Comptador de Sèries</string>
+    <string name="help_settings_series_desc">activa o desactiva el comptador numèric de repeticions en els esdeveniments periòdics o sèries.</string>
+    <string name="help_settings_special_title">Esdeveniments especials</string>
+    <string name="help_settings_special_desc">gestiona paraules clau personalitzades i efectes visuals per a festius, aniversaris o esdeveniments destacats.</string>
+    <string name="help_settings_backup_title">Còpia de seguretat</string>
+    <string name="help_settings_backup_desc">permet realitzar i restaurar còpies de seguretat completes de les teves dades a Google Drive o mitjançant fitxers locals.</string>
+    <string name="help_settings_tools_title">Eines</string>
+    <string name="help_settings_tools_desc">utilitats de manteniment com la reparació i re-sincronització de la base de dades o neteja de dades.</string>
+    <string name="help_action_settings">Obrir Ajustos</string>
 </resources>
 
 

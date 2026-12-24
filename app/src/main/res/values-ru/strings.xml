@@ -514,6 +514,33 @@
     <string name="logo_option">Логотип</string>
     <string name="edit_pass_menu_title">Редактировать пропуск</string>
     <string name="help_quick_start_title">Быстрый старт</string>
+    <string name="help_quick_start_perm_title">Системные разрешения</string>
+    <string name="help_quick_start_perm_desc">необходимы программе для чтения и отображения событий, а также уведомлений будильника.</string>
+    <string name="help_quick_start_perm_granted_label">Разрешение предоставлено:</string>
+    <string name="help_quick_start_perm_pending_label">Ожидающее разрешение:</string>
+    <string name="help_quick_start_perm_critical_tag">(критично)</string>
+    <string name="help_action_open_permissions">Открыть статус разрешений</string>
+    <string name="help_action_open_calendars">Открыть экран календарей</string>
+    <string name="help_quick_start_cal_title">Выбор календарей</string>
+    <string name="help_quick_start_cal_desc">выберите основной (избранный) календарь Google, в котором будут сохраняться новые события, а также другие календари для отслеживания.</string>
+    <string name="help_quick_start_ver_title">Проверка</string>
+    <string name="help_quick_start_ver_desc">после предоставления необходимых разрешений на экране (Список событий) появятся события основного календаря Google. Если список пуст, значит, не хватает разрешений или не выбран основной календарь Google.</string>
+    <string name="help_card_settings_title">Настройки и утилиты</string>
+    <string name="help_settings_perm_title">Системные разрешения</string>
+    <string name="help_settings_perm_desc">позволяет проверять и управлять доступом к календарю, уведомлениям и оптимизации батареи Android.</string>
+    <string name="help_settings_week_title">Неделя и номера</string>
+    <string name="help_settings_week_desc">позволяет настроить день начала недели (Понедельник, Воскресенье, Суббота или Система) и включить отображение номеров недель в годовом виде.</string>
+    <string name="help_settings_alarm_title">Будильники и уведомления</string>
+    <string name="help_settings_alarm_desc">определяет время предварительного уведомления будильников и интервал повторения (snooze).</string>
+    <string name="help_settings_series_title">Счетчик серий</string>
+    <string name="help_settings_series_desc">включает или выключает числовой счетчик повторений для периодических событий или серий.</string>
+    <string name="help_settings_special_title">Особые события</string>
+    <string name="help_settings_special_desc">управление пользовательскими ключевыми словами и визуальными эффектами для праздников, дней рождения или важных событий.</string>
+    <string name="help_settings_backup_title">Резервное копирование</string>
+    <string name="help_settings_backup_desc">позволяет создавать и восстанавливать полные резервные копии данных на Google Drive или с помощью локальных файлов.</string>
+    <string name="help_settings_tools_title">Инструменты</string>
+    <string name="help_settings_tools_desc">утилиты обслуживания, такие как ремонт и повторная синхронизация базы данных или очистка данных.</string>
+    <string name="help_action_settings">Открыть настройки</string>
 </resources>
 
 

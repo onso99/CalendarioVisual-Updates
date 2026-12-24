@@ -512,6 +512,50 @@
     <string name="logo_option">Logo</string>
     <string name="edit_pass_menu_title">Edit pass</string>
     <string name="help_quick_start_title">Quick start</string>
+    <string name="help_quick_start_perm_granted_label">Permission granted:</string>
+    <string name="help_quick_start_perm_pending_label">Pending permission:</string>
+    <string name="help_quick_start_perm_critical_tag">(critical)</string>
+    <string name="help_action_open_permissions">Open Permission Status</string>
+    <string name="help_action_open_calendars">Open Calendars Screen</string>
+    <string name="help_card_settings_title">Settings and Utilities</string>
+    <string name="help_settings_perm_title">System permissions</string>
+    <string name="help_settings_perm_desc">check and manage access to calendar, notifications, and battery optimization.</string>
+    <string name="help_settings_week_title">Week and Numbers</string>
+    <string name="help_settings_week_desc">configure the start day of the week (Monday, Sunday, Saturday, System) and toggle week numbers in yearly view.</string>
+    <string name="help_settings_alarm_title">Alarms and Notices</string>
+    <string name="help_settings_alarm_desc">define default alarm anticipation and snooze interval.</string>
+    <string name="help_settings_series_title">Series Counter</string>
+    <string name="help_settings_series_desc">enable or disable the numerical repetition counter for recurring events or series.</string>
+    <string name="help_settings_special_title">Special Events</string>
+    <string name="help_settings_special_desc">manage custom keywords and visual effects for holidays, birthdays, or highlighted events.</string>
+    <string name="help_settings_backup_title">Backup</string>
+    <string name="help_settings_backup_desc">create and restore full backups of your data in Google Drive or via local files.</string>
+    <string name="help_settings_tools_title">Tools</string>
+    <string name="help_settings_tools_desc">maintenance utilities such as database repair, re-synchronization, or data cleanup.</string>
+    <string name="help_action_settings">Open Settings</string>
+
+    <string name="help_card_widget_title">Desktop Widget</string>
+    <string name="help_widget_p1">• Add the widget to your Android device home screen to quickly check upcoming events without opening the app.</string>
+    <string name="help_widget_p2">• Customize the number of visible events, size, and colors synchronized with your current theme.</string>
+
+    <string name="help_card_events_title">Events and Notes</string>
+    <string name="help_events_p1">• Tap on any day in the monthly calendar to create a new event or daily note.</string>
+    <string name="help_events_p2">• Events can be single or recurring, and daily notes let you add quick reminders with rich formatting.</string>
+
+    <string name="help_card_holidays_title">Holiday Manager</string>
+    <string name="help_holidays_p1">• Mark specific days as holidays or working days, differentiating between manual adjustments and Google events.</string>
+    <string name="help_holidays_p2">• Features a section for past holidays organized by year for quick consultation.</string>
+    <string name="help_action_festivos">Open Holiday Manager</string>
+
+    <string name="help_card_pdf_title">PDF Generation</string>
+    <string name="help_pdf_p1">• Export your monthly or yearly agenda to a clean and structured PDF document.</string>
+    <string name="help_pdf_p2">• Ideal for printing your schedule or sharing it in digital format.</string>
+
+    <string name="help_card_wallet_title">Wallet (Passes)</string>
+    <string name="help_wallet_p1">• Store tickets, transport passes, and digital cards (.pkpass or manually created).</string>
+    <string name="help_wallet_p2">• Customize colors, logos, and reorder cards with long press.</string>
+    <string name="help_wallet_p3">• Incorporates universal deduplication standard to update passes without duplicates.</string>
+    <string name="help_action_cartera">Open Wallet</string>
 </resources>
 
 
