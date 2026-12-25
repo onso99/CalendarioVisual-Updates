@@ -535,8 +535,12 @@
     <string name="help_action_settings">Open Settings</string>
 
     <string name="help_card_widget_title">Desktop Widget</string>
-    <string name="help_widget_p1">• Add the widget to your Android device home screen to quickly check upcoming events without opening the app.</string>
-    <string name="help_widget_p2">• Customize the number of visible events, size, and colors synchronized with your current theme.</string>
+    <string name="help_widget_cal_title">Calendars</string>
+    <string name="help_widget_cal_desc">allows selecting which calendars will be visible in the widget.</string>
+    <string name="help_widget_count_title">Number of events</string>
+    <string name="help_widget_count_desc">up to a maximum of 12 events can be selected.</string>
+    <string name="help_widget_style_title">Style</string>
+    <string name="help_widget_style_desc">allows customizing the widget appearance.</string>
 
     <string name="help_card_events_title">Events and Notes</string>
     <string name="help_events_p1">• Tap on any day in the monthly calendar to create a new event or daily note.</string>

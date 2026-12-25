@@ -547,8 +547,12 @@
     <string name="help_action_settings">Abrir Ajustes</string>
 
     <string name="help_card_widget_title">Widget de Escritorio</string>
-    <string name="help_widget_p1">• Añade el widget a la pantalla de inicio de tu dispositivo Android para consultar rápidamente los próximos eventos sin abrir la aplicación.</string>
-    <string name="help_widget_p2">• Personaliza el número de eventos visibles, el tamaño y los colores sincronizados con tu tema actual.</string>
+    <string name="help_widget_cal_title">Calendarios</string>
+    <string name="help_widget_cal_desc">permite seleccionar los calendarios que serán visibles en el widget.</string>
+    <string name="help_widget_count_title">Número de eventos</string>
+    <string name="help_widget_count_desc">se pueden seleccionar hasta un máximo de 12 eventos.</string>
+    <string name="help_widget_style_title">Estilo</string>
+    <string name="help_widget_style_desc">permite la personalización del widget.</string>
 
     <string name="help_card_events_title">Eventos y Notas</string>
     <string name="help_events_p1">• Pulsa sobre cualquier día del calendario mensual para crear un nuevo evento o nota diaria.</string>

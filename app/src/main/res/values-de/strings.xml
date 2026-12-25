@@ -541,6 +541,14 @@
     <string name="help_settings_tools_title">Werkzeuge</string>
     <string name="help_settings_tools_desc">Wartungsdienstprogramme wie Datenbankreparatur, Neusynchronisierung oder Datenbereinigung.</string>
     <string name="help_action_settings">Einstellungen öffnen</string>
+
+    <string name="help_card_widget_title">Desktop-Widget</string>
+    <string name="help_widget_cal_title">Kalender</string>
+    <string name="help_widget_cal_desc">ermöglicht die Auswahl der Kalender, die im Widget sichtbar sein sollen.</string>
+    <string name="help_widget_count_title">Anzahl der Ereignisse</string>
+    <string name="help_widget_count_desc">es können bis zu 12 Ereignisse ausgewählt werden.</string>
+    <string name="help_widget_style_title">Stil</string>
+    <string name="help_widget_style_desc">ermöglicht die Anpassung des Widgets.</string>
 </resources>
 
 

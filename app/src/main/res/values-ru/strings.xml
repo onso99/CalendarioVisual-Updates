@@ -541,6 +541,14 @@
     <string name="help_settings_tools_title">Инструменты</string>
     <string name="help_settings_tools_desc">утилиты обслуживания, такие как ремонт и повторная синхронизация базы данных или очистка данных.</string>
     <string name="help_action_settings">Открыть настройки</string>
+
+    <string name="help_card_widget_title">Виджет рабочего стола</string>
+    <string name="help_widget_cal_title">Календари</string>
+    <string name="help_widget_cal_desc">позволяет выбрать календари, которые будут отображаться в виджете.</string>
+    <string name="help_widget_count_title">Количество событий</string>
+    <string name="help_widget_count_desc">можно выбрать максимум до 12 событий.</string>
+    <string name="help_widget_style_title">Стиль</string>
+    <string name="help_widget_style_desc">позволяет настроить виджет.</string>
 </resources>
 
 

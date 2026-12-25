@@ -541,6 +541,14 @@
     <string name="help_settings_tools_title">工具</string>
     <string name="help_settings_tools_desc">维护实用程序，例如数据库修复、重新同步或数据清理。</string>
     <string name="help_action_settings">打开设置</string>
+
+    <string name="help_card_widget_title">桌面小组件</string>
+    <string name="help_widget_cal_title">日历</string>
+    <string name="help_widget_cal_desc">允许选择将在小组件中显示的日历。</string>
+    <string name="help_widget_count_title">事件数量</string>
+    <string name="help_widget_count_desc">最多可以选择 12 个事件。</string>
+    <string name="help_widget_style_title">样式</string>
+    <string name="help_widget_style_desc">允许自定义小组件。</string>
 </resources>
 
 

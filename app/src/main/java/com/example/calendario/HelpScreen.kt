@@ -302,9 +302,51 @@ fun HelpScreen(
                 title = stringResource(id = R.string.help_card_widget_title),
                 icon = Icons.Default.Widgets
             ) {
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(stringResource(id = R.string.help_widget_p1), fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
-                    Text(stringResource(id = R.string.help_widget_p2), fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    // Calendarios
+                    Text(
+                        text = buildAnnotatedString {
+                            withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) {
+                                append(stringResource(id = R.string.help_widget_cal_title))
+                                append(": ")
+                            }
+                            append(stringResource(id = R.string.help_widget_cal_desc))
+                        },
+                        fontSize = 13.sp,
+                        lineHeight = 18.sp,
+                        color = CalendarioTheme.colors.textSystem,
+                        modifier = Modifier.padding(horizontal = 4.dp)
+                    )
+
+                    // Número de eventos
+                    Text(
+                        text = buildAnnotatedString {
+                            withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) {
+                                append(stringResource(id = R.string.help_widget_count_title))
+                                append(": ")
+                            }
+                            append(stringResource(id = R.string.help_widget_count_desc))
+                        },
+                        fontSize = 13.sp,
+                        lineHeight = 18.sp,
+                        color = CalendarioTheme.colors.textSystem,
+                        modifier = Modifier.padding(horizontal = 4.dp)
+                    )
+
+                    // Estilo
+                    Text(
+                        text = buildAnnotatedString {
+                            withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) {
+                                append(stringResource(id = R.string.help_widget_style_title))
+                                append(": ")
+                            }
+                            append(stringResource(id = R.string.help_widget_style_desc))
+                        },
+                        fontSize = 13.sp,
+                        lineHeight = 18.sp,
+                        color = CalendarioTheme.colors.textSystem,
+                        modifier = Modifier.padding(horizontal = 4.dp)
+                    )
                 }
             }
 

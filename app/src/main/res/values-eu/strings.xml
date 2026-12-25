@@ -540,6 +540,14 @@
     <string name="help_settings_tools_title">Tresnak</string>
     <string name="help_settings_tools_desc">mantentze-utilitateak, adibidez datu-basea konpontzea, berriro sinkronizatzea edo datuak garbitzea.</string>
     <string name="help_action_settings">Ireki Ezarpenak</string>
+
+    <string name="help_card_widget_title">Mahaigaineko Widget-a</string>
+    <string name="help_widget_cal_title">Egutegiak</string>
+    <string name="help_widget_cal_desc">widget-ean ikusgarri izango diren egutegiak hautatzeko aukera ematen du.</string>
+    <string name="help_widget_count_title">Gertaera kopurua</string>
+    <string name="help_widget_count_desc">gehienez 12 gertaera hautatzerik dago.</string>
+    <string name="help_widget_style_title">Estiloa</string>
+    <string name="help_widget_style_desc">widget-aren pertsonalizazioa ahalbidetzen du.</string>
 </resources>
 
 

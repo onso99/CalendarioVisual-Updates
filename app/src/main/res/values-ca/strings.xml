@@ -542,6 +542,14 @@
     <string name="help_settings_tools_title">Eines</string>
     <string name="help_settings_tools_desc">utilitats de manteniment com la reparació i re-sincronització de la base de dades o neteja de dades.</string>
     <string name="help_action_settings">Obrir Ajustos</string>
+
+    <string name="help_card_widget_title">Widget de Escriptori</string>
+    <string name="help_widget_cal_title">Calendaris</string>
+    <string name="help_widget_cal_desc">permet seleccionar els calendaris que seran visibles al widget.</string>
+    <string name="help_widget_count_title">Nombre d\'esdeveniments</string>
+    <string name="help_widget_count_desc">es poden seleccionar fins a un màxim de 12 esdeveniments.</string>
+    <string name="help_widget_style_title">Estil</string>
+    <string name="help_widget_style_desc">permet la personalització del widget.</string>
 </resources>
 
 

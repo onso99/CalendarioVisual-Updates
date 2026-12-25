@@ -541,6 +541,14 @@
     <string name="help_settings_tools_title">Outils</string>
     <string name="help_settings_tools_desc">utilitaires de maintenance tels que la réparation et la resynchronisation de la base de données ou le nettoyage des données.</string>
     <string name="help_action_settings">Ouvrir les Paramètres</string>
+
+    <string name="help_card_widget_title">Widget d\'écran d\'accueil</string>
+    <string name="help_widget_cal_title">Calendriers</string>
+    <string name="help_widget_cal_desc">permet de sélectionner les calendriers qui seront visibles dans le widget.</string>
+    <string name="help_widget_count_title">Nombre d\'événements</string>
+    <string name="help_widget_count_desc">vous pouvez sélectionner jusqu\'à 12 événements au maximum.</string>
+    <string name="help_widget_style_title">Style</string>
+    <string name="help_widget_style_desc">permet la personnalisation du widget.</string>
 </resources>
 
 

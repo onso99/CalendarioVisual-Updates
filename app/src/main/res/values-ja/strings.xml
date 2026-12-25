@@ -541,6 +541,14 @@
     <string name="help_settings_tools_title">ツール</string>
     <string name="help_settings_tools_desc">データベースの修復、再同期、データのクリーンアップなどのメンテナンスユーティリティ。</string>
     <string name="help_action_settings">設定を開く</string>
+
+    <string name="help_card_widget_title">デスクトップウィジェット</string>
+    <string name="help_widget_cal_title">カレンダー</string>
+    <string name="help_widget_cal_desc">ウィジェットに表示するカレンダーを選択できます。</string>
+    <string name="help_widget_count_title">イベント数</string>
+    <string name="help_widget_count_desc">最大12件のイベントを選択できます。</string>
+    <string name="help_widget_style_title">スタイル</string>
+    <string name="help_widget_style_desc">ウィジェットのカスタマイズが可能です。</string>
 </resources>
 
 
