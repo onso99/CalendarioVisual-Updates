@@ -582,10 +582,12 @@
     <string name="help_pdf_format_desc">hay dos vistas, una horizontal (por defecto) y otra vertical con el listado de todos los eventos y notas del mes bajo el calendario. Se puede alternar entre color y monocromo.</string>
 
     <string name="help_card_wallet_title">Cartera (Wallet)</string>
-    <string name="help_wallet_p1">• Almacena entradas, billetes de transporte y tarjetas digitales (.pkpass o creados a mano).</string>
-    <string name="help_wallet_p2">• Permite personalizar colores, logotipos y reordenar las tarjetas con pulsación larga.</string>
-    <string name="help_wallet_p3">• Incorpora el estándar universal de deduplicación para actualizar billetes sin duplicados.</string>
-    <string name="help_action_cartera">Abrir Cartera</string>
+    <string name="help_wallet_events_title">Eventos</string>
+    <string name="help_wallet_events_desc">agrupa los pases de viaje, billetes y entradas importados mediante archivos .pkpass.</string>
+    <string name="help_wallet_perm_title">Permanentes</string>
+    <string name="help_wallet_perm_desc">agrupa las tarjetas de fidelización, abonos y pases digitales que no caducan. Desde el menú superior de tres puntos puedes crearlos manualmente o escaneando un código QR/barras, personalizarlos con colores y logotipos, y reordenarlos mediante una pulsación larga.</string>
+    <string name="help_wallet_expired_title">Caducados</string>
+    <string name="help_wallet_expired_desc">almacena de forma automática los pases de viaje cuya fecha de validez ha vencido. Cuando hay elementos en esta sección, el menú superior incluye la opción de borrado masivo de pases caducados.</string>
 </resources>
 
 

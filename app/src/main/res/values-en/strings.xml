@@ -570,10 +570,12 @@
     <string name="help_pdf_format_desc">there are two views: landscape (default) and portrait with the list of all events and notes of the month below the calendar. You can toggle between color and monochrome.</string>
 
     <string name="help_card_wallet_title">Wallet (Passes)</string>
-    <string name="help_wallet_p1">• Store tickets, transport passes, and digital cards (.pkpass or manually created).</string>
-    <string name="help_wallet_p2">• Customize colors, logos, and reorder cards with long press.</string>
-    <string name="help_wallet_p3">• Incorporates universal deduplication standard to update passes without duplicates.</string>
-    <string name="help_action_cartera">Open Wallet</string>
+    <string name="help_wallet_events_title">Events</string>
+    <string name="help_wallet_events_desc">groups travel passes, tickets, and passes imported via .pkpass files.</string>
+    <string name="help_wallet_perm_title">Permanent</string>
+    <string name="help_wallet_perm_desc">groups loyalty cards, season tickets, and digital passes that do not expire. From the top three-dot menu you can create them manually or by scanning a QR/barcode, customize them with colors and logos, and reorder them with a long press.</string>
+    <string name="help_wallet_expired_title">Expired</string>
+    <string name="help_wallet_expired_desc">automatically stores travel passes whose validity date has expired. When there are items in this section, the top menu includes the option for bulk deletion of expired passes.</string>
 </resources>
 
 

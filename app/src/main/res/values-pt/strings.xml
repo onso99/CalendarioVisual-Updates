@@ -577,6 +577,13 @@
     <string name="help_pdf_content_desc">são incluídos até um máximo de 7 eventos nas células do calendário e notas de rodapé.</string>
     <string name="help_pdf_format_title">Formato</string>
     <string name="help_pdf_format_desc">existem duas vistas, uma horizontal (por predefinição) e outra vertical com a lista de todos os eventos e notas do mês abaixo do calendário. É possível alternar entre cor e monocromático.</string>
+    <string name="help_card_wallet_title">Carteira (Wallet)</string>
+    <string name="help_wallet_events_title">Eventos</string>
+    <string name="help_wallet_events_desc">agrupa passes de viagem, bilhetes e entradas importados através de ficheiros .pkpass.</string>
+    <string name="help_wallet_perm_title">Permanentes</string>
+    <string name="help_wallet_perm_desc">agrupa cartões de fidelidade, passes de temporada e passes digitais que não expiram. A partir do menu superior de três pontos, pode criá-los manualmente ou digitalizando um código QR/de barras, personalizá-los com cores e logótipos, e reordená-los com um toque longo.</string>
+    <string name="help_wallet_expired_title">Expirados</string>
+    <string name="help_wallet_expired_desc">armazena automaticamente passes de viagem cuja data de validade tenha expirado. Quando há itens nesta seção, o menu superior inclui a opção de eliminação em massa de passes expirados.</string>
 </resources>
 
 

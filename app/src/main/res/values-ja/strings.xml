@@ -576,6 +576,13 @@
     <string name="help_pdf_content_desc">カレンダーのセルと脚注に最大7件のイベントが含まれます。</string>
     <string name="help_pdf_format_title">フォーマット</string>
     <string name="help_pdf_format_desc">横向き（デフォルト）と縦向きの2つの表示があり、縦向きではカレンダーの下に当月のすべてのイベントとメモのリストが表示されます。カラーとモノクロを切り替えることができます。</string>
+    <string name="help_card_wallet_title">ウォレット (Wallet)</string>
+    <string name="help_wallet_events_title">イベント</string>
+    <string name="help_wallet_events_desc">.pkpassファイルを介してインポートされた旅行パス、チケット、入場券をグループ化します。</string>
+    <string name="help_wallet_perm_title">永続パス</string>
+    <string name="help_wallet_perm_desc">有効期限のないポイントカード、定期券、デジタルパスをグループ化します。右上の3点メニューから手動作成、QR/バーコードスキャン、色やロゴのカスタマイズ、長押しによる並び替えが可能です。</string>
+    <string name="help_wallet_expired_title">期限切れ</string>
+    <string name="help_wallet_expired_desc">有効期限が切れた旅行パスを自動的に保存します。このセクションにアイテムがある場合、トップメニューに期限切れパスの一括削除オプションが含まれます。</string>
 </resources>
 
 

@@ -571,6 +571,13 @@
     <string name="help_holidays_multi_title">Multiselecció</string>
     <string name="help_holidays_multi_desc">permet seleccionar diversos elements per compartir-los, desar-los o esborrar-los.</string>
     <string name="help_action_festivos">Obrir Gestor de Festius</string>
+    <string name="help_card_wallet_title">Cartera (Wallet)</string>
+    <string name="help_wallet_events_title">Esdeveniments</string>
+    <string name="help_wallet_events_desc">agrupa els passis de viatge, bitllets i entrades importats mitjançant fitxers .pkpass.</string>
+    <string name="help_wallet_perm_title">Permanents</string>
+    <string name="help_wallet_perm_desc">agrupa les targetes de fidelització, abonaments i passis digitals que no caduquen. Des del menú superior de tres punts pots crear-los manualment o escanejant un codi QR/barres, personalitzar-los amb colors i logotips, i reordenar-los mitjançant una pulsació llarga.</string>
+    <string name="help_wallet_expired_title">Caducats</string>
+    <string name="help_wallet_expired_desc">emmagatzema de manera automàtica els passis de viatge la data de validesa dels quals ha vençut. Quan hi ha elements en aquesta secció, el menú superior inclou l\'opció d\'esborrat massiu de passis caducats.</string>
 </resources>
 
 

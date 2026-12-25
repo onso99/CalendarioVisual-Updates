@@ -577,6 +577,13 @@
     <string name="help_pdf_content_desc">sono inclusi fino a un massimo di 7 eventi nelle celle del calendario e note a piè di pagina.</string>
     <string name="help_pdf_format_title">Formato</string>
     <string name="help_pdf_format_desc">ci sono due viste: orizzontale (predefinita) e verticale con l\'elenco di tutti gli eventi e le note del mese sotto il calendario. È possibile alternare tra colore e monocromo.</string>
+    <string name="help_card_wallet_title">Portafoglio (Wallet)</string>
+    <string name="help_wallet_events_title">Eventi</string>
+    <string name="help_wallet_events_desc">raggruppa pass di viaggio, biglietti e pass importati tramite file .pkpass.</string>
+    <string name="help_wallet_perm_title">Permanenti</string>
+    <string name="help_wallet_perm_desc">raggruppa carte fedeltà, abbonamenti e pass digitali che non scadono. Dal menu in alto a tre punti puoi crearli manualmente o scansionando un codice QR/barre, personalizzarli con colori e loghi e riordinarli con una pressione prolungata.</string>
+    <string name="help_wallet_expired_title">Scaduti</string>
+    <string name="help_wallet_expired_desc">memorizza automaticamente i pass di viaggio la cui data di validità è scaduta. Quando ci sono elementi in questa sezione, il menu in alto include l\'opzione per l\'eliminazione massiva dei pass scaduti.</string>
 </resources>
 
 

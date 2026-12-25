@@ -576,6 +576,13 @@
     <string name="help_pdf_content_desc">日历单元格和脚注中最多包含 7 个事件。</string>
     <string name="help_pdf_format_title">格式</string>
     <string name="help_pdf_format_desc">有两种视图：横向（默认）和纵向（在日历下方列出当月的所有事件和笔记）。可以在彩色和单色之间切换。</string>
+    <string name="help_card_wallet_title">卡包 (Wallet)</string>
+    <string name="help_wallet_events_title">事件</string>
+    <string name="help_wallet_events_desc">对通过 .pkpass 文件导入的旅行通行证、车票和门票进行分组。</string>
+    <string name="help_wallet_perm_title">永久卡片</string>
+    <string name="help_wallet_perm_desc">对不过期的会员卡、季票和数字通行证进行分组。通过右上角的三点菜单，您可以手动创建、扫描二维码/条形码、自定义颜色和徽标，并通过长按重新排序。</string>
+    <string name="help_wallet_expired_title">已过期</string>
+    <string name="help_wallet_expired_desc">自动存储有效期已过的旅行通行证。当此部分有项目时，顶部菜单包含批量删除过期通行证的选项。</string>
 </resources>
 
 

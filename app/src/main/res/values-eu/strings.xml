@@ -575,6 +575,13 @@
     <string name="help_pdf_content_desc">gehienez 7 gertaera sartzen dira egutegiaren gelaxketan eta oin-oharretan.</string>
     <string name="help_pdf_format_title">Formatua</string>
     <string name="help_pdf_format_desc">bi ikuspegi daude: horizontala (lehenetsia) eta bertikala, hileko gertaera eta ohar guztien zerrendarekin egutegiaren azpian. Kolorearen eta monokromoaren artean txandakatu daiteke.</string>
+    <string name="help_card_wallet_title">Zorroa (Wallet)</string>
+    <string name="help_wallet_events_title">Gertaerak</string>
+    <string name="help_wallet_events_desc">.pkpass fitxategien bidez inportatutako bidaia-paseak, sarrerak eta txartelak biltzen ditu.</string>
+    <string name="help_wallet_perm_title">Iraunkorrak</string>
+    <string name="help_wallet_perm_desc">leialtasun-txartelak, abonuak eta iraungitzen ez diren pase digitalak biltzen ditu. Goiko hiru puntuen menutik eskuz sor ditzakezu edo QR/barra-kode bat eskaneatuz, kolore eta logotipoekin pertsonalizatu, eta sakatze luze baten bidez berrordenatu.</string>
+    <string name="help_wallet_expired_title">Iraungita</string>
+    <string name="help_wallet_expired_desc">baliozkotasun-data amaitu zaion bidaia-paseak automatikoki gordetzen ditu. Atal honetan elementuak daudenean, goiko menuak pase iraungiak masiboki ezabatzeko aukera eskaintzen du.</string>
 </resources>
 
 

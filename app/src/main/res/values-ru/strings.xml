@@ -576,6 +576,13 @@
     <string name="help_pdf_content_desc">в ячейки календаря и сноски включено до 7 событий.</string>
     <string name="help_pdf_format_title">Формат</string>
     <string name="help_pdf_format_desc">есть два вида: альбомный (по умолчанию) и портретный со списком всех событий и заметок месяца под календарем. Можно переключаться между цветом и монохромом.</string>
+    <string name="help_card_wallet_title">Кошелек (Wallet)</string>
+    <string name="help_wallet_events_title">События</string>
+    <string name="help_wallet_events_desc">группирует проездные билеты, билеты и пропуска, импортированные через файлы .pkpass.</string>
+    <string name="help_wallet_perm_title">Постоянные</string>
+    <string name="help_wallet_perm_desc">группирует карты лояльности, проездные и цифровые пропуска, которые не сгорают. В верхнем меню с тремя точками вы можете создать их вручную или сканируя QR/штрих-код, настроить цвета и логотипы, а также изменить порядок долгим нажатием.</string>
+    <string name="help_wallet_expired_title">Просроченные</string>
+    <string name="help_wallet_expired_desc">автоматически сохраняет проездные билеты с истекшим сроком действия. Когда в этом разделе есть элементы, верхнее меню включает опцию массового удаления просроченных пропусков.</string>
 </resources>
 
 

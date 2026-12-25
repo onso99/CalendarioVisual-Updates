@@ -1,3 +1,5 @@
+2026-12-25 - v3.10.40 Ayuda: Cartera (Wallet)
+2026-12-25 - v3.10.39 Ayuda: Generación de PDF
 2026-12-25 - v3.10.38 Ayuda: Gestor de festivos
 2026-12-25 - v3.10.37 Ayuda: Eventos y Notas
 2026-12-25 - v3.10.36 Ayuda: Widget de Escritorio

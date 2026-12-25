@@ -576,6 +576,13 @@
     <string name="help_pdf_content_desc">jusqu\'à un maximum de 7 événements sont inclus dans les cellules du calendrier et les notes de bas de page.</string>
     <string name="help_pdf_format_title">Format</string>
     <string name="help_pdf_format_desc">il existe deux vues : paysage (par défaut) et portrait avec la liste de tous les événements et notes du mois sous le calendrier. Vous pouvez basculer entre couleur et monochrome.</string>
+    <string name="help_card_wallet_title">Portefeuille (Wallet)</string>
+    <string name="help_wallet_events_title">Événements</string>
+    <string name="help_wallet_events_desc">regroupe les passes de voyage, billets et entrées importés via des fichiers .pkpass.</string>
+    <string name="help_wallet_perm_title">Permanents</string>
+    <string name="help_wallet_perm_desc">regroupe les cartes de fidélité, abonnements et passes numériques qui n\'expirent pas. Depuis le menu supérieur à trois points, vous pouvez les créer manuellement ou en scannant un code QR/barres, les personnaliser avec des couleurs et des logos, et les réordonner par appui long.</string>
+    <string name="help_wallet_expired_title">Expirés</string>
+    <string name="help_wallet_expired_desc">stocke automatiquement les passes de voyage dont la date de validité a expiré. Lorsqu\'il y a des éléments dans cette section, le menu supérieur inclut l\'option de suppression en masse des passes expirés.</string>
 </resources>
 
 

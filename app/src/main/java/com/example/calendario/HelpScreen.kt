@@ -42,8 +42,7 @@ import com.example.calendario.ui.theme.CalendarioTheme
 fun HelpScreen(
     onBackPress: () -> Unit,
     onOpenPermissions: () -> Unit = {},
-    onOpenCalendars: () -> Unit = {},
-    onNavigateToCartera: () -> Unit = {}
+    onOpenCalendars: () -> Unit = {}
 ) {
     val context = LocalContext.current
     val hasReadCalendar = remember {
@@ -549,14 +548,53 @@ fun HelpScreen(
             // 7. Cartera (Wallet)
             HelpCard(
                 title = stringResource(id = R.string.help_card_wallet_title),
-                icon = Icons.Default.CardMembership,
-                actionText = stringResource(id = R.string.help_action_cartera),
-                onActionClick = onNavigateToCartera
+                icon = Icons.Default.CardMembership
             ) {
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(stringResource(id = R.string.help_wallet_p1), fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
-                    Text(stringResource(id = R.string.help_wallet_p2), fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
-                    Text(stringResource(id = R.string.help_wallet_p3), fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    // Eventos
+                    Text(
+                        text = buildAnnotatedString {
+                            withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) {
+                                append(stringResource(id = R.string.help_wallet_events_title))
+                                append(": ")
+                            }
+                            append(stringResource(id = R.string.help_wallet_events_desc))
+                        },
+                        fontSize = 13.sp,
+                        lineHeight = 18.sp,
+                        color = CalendarioTheme.colors.textSystem,
+                        modifier = Modifier.padding(horizontal = 4.dp)
+                    )
+
+                    // Permanentes
+                    Text(
+                        text = buildAnnotatedString {
+                            withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) {
+                                append(stringResource(id = R.string.help_wallet_perm_title))
+                                append(": ")
+                            }
+                            append(stringResource(id = R.string.help_wallet_perm_desc))
+                        },
+                        fontSize = 13.sp,
+                        lineHeight = 18.sp,
+                        color = CalendarioTheme.colors.textSystem,
+                        modifier = Modifier.padding(horizontal = 4.dp)
+                    )
+
+                    // Caducados
+                    Text(
+                        text = buildAnnotatedString {
+                            withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) {
+                                append(stringResource(id = R.string.help_wallet_expired_title))
+                                append(": ")
+                            }
+                            append(stringResource(id = R.string.help_wallet_expired_desc))
+                        },
+                        fontSize = 13.sp,
+                        lineHeight = 18.sp,
+                        color = CalendarioTheme.colors.textSystem,
+                        modifier = Modifier.padding(horizontal = 4.dp)
+                    )
                 }
             }
         }
