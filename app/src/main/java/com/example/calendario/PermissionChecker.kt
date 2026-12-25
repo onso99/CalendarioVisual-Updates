@@ -24,27 +24,41 @@ enum class PermissionStatus {
 object PermissionChecker {
 
     fun getGoogleDriveStatus(context: Context): PermissionStatus {
-        val account = GoogleSignIn.getLastSignedInAccount(context)
-        val hasScope = account != null && GoogleSignIn.hasPermissions(account, Scope(DriveScopes.DRIVE_APPDATA))
-        return if (hasScope) PermissionStatus.GRANTED else PermissionStatus.DENIED
+        return try {
+            val account = GoogleSignIn.getLastSignedInAccount(context)
+            val hasScope = account != null && GoogleSignIn.hasPermissions(account, Scope(DriveScopes.DRIVE_APPDATA))
+            if (hasScope) PermissionStatus.GRANTED else PermissionStatus.DENIED
+        } catch (e: Throwable) {
+            Log.e("PermissionChecker", "Error checking Google Drive status", e)
+            PermissionStatus.DENIED
+        }
     }
 
     fun getCalendarStatus(context: Context): PermissionStatus {
-        val hasRead = ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CALENDAR) == PackageManager.PERMISSION_GRANTED
-        val hasWrite = ContextCompat.checkSelfPermission(context, Manifest.permission.WRITE_CALENDAR) == PackageManager.PERMISSION_GRANTED
-        return if (hasRead && hasWrite) PermissionStatus.GRANTED else PermissionStatus.DENIED
+        return try {
+            val hasRead = ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CALENDAR) == PackageManager.PERMISSION_GRANTED
+            val hasWrite = ContextCompat.checkSelfPermission(context, Manifest.permission.WRITE_CALENDAR) == PackageManager.PERMISSION_GRANTED
+            if (hasRead && hasWrite) PermissionStatus.GRANTED else PermissionStatus.DENIED
+        } catch (e: Throwable) {
+            Log.e("PermissionChecker", "Error checking calendar status", e)
+            PermissionStatus.DENIED
+        }
     }
 
     fun getNotificationsStatus(context: Context): PermissionStatus {
-        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            if (ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) {
-                PermissionStatus.GRANTED
+        return try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                if (ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) {
+                    PermissionStatus.GRANTED
+                } else {
+                    PermissionStatus.DENIED
+                }
             } else {
-                PermissionStatus.DENIED
+                PermissionStatus.GRANTED
             }
-        } else {
-            // En versiones anteriores a Android 13 se asume concedido por defecto tras instalación
-            PermissionStatus.GRANTED
+        } catch (e: Throwable) {
+            Log.e("PermissionChecker", "Error checking notifications status", e)
+            PermissionStatus.DENIED
         }
     }
 
@@ -53,32 +67,50 @@ object PermissionChecker {
             val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as? AlarmManager
             
             // 1. Check Exact Alarms (Android 12+)
-            val canScheduleExact = Build.VERSION.SDK_INT < Build.VERSION_CODES.S || (alarmManager?.canScheduleExactAlarms() == true)
+            val canScheduleExact = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                alarmManager?.canScheduleExactAlarms() == true
+            } else {
+                true
+            }
 
             // 2. Check Full Screen Intent (Android 14+)
-            val canUseFullScreen = Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE || ((context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager)?.canUseFullScreenIntent() == true)
+            val canUseFullScreen = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
+                notificationManager?.canUseFullScreenIntent() == true
+            } else {
+                true
+            }
 
             if (canScheduleExact && canUseFullScreen) PermissionStatus.GRANTED else PermissionStatus.DENIED
-        } catch (e: Exception) {
+        } catch (e: Throwable) {
             Log.e("PermissionChecker", "Error checking alarm status", e)
             PermissionStatus.DENIED
         }
     }
 
     fun getBatteryOptimizationStatus(context: Context): PermissionStatus {
-        val powerManager = context.getSystemService(Context.POWER_SERVICE) as? PowerManager
-        return if (powerManager?.isIgnoringBatteryOptimizations(context.packageName) == true) {
-            PermissionStatus.GRANTED
-        } else {
+        return try {
+            val powerManager = context.getSystemService(Context.POWER_SERVICE) as? PowerManager
+            if (powerManager?.isIgnoringBatteryOptimizations(context.packageName) == true) {
+                PermissionStatus.GRANTED
+            } else {
+                PermissionStatus.DENIED
+            }
+        } catch (e: Throwable) {
+            Log.e("PermissionChecker", "Error checking battery optimization status", e)
             PermissionStatus.DENIED
         }
     }
 
     fun getInstallPackagesStatus(context: Context): PermissionStatus {
         return try {
-            val canInstall = context.packageManager.canRequestPackageInstalls()
+            val canInstall = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                context.packageManager.canRequestPackageInstalls()
+            } else {
+                true
+            }
             if (canInstall) PermissionStatus.GRANTED else PermissionStatus.DENIED
-        } catch (e: Exception) {
+        } catch (e: Throwable) {
             Log.e("PermissionChecker", "Error checking install packages status", e)
             PermissionStatus.DENIED
         }

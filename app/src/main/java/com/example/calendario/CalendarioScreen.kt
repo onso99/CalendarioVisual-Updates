@@ -1,17 +1,13 @@
 package com.example.calendario
 
-import android.annotation.SuppressLint
 import android.Manifest
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
-import android.net.Uri
-import android.provider.Settings
 import android.widget.Toast
 import androidx.core.content.edit
-import androidx.core.net.toUri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.animateFloatAsState
@@ -92,29 +88,7 @@ private fun getActualFirstDayOfWeek(context: Context): DayOfWeek {
     }
 }
 
-sealed interface ActiveModal {
-    data object Settings : ActiveModal
-    data object BundledThemes : ActiveModal
-    data object WidgetStyle : ActiveModal
-    data class HolidayManager(val initialFestivo: Festivo? = null) : ActiveModal
-    data object SpecialEvents : ActiveModal
-    data object History : ActiveModal
-    data object ManageCalendars : ActiveModal
-    data object PdfExport : ActiveModal
-    data object Backup : ActiveModal
-    data object WidgetLog : ActiveModal
-    data object BackupHistory : ActiveModal
-    data object Help : ActiveModal
-    data object Search : ActiveModal
-    data object Cartera : ActiveModal
-    data class AddEditEvent(val date: LocalDate?, val eventToEdit: Festivo? = null) : ActiveModal
-    data class DayEvents(val date: LocalDate, val events: List<Festivo>) : ActiveModal
-    data class EventInfo(val event: Festivo) : ActiveModal
-    data class ReadOnlyEvent(val event: Festivo) : ActiveModal
-    data class DeleteOrphan(val event: Festivo) : ActiveModal
-    data object SelectCalendars : ActiveModal
-    data object GoToYear : ActiveModal
-}
+
 
 @Composable
 fun CalendarioScreen(
@@ -178,7 +152,7 @@ fun CalendarioScreen(
     var eventForInfoDialog by remember { mutableStateOf<Festivo?>(null) }
     var showHistoryScreen by remember { mutableStateOf(false) }
     var showManageCalendarsScreen by remember { mutableStateOf(false) }
-    var showHelpPermissionsDialog by remember { mutableStateOf(false) }
+    var showPermissionsScreen by remember { mutableStateOf(false) }
     var showPdfExportScreen by remember { mutableStateOf(false) }
     var showBackupScreen by remember { mutableStateOf(false) }
     var updateCheckTrigger by remember { mutableIntStateOf(0) }
@@ -280,13 +254,18 @@ fun CalendarioScreen(
             onBackPress = { showHelpScreen = false },
             onOpenPermissions = {
                 showHelpScreen = false
-                showHelpPermissionsDialog = true
+                showPermissionsScreen = true
             },
             onOpenCalendars = {
                 showHelpScreen = false
                 showManageCalendarsScreen = true
             }
         )
+        return
+    }
+
+    if (showPermissionsScreen) {
+        PermissionsScreen(onBackPress = { showPermissionsScreen = false })
         return
     }
 
@@ -387,43 +366,7 @@ fun CalendarioScreen(
     }
 
 
-    @Suppress("UNUSED_VARIABLE")
-    val activeModal: ActiveModal? by remember(
-        showSettingsScreen, showBundledThemesScreen, showWidgetStyleScreen,
-        showHolidayManagerScreen, showSpecialEventsScreen, showHistoryScreen, showManageCalendarsScreen,
-        showPdfExportScreen, showBackupScreen, showWidgetLogScreen, showBackupHistoryScreen,
-        showHelpScreen, isSearchActive, showCarteraScreen, showAddEventScreen, showSelectCalendarsDialog,
-        showDayEventsDialog, selectedDateForDialog, eventsForDialog, showReadOnlyDialog,
-        eventForReadOnlyDialog, showDeleteOrphanDialog, eventToDeleteOrphan, holidayForManager,
-        eventForInfoDialog, showGoToYearDialog
-    ) {
-        derivedStateOf {
-            when {
-                showSettingsScreen -> ActiveModal.Settings
-                showBundledThemesScreen -> ActiveModal.BundledThemes
-                showWidgetStyleScreen -> ActiveModal.WidgetStyle
-                showHolidayManagerScreen -> ActiveModal.HolidayManager(holidayForManager)
-                showSpecialEventsScreen -> ActiveModal.SpecialEvents
-                showHistoryScreen -> ActiveModal.History
-                showManageCalendarsScreen -> ActiveModal.ManageCalendars
-                showPdfExportScreen -> ActiveModal.PdfExport
-                showBackupScreen -> ActiveModal.Backup
-                showWidgetLogScreen -> ActiveModal.WidgetLog
-                showBackupHistoryScreen -> ActiveModal.BackupHistory
-                showHelpScreen -> ActiveModal.Help
-                showCarteraScreen -> ActiveModal.Cartera
-                isSearchActive -> ActiveModal.Search
-                showAddEventScreen -> ActiveModal.AddEditEvent(dateForNewEvent, eventToEdit)
-                showSelectCalendarsDialog -> ActiveModal.SelectCalendars
-                showDayEventsDialog && selectedDateForDialog != null -> ActiveModal.DayEvents(selectedDateForDialog!!, eventsForDialog)
-                showReadOnlyDialog && eventForReadOnlyDialog != null -> ActiveModal.ReadOnlyEvent(eventForReadOnlyDialog!!)
-                showDeleteOrphanDialog && eventToDeleteOrphan != null -> ActiveModal.DeleteOrphan(eventToDeleteOrphan!!)
-                eventForInfoDialog != null -> ActiveModal.EventInfo(eventForInfoDialog!!)
-                showGoToYearDialog -> ActiveModal.GoToYear
-                else -> null
-            }
-        }
-    }
+
 
     LaunchedEffect(uiState.hasCalendarPermission) {
         if (uiState.hasCalendarPermission) {
@@ -480,60 +423,6 @@ fun CalendarioScreen(
             },
             onSetFavorite = viewModel::setFavoriteCalendar,
             onRefreshCalendars = viewModel::refreshAvailableCalendars
-        )
-    }
-
-    if (showHelpPermissionsDialog) {
-        PermissionsDialog(
-            calStatus = PermissionChecker.getCalendarStatus(context),
-            notifStatus = PermissionChecker.getNotificationsStatus(context),
-            alarmStatus = PermissionChecker.getAlarmsStatus(context),
-            driveStatus = PermissionChecker.getGoogleDriveStatus(context),
-            batteryStatus = PermissionChecker.getBatteryOptimizationStatus(context),
-            installStatus = PermissionChecker.getInstallPackagesStatus(context),
-            onDismiss = { showHelpPermissionsDialog = false },
-            onFix = { type ->
-                when (type) {
-                    "calendar", "notifications" -> {
-                        val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply { data = Uri.fromParts("package", context.packageName, null) }
-                        context.startActivity(intent)
-                    }
-                    "alarms" -> {
-                        val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as? android.app.AlarmManager
-                        val canScheduleExact = android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.S || (alarmManager?.canScheduleExactAlarms() == true)
-
-                        if (!canScheduleExact) {
-                            @SuppressLint("NewApi")
-                            val intent = Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM).apply { data = Uri.fromParts("package", context.packageName, null) }
-                            context.startActivity(intent)
-                        } else {
-                            try {
-                                @SuppressLint("NewApi")
-                                val intent = Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT).apply { data = Uri.fromParts("package", context.packageName, null) }
-                                context.startActivity(intent)
-                            } catch (_: Exception) {
-                                val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply { data = Uri.fromParts("package", context.packageName, null) }
-                                context.startActivity(intent)
-                            }
-                        }
-                    }
-                    "battery" -> {
-                        val powerManager = context.getSystemService(Context.POWER_SERVICE) as android.os.PowerManager
-                        if (powerManager.isIgnoringBatteryOptimizations(context.packageName)) {
-                            val intent = Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
-                            context.startActivity(intent)
-                        } else {
-                            @SuppressLint("BatteryLife")
-                            val intent = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS).apply { data = "package:${context.packageName}".toUri() }
-                            context.startActivity(intent)
-                        }
-                    }
-                    else -> {
-                        val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply { data = Uri.fromParts("package", context.packageName, null) }
-                        context.startActivity(intent)
-                    }
-                }
-            }
         )
     }
 

@@ -112,7 +112,7 @@ fun SettingsScreen(
     var showAlarmConfigDialog by remember { mutableStateOf(false) }
     var showBundledThemesDialog by remember { mutableStateOf(false) }
     var showWidgetCalendarDialog by remember { mutableStateOf(false) }
-    var showPermissionsDialog by remember { mutableStateOf(false) }
+    var showPermissionsScreen by remember { mutableStateOf(false) }
     var showLanguageDialog by remember { mutableStateOf(false) }
     var isChangingLanguage by remember { mutableStateOf(false) }
     var isWalletInHeader by remember {
@@ -270,6 +270,11 @@ fun SettingsScreen(
         PermissionChecker.getOverallPermissionPointColor(context)
     }
 
+    if (showPermissionsScreen) {
+        PermissionsScreen(onBackPress = { showPermissionsScreen = false })
+        return
+    }
+
     AppScreen(
         title = stringResource(id = R.string.settings),
         onBackClick = onBackPress
@@ -277,7 +282,7 @@ fun SettingsScreen(
         Column(modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp)) {
             SectionTitle(text = stringResource(id = R.string.general), isFirst = true)
             Column(modifier = Modifier.clip(RoundedCornerShape(16.dp)).background(getThemeCardBackground())) {
-                Row(modifier = Modifier.fillMaxWidth().height(52.dp).clickable { showPermissionsDialog = true }.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(modifier = Modifier.fillMaxWidth().height(52.dp).clickable { showPermissionsScreen = true }.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(stringResource(id = R.string.system_permissions), color = CalendarioTheme.colors.textSystem, fontSize = 16.sp)
                     Spacer(modifier = Modifier.weight(1f))
                     Box(modifier = Modifier.size(10.dp).background(permissionPointColor, CircleShape))
@@ -660,72 +665,6 @@ fun SettingsScreen(
             ) 
         }
 
-        if (showPermissionsDialog) {
-            PermissionsDialog(
-                calStatus = PermissionChecker.getCalendarStatus(context),
-                notifStatus = PermissionChecker.getNotificationsStatus(context),
-                alarmStatus = PermissionChecker.getAlarmsStatus(context),
-                driveStatus = PermissionChecker.getGoogleDriveStatus(context),
-                batteryStatus = PermissionChecker.getBatteryOptimizationStatus(context),
-                installStatus = PermissionChecker.getInstallPackagesStatus(context),
-                onDismiss = { showPermissionsDialog = false },
-                onFix = { type ->
-                    when (type) {
-                        "calendar", "notifications" -> {
-                            val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply { data = Uri.fromParts("package", context.packageName, null) }
-                            context.startActivity(intent)
-                        }
-                        "alarms" -> {
-                            val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as? android.app.AlarmManager
-                            val canScheduleExact = Build.VERSION.SDK_INT < Build.VERSION_CODES.S || (alarmManager?.canScheduleExactAlarms() == true)
-
-                            if (!canScheduleExact) {
-                                @SuppressLint("NewApi")
-                                val intent = Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM).apply { data = Uri.fromParts("package", context.packageName, null) }
-                                context.startActivity(intent)
-                            } else {
-                                try {
-                                    @SuppressLint("NewApi")
-                                    val intent = Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT).apply { data = Uri.fromParts("package", context.packageName, null) }
-                                    context.startActivity(intent)
-                                } catch (_: Exception) {
-                                    val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply { data = Uri.fromParts("package", context.packageName, null) }
-                                    context.startActivity(intent)
-                                }
-                            }
-                        }
-                        "drive" -> {
-                            val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
-                                .requestEmail()
-                                .requestScopes(Scope(DriveScopes.DRIVE_APPDATA))
-                                .build()
-                            googleSignInLauncher.launch(GoogleSignIn.getClient(context, gso).signInIntent)
-                        }
-                        "battery" -> {
-                            val powerManager = context.getSystemService(Context.POWER_SERVICE) as PowerManager
-                            if (powerManager.isIgnoringBatteryOptimizations(context.packageName)) {
-                                val intent = Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
-                                context.startActivity(intent)
-                            } else {
-                                @SuppressLint("BatteryLife")
-                                val intent = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS).apply { data = Uri.fromParts("package", context.packageName, null) }
-                                context.startActivity(intent)
-                            }
-                        }
-                        "install" -> {
-                            val intent = Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES).apply { data = Uri.fromParts("package", context.packageName, null) }
-                            try {
-                                context.startActivity(intent)
-                            } catch (_: Exception) {
-                                val appDetailsIntent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply { data = Uri.fromParts("package", context.packageName, null) }
-                                context.startActivity(appDetailsIntent)
-                            }
-                        }
-                    }
-                }
-            )
-        }
-
         if (showAboutDetailDialog) {
             AboutDetailDialog(onDismiss = { showAboutDetailDialog = false })
         }
@@ -1066,32 +1005,3 @@ private fun getFileName(context: Context, uri: Uri): String {
 }
 
 fun truncateThemeName(name: String, limit: Int): String = if (name.length > limit) name.take(limit - 3) + "..." else name
-
-@Composable
-internal fun PermissionsDialog(calStatus: PermissionStatus, notifStatus: PermissionStatus, alarmStatus: PermissionStatus, driveStatus: PermissionStatus, batteryStatus: PermissionStatus, installStatus: PermissionStatus, onDismiss: () -> Unit, onFix: (String) -> Unit) {
-    AppDialog(
-        onDismissRequest = onDismiss,
-        title = stringResource(id = R.string.permissions_dialog_title),
-        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(id = R.string.close), color = CalendarioTheme.colors.textSystem) } }
-    ) {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { 
-            PermissionRow(label = stringResource(id = R.string.calendar_permission_label), status = calStatus, fixLabel = if (calStatus == PermissionStatus.GRANTED) stringResource(R.string.status_granted) else stringResource(R.string.status_denied), onFix = { onFix("calendar") })
-            PermissionRow(label = stringResource(id = R.string.notifications_permission_label), status = notifStatus, fixLabel = if (notifStatus == PermissionStatus.GRANTED) stringResource(R.string.status_granted_f) else stringResource(R.string.status_denied), onFix = { onFix("notifications") })
-            PermissionRow(label = stringResource(id = R.string.alarms_permission_label), status = alarmStatus, fixLabel = if (alarmStatus == PermissionStatus.GRANTED) stringResource(R.string.status_full_screen) else stringResource(R.string.status_no_full_screen), onFix = { onFix("alarms") })
-            PermissionRow(label = stringResource(id = R.string.google_drive_permission_label), status = driveStatus, fixLabel = if (driveStatus == PermissionStatus.GRANTED) stringResource(R.string.status_linked) else stringResource(R.string.status_unlinked), onFix = { onFix("drive") })
-            PermissionRow(label = stringResource(id = R.string.battery_optimization_label), status = batteryStatus, fixLabel = if (batteryStatus == PermissionStatus.GRANTED) stringResource(R.string.status_unrestricted) else stringResource(R.string.status_optimized), onFix = { onFix("battery") }) 
-            PermissionRow(label = stringResource(id = R.string.permission_install_packages_label), status = installStatus, fixLabel = if (installStatus == PermissionStatus.GRANTED) stringResource(R.string.status_granted) else stringResource(R.string.status_denied), onFix = { onFix("install") })
-        } 
-    }
-}
-
-@Composable
-private fun PermissionRow(label: String, status: PermissionStatus, fixLabel: String, onFix: () -> Unit) {
-    Row(modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(12.dp)) { 
-        Box(modifier = Modifier.padding(top = 6.dp).size(10.dp).background(if (status == PermissionStatus.GRANTED) Color.Green else Color.Red, CircleShape))
-        Column(modifier = Modifier.weight(1f)) { 
-            Text(text = label, color = CalendarioTheme.colors.textSystem, fontSize = 15.sp, lineHeight = 20.sp)
-            Text(text = fixLabel, color = if (status == PermissionStatus.DENIED) MaterialTheme.colorScheme.primary else CalendarioTheme.colors.textSystem.copy(alpha = 0.5f), fontWeight = if (status == PermissionStatus.DENIED) FontWeight.Bold else FontWeight.Normal, fontSize = 13.sp, modifier = Modifier.clickable { onFix() }.padding(vertical = 2.dp)) 
-        } 
-    }
-}

@@ -576,6 +576,22 @@
     <string name="help_wallet_perm_desc">groups loyalty cards, season tickets, and digital passes that do not expire. From the top three-dot menu you can create them manually or by scanning a QR/barcode, customize them with colors and logos, and reorder them with a long press.</string>
     <string name="help_wallet_expired_title">Expired</string>
     <string name="help_wallet_expired_desc">automatically stores travel passes whose validity date has expired. When there are items in this section, the top menu includes the option for bulk deletion of expired passes.</string>
+
+    <string name="permissions_screen_title">Permission Status</string>
+    <string name="permissions_overall_ok">All permissions are configured correctly.</string>
+    <string name="permissions_overall_pending">Pending permissions detected. Tap marked items to ensure proper operation of calendar and alarms.</string>
+    <string name="permissions_group_essential">Essential Permissions</string>
+    <string name="permissions_group_alarms">Alarms and Notifications</string>
+    <string name="permissions_group_services">Additional Services</string>
+    <string name="permission_calendar_desc">Required to read Google appointments and save new events on the device.</string>
+    <string name="permission_notifications_desc">Displays visual alerts and banners in status bar when an event is due.</string>
+    <string name="permission_alarms_desc">Ensures alarms and reminders fire with exact minute precision.</string>
+    <string name="permission_battery_desc">Prevents system from freezing background alarms and tasks during battery saver mode.</string>
+    <string name="permission_drive_desc">Allows linking your Google account for automatic cloud backups.</string>
+    <string name="permission_install_desc">Allows checking and installing APK application updates directly.</string>
+    <string name="action_grant_permission">Grant</string>
+    <string name="action_adjust_permission">Adjust</string>
+    <string name="action_link_drive">Link</string>
 </resources>
 
 

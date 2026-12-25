@@ -588,6 +588,22 @@
     <string name="help_wallet_perm_desc">agrupa las tarjetas de fidelización, abonos y pases digitales que no caducan. Desde el menú superior de tres puntos puedes crearlos manualmente o escaneando un código QR/barras, personalizarlos con colores y logotipos, y reordenarlos mediante una pulsación larga.</string>
     <string name="help_wallet_expired_title">Caducados</string>
     <string name="help_wallet_expired_desc">almacena de forma automática los pases de viaje cuya fecha de validez ha vencido. Cuando hay elementos en esta sección, el menú superior incluye la opción de borrado masivo de pases caducados.</string>
+
+    <string name="permissions_screen_title">Estado de Permisos</string>
+    <string name="permissions_overall_ok">Todos los permisos están configurados correctamente.</string>
+    <string name="permissions_overall_pending">Hay permisos pendientes. Toca en los elementos marcados para garantizar el correcto funcionamiento de la agenda y las alarmas.</string>
+    <string name="permissions_group_essential">Permisos Esenciales</string>
+    <string name="permissions_group_alarms">Alarmas y Notificaciones</string>
+    <string name="permissions_group_services">Servicios Adicionales</string>
+    <string name="permission_calendar_desc">Necesario para leer tus citas de Google y guardar nuevos eventos en el dispositivo.</string>
+    <string name="permission_notifications_desc">Muestra avisos visuales y alertas en la barra de estado cuando vence un evento.</string>
+    <string name="permission_alarms_desc">Garantiza que las alarmas y recordatorios suenen con precisión exacta de minutos.</string>
+    <string name="permission_battery_desc">Evita que el sistema congele las alarmas y tareas en segundo plano para ahorrar batería.</string>
+    <string name="permission_drive_desc">Permite vincular tu cuenta para copias de seguridad automáticas en la nube.</string>
+    <string name="permission_install_desc">Permite comprobar e instalar directamente actualizaciones APK de la aplicación.</string>
+    <string name="action_grant_permission">Conceder</string>
+    <string name="action_adjust_permission">Ajustar</string>
+    <string name="action_link_drive">Vincular</string>
 </resources>
 
 
