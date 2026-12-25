@@ -560,6 +560,15 @@
     <string name="help_events_search_desc">egutegian edozein gertaera edo ohar aurki daiteke gako-hitzen bidez uneko hilabetean/urtean edo edozein datatan, elementuen multihautaketa baimenduz partekatzeko, gordetzeko edo ezabatzeko.</string>
     <string name="help_events_filter_title">Zerrenda iragazkia</string>
     <string name="help_events_filter_desc">hilabeteko gertaera guztiak edo bakarrik zain daudenak bistaratzearen artean txandakatzeko aukera ematen du.</string>
+
+    <string name="help_card_holidays_title">Jai-egun kudeatzailea</string>
+    <string name="help_holidays_local_title">Tokiko jaiegunak</string>
+    <string name="help_holidays_local_desc">jaiegun pertsonalizatuak gehitzeko aukera ematen du hileko eta urteko egutegietan nabarmenduta ager daitezen.</string>
+    <string name="help_holidays_work_title">Lanegunak markatu</string>
+    <string name="help_holidays_work_desc">jaiegun ofizialen egutegiak sartzen badira, tokiko jaieguna ez den edozein data lanegun gisa markatzea ahalbidetzen du.</string>
+    <string name="help_holidays_multi_title">Multihautaketa</string>
+    <string name="help_holidays_multi_desc">hainbat elementu hautatzeko aukera ematen du partekatzeko, gordetzeko edo ezabatzeko.</string>
+    <string name="help_action_festivos">Ireki Jai-egun kudeatzailea</string>
 </resources>
 
 

@@ -555,8 +555,12 @@
     <string name="help_events_filter_desc">allows toggling between viewing all month events or only pending ones.</string>
 
     <string name="help_card_holidays_title">Holiday Manager</string>
-    <string name="help_holidays_p1">• Mark specific days as holidays or working days, differentiating between manual adjustments and Google events.</string>
-    <string name="help_holidays_p2">• Features a section for past holidays organized by year for quick consultation.</string>
+    <string name="help_holidays_local_title">Local holidays</string>
+    <string name="help_holidays_local_desc">allows adding custom holidays to be highlighted in monthly and yearly calendars.</string>
+    <string name="help_holidays_work_title">Mark as working days</string>
+    <string name="help_holidays_work_desc">if official holiday calendars are included, allows marking any date that is not a local holiday as a working day.</string>
+    <string name="help_holidays_multi_title">Multi-selection</string>
+    <string name="help_holidays_multi_desc">allows selecting multiple items to share, save, or delete them.</string>
     <string name="help_action_festivos">Open Holiday Manager</string>
 
     <string name="help_card_pdf_title">PDF Generation</string>

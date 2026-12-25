@@ -562,6 +562,15 @@
     <string name="help_events_search_desc">è possibile individuare qualsiasi evento o nota in agenda tramite parole chiave nel mese/anno corrente o in qualsiasi data, consentendo la multiselezione di elementi per condividerli, salvarli o eliminarli.</string>
     <string name="help_events_filter_title">Filtro elenco</string>
     <string name="help_events_filter_desc">consente di alternare tra la visualizzazione di tutti gli eventi del mese o solo di quelli in sospeso.</string>
+
+    <string name="help_card_holidays_title">Gestore festività</string>
+    <string name="help_holidays_local_title">Festività locali</string>
+    <string name="help_holidays_local_desc">consente di aggiungere festività personalizzate in modo che appaiano evidenziate nei calendari mensili e annuali.</string>
+    <string name="help_holidays_work_title">Contrassegna come lavorativi</string>
+    <string name="help_holidays_work_desc">se sono inclusi calendari di festività ufficiali, consente di contrassegnare come giorno lavorativo qualsiasi data che non sia una festività locale.</string>
+    <string name="help_holidays_multi_title">Multiselezione</string>
+    <string name="help_holidays_multi_desc">consente di selezionare più elementi per condividerli, salvarli o eliminarli.</string>
+    <string name="help_action_festivos">Apri Gestore festività</string>
 </resources>
 
 

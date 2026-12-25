@@ -562,6 +562,15 @@
     <string name="help_events_search_desc">pódese localizar calquera evento ou nota na axenda mediante palabras clave no mes/ano actual ou en calquera data, permitindo a multiselección de elementos para compartilos, gardalos ou eliminalos.</string>
     <string name="help_events_filter_title">Filtro de lista</string>
     <string name="help_events_filter_desc">permite alternar entre visualizar todos os eventos do mes ou unicamente os pendentes.</string>
+
+    <string name="help_card_holidays_title">Xestor de Festivos</string>
+    <string name="help_holidays_local_title">Festivos locais</string>
+    <string name="help_holidays_local_desc">permite engadir festivos personalizados para que aparezan destacados nos calendarios mensual e anual.</string>
+    <string name="help_holidays_work_title">Marcar laborables</string>
+    <string name="help_holidays_work_desc">se se incorporan calendarios de festivos oficiais, permite marcar como día laborable calquera data que non sexa festividade local.</string>
+    <string name="help_holidays_multi_title">Multiselección</string>
+    <string name="help_holidays_multi_desc">permite seleccionar varios elementos para compartilos, gardalos ou eliminalos.</string>
+    <string name="help_action_festivos">Abrir Xestor de Festivos</string>
 </resources>
 
 

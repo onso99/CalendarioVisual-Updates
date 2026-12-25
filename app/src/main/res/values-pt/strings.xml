@@ -562,6 +562,15 @@
     <string name="help_events_search_desc">pode localizar qualquer evento ou nota na agenda através de palavras-chave no mês/ano atual ou em qualquer data, permitindo a multisseleção de elementos para partilhá-los, guardá-los ou eliminá-los.</string>
     <string name="help_events_filter_title">Filtro de lista</string>
     <string name="help_events_filter_desc">permite alternar entre visualizar todos os eventos do mês ou unicamente os pendentes.</string>
+
+    <string name="help_card_holidays_title">Gestor de Feriados</string>
+    <string name="help_holidays_local_title">Feriados locais</string>
+    <string name="help_holidays_local_desc">permite adicionar feriados personalizados para que apareçam destacados nos calendários mensal e anual.</string>
+    <string name="help_holidays_work_title">Marcar dias úteis</string>
+    <string name="help_holidays_work_desc">se forem incorporados calendários de feriados oficiais, permite marcar como dia útil qualquer data que não seja feriado local.</string>
+    <string name="help_holidays_multi_title">Multisseleção</string>
+    <string name="help_holidays_multi_desc">permite selecionar vários elementos para partilhá-los, guardá-los ou eliminá-los.</string>
+    <string name="help_action_festivos">Abrir Gestor de Feriados</string>
 </resources>
 
 

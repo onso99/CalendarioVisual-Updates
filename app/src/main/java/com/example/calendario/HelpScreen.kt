@@ -43,9 +43,7 @@ fun HelpScreen(
     onBackPress: () -> Unit,
     onOpenPermissions: () -> Unit = {},
     onOpenCalendars: () -> Unit = {},
-    onNavigateToSettings: () -> Unit = {},
-    onNavigateToCartera: () -> Unit = {},
-    onNavigateToFestivos: () -> Unit = {}
+    onNavigateToCartera: () -> Unit = {}
 ) {
     val context = LocalContext.current
     val hasReadCalendar = remember {
@@ -460,13 +458,53 @@ fun HelpScreen(
             // 5. Gestor de festivos
             HelpCard(
                 title = stringResource(id = R.string.help_card_holidays_title),
-                icon = Icons.Default.BeachAccess,
-                actionText = stringResource(id = R.string.help_action_festivos),
-                onActionClick = onNavigateToFestivos
+                icon = Icons.Default.BeachAccess
             ) {
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(stringResource(id = R.string.help_holidays_p1), fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
-                    Text(stringResource(id = R.string.help_holidays_p2), fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    // Festivos locales
+                    Text(
+                        text = buildAnnotatedString {
+                            withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) {
+                                append(stringResource(id = R.string.help_holidays_local_title))
+                                append(": ")
+                            }
+                            append(stringResource(id = R.string.help_holidays_local_desc))
+                        },
+                        fontSize = 13.sp,
+                        lineHeight = 18.sp,
+                        color = CalendarioTheme.colors.textSystem,
+                        modifier = Modifier.padding(horizontal = 4.dp)
+                    )
+
+                    // Marcar laborables
+                    Text(
+                        text = buildAnnotatedString {
+                            withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) {
+                                append(stringResource(id = R.string.help_holidays_work_title))
+                                append(": ")
+                            }
+                            append(stringResource(id = R.string.help_holidays_work_desc))
+                        },
+                        fontSize = 13.sp,
+                        lineHeight = 18.sp,
+                        color = CalendarioTheme.colors.textSystem,
+                        modifier = Modifier.padding(horizontal = 4.dp)
+                    )
+
+                    // Multiselección
+                    Text(
+                        text = buildAnnotatedString {
+                            withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) {
+                                append(stringResource(id = R.string.help_holidays_multi_title))
+                                append(": ")
+                            }
+                            append(stringResource(id = R.string.help_holidays_multi_desc))
+                        },
+                        fontSize = 13.sp,
+                        lineHeight = 18.sp,
+                        color = CalendarioTheme.colors.textSystem,
+                        modifier = Modifier.padding(horizontal = 4.dp)
+                    )
                 }
             }
 

@@ -567,8 +567,12 @@
     <string name="help_events_filter_desc">permite alternar entre visualizar todos los eventos del mes o únicamente los pendientes.</string>
 
     <string name="help_card_holidays_title">Gestor de festivos</string>
-    <string name="help_holidays_p1">• Permite marcar días específicos como festivos o laborables, diferenciando entre ajustes manuales y eventos de Google.</string>
-    <string name="help_holidays_p2">• Cuenta con una sección de festivos pasados organizada por años para una consulta rápida.</string>
+    <string name="help_holidays_local_title">Festivos locales</string>
+    <string name="help_holidays_local_desc">permite añadir festivos personalizados para que aparezcan destacados en los calendarios mensual y anual.</string>
+    <string name="help_holidays_work_title">Marcar laborables</string>
+    <string name="help_holidays_work_desc">si se incorporan calendarios de festivos oficiales, permite marcar como día laborable cualquier fecha que no sea festividad local.</string>
+    <string name="help_holidays_multi_title">Multiselección</string>
+    <string name="help_holidays_multi_desc">permite seleccionar varios elementos para compartirlos, guardarlos o eliminarlos.</string>
     <string name="help_action_festivos">Abrir Gestor de festivos</string>
 
     <string name="help_card_pdf_title">Generación de PDF</string>

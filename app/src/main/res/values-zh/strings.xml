@@ -561,6 +561,15 @@
     <string name="help_events_search_desc">可通过当前月份/年份或任何日期的关键字在日程表中查找任何事件或笔记，并允许多选项目以进行共享、保存或删除。</string>
     <string name="help_events_filter_title">列表筛选</string>
     <string name="help_events_filter_desc">允许在查看当月所有事件或仅查看待办事件之间切换。</string>
+
+    <string name="help_card_holidays_title">节假日管理</string>
+    <string name="help_holidays_local_title">本地节假日</string>
+    <string name="help_holidays_local_desc">允许添加自定义节假日，以便在月历和年历中高亮显示。</string>
+    <string name="help_holidays_work_title">标记为工作日</string>
+    <string name="help_holidays_work_desc">如果包含官方节假日日历，允许将任何非本地节假日的日期标记为工作日。</string>
+    <string name="help_holidays_multi_title">多选</string>
+    <string name="help_holidays_multi_desc">允许选择多个项目以进行共享、保存或删除。</string>
+    <string name="help_action_festivos">打开节假日管理</string>
 </resources>
 
 

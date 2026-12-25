@@ -561,6 +561,15 @@
     <string name="help_events_search_desc">キーワードを使用して、今月/今年または任意の日付のイベントやメモを検索でき、複数選択して共有、保存、削除が可能です。</string>
     <string name="help_events_filter_title">リストフィルター</string>
     <string name="help_events_filter_desc">当月のすべてのイベントを表示するか、保留中のイベントのみを表示するかを切り替えることができます。</string>
+
+    <string name="help_card_holidays_title">祝日管理</string>
+    <string name="help_holidays_local_title">地域の祝日</string>
+    <string name="help_holidays_local_desc">カスタムの祝日を追加して、月間および年間カレンダーで強調表示できます。</string>
+    <string name="help_holidays_work_title">平日としてマーク</string>
+    <string name="help_holidays_work_desc">公式の祝日カレンダーが含まれている場合、地域の祝日でない日付を平日としてマークできます。</string>
+    <string name="help_holidays_multi_title">複数選択</string>
+    <string name="help_holidays_multi_desc">複数のアイテムを選択して、共有、保存、または削除が可能です。</string>
+    <string name="help_action_festivos">祝日管理を開く</string>
 </resources>
 
 

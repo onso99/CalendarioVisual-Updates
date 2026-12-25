@@ -561,6 +561,15 @@
     <string name="help_events_search_desc">retrouvez n\'importe quel événement ou note dans l\'agenda par mots-clés dans le mois/l\'année en cours ou à n\'importe quelle date, en permettant la multisélection d\'éléments pour les partager, les enregistrer ou les supprimer.</string>
     <string name="help_events_filter_title">Filtre de liste</string>
     <string name="help_events_filter_desc">permet d\'alterner entre l\'affichage de tous les événements du mois ou uniquement ceux en attente.</string>
+
+    <string name="help_card_holidays_title">Gestionnaire de jours fériés</string>
+    <string name="help_holidays_local_title">Jours fériés locaux</string>
+    <string name="help_holidays_local_desc">permet d\'ajouter des jours fériés personnalisés pour qu\'ils apparaissent en surbrillance sur les calendriers mensuels et annuels.</string>
+    <string name="help_holidays_work_title">Marquer comme ouvrés</string>
+    <string name="help_holidays_work_desc">si des calendriers de jours fériés officiels sont inclus, permet de marquer comme jour ouvré n\'importe quelle date qui n\'est pas un jour férié local.</string>
+    <string name="help_holidays_multi_title">Multisélection</string>
+    <string name="help_holidays_multi_desc">permet de sélectionner plusieurs éléments pour les partager, les enregistrer ou les supprimer.</string>
+    <string name="help_action_festivos">Ouvrir le Gestionnaire de jours fériés</string>
 </resources>
 
 

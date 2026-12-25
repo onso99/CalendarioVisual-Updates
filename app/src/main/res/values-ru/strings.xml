@@ -561,6 +561,15 @@
     <string name="help_events_search_desc">можно найти любое событие или заметку в календаре по ключевым словам в текущем месяце/году или на любую дату, позволяя выбирать несколько элементов для обмена, сохранения или удаления.</string>
     <string name="help_events_filter_title">Фильтр списка</string>
     <string name="help_events_filter_desc">позволяет переключаться между просмотром всех событий месяца или только ожидающих.</string>
+
+    <string name="help_card_holidays_title">Менеджер Праздников</string>
+    <string name="help_holidays_local_title">Местные праздники</string>
+    <string name="help_holidays_local_desc">позволяет добавлять пользовательские праздники для выделения в месячном и годовом календарях.</string>
+    <string name="help_holidays_work_title">Отметить как рабочие дни</string>
+    <string name="help_holidays_work_desc">если включены официальные календари праздников, позволяет отметить любую дату, не являющуюся местным праздником, как рабочий день.</string>
+    <string name="help_holidays_multi_title">Множественный выбор</string>
+    <string name="help_holidays_multi_desc">позволяет выбрать несколько элементов, чтобы поделиться ими, сохранить или удалить.</string>
+    <string name="help_action_festivos">Открыть Менеджер Праздников</string>
 </resources>
 
 

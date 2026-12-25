@@ -561,6 +561,15 @@
     <string name="help_events_search_desc">Jedes Ereignis oder jede Notiz im Kalender kann über Schlüsselwörter im aktuellen Monat/Jahr oder an einem beliebigen Datum gefunden werden, wobei eine Mehrfachauswahl zum Teilen, Speichern oder Löschen möglich ist.</string>
     <string name="help_events_filter_title">Listenfilter</string>
     <string name="help_events_filter_desc">Ermöglicht das Umschalten zwischen der Anzeige aller Ereignisse des Monats oder nur der anstehenden.</string>
+
+    <string name="help_card_holidays_title">Feiertagsmanager</string>
+    <string name="help_holidays_local_title">Lokale Feiertage</string>
+    <string name="help_holidays_local_desc">Ermöglicht das Hinzufügen benutzerdefinierter Feiertage, die in Monats- und Jahreskalendern hervorgehoben werden.</string>
+    <string name="help_holidays_work_title">Als Arbeitstage markieren</string>
+    <string name="help_holidays_work_desc">Wenn offizielle Feiertagskalender enthalten sind, kann jedes Datum, das kein lokaler Feiertag ist, als Arbeitstag markiert werden.</string>
+    <string name="help_holidays_multi_title">Mehrfachauswahl</string>
+    <string name="help_holidays_multi_desc">Ermöglicht die Auswahl mehrerer Elemente, um sie zu teilen, zu speichern oder zu löschen.</string>
+    <string name="help_action_festivos">Feiertagsmanager öffnen</string>
 </resources>
 
 

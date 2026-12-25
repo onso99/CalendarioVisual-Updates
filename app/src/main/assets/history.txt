@@ -1,3 +1,4 @@
+2026-12-25 - v3.10.37 Ayuda: Eventos y Notas
 2026-12-25 - v3.10.36 Ayuda: Widget de Escritorio
 2026-12-24 - v3.10.35 Ayuda: Eliminación de texto hardcoded en secciones 1 y 2
 2026-12-24 - v3.10.34 Ayuda: Ajustes y Utilidades

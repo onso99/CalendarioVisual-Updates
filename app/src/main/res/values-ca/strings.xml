@@ -562,6 +562,15 @@
     <string name="help_events_search_desc">es pot localitzar qualsevol esdeveniment o nota a l\'agenda mitjançant paraules clau al mes/any actual o en qualsevol data, permetent la multiselecció d\'elements per compartir-los, desar-los o esborrar-los.</string>
     <string name="help_events_filter_title">Filtre de llista</string>
     <string name="help_events_filter_desc">permet alternar entre visualitzar tots els esdeveniments del mes o únicament els pendents.</string>
+
+    <string name="help_card_holidays_title">Gestor de Festius</string>
+    <string name="help_holidays_local_title">Festius locals</string>
+    <string name="help_holidays_local_desc">permet afegir festius personalitzats perquè apareguin ressaltats als calendaris mensual i anual.</string>
+    <string name="help_holidays_work_title">Marcar laborables</string>
+    <string name="help_holidays_work_desc">si s\'sncorporen calendaris de festius oficials, permet marcar com a dia laborable qualsevol data que no sigui festivitat local.</string>
+    <string name="help_holidays_multi_title">Multiselecció</string>
+    <string name="help_holidays_multi_desc">permet seleccionar diversos elements per compartir-los, desar-los o esborrar-los.</string>
+    <string name="help_action_festivos">Obrir Gestor de Festius</string>
 </resources>
 
 
