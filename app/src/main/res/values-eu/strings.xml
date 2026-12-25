@@ -548,6 +548,18 @@
     <string name="help_widget_count_desc">gehienez 12 gertaera hautatzerik dago.</string>
     <string name="help_widget_style_title">Estiloa</string>
     <string name="help_widget_style_desc">widget-aren pertsonalizazioa ahalbidetzen du.</string>
+
+    <string name="help_card_events_title">Gertaerak eta Oharrak</string>
+    <string name="help_events_event_title">Gertaerak</string>
+    <string name="help_events_event_desc">alarmadun hitzordu bakarrak edo errepikakorrak (serieak) sortu eta editatzeko aukera ematen du.</string>
+    <string name="help_events_notes_title">Oharrak</string>
+    <string name="help_events_notes_desc">data zehatz bati lotutako eguneroko abisuak edo oharrak gehitzeko aukera ematen du.</string>
+    <string name="help_events_multi_title">Multihautaketa</string>
+    <string name="help_events_multi_desc">hainbat elementu hautatzeko aukera ematen du partekatzeko, gordetzeko edo ezabatzeko.</string>
+    <string name="help_events_search_title">Bilatu</string>
+    <string name="help_events_search_desc">egutegian edozein gertaera edo ohar aurki daiteke gako-hitzen bidez uneko hilabetean/urtean edo edozein datatan, elementuen multihautaketa baimenduz partekatzeko, gordetzeko edo ezabatzeko.</string>
+    <string name="help_events_filter_title">Zerrenda iragazkia</string>
+    <string name="help_events_filter_desc">hilabeteko gertaera guztiak edo bakarrik zain daudenak bistaratzearen artean txandakatzeko aukera ematen du.</string>
 </resources>
 
 

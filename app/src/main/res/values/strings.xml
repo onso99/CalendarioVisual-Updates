@@ -555,8 +555,16 @@
     <string name="help_widget_style_desc">permite la personalización del widget.</string>
 
     <string name="help_card_events_title">Eventos y Notas</string>
-    <string name="help_events_p1">• Pulsa sobre cualquier día del calendario mensual para crear un nuevo evento o nota diaria.</string>
-    <string name="help_events_p2">• Los eventos pueden ser únicos o repetitivos, y las notas diarias te permiten añadir recordatorios rápidos con formato enriquecido.</string>
+    <string name="help_events_event_title">Eventos</string>
+    <string name="help_events_event_desc">permite crear y editar citas únicas o periódicas (series) con alarma.</string>
+    <string name="help_events_notes_title">Notas</string>
+    <string name="help_events_notes_desc">permite añadir recordatorios o anotaciones diarias asociadas a una fecha específica.</string>
+    <string name="help_events_multi_title">Multiselección</string>
+    <string name="help_events_multi_desc">permite seleccionar varios elementos para compartirlos, guardarlos o eliminarlos.</string>
+    <string name="help_events_search_title">Buscar</string>
+    <string name="help_events_search_desc">se puede localizar cualquier evento o nota en la agenda mediante palabras clave en el mes/año actual o en cualquier fecha, permitiendo la multiselección de elementos para compartirlos, guardarlos o eliminarlos.</string>
+    <string name="help_events_filter_title">Filtro de lista</string>
+    <string name="help_events_filter_desc">permite alternar entre visualizar todos los eventos del mes o únicamente los pendientes.</string>
 
     <string name="help_card_holidays_title">Gestor de festivos</string>
     <string name="help_holidays_p1">• Permite marcar días específicos como festivos o laborables, diferenciando entre ajustes manuales y eventos de Google.</string>

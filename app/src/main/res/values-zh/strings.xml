@@ -549,6 +549,18 @@
     <string name="help_widget_count_desc">最多可以选择 12 个事件。</string>
     <string name="help_widget_style_title">样式</string>
     <string name="help_widget_style_desc">允许自定义小组件。</string>
+
+    <string name="help_card_events_title">事件与笔记</string>
+    <string name="help_events_event_title">事件</string>
+    <string name="help_events_event_desc">允许创建和编辑带闹钟的单次或定期（系列）约会。</string>
+    <string name="help_events_notes_title">笔记</string>
+    <string name="help_events_notes_desc">允许添加与特定日期关联的每日提醒或笔记。</string>
+    <string name="help_events_multi_title">多选</string>
+    <string name="help_events_multi_desc">允许选择多个项目以进行共享、保存或删除。</string>
+    <string name="help_events_search_title">搜索</string>
+    <string name="help_events_search_desc">可通过当前月份/年份或任何日期的关键字在日程表中查找任何事件或笔记，并允许多选项目以进行共享、保存或删除。</string>
+    <string name="help_events_filter_title">列表筛选</string>
+    <string name="help_events_filter_desc">允许在查看当月所有事件或仅查看待办事件之间切换。</string>
 </resources>
 
 

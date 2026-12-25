@@ -549,6 +549,18 @@
     <string name="help_widget_count_desc">es können bis zu 12 Ereignisse ausgewählt werden.</string>
     <string name="help_widget_style_title">Stil</string>
     <string name="help_widget_style_desc">ermöglicht die Anpassung des Widgets.</string>
+
+    <string name="help_card_events_title">Ereignisse und Notizen</string>
+    <string name="help_events_event_title">Ereignisse</string>
+    <string name="help_events_event_desc">Ermöglicht das Erstellen und Bearbeiten von Einzel- oder Serien-Terminen mit Alarm.</string>
+    <string name="help_events_notes_title">Notizen</string>
+    <string name="help_events_notes_desc">Ermöglicht das Hinzufügen von täglichen Erinnerungen oder Notizen zu einem bestimmten Datum.</string>
+    <string name="help_events_multi_title">Mehrfachauswahl</string>
+    <string name="help_events_multi_desc">Ermöglicht die Auswahl mehrerer Elemente, um sie zu teilen, zu speichern oder zu löschen.</string>
+    <string name="help_events_search_title">Suchen</string>
+    <string name="help_events_search_desc">Jedes Ereignis oder jede Notiz im Kalender kann über Schlüsselwörter im aktuellen Monat/Jahr oder an einem beliebigen Datum gefunden werden, wobei eine Mehrfachauswahl zum Teilen, Speichern oder Löschen möglich ist.</string>
+    <string name="help_events_filter_title">Listenfilter</string>
+    <string name="help_events_filter_desc">Ermöglicht das Umschalten zwischen der Anzeige aller Ereignisse des Monats oder nur der anstehenden.</string>
 </resources>
 
 

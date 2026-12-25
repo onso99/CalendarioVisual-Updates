@@ -550,6 +550,18 @@
     <string name="help_widget_count_desc">è possibile selezionare fino a un massimo di 12 eventi.</string>
     <string name="help_widget_style_title">Stile</string>
     <string name="help_widget_style_desc">consente la personalizzazione del widget.</string>
+
+    <string name="help_card_events_title">Eventi e Note</string>
+    <string name="help_events_event_title">Eventi</string>
+    <string name="help_events_event_desc">consente di creare e modificare appuntamenti singoli o ricorrenti (serie) con allarme.</string>
+    <string name="help_events_notes_title">Note</string>
+    <string name="help_events_notes_desc">consente di aggiungere promemoria giornalieri o note associate a una data specifica.</string>
+    <string name="help_events_multi_title">Multiselezione</string>
+    <string name="help_events_multi_desc">consente di selezionare più elementi per condividerli, salvarli o eliminarli.</string>
+    <string name="help_events_search_title">Cerca</string>
+    <string name="help_events_search_desc">è possibile individuare qualsiasi evento o nota in agenda tramite parole chiave nel mese/anno corrente o in qualsiasi data, consentendo la multiselezione di elementi per condividerli, salvarli o eliminarli.</string>
+    <string name="help_events_filter_title">Filtro elenco</string>
+    <string name="help_events_filter_desc">consente di alternare tra la visualizzazione di tutti gli eventi del mese o solo di quelli in sospeso.</string>
 </resources>
 
 

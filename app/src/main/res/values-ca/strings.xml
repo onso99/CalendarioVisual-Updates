@@ -550,6 +550,18 @@
     <string name="help_widget_count_desc">es poden seleccionar fins a un màxim de 12 esdeveniments.</string>
     <string name="help_widget_style_title">Estil</string>
     <string name="help_widget_style_desc">permet la personalització del widget.</string>
+
+    <string name="help_card_events_title">Esdeveniments i Notes</string>
+    <string name="help_events_event_title">Esdeveniments</string>
+    <string name="help_events_event_desc">permet crear i editar cites úniques o periòdiques (sèries) amb alarma.</string>
+    <string name="help_events_notes_title">Notes</string>
+    <string name="help_events_notes_desc">permet afegir recordatoris o anotacions diàries associades a una data específica.</string>
+    <string name="help_events_multi_title">Multiselecció</string>
+    <string name="help_events_multi_desc">permet seleccionar diversos elements per compartir-los, desar-los o esborrar-los.</string>
+    <string name="help_events_search_title">Cercar</string>
+    <string name="help_events_search_desc">es pot localitzar qualsevol esdeveniment o nota a l\'agenda mitjançant paraules clau al mes/any actual o en qualsevol data, permetent la multiselecció d\'elements per compartir-los, desar-los o esborrar-los.</string>
+    <string name="help_events_filter_title">Filtre de llista</string>
+    <string name="help_events_filter_desc">permet alternar entre visualitzar tots els esdeveniments del mes o únicament els pendents.</string>
 </resources>
 
 

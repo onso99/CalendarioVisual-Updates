@@ -550,6 +550,18 @@
     <string name="help_widget_count_desc">pódense seleccionar ata un máximo de 12 eventos.</string>
     <string name="help_widget_style_title">Estilo</string>
     <string name="help_widget_style_desc">permite a personalización do widget.</string>
+
+    <string name="help_card_events_title">Eventos e Notas</string>
+    <string name="help_events_event_title">Eventos</string>
+    <string name="help_events_event_desc">permite crear e editar citas únicas ou periódicas (series) con alarma.</string>
+    <string name="help_events_notes_title">Notas</string>
+    <string name="help_events_notes_desc">permite engadir lembretes ou anotacións diarias asociadas a unha data específica.</string>
+    <string name="help_events_multi_title">Multiselección</string>
+    <string name="help_events_multi_desc">permite seleccionar varios elementos para compartilos, gardalos ou eliminalos.</string>
+    <string name="help_events_search_title">Buscar</string>
+    <string name="help_events_search_desc">pódese localizar calquera evento ou nota na axenda mediante palabras clave no mes/ano actual ou en calquera data, permitindo a multiselección de elementos para compartilos, gardalos ou eliminalos.</string>
+    <string name="help_events_filter_title">Filtro de lista</string>
+    <string name="help_events_filter_desc">permite alternar entre visualizar todos os eventos do mes ou unicamente os pendentes.</string>
 </resources>
 
 

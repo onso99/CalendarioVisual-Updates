@@ -549,6 +549,18 @@
     <string name="help_widget_count_desc">можно выбрать максимум до 12 событий.</string>
     <string name="help_widget_style_title">Стиль</string>
     <string name="help_widget_style_desc">позволяет настроить виджет.</string>
+
+    <string name="help_card_events_title">События и Заметки</string>
+    <string name="help_events_event_title">События</string>
+    <string name="help_events_event_desc">позволяет создавать и редактировать одиночные или повторяющиеся (серии) встречи с будильником.</string>
+    <string name="help_events_notes_title">Заметки</string>
+    <string name="help_events_notes_desc">позволяет добавлять ежедневные напоминания или заметки к определенной дате.</string>
+    <string name="help_events_multi_title">Множественный выбор</string>
+    <string name="help_events_multi_desc">позволяет выбрать несколько элементов, чтобы поделиться ими, сохранить или удалить.</string>
+    <string name="help_events_search_title">Поиск</string>
+    <string name="help_events_search_desc">можно найти любое событие или заметку в календаре по ключевым словам в текущем месяце/году или на любую дату, позволяя выбирать несколько элементов для обмена, сохранения или удаления.</string>
+    <string name="help_events_filter_title">Фильтр списка</string>
+    <string name="help_events_filter_desc">позволяет переключаться между просмотром всех событий месяца или только ожидающих.</string>
 </resources>
 
 

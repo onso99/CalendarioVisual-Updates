@@ -543,8 +543,16 @@
     <string name="help_widget_style_desc">allows customizing the widget appearance.</string>
 
     <string name="help_card_events_title">Events and Notes</string>
-    <string name="help_events_p1">• Tap on any day in the monthly calendar to create a new event or daily note.</string>
-    <string name="help_events_p2">• Events can be single or recurring, and daily notes let you add quick reminders with rich formatting.</string>
+    <string name="help_events_event_title">Events</string>
+    <string name="help_events_event_desc">allows creating and editing single or recurring (series) appointments with alarms.</string>
+    <string name="help_events_notes_title">Notes</string>
+    <string name="help_events_notes_desc">allows adding daily reminders or notes associated with a specific date.</string>
+    <string name="help_events_multi_title">Multi-selection</string>
+    <string name="help_events_multi_desc">allows selecting multiple items to share, save, or delete them.</string>
+    <string name="help_events_search_title">Search</string>
+    <string name="help_events_search_desc">find any event or note in the agenda by keywords in the current month/year or any date, enabling multi-selection to share, save, or delete them.</string>
+    <string name="help_events_filter_title">List filter</string>
+    <string name="help_events_filter_desc">allows toggling between viewing all month events or only pending ones.</string>
 
     <string name="help_card_holidays_title">Holiday Manager</string>
     <string name="help_holidays_p1">• Mark specific days as holidays or working days, differentiating between manual adjustments and Google events.</string>

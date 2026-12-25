@@ -549,6 +549,18 @@
     <string name="help_widget_count_desc">最大12件のイベントを選択できます。</string>
     <string name="help_widget_style_title">スタイル</string>
     <string name="help_widget_style_desc">ウィジェットのカスタマイズが可能です。</string>
+
+    <string name="help_card_events_title">イベントとメモ</string>
+    <string name="help_events_event_title">イベント</string>
+    <string name="help_events_event_desc">アラーム付きの単発または繰り返し（シリーズ）の予定を作成・編集できます。</string>
+    <string name="help_events_notes_title">メモ</string>
+    <string name="help_events_notes_desc">特定の日付に関連付けられた毎日のリマインダーやメモを追加できます。</string>
+    <string name="help_events_multi_title">複数選択</string>
+    <string name="help_events_multi_desc">複数のアイテムを選択して、共有、保存、または削除が可能です。</string>
+    <string name="help_events_search_title">検索</string>
+    <string name="help_events_search_desc">キーワードを使用して、今月/今年または任意の日付のイベントやメモを検索でき、複数選択して共有、保存、削除が可能です。</string>
+    <string name="help_events_filter_title">リストフィルター</string>
+    <string name="help_events_filter_desc">当月のすべてのイベントを表示するか、保留中のイベントのみを表示するかを切り替えることができます。</string>
 </resources>
 
 
