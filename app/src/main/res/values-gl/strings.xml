@@ -571,6 +571,12 @@
     <string name="help_holidays_multi_title">Multiselección</string>
     <string name="help_holidays_multi_desc">permite seleccionar varios elementos para compartilos, gardalos ou eliminalos.</string>
     <string name="help_action_festivos">Abrir Xestor de Festivos</string>
+
+    <string name="help_card_pdf_title">Xeración de PDF</string>
+    <string name="help_pdf_content_title">Contido</string>
+    <string name="help_pdf_content_desc">inclúense ata un máximo de 7 eventos nas celas do calendario e notas ao pé.</string>
+    <string name="help_pdf_format_title">Formato</string>
+    <string name="help_pdf_format_desc">hai dúas vistas, unha horizontal (por defecto) e outra vertical coa listaxe de todos os eventos e notas do mes baixo o calendario. Pódense alternar entre cor e monocromo.</string>
 </resources>
 
 

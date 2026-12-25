@@ -576,8 +576,10 @@
     <string name="help_action_festivos">Abrir Gestor de festivos</string>
 
     <string name="help_card_pdf_title">Generación de PDF</string>
-    <string name="help_pdf_p1">• Exporta tu agenda mensual o anual a un documento PDF limpio y estructurado.</string>
-    <string name="help_pdf_p2">• Ideal para imprimir tu planificación o compartirla en formato digital.</string>
+    <string name="help_pdf_content_title">Contenido</string>
+    <string name="help_pdf_content_desc">se incluyen hasta un máximo de 7 eventos en las celdas del calendario y notas al pie.</string>
+    <string name="help_pdf_format_title">Formato</string>
+    <string name="help_pdf_format_desc">hay dos vistas, una horizontal (por defecto) y otra vertical con el listado de todos los eventos y notas del mes bajo el calendario. Se puede alternar entre color y monocromo.</string>
 
     <string name="help_card_wallet_title">Cartera (Wallet)</string>
     <string name="help_wallet_p1">• Almacena entradas, billetes de transporte y tarjetas digitales (.pkpass o creados a mano).</string>

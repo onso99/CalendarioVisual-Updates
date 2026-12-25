@@ -571,6 +571,12 @@
     <string name="help_holidays_multi_title">Multiselezione</string>
     <string name="help_holidays_multi_desc">consente di selezionare più elementi per condividerli, salvarli o eliminarli.</string>
     <string name="help_action_festivos">Apri Gestore festività</string>
+
+    <string name="help_card_pdf_title">Generazione PDF</string>
+    <string name="help_pdf_content_title">Contenuto</string>
+    <string name="help_pdf_content_desc">sono inclusi fino a un massimo di 7 eventi nelle celle del calendario e note a piè di pagina.</string>
+    <string name="help_pdf_format_title">Formato</string>
+    <string name="help_pdf_format_desc">ci sono due viste: orizzontale (predefinita) e verticale con l\'elenco di tutti gli eventi e le note del mese sotto il calendario. È possibile alternare tra colore e monocromo.</string>
 </resources>
 
 

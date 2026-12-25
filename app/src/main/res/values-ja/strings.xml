@@ -570,6 +570,12 @@
     <string name="help_holidays_multi_title">複数選択</string>
     <string name="help_holidays_multi_desc">複数のアイテムを選択して、共有、保存、または削除が可能です。</string>
     <string name="help_action_festivos">祝日管理を開く</string>
+
+    <string name="help_card_pdf_title">PDF生成</string>
+    <string name="help_pdf_content_title">コンテンツ</string>
+    <string name="help_pdf_content_desc">カレンダーのセルと脚注に最大7件のイベントが含まれます。</string>
+    <string name="help_pdf_format_title">フォーマット</string>
+    <string name="help_pdf_format_desc">横向き（デフォルト）と縦向きの2つの表示があり、縦向きではカレンダーの下に当月のすべてのイベントとメモのリストが表示されます。カラーとモノクロを切り替えることができます。</string>
 </resources>
 
 

@@ -571,6 +571,12 @@
     <string name="help_holidays_multi_title">Multisseleção</string>
     <string name="help_holidays_multi_desc">permite selecionar vários elementos para partilhá-los, guardá-los ou eliminá-los.</string>
     <string name="help_action_festivos">Abrir Gestor de Feriados</string>
+
+    <string name="help_card_pdf_title">Geração de PDF</string>
+    <string name="help_pdf_content_title">Conteúdo</string>
+    <string name="help_pdf_content_desc">são incluídos até um máximo de 7 eventos nas células do calendário e notas de rodapé.</string>
+    <string name="help_pdf_format_title">Formato</string>
+    <string name="help_pdf_format_desc">existem duas vistas, uma horizontal (por predefinição) e outra vertical com a lista de todos os eventos e notas do mês abaixo do calendário. É possível alternar entre cor e monocromático.</string>
 </resources>
 
 

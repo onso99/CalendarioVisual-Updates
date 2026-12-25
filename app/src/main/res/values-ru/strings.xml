@@ -570,6 +570,12 @@
     <string name="help_holidays_multi_title">Множественный выбор</string>
     <string name="help_holidays_multi_desc">позволяет выбрать несколько элементов, чтобы поделиться ими, сохранить или удалить.</string>
     <string name="help_action_festivos">Открыть Менеджер Праздников</string>
+
+    <string name="help_card_pdf_title">Создание PDF</string>
+    <string name="help_pdf_content_title">Содержимое</string>
+    <string name="help_pdf_content_desc">в ячейки календаря и сноски включено до 7 событий.</string>
+    <string name="help_pdf_format_title">Формат</string>
+    <string name="help_pdf_format_desc">есть два вида: альбомный (по умолчанию) и портретный со списком всех событий и заметок месяца под календарем. Можно переключаться между цветом и монохромом.</string>
 </resources>
 
 

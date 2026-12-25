@@ -564,8 +564,10 @@
     <string name="help_action_festivos">Open Holiday Manager</string>
 
     <string name="help_card_pdf_title">PDF Generation</string>
-    <string name="help_pdf_p1">• Export your monthly or yearly agenda to a clean and structured PDF document.</string>
-    <string name="help_pdf_p2">• Ideal for printing your schedule or sharing it in digital format.</string>
+    <string name="help_pdf_content_title">Content</string>
+    <string name="help_pdf_content_desc">up to a maximum of 7 events are included in the calendar cells and footnotes.</string>
+    <string name="help_pdf_format_title">Format</string>
+    <string name="help_pdf_format_desc">there are two views: landscape (default) and portrait with the list of all events and notes of the month below the calendar. You can toggle between color and monochrome.</string>
 
     <string name="help_card_wallet_title">Wallet (Passes)</string>
     <string name="help_wallet_p1">• Store tickets, transport passes, and digital cards (.pkpass or manually created).</string>

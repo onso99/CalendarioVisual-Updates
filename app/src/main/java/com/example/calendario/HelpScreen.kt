@@ -513,9 +513,36 @@ fun HelpScreen(
                 title = stringResource(id = R.string.help_card_pdf_title),
                 icon = Icons.Default.Description
             ) {
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(stringResource(id = R.string.help_pdf_p1), fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
-                    Text(stringResource(id = R.string.help_pdf_p2), fontSize = 13.sp, lineHeight = 18.sp, color = CalendarioTheme.colors.textSystem)
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    // Contenido
+                    Text(
+                        text = buildAnnotatedString {
+                            withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) {
+                                append(stringResource(id = R.string.help_pdf_content_title))
+                                append(": ")
+                            }
+                            append(stringResource(id = R.string.help_pdf_content_desc))
+                        },
+                        fontSize = 13.sp,
+                        lineHeight = 18.sp,
+                        color = CalendarioTheme.colors.textSystem,
+                        modifier = Modifier.padding(horizontal = 4.dp)
+                    )
+
+                    // Formato
+                    Text(
+                        text = buildAnnotatedString {
+                            withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) {
+                                append(stringResource(id = R.string.help_pdf_format_title))
+                                append(": ")
+                            }
+                            append(stringResource(id = R.string.help_pdf_format_desc))
+                        },
+                        fontSize = 13.sp,
+                        lineHeight = 18.sp,
+                        color = CalendarioTheme.colors.textSystem,
+                        modifier = Modifier.padding(horizontal = 4.dp)
+                    )
                 }
             }
 

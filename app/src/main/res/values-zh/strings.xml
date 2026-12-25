@@ -570,6 +570,12 @@
     <string name="help_holidays_multi_title">多选</string>
     <string name="help_holidays_multi_desc">允许选择多个项目以进行共享、保存或删除。</string>
     <string name="help_action_festivos">打开节假日管理</string>
+
+    <string name="help_card_pdf_title">生成 PDF</string>
+    <string name="help_pdf_content_title">内容</string>
+    <string name="help_pdf_content_desc">日历单元格和脚注中最多包含 7 个事件。</string>
+    <string name="help_pdf_format_title">格式</string>
+    <string name="help_pdf_format_desc">有两种视图：横向（默认）和纵向（在日历下方列出当月的所有事件和笔记）。可以在彩色和单色之间切换。</string>
 </resources>
 
 

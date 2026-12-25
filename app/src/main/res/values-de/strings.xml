@@ -570,6 +570,12 @@
     <string name="help_holidays_multi_title">Mehrfachauswahl</string>
     <string name="help_holidays_multi_desc">Ermöglicht die Auswahl mehrerer Elemente, um sie zu teilen, zu speichern oder zu löschen.</string>
     <string name="help_action_festivos">Feiertagsmanager öffnen</string>
+
+    <string name="help_card_pdf_title">PDF-Erstellung</string>
+    <string name="help_pdf_content_title">Inhalt</string>
+    <string name="help_pdf_content_desc">es sind maximal 7 Ereignisse in den Kalenderzellen und Fußnoten enthalten.</string>
+    <string name="help_pdf_format_title">Format</string>
+    <string name="help_pdf_format_desc">es gibt zwei Ansichten: Querformat (Standard) und Hochformat mit der Liste aller Ereignisse und Notizen des Monats unter dem Kalender. Sie können zwischen Farbe und Monochrom umschalten.</string>
 </resources>
 
 

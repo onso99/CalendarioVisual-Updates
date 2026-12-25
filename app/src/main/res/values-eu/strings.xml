@@ -569,6 +569,12 @@
     <string name="help_holidays_multi_title">Multihautaketa</string>
     <string name="help_holidays_multi_desc">hainbat elementu hautatzeko aukera ematen du partekatzeko, gordetzeko edo ezabatzeko.</string>
     <string name="help_action_festivos">Ireki Jai-egun kudeatzailea</string>
+
+    <string name="help_card_pdf_title">PDF Sortzea</string>
+    <string name="help_pdf_content_title">Edukia</string>
+    <string name="help_pdf_content_desc">gehienez 7 gertaera sartzen dira egutegiaren gelaxketan eta oin-oharretan.</string>
+    <string name="help_pdf_format_title">Formatua</string>
+    <string name="help_pdf_format_desc">bi ikuspegi daude: horizontala (lehenetsia) eta bertikala, hileko gertaera eta ohar guztien zerrendarekin egutegiaren azpian. Kolorearen eta monokromoaren artean txandakatu daiteke.</string>
 </resources>
 
 

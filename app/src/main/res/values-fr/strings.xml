@@ -570,6 +570,12 @@
     <string name="help_holidays_multi_title">Multisélection</string>
     <string name="help_holidays_multi_desc">permet de sélectionner plusieurs éléments pour les partager, les enregistrer ou les supprimer.</string>
     <string name="help_action_festivos">Ouvrir le Gestionnaire de jours fériés</string>
+
+    <string name="help_card_pdf_title">Génération de PDF</string>
+    <string name="help_pdf_content_title">Contenu</string>
+    <string name="help_pdf_content_desc">jusqu\'à un maximum de 7 événements sont inclus dans les cellules du calendrier et les notes de bas de page.</string>
+    <string name="help_pdf_format_title">Format</string>
+    <string name="help_pdf_format_desc">il existe deux vues : paysage (par défaut) et portrait avec la liste de tous les événements et notes du mois sous le calendrier. Vous pouvez basculer entre couleur et monochrome.</string>
 </resources>
 
 
