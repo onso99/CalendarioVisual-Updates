@@ -176,22 +176,12 @@
     <string name="guardar_label">Enregistrer</string>
 
     <string name="system_permissions">Autorisations système</string>
-    <string name="permissions_dialog_title">État des autorisations</string>
     <string name="calendar_permission_label">Calendrier</string>
     <string name="notifications_permission_label">Notifications</string>
     <string name="alarms_permission_label">Alarmes</string>
     <string name="google_drive_permission_label">Google Drive</string>
     <string name="battery_optimization_label">Batterie</string>
 
-    <string name="status_granted">AUTORISÉ</string>
-    <string name="status_granted_f">AUTORISÉES</string>
-    <string name="status_denied">SANS AUTORISATION</string>
-    <string name="status_full_screen">PLEIN ÉCRAN</string>
-    <string name="status_no_full_screen">SANS PLEIN ÉCRAN</string>
-    <string name="status_linked">ASSOCIÉ</string>
-    <string name="status_unlinked">NON ASSOCIÉ</string>
-    <string name="status_unrestricted">SANS RESTRICTION</string>
-    <string name="status_optimized">OPTIMISÉE (RESTREINTE)</string>
     <string name="history">Historique</string>
 
     <string name="backup_frequency">Fréquence</string>
@@ -540,7 +530,6 @@
     <string name="help_settings_backup_desc">permet de créer et de restaurer des sauvegardes complètes de vos données sur Google Drive ou via des fichiers locaux.</string>
     <string name="help_settings_tools_title">Outils</string>
     <string name="help_settings_tools_desc">utilitaires de maintenance tels que la réparation et la resynchronisation de la base de données ou le nettoyage des données.</string>
-    <string name="help_action_settings">Ouvrir les Paramètres</string>
 
     <string name="help_card_widget_title">Widget d\'écran d\'accueil</string>
     <string name="help_widget_cal_title">Calendriers</string>
@@ -583,6 +572,22 @@
     <string name="help_wallet_perm_desc">regroupe les cartes de fidélité, abonnements et passes numériques qui n\'expirent pas. Depuis le menu supérieur à trois points, vous pouvez les créer manuellement ou en scannant un code QR/barres, les personnaliser avec des couleurs et des logos, et les réordonner par appui long.</string>
     <string name="help_wallet_expired_title">Expirés</string>
     <string name="help_wallet_expired_desc">stocke automatiquement les passes de voyage dont la date de validité a expiré. Lorsqu\'il y a des éléments dans cette section, le menu supérieur inclut l\'option de suppression en masse des passes expirés.</string>
+
+    <string name="permissions_screen_title">État des autorisations</string>
+    <string name="permissions_overall_ok">Toutes les autorisations sont correctement configurées.</string>
+    <string name="permissions_overall_pending">Des autorisations sont en attente. Appuyez sur les éléments marqués pour garantir le bon fonctionnement du calendrier et des alarmes.</string>
+    <string name="permissions_group_essential">Autorisations essentielles</string>
+    <string name="permissions_group_alarms">Alarmes et Notifications</string>
+    <string name="permissions_group_services">Services supplémentaires</string>
+    <string name="permission_calendar_desc">Nécessaire pour lire vos rendez-vous Google et enregistrer de nouveaux événements sur l\'appareil.</string>
+    <string name="permission_notifications_desc">Affiche des alertes visuelles et des bannières dans la barre d\'état lorsqu\'un événement arrive à échéance.</string>
+    <string name="permission_alarms_desc">Garantit que les alarmes et rappels se déclenchent avec une précision à la minute près.</string>
+    <string name="permission_battery_desc">Empêche le système de geler les alarmes et tâches en arrière-plan en mode d\'économie de batterie.</string>
+    <string name="permission_drive_desc">Permet d\'associer votre compte pour des sauvegardes automatiques dans le cloud.</string>
+    <string name="permission_install_desc">Permet de vérifier et d\'installer directement les mises à jour APK de l\'application.</string>
+    <string name="action_grant_permission">Accorder</string>
+    <string name="action_adjust_permission">Ajuster</string>
+    <string name="action_link_drive">Associer</string>
 </resources>
 
 

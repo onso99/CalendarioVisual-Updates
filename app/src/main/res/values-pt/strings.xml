@@ -177,22 +177,12 @@
     <string name="guardar_label">Guardar</string>
 
     <string name="system_permissions">Permissões do sistema</string>
-    <string name="permissions_dialog_title">Estado das Permissões</string>
     <string name="calendar_permission_label">Calendário</string>
     <string name="notifications_permission_label">Notificações</string>
     <string name="alarms_permission_label">Alarmes</string>
     <string name="google_drive_permission_label">Google Drive</string>
     <string name="battery_optimization_label">Bateria</string>
 
-    <string name="status_granted">PERMITIDO</string>
-    <string name="status_granted_f">PERMITIDAS</string>
-    <string name="status_denied">SEM PERMISSÃO</string>
-    <string name="status_full_screen">ECRÃ INTEIRO</string>
-    <string name="status_no_full_screen">SEM ECRÃ INTEIRO</string>
-    <string name="status_linked">VINCULADA</string>
-    <string name="status_unlinked">SEM VINCULAR</string>
-    <string name="status_unrestricted">SEM RESTRIÇÕES</string>
-    <string name="status_optimized">OPTIMIZADA (RESTRITA)</string>
     <string name="history">Histórico</string>
 
     <string name="backup_frequency">Frequência</string>
@@ -541,7 +531,6 @@
     <string name="help_settings_backup_desc">permite realizar e restaurar cópias de segurança completas dos seus dados no Google Drive ou através de ficheiros locais.</string>
     <string name="help_settings_tools_title">Ferramentas</string>
     <string name="help_settings_tools_desc">utilitários de manutenção como a reparação e ressincronização da base de dados ou limpeza de dados.</string>
-    <string name="help_action_settings">Abrir Definições</string>
 
     <string name="help_card_widget_title">Widget de Ecrã Principal</string>
     <string name="help_widget_cal_title">Calendários</string>
@@ -584,6 +573,22 @@
     <string name="help_wallet_perm_desc">agrupa cartões de fidelidade, passes de temporada e passes digitais que não expiram. A partir do menu superior de três pontos, pode criá-los manualmente ou digitalizando um código QR/de barras, personalizá-los com cores e logótipos, e reordená-los com um toque longo.</string>
     <string name="help_wallet_expired_title">Expirados</string>
     <string name="help_wallet_expired_desc">armazena automaticamente passes de viagem cuja data de validade tenha expirado. Quando há itens nesta seção, o menu superior inclui a opção de eliminação em massa de passes expirados.</string>
+
+    <string name="permissions_screen_title">Estado das Permissões</string>
+    <string name="permissions_overall_ok">Todas as permissões estão configuradas corretamente.</string>
+    <string name="permissions_overall_pending">Existem permissões pendentes. Toque nos itens marcados para garantir o correto funcionamento do calendário e dos alarmes.</string>
+    <string name="permissions_group_essential">Permissões Essenciais</string>
+    <string name="permissions_group_alarms">Alarmes e Notificações</string>
+    <string name="permissions_group_services">Serviços Adicionais</string>
+    <string name="permission_calendar_desc">Necessário para ler os seus compromissos do Google e guardar novos eventos no dispositivo.</string>
+    <string name="permission_notifications_desc">Mostra avisos visuais e alertas na barra de estado quando um evento expira.</string>
+    <string name="permission_alarms_desc">Garante que os alarmes e lembretes soem com precisão exata de minutos.</string>
+    <string name="permission_battery_desc">Evita que o sistema congele alarmes e tarefas em segundo plano para poupar bateria.</string>
+    <string name="permission_drive_desc">Permite vincular a sua conta para cópias de segurança automáticas na nuvem.</string>
+    <string name="permission_install_desc">Permite verificar e instalar diretamente atualizações APK da aplicação.</string>
+    <string name="action_grant_permission">Conceder</string>
+    <string name="action_adjust_permission">Ajustar</string>
+    <string name="action_link_drive">Vincular</string>
 </resources>
 
 

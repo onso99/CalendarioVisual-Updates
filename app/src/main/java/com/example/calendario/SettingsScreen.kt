@@ -2,7 +2,6 @@
 
 package com.example.calendario
 
-import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
@@ -10,16 +9,9 @@ import android.graphics.Typeface
 import android.net.Uri
 import android.provider.OpenableColumns
 import android.util.Log
-import android.os.Build
-import android.os.PowerManager
-import android.provider.Settings
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import com.google.android.gms.auth.api.signin.GoogleSignIn
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions
-import com.google.android.gms.common.api.Scope
-import com.google.api.services.drive.DriveScopes
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
@@ -165,16 +157,6 @@ fun SettingsScreen(
     }
 
     var importedThemeData by remember { mutableStateOf<Pair<ParsedTheme, String>?>(null) }
-
-    val googleSignInLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.StartActivityForResult(),
-        onResult = { result ->
-            if (result.resultCode == Activity.RESULT_OK) {
-                permissionsUpdateTrigger++
-                context.showToast(R.string.account_linked_success)
-            }
-        }
-    )
 
     val onThemeImported = {
         lightThemeName = SettingsManager.getLightThemeName(context) ?: "theme_1"

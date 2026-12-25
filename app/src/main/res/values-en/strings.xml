@@ -177,22 +177,12 @@
     <string name="guardar_label">Save</string>
 
     <string name="system_permissions">System permissions</string>
-    <string name="permissions_dialog_title">Permission Status</string>
     <string name="calendar_permission_label">Calendar</string>
     <string name="notifications_permission_label">Notifications</string>
     <string name="alarms_permission_label">Alarms</string>
     <string name="google_drive_permission_label">Google Drive</string>
     <string name="battery_optimization_label">Battery</string>
 
-    <string name="status_granted">ALLOWED</string>
-    <string name="status_granted_f">ALLOWED</string>
-    <string name="status_denied">NO PERMISSION</string>
-    <string name="status_full_screen">FULL SCREEN</string>
-    <string name="status_no_full_screen">NO FULL SCREEN</string>
-    <string name="status_linked">LINKED</string>
-    <string name="status_unlinked">NOT LINKED</string>
-    <string name="status_unrestricted">UNRESTRICTED</string>
-    <string name="status_optimized">OPTIMIZED (RESTRICTED)</string>
     <string name="history">History</string>
 
     <string name="backup_frequency">Frequency</string>
@@ -532,7 +522,6 @@
     <string name="help_settings_backup_desc">create and restore full backups of your data in Google Drive or via local files.</string>
     <string name="help_settings_tools_title">Tools</string>
     <string name="help_settings_tools_desc">maintenance utilities such as database repair, re-synchronization, or data cleanup.</string>
-    <string name="help_action_settings">Open Settings</string>
 
     <string name="help_card_widget_title">Desktop Widget</string>
     <string name="help_widget_cal_title">Calendars</string>
@@ -561,7 +550,6 @@
     <string name="help_holidays_work_desc">if official holiday calendars are included, allows marking any date that is not a local holiday as a working day.</string>
     <string name="help_holidays_multi_title">Multi-selection</string>
     <string name="help_holidays_multi_desc">allows selecting multiple items to share, save, or delete them.</string>
-    <string name="help_action_festivos">Open Holiday Manager</string>
 
     <string name="help_card_pdf_title">PDF Generation</string>
     <string name="help_pdf_content_title">Content</string>
@@ -589,9 +577,6 @@
     <string name="permission_battery_desc">Prevents system from freezing background alarms and tasks during battery saver mode.</string>
     <string name="permission_drive_desc">Allows linking your Google account for automatic cloud backups.</string>
     <string name="permission_install_desc">Allows checking and installing APK application updates directly.</string>
-    <string name="action_grant_permission">Grant</string>
-    <string name="action_adjust_permission">Adjust</string>
-    <string name="action_link_drive">Link</string>
 </resources>
 
 

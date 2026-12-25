@@ -176,22 +176,12 @@
     <string name="guardar_label">Speichern</string>
 
     <string name="system_permissions">Systemberechtigungen</string>
-    <string name="permissions_dialog_title">Berechtigungsstatus</string>
     <string name="calendar_permission_label">Kalender</string>
     <string name="notifications_permission_label">Benachrichtigungen</string>
     <string name="alarms_permission_label">Alarme</string>
     <string name="google_drive_permission_label">Google Drive</string>
     <string name="battery_optimization_label">Akku</string>
 
-    <string name="status_granted">ERLAUBT</string>
-    <string name="status_granted_f">ERLAUBT</string>
-    <string name="status_denied">KEINE BERECHTIGUNG</string>
-    <string name="status_full_screen">VOLLBILD</string>
-    <string name="status_no_full_screen">KEIN VOLLBILD</string>
-    <string name="status_linked">VERKNÜPFT</string>
-    <string name="status_unlinked">NICHT VERKNÜPFT</string>
-    <string name="status_unrestricted">UNEINGESCHRÄNKT</string>
-    <string name="status_optimized">OPTIMIERT (EINGESCHR.)</string>
     <string name="history">Verlauf</string>
 
     <string name="backup_frequency">Häufigkeit</string>
@@ -540,7 +530,6 @@
     <string name="help_settings_backup_desc">Erstellen und wiederherstellen Sie vollständige Sicherungen Ihrer Daten in Google Drive oder über lokale Dateien.</string>
     <string name="help_settings_tools_title">Werkzeuge</string>
     <string name="help_settings_tools_desc">Wartungsdienstprogramme wie Datenbankreparatur, Neusynchronisierung oder Datenbereinigung.</string>
-    <string name="help_action_settings">Einstellungen öffnen</string>
 
     <string name="help_card_widget_title">Desktop-Widget</string>
     <string name="help_widget_cal_title">Kalender</string>
@@ -583,6 +572,22 @@
     <string name="help_wallet_perm_desc">gruppiert Treuekarten, Dauerkarten und digitale Pässe, die nicht ablaufen. Über das obere Dreipunkt-Menü können Sie diese manuell erstellen oder durch Scannen eines QR-/Barcodes, mit Farben und Logos anpassen und durch langes Drücken neu anordnen.</string>
     <string name="help_wallet_expired_title">Abgelaufen</string>
     <string name="help_wallet_expired_desc">speichert automatisch Reisekarten, deren Gültigkeitsdatum abgelaufen ist. Wenn sich Elemente in diesem Abschnitt befinden, enthält das obere Menü die Option zum Massenlöschen abgelaufener Pässe.</string>
+
+    <string name="permissions_screen_title">Berechtigungsstatus</string>
+    <string name="permissions_overall_ok">Alle Berechtigungen sind korrekt konfiguriert.</string>
+    <string name="permissions_overall_pending">Ausstehende Berechtigungen erkannt. Tippen Sie auf die markierten Elemente, um einen ordnungsgemäßen Betrieb von Kalender und Alarmen zu gewährleisten.</string>
+    <string name="permissions_group_essential">Wichtige Berechtigungen</string>
+    <string name="permissions_group_alarms">Alarme und Benachrichtigungen</string>
+    <string name="permissions_group_services">Zusätzliche Dienste</string>
+    <string name="permission_calendar_desc">Erforderlich zum Lesen von Google-Terminen und Speichern neuer Ereignisse auf dem Gerät.</string>
+    <string name="permission_notifications_desc">Zeigt visuelle Hinweise und Benachrichtigungen in der Statusleiste an, wenn ein Ereignis fällig ist.</string>
+    <string name="permission_alarms_desc">Stellt sicher, dass Alarme und Erinnerungen minutengenau ausgelöst werden.</string>
+    <string name="permission_battery_desc">Verhindert, dass das System Hintergrundalarme und -aufgaben im Energiesparmodus einfriert.</string>
+    <string name="permission_drive_desc">Ermöglicht die Verknüpfung Ihres Google-Kontos für automatische Cloud-Sicherungen.</string>
+    <string name="permission_install_desc">Ermöglicht das direkte Überprüfen und Installieren von APK-Updates der Anwendung.</string>
+    <string name="action_grant_permission">Erteilen</string>
+    <string name="action_adjust_permission">Anpassen</string>
+    <string name="action_link_drive">Verknüpfen</string>
 </resources>
 
 

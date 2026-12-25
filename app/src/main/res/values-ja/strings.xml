@@ -176,22 +176,12 @@
     <string name="guardar_label">保存</string>
 
     <string name="system_permissions">システム権限</string>
-    <string name="permissions_dialog_title">権限の状態</string>
     <string name="calendar_permission_label">カレンダー</string>
     <string name="notifications_permission_label">通知</string>
     <string name="alarms_permission_label">アラーム</string>
     <string name="google_drive_permission_label">Google ドライブ</string>
     <string name="battery_optimization_label">バッテリー</string>
 
-    <string name="status_granted">許可済み</string>
-    <string name="status_granted_f">許可済み</string>
-    <string name="status_denied">未許可</string>
-    <string name="status_full_screen">全画面表示</string>
-    <string name="status_no_full_screen">全画面表示なし</string>
-    <string name="status_linked">連携済み</string>
-    <string name="status_unlinked">未連携</string>
-    <string name="status_unrestricted">制限なし</string>
-    <string name="status_optimized">最適化済み (制限あり)</string>
     <string name="history">履歴</string>
 
     <string name="backup_frequency">頻度</string>
@@ -540,7 +530,6 @@
     <string name="help_settings_backup_desc">Google Driveまたはローカルファイルを使用して、データの完全なバックアップを作成および復元します。</string>
     <string name="help_settings_tools_title">ツール</string>
     <string name="help_settings_tools_desc">データベースの修復、再同期、データのクリーンアップなどのメンテナンスユーティリティ。</string>
-    <string name="help_action_settings">設定を開く</string>
 
     <string name="help_card_widget_title">デスクトップウィジェット</string>
     <string name="help_widget_cal_title">カレンダー</string>
@@ -583,6 +572,22 @@
     <string name="help_wallet_perm_desc">有効期限のないポイントカード、定期券、デジタルパスをグループ化します。右上の3点メニューから手動作成、QR/バーコードスキャン、色やロゴのカスタマイズ、長押しによる並び替えが可能です。</string>
     <string name="help_wallet_expired_title">期限切れ</string>
     <string name="help_wallet_expired_desc">有効期限が切れた旅行パスを自動的に保存します。このセクションにアイテムがある場合、トップメニューに期限切れパスの一括削除オプションが含まれます。</string>
+
+    <string name="permissions_screen_title">権限の状態</string>
+    <string name="permissions_overall_ok">すべての権限が正常に設定されています。</string>
+    <string name="permissions_overall_pending">保留中の権限があります。カレンダーとアラームを正常に機能させるには、マークされたアイテムをタップしてください。</string>
+    <string name="permissions_group_essential">必須の権限</string>
+    <string name="permissions_group_alarms">アラームと通知</string>
+    <string name="permissions_group_services">追加サービス</string>
+    <string name="permission_calendar_desc">Googleの予定を読み取り、デバイスに新しいイベントを保存するために必要です。</string>
+    <string name="permission_notifications_desc">イベントの期限が来ると、ステータスバーに視覚的なアラートとバナーを表示します。</string>
+    <string name="permission_alarms_desc">アラームとリマインダーが正確な分数精度で鳴ることを保証します。</string>
+    <string name="permission_battery_desc">バッテリーセーバーモード中にシステムがバックグラウンドアラームやタスクを停止するのを防ぎます。</string>
+    <string name="permission_drive_desc">クラウドへの自動バックアップのためにGoogleアカウントを連携できます。</string>
+    <string name="permission_install_desc">アプリのAPKアップデートを直接確認およびインストールできます。</string>
+    <string name="action_grant_permission">許可する</string>
+    <string name="action_adjust_permission">調整</string>
+    <string name="action_link_drive">連携</string>
 </resources>
 
 

@@ -186,22 +186,12 @@
     <string name="cargar_label">Cargar</string>
     <string name="guardar_label">Guardar</string>
     <string name="system_permissions">Permisos del sistema</string>
-    <string name="permissions_dialog_title">Estado de Permisos</string>
     <string name="calendar_permission_label">Calendario</string>
     <string name="notifications_permission_label">Notificaciones</string>
     <string name="alarms_permission_label">Alarmas</string>
     <string name="google_drive_permission_label">Google Drive</string>
     <string name="battery_optimization_label">Batería</string>
 
-    <string name="status_granted">PERMITIDO</string>
-    <string name="status_granted_f">PERMITIDAS</string>
-    <string name="status_denied">SIN PERMISO</string>
-    <string name="status_full_screen">PANTALLA COMPLETA</string>
-    <string name="status_no_full_screen">SIN PANTALLA COMPLETA</string>
-    <string name="status_linked">VINCULADA</string>
-    <string name="status_unlinked">SIN VINCULAR</string>
-    <string name="status_unrestricted">SIN RESTRICCIONES</string>
-    <string name="status_optimized">OPTIMIZADA (RESTRINGIDO)</string>
     <string name="history">Historial</string>
 
     <string name="backup_frequency">Frecuencia</string>
@@ -516,9 +506,6 @@
     <string name="help_quick_start_title">Inicio rápido</string>
     <string name="help_quick_start_perm_title">Permisos del sistema</string>
     <string name="help_quick_start_perm_desc">necesarios para que el programa pueda leer y mostrar los eventos, así como las notificaciones de las alarmas.</string>
-    <string name="help_quick_start_perm_granted">Permiso concedido</string>
-    <string name="help_quick_start_perm_pending">Permiso pendiente</string>
-    <string name="help_quick_start_perm_critical">(crítico)</string>
     <string name="help_quick_start_perm_granted_label">Permiso concedido:</string>
     <string name="help_quick_start_perm_pending_label">Permiso pendiente:</string>
     <string name="help_quick_start_perm_critical_tag">(crítico)</string>
@@ -544,7 +531,6 @@
     <string name="help_settings_backup_desc">permite realizar y restaurar copias de seguridad completas de tus datos en Google Drive o mediante archivos locales.</string>
     <string name="help_settings_tools_title">Herramientas</string>
     <string name="help_settings_tools_desc">utilidades de mantenimiento como la reparación y re-sincronización de la base de datos o limpieza de datos.</string>
-    <string name="help_action_settings">Abrir Ajustes</string>
 
     <string name="help_card_widget_title">Widget de Escritorio</string>
     <string name="help_widget_cal_title">Calendarios</string>
@@ -573,7 +559,6 @@
     <string name="help_holidays_work_desc">si se incorporan calendarios de festivos oficiales, permite marcar como día laborable cualquier fecha que no sea festividad local.</string>
     <string name="help_holidays_multi_title">Multiselección</string>
     <string name="help_holidays_multi_desc">permite seleccionar varios elementos para compartirlos, guardarlos o eliminarlos.</string>
-    <string name="help_action_festivos">Abrir Gestor de festivos</string>
 
     <string name="help_card_pdf_title">Generación de PDF</string>
     <string name="help_pdf_content_title">Contenido</string>
@@ -601,9 +586,6 @@
     <string name="permission_battery_desc">Evita que el sistema congele las alarmas y tareas en segundo plano para ahorrar batería.</string>
     <string name="permission_drive_desc">Permite vincular tu cuenta para copias de seguridad automáticas en la nube.</string>
     <string name="permission_install_desc">Permite comprobar e instalar directamente actualizaciones APK de la aplicación.</string>
-    <string name="action_grant_permission">Conceder</string>
-    <string name="action_adjust_permission">Ajustar</string>
-    <string name="action_link_drive">Vincular</string>
 </resources>
 
 

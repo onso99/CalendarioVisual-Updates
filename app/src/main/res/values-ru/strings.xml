@@ -176,22 +176,12 @@
     <string name="guardar_label">Сохранить</string>
 
     <string name="system_permissions">Системные разрешения</string>
-    <string name="permissions_dialog_title">Статус разрешений</string>
     <string name="calendar_permission_label">Календарь</string>
     <string name="notifications_permission_label">Уведомления</string>
     <string name="alarms_permission_label">Будильники</string>
     <string name="google_drive_permission_label">Google Диск</string>
     <string name="battery_optimization_label">Батарея</string>
 
-    <string name="status_granted">РАЗРЕШЕНО</string>
-    <string name="status_granted_f">РАЗРЕШЕНЫ</string>
-    <string name="status_denied">НЕТ ДОСТУПА</string>
-    <string name="status_full_screen">ПОЛНЫЙ ЭКРАН</string>
-    <string name="status_no_full_screen">НЕТ ПОЛНОГО ЭКРАНА</string>
-    <string name="status_linked">СВЯЗАНО</string>
-    <string name="status_unlinked">НЕ СВЯЗАНО</string>
-    <string name="status_unrestricted">БЕЗ ОГРАНИЧЕНИЙ</string>
-    <string name="status_optimized">ОПТИМИЗИРОВАНО (ОГР.)</string>
     <string name="history">История</string>
 
     <string name="backup_frequency">Частота</string>
@@ -540,7 +530,6 @@
     <string name="help_settings_backup_desc">позволяет создавать и восстанавливать полные резервные копии данных на Google Drive или с помощью локальных файлов.</string>
     <string name="help_settings_tools_title">Инструменты</string>
     <string name="help_settings_tools_desc">утилиты обслуживания, такие как ремонт и повторная синхронизация базы данных или очистка данных.</string>
-    <string name="help_action_settings">Открыть настройки</string>
 
     <string name="help_card_widget_title">Виджет рабочего стола</string>
     <string name="help_widget_cal_title">Календари</string>
@@ -583,6 +572,22 @@
     <string name="help_wallet_perm_desc">группирует карты лояльности, проездные и цифровые пропуска, которые не сгорают. В верхнем меню с тремя точками вы можете создать их вручную или сканируя QR/штрих-код, настроить цвета и логотипы, а также изменить порядок долгим нажатием.</string>
     <string name="help_wallet_expired_title">Просроченные</string>
     <string name="help_wallet_expired_desc">автоматически сохраняет проездные билеты с истекшим сроком действия. Когда в этом разделе есть элементы, верхнее меню включает опцию массового удаления просроченных пропусков.</string>
+
+    <string name="permissions_screen_title">Статус разрешений</string>
+    <string name="permissions_overall_ok">Все разрешения настроены правильно.</string>
+    <string name="permissions_overall_pending">Обнаружены ожидающие разрешения. Нажмите на отмеченные пункты, чтобы обеспечить правильную работу календаря и будильников.</string>
+    <string name="permissions_group_essential">Основные разрешения</string>
+    <string name="permissions_group_alarms">Будильники и уведомления</string>
+    <string name="permissions_group_services">Дополнительные службы</string>
+    <string name="permission_calendar_desc">Необходимо для чтения встреч Google и сохранения новых событий на устройстве.</string>
+    <string name="permission_notifications_desc">Отображает визуальные оповещения и баннеры в строке состояния при наступлении события.</string>
+    <string name="permission_alarms_desc">Гарантирует срабатывание будильников и напоминаний с точностью до минуты.</string>
+    <string name="permission_battery_desc">Предотвращает замораживание системой фоновых будильников и задач в режиме энергосбережения.</string>
+    <string name="permission_drive_desc">Позволяет связать ваш аккаунт Google для автоматического резервного копирования в облако.</string>
+    <string name="permission_install_desc">Позволяет напрямую проверять и устанавливать обновления APK приложения.</string>
+    <string name="action_grant_permission">Предоставить</string>
+    <string name="action_adjust_permission">Настроить</string>
+    <string name="action_link_drive">Связать</string>
 </resources>
 
 

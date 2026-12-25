@@ -177,22 +177,12 @@
     <string name="guardar_label">Desar</string>
 
     <string name="system_permissions">Permisos del sistema</string>
-    <string name="permissions_dialog_title">Estat de Permisos</string>
     <string name="calendar_permission_label">Calendari</string>
     <string name="notifications_permission_label">Notificacions</string>
     <string name="alarms_permission_label">Alarmes</string>
     <string name="google_drive_permission_label">Google Drive</string>
     <string name="battery_optimization_label">Bateria</string>
 
-    <string name="status_granted">PERMÈS</string>
-    <string name="status_granted_f">PERMESES</string>
-    <string name="status_denied">SENSE PERMÍS</string>
-    <string name="status_full_screen">PANTALLA COMPLETA</string>
-    <string name="status_no_full_screen">SENSE PANTALLA COMPLETA</string>
-    <string name="status_linked">VINCULADA</string>
-    <string name="status_unlinked">SENSE VINCULAR</string>
-    <string name="status_unrestricted">SENSE RESTRICCIONS</string>
-    <string name="status_optimized">OPTIMITZADA (RESTRINGIT)</string>
     <string name="history">Historial</string>
 
     <string name="backup_frequency">Freqüència</string>
@@ -540,8 +530,7 @@
     <string name="help_settings_backup_title">Còpia de seguretat</string>
     <string name="help_settings_backup_desc">permet realitzar i restaurar còpies de seguretat completes de les teves dades a Google Drive o mitjançant fitxers locals.</string>
     <string name="help_settings_tools_title">Eines</string>
-    <string name="help_settings_tools_desc">utilitats de manteniment com la reparació i re-sincronització de la base de dades o neteja de dades.</string>
-    <string name="help_action_settings">Obrir Ajustos</string>
+    <string name="help_settings_tools_desc">utilitats de manteniment com la reparació i re-sincronització de la base de datos o neteja de dades.</string>
 
     <string name="help_card_widget_title">Widget de Escriptori</string>
     <string name="help_widget_cal_title">Calendaris</string>
@@ -578,6 +567,22 @@
     <string name="help_wallet_perm_desc">agrupa les targetes de fidelització, abonaments i passis digitals que no caduquen. Des del menú superior de tres punts pots crear-los manualment o escanejant un codi QR/barres, personalitzar-los amb colors i logotips, i reordenar-los mitjançant una pulsació llarga.</string>
     <string name="help_wallet_expired_title">Caducats</string>
     <string name="help_wallet_expired_desc">emmagatzema de manera automàtica els passis de viatge la data de validesa dels quals ha vençut. Quan hi ha elements en aquesta secció, el menú superior inclou l\'opció d\'esborrat massiu de passis caducats.</string>
+
+    <string name="permissions_screen_title">Estat de Permisos</string>
+    <string name="permissions_overall_ok">Tots els permisos estan configurats correctament.</string>
+    <string name="permissions_overall_pending">Hi ha permisos pendents. Toca als elements marcats per garantir el funcionament correcte de l\'agenda i les alarmes.</string>
+    <string name="permissions_group_essential">Permisos Essencials</string>
+    <string name="permissions_group_alarms">Alarmes i Notificacions</string>
+    <string name="permissions_group_services">Serveis Addicionals</string>
+    <string name="permission_calendar_desc">Necessari per llegir les teves cites de Google i desar nous esdeveniments al dispositiu.</string>
+    <string name="permission_notifications_desc">Mostra avisos visuals i alertes a la barra d\'estat quan venç un esdeveniment.</string>
+    <string name="permission_alarms_desc">Garanteix que les alarmes i recordatoris sonin amb precisió exacta de minuts.</string>
+    <string name="permission_battery_desc">Evita que el sistema congeli les alarmes i tasques en segon pla per estalviar bateria.</string>
+    <string name="permission_drive_desc">Permet vincular el teu compte per a còpies de seguretat automàtiques al núvol.</string>
+    <string name="permission_install_desc">Permet comprovar i instal·lar directament actualitzacions APK de l\'aplicació.</string>
+    <string name="action_grant_permission">Concedir</string>
+    <string name="action_adjust_permission">Ajustar</string>
+    <string name="action_link_drive">Vincular</string>
 </resources>
 
 

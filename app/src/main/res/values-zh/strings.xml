@@ -176,22 +176,12 @@
     <string name="guardar_label">保存</string>
 
     <string name="system_permissions">系统权限</string>
-    <string name="permissions_dialog_title">权限状态</string>
     <string name="calendar_permission_label">日历</string>
     <string name="notifications_permission_label">通知</string>
     <string name="alarms_permission_label">闹钟</string>
     <string name="google_drive_permission_label">Google 云端硬盘</string>
     <string name="battery_optimization_label">电池</string>
 
-    <string name="status_granted">已允许</string>
-    <string name="status_granted_f">已允许</string>
-    <string name="status_denied">无权限</string>
-    <string name="status_full_screen">全屏</string>
-    <string name="status_no_full_screen">非全屏</string>
-    <string name="status_linked">已连接</string>
-    <string name="status_unlinked">未连接</string>
-    <string name="status_unrestricted">无限制</string>
-    <string name="status_optimized">已优化 (受限)</string>
     <string name="history">历史记录</string>
 
     <string name="backup_frequency">频率</string>
@@ -540,7 +530,6 @@
     <string name="help_settings_backup_desc">允许在 Google Drive 或通过本地文件创建和还原数据的完整备份。</string>
     <string name="help_settings_tools_title">工具</string>
     <string name="help_settings_tools_desc">维护实用程序，例如数据库修复、重新同步或数据清理。</string>
-    <string name="help_action_settings">打开设置</string>
 
     <string name="help_card_widget_title">桌面小组件</string>
     <string name="help_widget_cal_title">日历</string>
@@ -583,6 +572,22 @@
     <string name="help_wallet_perm_desc">对不过期的会员卡、季票和数字通行证进行分组。通过右上角的三点菜单，您可以手动创建、扫描二维码/条形码、自定义颜色和徽标，并通过长按重新排序。</string>
     <string name="help_wallet_expired_title">已过期</string>
     <string name="help_wallet_expired_desc">自动存储有效期已过的旅行通行证。当此部分有项目时，顶部菜单包含批量删除过期通行证的选项。</string>
+
+    <string name="permissions_screen_title">权限状态</string>
+    <string name="permissions_overall_ok">所有权限均已正确配置。</string>
+    <string name="permissions_overall_pending">检测到待处理的权限。点击标记的项目以确保日历和闹钟正常运行。</string>
+    <string name="permissions_group_essential">基本权限</string>
+    <string name="permissions_group_alarms">闹钟与通知</string>
+    <string name="permissions_group_services">附加服务</string>
+    <string name="permission_calendar_desc">读取 Google 约会并在设备上保存新事件所必需的。</string>
+    <string name="permission_notifications_desc">当事件到期时在状态栏中显示视觉提醒和横幅。</string>
+    <string name="permission_alarms_desc">确保闹钟和提醒以精确到分钟的精度响铃。</string>
+    <string name="permission_battery_desc">防止系统在省电模式下冻结后台闹钟和任务。</string>
+    <string name="permission_drive_desc">允许关联您的 Google 帐户以进行云端自动备份。</string>
+    <string name="permission_install_desc">允许直接检查并安装应用的 APK 更新。</string>
+    <string name="action_grant_permission">授予</string>
+    <string name="action_adjust_permission">调整</string>
+    <string name="action_link_drive">关联</string>
 </resources>
 
 

@@ -47,15 +47,9 @@ object PermissionChecker {
 
     fun getNotificationsStatus(context: Context): PermissionStatus {
         return try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                if (ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) {
-                    PermissionStatus.GRANTED
-                } else {
-                    PermissionStatus.DENIED
-                }
-            } else {
-                PermissionStatus.GRANTED
-            }
+            val hasPermission = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+                    ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+            if (hasPermission) PermissionStatus.GRANTED else PermissionStatus.DENIED
         } catch (e: Throwable) {
             Log.e("PermissionChecker", "Error checking notifications status", e)
             PermissionStatus.DENIED
@@ -65,21 +59,9 @@ object PermissionChecker {
     fun getAlarmsStatus(context: Context): PermissionStatus {
         return try {
             val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as? AlarmManager
-            
-            // 1. Check Exact Alarms (Android 12+)
-            val canScheduleExact = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                alarmManager?.canScheduleExactAlarms() == true
-            } else {
-                true
-            }
-
-            // 2. Check Full Screen Intent (Android 14+)
-            val canUseFullScreen = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-                val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
-                notificationManager?.canUseFullScreenIntent() == true
-            } else {
-                true
-            }
+            val canScheduleExact = Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarmManager?.canScheduleExactAlarms() == true
+            val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
+            val canUseFullScreen = Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE || notificationManager?.canUseFullScreenIntent() == true
 
             if (canScheduleExact && canUseFullScreen) PermissionStatus.GRANTED else PermissionStatus.DENIED
         } catch (e: Throwable) {
@@ -91,11 +73,8 @@ object PermissionChecker {
     fun getBatteryOptimizationStatus(context: Context): PermissionStatus {
         return try {
             val powerManager = context.getSystemService(Context.POWER_SERVICE) as? PowerManager
-            if (powerManager?.isIgnoringBatteryOptimizations(context.packageName) == true) {
-                PermissionStatus.GRANTED
-            } else {
-                PermissionStatus.DENIED
-            }
+            val isIgnoring = powerManager?.isIgnoringBatteryOptimizations(context.packageName) == true
+            if (isIgnoring) PermissionStatus.GRANTED else PermissionStatus.DENIED
         } catch (e: Throwable) {
             Log.e("PermissionChecker", "Error checking battery optimization status", e)
             PermissionStatus.DENIED
@@ -104,11 +83,7 @@ object PermissionChecker {
 
     fun getInstallPackagesStatus(context: Context): PermissionStatus {
         return try {
-            val canInstall = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                context.packageManager.canRequestPackageInstalls()
-            } else {
-                true
-            }
+            val canInstall = Build.VERSION.SDK_INT < Build.VERSION_CODES.O || context.packageManager.canRequestPackageInstalls()
             if (canInstall) PermissionStatus.GRANTED else PermissionStatus.DENIED
         } catch (e: Throwable) {
             Log.e("PermissionChecker", "Error checking install packages status", e)

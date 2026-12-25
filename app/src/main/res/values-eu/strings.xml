@@ -175,22 +175,12 @@
     <string name="cargar_label">Kargatu</string>
     <string name="guardar_label">Gorde</string>
     <string name="system_permissions">Sistemaren baimenak</string>
-    <string name="permissions_dialog_title">Baimenen Egoera</string>
     <string name="calendar_permission_label">Egutegia</string>
     <string name="notifications_permission_label">Jakinarazpenak</string>
     <string name="alarms_permission_label">Alarmak</string>
     <string name="google_drive_permission_label">Google Drive</string>
     <string name="battery_optimization_label">Bateria</string>
 
-    <string name="status_granted">BAIMENDUA</string>
-    <string name="status_granted_f">BAIMENDUAK</string>
-    <string name="status_denied">BAIMENIK GABE</string>
-    <string name="status_full_screen">PANTAILA OSOA</string>
-    <string name="status_no_full_screen">PANTAILA OSORIK GABE</string>
-    <string name="status_linked">LOTUTA</string>
-    <string name="status_unlinked">LOTU GABE</string>
-    <string name="status_unrestricted">MUGARIK GABE</string>
-    <string name="status_optimized">OPTIMIZATUA (MUGATUA)</string>
     <string name="history">Historia</string>
 
     <string name="backup_frequency">Maiztasuna</string>
@@ -539,7 +529,6 @@
     <string name="help_settings_backup_desc">zure datuen babeskopia osoak Google Drive-n edo tokiko fitxategien bidez egin eta leheneratzeko aukera ematen du.</string>
     <string name="help_settings_tools_title">Tresnak</string>
     <string name="help_settings_tools_desc">mantentze-utilitateak, adibidez datu-basea konpontzea, berriro sinkronizatzea edo datuak garbitzea.</string>
-    <string name="help_action_settings">Ireki Ezarpenak</string>
 
     <string name="help_card_widget_title">Mahaigaineko Widget-a</string>
     <string name="help_widget_cal_title">Egutegiak</string>
@@ -582,6 +571,22 @@
     <string name="help_wallet_perm_desc">leialtasun-txartelak, abonuak eta iraungitzen ez diren pase digitalak biltzen ditu. Goiko hiru puntuen menutik eskuz sor ditzakezu edo QR/barra-kode bat eskaneatuz, kolore eta logotipoekin pertsonalizatu, eta sakatze luze baten bidez berrordenatu.</string>
     <string name="help_wallet_expired_title">Iraungita</string>
     <string name="help_wallet_expired_desc">baliozkotasun-data amaitu zaion bidaia-paseak automatikoki gordetzen ditu. Atal honetan elementuak daudenean, goiko menuak pase iraungiak masiboki ezabatzeko aukera eskaintzen du.</string>
+
+    <string name="permissions_screen_title">Baimenen Egoera</string>
+    <string name="permissions_overall_ok">Baimen guztiak behar bezala konfiguratuta daude.</string>
+    <string name="permissions_overall_pending">Zain dauden baimenak daude. Sakatu markatutako elementuetan egutegiaren eta alarmen funtzionamendu egokia bermatzeko.</string>
+    <string name="permissions_group_essential">Oinarrizko Baimenak</string>
+    <string name="permissions_group_alarms">Alarmak eta Jakinarazpenak</string>
+    <string name="permissions_group_services">Zerbitzu Gehigarriak</string>
+    <string name="permission_calendar_desc">Google-ko hitzorduak irakurtzeko eta gailuan gertaera berriak gordetzeko beharrezkoa.</string>
+    <string name="permission_notifications_desc">Gertaera bat amaitzen denean egoera-barran abisu bisualak eta alertak erakusten ditu.</string>
+    <string name="permission_alarms_desc">Alarmak eta abisuak minutuko zehaztasun osoz jotzen dutela bermatzen du.</string>
+    <string name="permission_battery_desc">Sistemak bateria aurrezteko atzeko planoko alarmak eta zereginak iziztea ekiditen du.</string>
+    <string name="permission_drive_desc">Zure kontua lotzea ahalbidetzen du hodeian babeskopia automatikoak egiteko.</string>
+    <string name="permission_install_desc">Aplikazioaren APK eguneraketak zuzenean egiaztatu eta instalatzea ahalbidetzen du.</string>
+    <string name="action_grant_permission">Eman</string>
+    <string name="action_adjust_permission">Egokitu</string>
+    <string name="action_link_drive">Lotu</string>
 </resources>
 
 
