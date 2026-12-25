@@ -587,6 +587,8 @@
     <string name="action_grant_permission">Eman</string>
     <string name="action_adjust_permission">Egokitu</string>
     <string name="action_link_drive">Lotu</string>
+    <string name="permissions_banner_complete">Baimen osoak</string>
+    <string name="permissions_banner_missing">Baimenak falta dira</string>
 </resources>
 
 

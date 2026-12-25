@@ -588,6 +588,8 @@
     <string name="action_grant_permission">許可する</string>
     <string name="action_adjust_permission">調整</string>
     <string name="action_link_drive">連携</string>
+    <string name="permissions_banner_complete">すべての権限が付与されています</string>
+    <string name="permissions_banner_missing">権限が不足しています</string>
 </resources>
 
 

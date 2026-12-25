@@ -588,6 +588,8 @@
     <string name="action_grant_permission">Accorder</string>
     <string name="action_adjust_permission">Ajuster</string>
     <string name="action_link_drive">Associer</string>
+    <string name="permissions_banner_complete">Autorisations complètes</string>
+    <string name="permissions_banner_missing">Autorisations manquantes</string>
 </resources>
 
 

@@ -588,6 +588,8 @@
     <string name="action_grant_permission">Erteilen</string>
     <string name="action_adjust_permission">Anpassen</string>
     <string name="action_link_drive">Verknüpfen</string>
+    <string name="permissions_banner_complete">Vollständige Berechtigungen</string>
+    <string name="permissions_banner_missing">Fehlende Berechtigungen</string>
 </resources>
 
 

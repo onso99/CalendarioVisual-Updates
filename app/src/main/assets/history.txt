@@ -1,3 +1,4 @@
+2026-12-25 - v3.10.43 Pantalla Permisos: eliminado banner superior
 2026-12-25 - v3.10.42 Propagación de strings al resto de idiomas. Corrección de warnings
 2026-12-25 - v3.10.41 Pantalla permisos
 2026-12-25 - v3.10.40 Ayuda: Cartera (Wallet)

@@ -589,6 +589,8 @@
     <string name="action_grant_permission">Conceder</string>
     <string name="action_adjust_permission">Axustar</string>
     <string name="action_link_drive">Vincular</string>
+    <string name="permissions_banner_complete">Permisos completos</string>
+    <string name="permissions_banner_missing">Faltan permisos</string>
 </resources>
 
 

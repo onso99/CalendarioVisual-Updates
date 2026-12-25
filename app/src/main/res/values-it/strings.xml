@@ -589,6 +589,8 @@
     <string name="action_grant_permission">Concedi</string>
     <string name="action_adjust_permission">Regola</string>
     <string name="action_link_drive">Collega</string>
+    <string name="permissions_banner_complete">Permessi completi</string>
+    <string name="permissions_banner_missing">Permessi mancanti</string>
 </resources>
 
 

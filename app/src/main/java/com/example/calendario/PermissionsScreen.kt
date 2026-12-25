@@ -72,13 +72,6 @@ fun PermissionsScreen(
     val installStatus = remember(trigger) { PermissionChecker.getInstallPackagesStatus(context) }
     val overallColor = remember(trigger) { PermissionChecker.getOverallPermissionPointColor(context) }
 
-    val isAllOk = calStatus == PermissionStatus.GRANTED &&
-            notifStatus == PermissionStatus.GRANTED &&
-            alarmStatus == PermissionStatus.GRANTED &&
-            driveStatus == PermissionStatus.GRANTED &&
-            batteryStatus == PermissionStatus.GRANTED &&
-            installStatus == PermissionStatus.GRANTED
-
     val handleFix: (String) -> Unit = { type ->
         when (type) {
             "calendar", "notifications" -> {
@@ -145,7 +138,22 @@ fun PermissionsScreen(
 
     AppScreen(
         title = stringResource(id = R.string.permissions_screen_title),
-        onBackClick = onBackPress
+        onBackClick = onBackPress,
+        actions = {
+            Box(
+                modifier = Modifier
+                    .padding(end = 16.dp)
+                    .size(10.dp)
+                    .background(
+                        color = when (overallColor) {
+                            Color.Green, Color(0xFF4CAF50) -> Color(0xFF00E676)
+                            Color.Red -> Color(0xFFFF1744)
+                            else -> Color(0xFFFFAB00)
+                        },
+                        shape = CircleShape
+                    )
+            )
+        }
     ) {
         Column(
             modifier = Modifier
@@ -153,35 +161,6 @@ fun PermissionsScreen(
                 .padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            // Tarjeta de Resumen General
-            Card(
-                shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(containerColor = getThemeCardBackground()),
-                border = BorderStroke(1.dp, CalendarioTheme.colors.textSystem.copy(alpha = 0.15f)),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(16.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(16.dp)
-                            .background(overallColor, CircleShape)
-                    )
-                    Text(
-                        text = if (isAllOk) stringResource(id = R.string.permissions_overall_ok) else stringResource(id = R.string.permissions_overall_pending),
-                        fontSize = 14.sp,
-                        lineHeight = 20.sp,
-                        color = CalendarioTheme.colors.textSystem,
-                        fontWeight = FontWeight.Medium
-                    )
-                }
-            }
-
             // Grupo 1: Permisos Esenciales
             PermissionGroupCard(
                 title = stringResource(id = R.string.permissions_group_essential)

@@ -588,6 +588,8 @@
     <string name="action_grant_permission">Предоставить</string>
     <string name="action_adjust_permission">Настроить</string>
     <string name="action_link_drive">Связать</string>
+    <string name="permissions_banner_complete">Все разрешения предоставлены</string>
+    <string name="permissions_banner_missing">Отсутствуют разрешения</string>
 </resources>
 
 

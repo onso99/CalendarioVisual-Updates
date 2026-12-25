@@ -588,6 +588,8 @@
     <string name="action_grant_permission">授予</string>
     <string name="action_adjust_permission">调整</string>
     <string name="action_link_drive">关联</string>
+    <string name="permissions_banner_complete">完整权限</string>
+    <string name="permissions_banner_missing">缺少权限</string>
 </resources>
 
 
