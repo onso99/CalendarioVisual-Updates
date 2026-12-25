@@ -1,3 +1,4 @@
+2026-12-26 - v3.10.44 Pantalla Permisos: Nuevo texto en las tarjetas de permisos
 2026-12-25 - v3.10.43 Pantalla Permisos: eliminado banner superior
 2026-12-25 - v3.10.42 Propagación de strings al resto de idiomas. Corrección de warnings
 2026-12-25 - v3.10.41 Pantalla permisos

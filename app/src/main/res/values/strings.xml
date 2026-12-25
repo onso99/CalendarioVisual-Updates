@@ -511,8 +511,8 @@
     <string name="help_quick_start_perm_critical_tag">(crítico)</string>
     <string name="help_action_open_permissions">Abrir Estado de Permisos</string>
     <string name="help_action_open_calendars">Abrir Pantalla Calendarios</string>
-    <string name="help_quick_start_cal_title">Selección de calendarios</string>
-    <string name="help_quick_start_cal_desc">seleccionar el calendario principal (favorito) de google donde se almacenarán los nuevos eventos y qué otros calendarios deben ser monitorizados.</string>
+    <string name="help_quick_start_cal_title">Calendarios</string>
+    <string name="help_quick_start_cal_desc">hay que seleccionar el calendario principal (favorito) de Google donde se almacenarán los nuevos eventos y marcar los otros calendarios que quieran ser monitorizados.</string>
     <string name="help_quick_start_ver_title">Verificación</string>
     <string name="help_quick_start_ver_desc">tras conceder los permisos se mostrará en la pantalla principal la lista de eventos obtenidos desde el calendario principal de Google. Si la lista aparece vacía pueden ser debido a que falta algún permiso por conceder, no se ha seleccionado el calendario principal de google o bien no hay eventos que mostrar en el calendario.</string>
 
@@ -575,17 +575,15 @@
     <string name="help_wallet_expired_desc">almacena de forma automática los pases de viaje cuya fecha de validez ha vencido. Cuando hay elementos en esta sección, el menú superior incluye la opción de borrado masivo de pases caducados.</string>
 
     <string name="permissions_screen_title">Estado de Permisos</string>
-    <string name="permissions_overall_ok">Todos los permisos están configurados correctamente.</string>
-    <string name="permissions_overall_pending">Hay permisos pendientes. Toca en los elementos marcados para garantizar el correcto funcionamiento de la agenda y las alarmas.</string>
     <string name="permissions_group_essential">Permisos Esenciales</string>
     <string name="permissions_group_alarms">Alarmas y Notificaciones</string>
     <string name="permissions_group_services">Servicios Adicionales</string>
-    <string name="permission_calendar_desc">Necesario para leer tus citas de Google y guardar nuevos eventos en el dispositivo.</string>
-    <string name="permission_notifications_desc">Muestra avisos visuales y alertas en la barra de estado cuando vence un evento.</string>
-    <string name="permission_alarms_desc">Garantiza que las alarmas y recordatorios suenen con precisión exacta de minutos.</string>
+    <string name="permission_calendar_desc">Necesario para leer y guardar los eventos de Google desde el dispositivo.</string>
+    <string name="permission_notifications_desc">Muestra avisos visuales y alertas en la barra de estado.</string>
+    <string name="permission_alarms_desc">Garantiza que las alarmas suenen con precisión a toda pantalla.</string>
     <string name="permission_battery_desc">Evita que el sistema congele las alarmas y tareas en segundo plano para ahorrar batería.</string>
-    <string name="permission_drive_desc">Permite vincular tu cuenta para copias de seguridad automáticas en la nube.</string>
-    <string name="permission_install_desc">Permite comprobar e instalar directamente actualizaciones APK de la aplicación.</string>
+    <string name="permission_drive_desc">Garantiza las copias de seguridad en la nube.</string>
+    <string name="permission_install_desc">Permite instalar directamente las actualizaciones de la aplicación.</string>
 </resources>
 
 

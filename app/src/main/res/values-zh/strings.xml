@@ -511,8 +511,8 @@
     <string name="help_quick_start_perm_critical_tag">（关键）</string>
     <string name="help_action_open_permissions">打开权限状态</string>
     <string name="help_action_open_calendars">打开日历屏幕</string>
-    <string name="help_quick_start_cal_title">日历选择</string>
-    <string name="help_quick_start_cal_desc">选择将存储新事件的主要（收藏）Google 日历以及要监控的其他日历。</string>
+    <string name="help_quick_start_cal_title">日历</string>
+    <string name="help_quick_start_cal_desc">您必须选择将存储新事件的主要（收藏）Google 日历，并标记要监控的其他日历。</string>
     <string name="help_quick_start_ver_title">验证</string>
     <string name="help_quick_start_ver_desc">授予必要的权限后，主要 Google 日历中的事件将显示在屏幕上（事件列表）。如果列表为空，则意味着缺少权限或未选择主要的 Google 日历。</string>
     <string name="help_card_settings_title">设置与实用程序</string>
@@ -558,7 +558,6 @@
     <string name="help_holidays_work_desc">如果包含官方节假日日历，允许将任何非本地节假日的日期标记为工作日。</string>
     <string name="help_holidays_multi_title">多选</string>
     <string name="help_holidays_multi_desc">允许选择多个项目以进行共享、保存或删除。</string>
-    <string name="help_action_festivos">打开节假日管理</string>
 
     <string name="help_card_pdf_title">生成 PDF</string>
     <string name="help_pdf_content_title">内容</string>
@@ -574,22 +573,15 @@
     <string name="help_wallet_expired_desc">自动存储有效期已过的旅行通行证。当此部分有项目时，顶部菜单包含批量删除过期通行证的选项。</string>
 
     <string name="permissions_screen_title">权限状态</string>
-    <string name="permissions_overall_ok">所有权限均已正确配置。</string>
-    <string name="permissions_overall_pending">检测到待处理的权限。点击标记的项目以确保日历和闹钟正常运行。</string>
     <string name="permissions_group_essential">基本权限</string>
     <string name="permissions_group_alarms">闹钟与通知</string>
     <string name="permissions_group_services">附加服务</string>
-    <string name="permission_calendar_desc">读取 Google 约会并在设备上保存新事件所必需的。</string>
-    <string name="permission_notifications_desc">当事件到期时在状态栏中显示视觉提醒和横幅。</string>
-    <string name="permission_alarms_desc">确保闹钟和提醒以精确到分钟的精度响铃。</string>
+    <string name="permission_calendar_desc">从设备读取和保存 Google 事件所必需的。</string>
+    <string name="permission_notifications_desc">在状态栏中显示视觉提醒和通知。</string>
+    <string name="permission_alarms_desc">确保闹钟在全屏状态下精确响铃。</string>
     <string name="permission_battery_desc">防止系统在省电模式下冻结后台闹钟和任务。</string>
-    <string name="permission_drive_desc">允许关联您的 Google 帐户以进行云端自动备份。</string>
-    <string name="permission_install_desc">允许直接检查并安装应用的 APK 更新。</string>
-    <string name="action_grant_permission">授予</string>
-    <string name="action_adjust_permission">调整</string>
-    <string name="action_link_drive">关联</string>
-    <string name="permissions_banner_complete">完整权限</string>
-    <string name="permissions_banner_missing">缺少权限</string>
+    <string name="permission_drive_desc">保证云端备份。</string>
+    <string name="permission_install_desc">允许直接安装应用程序更新。</string>
 </resources>
 
 

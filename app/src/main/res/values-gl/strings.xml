@@ -512,8 +512,8 @@
     <string name="help_quick_start_perm_critical_tag">(crítico)</string>
     <string name="help_action_open_permissions">Abrir Estado de Permisos</string>
     <string name="help_action_open_calendars">Abrir Pantalla Calendarios</string>
-    <string name="help_quick_start_cal_title">Selección de calendarios</string>
-    <string name="help_quick_start_cal_desc">seleccionar o calendario principal (favorito) de google onde se almacenarán os novos eventos e cales outros calendarios deben ser monitorizados.</string>
+    <string name="help_quick_start_cal_title">Calendarios</string>
+    <string name="help_quick_start_cal_desc">cómpre seleccionar o calendario principal (favorito) de Google onde se almacenarán os novos eventos e marcar os outros calendarios que queiran ser monitorizados.</string>
     <string name="help_quick_start_ver_title">Verificación</string>
     <string name="help_quick_start_ver_desc">tras conceder os permisos necesarios aparecerán en pantalla (Lista de eventos) os eventos do calendario principal de google. Se a lista aparece baleira débese a que faltan permisos por conceder ou non se seleccionou o calendario principal de google.</string>
     <string name="help_card_settings_title">Axustes e Utilidades</string>
@@ -559,7 +559,6 @@
     <string name="help_holidays_work_desc">se se incorporan calendarios de festivos oficiais, permite marcar como día laborable calquera data que non sexa festividade local.</string>
     <string name="help_holidays_multi_title">Multiselección</string>
     <string name="help_holidays_multi_desc">permite seleccionar varios elementos para compartilos, gardalos ou eliminalos.</string>
-    <string name="help_action_festivos">Abrir Xestor de Festivos</string>
 
     <string name="help_card_pdf_title">Xeración de PDF</string>
     <string name="help_pdf_content_title">Contido</string>
@@ -575,22 +574,15 @@
     <string name="help_wallet_expired_desc">almacena de forma automática os pases de viaxe cuxa data de validez rematou. Cando hai elementos nesta sección, o menú superior inclúe a opción de borrado masivo de pases caducados.</string>
 
     <string name="permissions_screen_title">Estado de Permisos</string>
-    <string name="permissions_overall_ok">Tódolos permisos están configurados correctamente.</string>
-    <string name="permissions_overall_pending">Hai permisos pendentes. Toca nos elementos marcados para garantir o correcto funcionamento da axenda e das alarmas.</string>
     <string name="permissions_group_essential">Permisos Esenciais</string>
     <string name="permissions_group_alarms">Alarmas e Notificacións</string>
     <string name="permissions_group_services">Servizos Adicionais</string>
-    <string name="permission_calendar_desc">Necesario para ler as túas citas de Google e gardar novos eventos no dispositivo.</string>
-    <string name="permission_notifications_desc">Amosa avisos visuais e alertas na barra de estado cando vence un evento.</string>
-    <string name="permission_alarms_desc">Garante que as alarmas e lembretes soen con precisión exacta de minutos.</string>
+    <string name="permission_calendar_desc">Necesario para ler e gardar os eventos de Google dende o dispositivo.</string>
+    <string name="permission_notifications_desc">Amosa avisos visuais e alertas na barra de estado.</string>
+    <string name="permission_alarms_desc">Garante que as alarmas soen con precisión a toda pantalla.</string>
     <string name="permission_battery_desc">Evita que o sistema conxele as alarmas e tarefas en segundo plano para aforrar batería.</string>
-    <string name="permission_drive_desc">Permite vincular a túa conta para copias de seguridade automáticas na nube.</string>
-    <string name="permission_install_desc">Permite comprobar e instalar directamente actualizacións APK da aplicación.</string>
-    <string name="action_grant_permission">Conceder</string>
-    <string name="action_adjust_permission">Axustar</string>
-    <string name="action_link_drive">Vincular</string>
-    <string name="permissions_banner_complete">Permisos completos</string>
-    <string name="permissions_banner_missing">Faltan permisos</string>
+    <string name="permission_drive_desc">Garante as copias de seguridade na nube.</string>
+    <string name="permission_install_desc">Permite instalar directamente as actualizacións da aplicación.</string>
 </resources>
 
 

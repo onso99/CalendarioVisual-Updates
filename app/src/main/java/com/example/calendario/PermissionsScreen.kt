@@ -10,7 +10,6 @@ import android.provider.Settings
 import androidx.core.net.toUri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -158,12 +157,14 @@ fun PermissionsScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+                .padding(start = 16.dp, end = 16.dp, bottom = 16.dp)
         ) {
             // Grupo 1: Permisos Esenciales
-            PermissionGroupCard(
-                title = stringResource(id = R.string.permissions_group_essential)
+            SectionTitle(text = stringResource(id = R.string.permissions_group_essential), isFirst = true)
+            Column(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(getThemeCardBackground())
             ) {
                 PermissionCardItem(
                     title = stringResource(id = R.string.calendar_permission_label),
@@ -175,82 +176,60 @@ fun PermissionsScreen(
             }
 
             // Grupo 2: Alarmas y Notificaciones
-            PermissionGroupCard(
-                title = stringResource(id = R.string.permissions_group_alarms)
+            SectionTitle(text = stringResource(id = R.string.permissions_group_alarms), topPadding = 24.dp)
+            Column(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(getThemeCardBackground())
             ) {
-                Column(verticalArrangement = Arrangement.spacedBy(0.dp)) {
-                    PermissionCardItem(
-                        title = stringResource(id = R.string.notifications_permission_label),
-                        description = stringResource(id = R.string.permission_notifications_desc),
-                        icon = Icons.Outlined.Notifications,
-                        status = notifStatus,
-                        onFix = { handleFix("notifications") }
-                    )
-                    HorizontalDivider(color = CalendarioTheme.colors.settingsBackground, thickness = 1.dp)
-                    PermissionCardItem(
-                        title = stringResource(id = R.string.alarms_permission_label),
-                        description = stringResource(id = R.string.permission_alarms_desc),
-                        icon = Icons.Outlined.AccessAlarm,
-                        status = alarmStatus,
-                        onFix = { handleFix("alarms") }
-                    )
-                    HorizontalDivider(color = CalendarioTheme.colors.settingsBackground, thickness = 1.dp)
-                    PermissionCardItem(
-                        title = stringResource(id = R.string.battery_optimization_label),
-                        description = stringResource(id = R.string.permission_battery_desc),
-                        icon = Icons.Outlined.BatterySaver,
-                        status = batteryStatus,
-                        onFix = { handleFix("battery") }
-                    )
-                }
+                PermissionCardItem(
+                    title = stringResource(id = R.string.notifications_permission_label),
+                    description = stringResource(id = R.string.permission_notifications_desc),
+                    icon = Icons.Outlined.Notifications,
+                    status = notifStatus,
+                    onFix = { handleFix("notifications") }
+                )
+                HorizontalDivider(color = CalendarioTheme.colors.settingsBackground, thickness = 1.dp)
+                PermissionCardItem(
+                    title = stringResource(id = R.string.alarms_permission_label),
+                    description = stringResource(id = R.string.permission_alarms_desc),
+                    icon = Icons.Outlined.AccessAlarm,
+                    status = alarmStatus,
+                    onFix = { handleFix("alarms") }
+                )
+                HorizontalDivider(color = CalendarioTheme.colors.settingsBackground, thickness = 1.dp)
+                PermissionCardItem(
+                    title = stringResource(id = R.string.battery_optimization_label),
+                    description = stringResource(id = R.string.permission_battery_desc),
+                    icon = Icons.Outlined.BatterySaver,
+                    status = batteryStatus,
+                    onFix = { handleFix("battery") }
+                )
             }
 
             // Grupo 3: Servicios Adicionales
-            PermissionGroupCard(
-                title = stringResource(id = R.string.permissions_group_services)
+            SectionTitle(text = stringResource(id = R.string.permissions_group_services), topPadding = 24.dp)
+            Column(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(getThemeCardBackground())
             ) {
-                Column(verticalArrangement = Arrangement.spacedBy(0.dp)) {
-                    PermissionCardItem(
-                        title = stringResource(id = R.string.google_drive_permission_label),
-                        description = stringResource(id = R.string.permission_drive_desc),
-                        icon = Icons.Outlined.CloudSync,
-                        status = driveStatus,
-                        onFix = { handleFix("drive") }
-                    )
-                    HorizontalDivider(color = CalendarioTheme.colors.settingsBackground, thickness = 1.dp)
-                    PermissionCardItem(
-                        title = stringResource(id = R.string.permission_install_packages_label),
-                        description = stringResource(id = R.string.permission_install_desc),
-                        icon = Icons.Outlined.SystemUpdate,
-                        status = installStatus,
-                        onFix = { handleFix("install") }
-                    )
-                }
+                PermissionCardItem(
+                    title = stringResource(id = R.string.google_drive_permission_label),
+                    description = stringResource(id = R.string.permission_drive_desc),
+                    icon = Icons.Outlined.CloudSync,
+                    status = driveStatus,
+                    onFix = { handleFix("drive") }
+                )
+                HorizontalDivider(color = CalendarioTheme.colors.settingsBackground, thickness = 1.dp)
+                PermissionCardItem(
+                    title = stringResource(id = R.string.permission_install_packages_label),
+                    description = stringResource(id = R.string.permission_install_desc),
+                    icon = Icons.Outlined.SystemUpdate,
+                    status = installStatus,
+                    onFix = { handleFix("install") }
+                )
             }
-        }
-    }
-}
-
-@Composable
-private fun PermissionGroupCard(
-    title: String,
-    content: @Composable () -> Unit
-) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(
-            text = title,
-            fontSize = 15.sp,
-            fontWeight = FontWeight.Bold,
-            color = CalendarioTheme.colors.cabecera,
-            modifier = Modifier.padding(start = 4.dp)
-        )
-        Card(
-            shape = RoundedCornerShape(16.dp),
-            colors = CardDefaults.cardColors(containerColor = getThemeCardBackground()),
-            border = BorderStroke(1.dp, CalendarioTheme.colors.textSystem.copy(alpha = 0.15f)),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            content()
         }
     }
 }

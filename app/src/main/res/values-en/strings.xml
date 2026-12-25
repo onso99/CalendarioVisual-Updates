@@ -507,6 +507,8 @@
     <string name="help_quick_start_perm_critical_tag">(critical)</string>
     <string name="help_action_open_permissions">Open Permission Status</string>
     <string name="help_action_open_calendars">Open Calendars Screen</string>
+    <string name="help_quick_start_cal_title">Calendars</string>
+    <string name="help_quick_start_cal_desc">you must select the primary (favorite) Google calendar where new events will be stored and mark the other calendars you want to monitor.</string>
     <string name="help_card_settings_title">Settings and Utilities</string>
     <string name="help_settings_perm_title">System permissions</string>
     <string name="help_settings_perm_desc">check and manage access to calendar, notifications, and battery optimization.</string>
@@ -566,17 +568,15 @@
     <string name="help_wallet_expired_desc">automatically stores travel passes whose validity date has expired. When there are items in this section, the top menu includes the option for bulk deletion of expired passes.</string>
 
     <string name="permissions_screen_title">Permission Status</string>
-    <string name="permissions_overall_ok">All permissions are configured correctly.</string>
-    <string name="permissions_overall_pending">Pending permissions detected. Tap marked items to ensure proper operation of calendar and alarms.</string>
     <string name="permissions_group_essential">Essential Permissions</string>
     <string name="permissions_group_alarms">Alarms and Notifications</string>
     <string name="permissions_group_services">Additional Services</string>
-    <string name="permission_calendar_desc">Required to read Google appointments and save new events on the device.</string>
-    <string name="permission_notifications_desc">Displays visual alerts and banners in status bar when an event is due.</string>
-    <string name="permission_alarms_desc">Ensures alarms and reminders fire with exact minute precision.</string>
-    <string name="permission_battery_desc">Prevents system from freezing background alarms and tasks during battery saver mode.</string>
-    <string name="permission_drive_desc">Allows linking your Google account for automatic cloud backups.</string>
-    <string name="permission_install_desc">Allows checking and installing APK application updates directly.</string>
+    <string name="permission_calendar_desc">Necessary to read and save Google events from the device.</string>
+    <string name="permission_notifications_desc">Displays visual notices and alerts in the status bar.</string>
+    <string name="permission_alarms_desc">Ensures alarms ring precisely full-screen.</string>
+    <string name="permission_battery_desc">Prevents the system from freezing background alarms and tasks to save battery.</string>
+    <string name="permission_drive_desc">Guarantees cloud backups.</string>
+    <string name="permission_install_desc">Allows directly installing application updates.</string>
 </resources>
 
 

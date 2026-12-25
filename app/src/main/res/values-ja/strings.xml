@@ -511,8 +511,8 @@
     <string name="help_quick_start_perm_critical_tag">（重要）</string>
     <string name="help_action_open_permissions">権限の状態を開く</string>
     <string name="help_action_open_calendars">カレンダー画面を開く</string>
-    <string name="help_quick_start_cal_title">カレンダー選択</string>
-    <string name="help_quick_start_cal_desc">新しいイベントが保存されるメイン（お気に入り）のGoogleカレンダーと、監視するその他のカレンダーを選択します。</string>
+    <string name="help_quick_start_cal_title">カレンダー</string>
+    <string name="help_quick_start_cal_desc">新しいイベントが保存されるメイン（お気に入り）のGoogleカレンダーを選択し、監視する他のカレンダーにチェックを入れる必要があります。</string>
     <string name="help_quick_start_ver_title">確認</string>
     <string name="help_quick_start_ver_desc">必要な権限を付与すると、メインのGoogleカレンダーのイベントが画面（イベントリスト）に表示されます。リストが空の場合、権限が不足しているか、メインのGoogleカレンダーが選択されていないことを意味します。</string>
     <string name="help_card_settings_title">設定とユーティリティ</string>
@@ -558,7 +558,6 @@
     <string name="help_holidays_work_desc">公式の祝日カレンダーが含まれている場合、地域の祝日でない日付を平日としてマークできます。</string>
     <string name="help_holidays_multi_title">複数選択</string>
     <string name="help_holidays_multi_desc">複数のアイテムを選択して、共有、保存、または削除が可能です。</string>
-    <string name="help_action_festivos">祝日管理を開く</string>
 
     <string name="help_card_pdf_title">PDF生成</string>
     <string name="help_pdf_content_title">コンテンツ</string>
@@ -574,22 +573,15 @@
     <string name="help_wallet_expired_desc">有効期限が切れた旅行パスを自動的に保存します。このセクションにアイテムがある場合、トップメニューに期限切れパスの一括削除オプションが含まれます。</string>
 
     <string name="permissions_screen_title">権限の状態</string>
-    <string name="permissions_overall_ok">すべての権限が正常に設定されています。</string>
-    <string name="permissions_overall_pending">保留中の権限があります。カレンダーとアラームを正常に機能させるには、マークされたアイテムをタップしてください。</string>
     <string name="permissions_group_essential">必須の権限</string>
     <string name="permissions_group_alarms">アラームと通知</string>
     <string name="permissions_group_services">追加サービス</string>
-    <string name="permission_calendar_desc">Googleの予定を読み取り、デバイスに新しいイベントを保存するために必要です。</string>
-    <string name="permission_notifications_desc">イベントの期限が来ると、ステータスバーに視覚的なアラートとバナーを表示します。</string>
-    <string name="permission_alarms_desc">アラームとリマインダーが正確な分数精度で鳴ることを保証します。</string>
-    <string name="permission_battery_desc">バッテリーセーバーモード中にシステムがバックグラウンドアラームやタスクを停止するのを防ぎます。</string>
-    <string name="permission_drive_desc">クラウドへの自動バックアップのためにGoogleアカウントを連携できます。</string>
-    <string name="permission_install_desc">アプリのAPKアップデートを直接確認およびインストールできます。</string>
-    <string name="action_grant_permission">許可する</string>
-    <string name="action_adjust_permission">調整</string>
-    <string name="action_link_drive">連携</string>
-    <string name="permissions_banner_complete">すべての権限が付与されています</string>
-    <string name="permissions_banner_missing">権限が不足しています</string>
+    <string name="permission_calendar_desc">デバイスからGoogleイベントを読み取り、保存するために必要です。</string>
+    <string name="permission_notifications_desc">ステータスバーに視覚的な通知とアラートを表示します。</string>
+    <string name="permission_alarms_desc">アラームが全画面で正確に鳴ることを保証します。</string>
+    <string name="permission_battery_desc">バッテリーを節約するために、システムがバックグラウンドのアラームやタスクを停止するのを防ぎます。</string>
+    <string name="permission_drive_desc">クラウドバックアップを保証します。</string>
+    <string name="permission_install_desc">アプリケーションのアップデートを直接インストールできます。</string>
 </resources>
 
 

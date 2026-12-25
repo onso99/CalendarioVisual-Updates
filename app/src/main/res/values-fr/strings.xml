@@ -511,8 +511,8 @@
     <string name="help_quick_start_perm_critical_tag">(critique)</string>
     <string name="help_action_open_permissions">Ouvrir l\'état des autorisations</string>
     <string name="help_action_open_calendars">Ouvrir l\'écran des calendriers</string>
-    <string name="help_quick_start_cal_title">Sélection des calendriers</string>
-    <string name="help_quick_start_cal_desc">sélectionnez le calendrier Google principal (favori) où seront stockés les nouveaux événements et les autres calendriers à surveiller.</string>
+    <string name="help_quick_start_cal_title">Calendriers</string>
+    <string name="help_quick_start_cal_desc">vous devez sélectionner le calendrier Google principal (favori) où seront stockés les nouveaux événements et marquer les autres calendriers à surveiller.</string>
     <string name="help_quick_start_ver_title">Vérification</string>
     <string name="help_quick_start_ver_desc">après avoir accordé les autorisations nécessaires, les événements du calendrier Google principal apparaîtront à l\'écran (Liste des événements). Si la liste est vide, cela signifie que des autorisations manquent ou que le calendrier Google principal n\'a pas été sélectionné.</string>
     <string name="help_card_settings_title">Paramètres et Utilitaires</string>
@@ -558,7 +558,6 @@
     <string name="help_holidays_work_desc">si des calendriers de jours fériés officiels sont inclus, permet de marquer comme jour ouvré n\'importe quelle date qui n\'est pas un jour férié local.</string>
     <string name="help_holidays_multi_title">Multisélection</string>
     <string name="help_holidays_multi_desc">permet de sélectionner plusieurs éléments pour les partager, les enregistrer ou les supprimer.</string>
-    <string name="help_action_festivos">Ouvrir le Gestionnaire de jours fériés</string>
 
     <string name="help_card_pdf_title">Génération de PDF</string>
     <string name="help_pdf_content_title">Contenu</string>
@@ -574,22 +573,15 @@
     <string name="help_wallet_expired_desc">stocke automatiquement les passes de voyage dont la date de validité a expiré. Lorsqu\'il y a des éléments dans cette section, le menu supérieur inclut l\'option de suppression en masse des passes expirés.</string>
 
     <string name="permissions_screen_title">État des autorisations</string>
-    <string name="permissions_overall_ok">Toutes les autorisations sont correctement configurées.</string>
-    <string name="permissions_overall_pending">Des autorisations sont en attente. Appuyez sur les éléments marqués pour garantir le bon fonctionnement du calendrier et des alarmes.</string>
     <string name="permissions_group_essential">Autorisations essentielles</string>
     <string name="permissions_group_alarms">Alarmes et Notifications</string>
     <string name="permissions_group_services">Services supplémentaires</string>
-    <string name="permission_calendar_desc">Nécessaire pour lire vos rendez-vous Google et enregistrer de nouveaux événements sur l\'appareil.</string>
-    <string name="permission_notifications_desc">Affiche des alertes visuelles et des bannières dans la barre d\'état lorsqu\'un événement arrive à échéance.</string>
-    <string name="permission_alarms_desc">Garantit que les alarmes et rappels se déclenchent avec une précision à la minute près.</string>
-    <string name="permission_battery_desc">Empêche le système de geler les alarmes et tâches en arrière-plan en mode d\'économie de batterie.</string>
-    <string name="permission_drive_desc">Permet d\'associer votre compte pour des sauvegardes automatiques dans le cloud.</string>
-    <string name="permission_install_desc">Permet de vérifier et d\'installer directement les mises à jour APK de l\'application.</string>
-    <string name="action_grant_permission">Accorder</string>
-    <string name="action_adjust_permission">Ajuster</string>
-    <string name="action_link_drive">Associer</string>
-    <string name="permissions_banner_complete">Autorisations complètes</string>
-    <string name="permissions_banner_missing">Autorisations manquantes</string>
+    <string name="permission_calendar_desc">Nécessaire pour lire et enregistrer les événements Google depuis l\'appareil.</string>
+    <string name="permission_notifications_desc">Affiche des avis visuels et des alertes dans la barre d\'état.</string>
+    <string name="permission_alarms_desc">Garantit que les alarmes sonnent avec précision en plein écran.</string>
+    <string name="permission_battery_desc">Empêche le système de geler les alarmes et tâches en arrière-plan pour économiser la batterie.</string>
+    <string name="permission_drive_desc">Garantit les sauvegardes dans le cloud.</string>
+    <string name="permission_install_desc">Permet d\'installer directement les mises à jour de l\'application.</string>
 </resources>
 
 

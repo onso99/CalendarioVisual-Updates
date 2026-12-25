@@ -511,8 +511,8 @@
     <string name="help_quick_start_perm_critical_tag">(kritisch)</string>
     <string name="help_action_open_permissions">Berechtigungsstatus öffnen</string>
     <string name="help_action_open_calendars">Kalenderbildschirm öffnen</string>
-    <string name="help_quick_start_cal_title">Kalenderauswahl</string>
-    <string name="help_quick_start_cal_desc">Wählen Sie den primären (favorisierten) Google-Kalender aus, in dem neue Ereignisse gespeichert werden, sowie alle anderen zu überwachenden Kalender.</string>
+    <string name="help_quick_start_cal_title">Kalender</string>
+    <string name="help_quick_start_cal_desc">Sie müssen den primären (favorisierten) Google-Kalender auswählen, in dem neue Ereignisse gespeichert werden, und die anderen zu überwachenden Kalender markieren.</string>
     <string name="help_quick_start_ver_title">Überprüfung</string>
     <string name="help_quick_start_ver_desc">Nach Erteilung der erforderlichen Berechtigungen erscheinen die Ereignisse des primären Google-Kalenders auf dem Bildschirm (Ereignisliste). Wenn die Liste leer ist, fehlen Berechtigungen oder der primäre Google-Kalender wurde nicht ausgewählt.</string>
     <string name="help_card_settings_title">Einstellungen und Dienstprogramme</string>
@@ -558,7 +558,6 @@
     <string name="help_holidays_work_desc">Wenn offizielle Feiertagskalender enthalten sind, kann jedes Datum, das kein lokaler Feiertag ist, als Arbeitstag markiert werden.</string>
     <string name="help_holidays_multi_title">Mehrfachauswahl</string>
     <string name="help_holidays_multi_desc">Ermöglicht die Auswahl mehrerer Elemente, um sie zu teilen, zu speichern oder zu löschen.</string>
-    <string name="help_action_festivos">Feiertagsmanager öffnen</string>
 
     <string name="help_card_pdf_title">PDF-Erstellung</string>
     <string name="help_pdf_content_title">Inhalt</string>
@@ -574,22 +573,15 @@
     <string name="help_wallet_expired_desc">speichert automatisch Reisekarten, deren Gültigkeitsdatum abgelaufen ist. Wenn sich Elemente in diesem Abschnitt befinden, enthält das obere Menü die Option zum Massenlöschen abgelaufener Pässe.</string>
 
     <string name="permissions_screen_title">Berechtigungsstatus</string>
-    <string name="permissions_overall_ok">Alle Berechtigungen sind korrekt konfiguriert.</string>
-    <string name="permissions_overall_pending">Ausstehende Berechtigungen erkannt. Tippen Sie auf die markierten Elemente, um einen ordnungsgemäßen Betrieb von Kalender und Alarmen zu gewährleisten.</string>
     <string name="permissions_group_essential">Wichtige Berechtigungen</string>
     <string name="permissions_group_alarms">Alarme und Benachrichtigungen</string>
     <string name="permissions_group_services">Zusätzliche Dienste</string>
-    <string name="permission_calendar_desc">Erforderlich zum Lesen von Google-Terminen und Speichern neuer Ereignisse auf dem Gerät.</string>
-    <string name="permission_notifications_desc">Zeigt visuelle Hinweise und Benachrichtigungen in der Statusleiste an, wenn ein Ereignis fällig ist.</string>
-    <string name="permission_alarms_desc">Stellt sicher, dass Alarme und Erinnerungen minutengenau ausgelöst werden.</string>
-    <string name="permission_battery_desc">Verhindert, dass das System Hintergrundalarme und -aufgaben im Energiesparmodus einfriert.</string>
-    <string name="permission_drive_desc">Ermöglicht die Verknüpfung Ihres Google-Kontos für automatische Cloud-Sicherungen.</string>
-    <string name="permission_install_desc">Ermöglicht das direkte Überprüfen und Installieren von APK-Updates der Anwendung.</string>
-    <string name="action_grant_permission">Erteilen</string>
-    <string name="action_adjust_permission">Anpassen</string>
-    <string name="action_link_drive">Verknüpfen</string>
-    <string name="permissions_banner_complete">Vollständige Berechtigungen</string>
-    <string name="permissions_banner_missing">Fehlende Berechtigungen</string>
+    <string name="permission_calendar_desc">Erforderlich zum Lesen und Speichern von Google-Ereignissen auf dem Gerät.</string>
+    <string name="permission_notifications_desc">Zeigt visuelle Hinweise und Benachrichtigungen in der Statusleiste an.</string>
+    <string name="permission_alarms_desc">Stellt sicher, dass Alarme präzise im Vollbildmodus klingeln.</string>
+    <string name="permission_battery_desc">Verhindert, dass das System Hintergrundalarme und -aufgaben zum Energiesparen einfriert.</string>
+    <string name="permission_drive_desc">Garantiert Cloud-Backups.</string>
+    <string name="permission_install_desc">Ermöglicht die direkte Installation von Anwendungsupdates.</string>
 </resources>
 
 

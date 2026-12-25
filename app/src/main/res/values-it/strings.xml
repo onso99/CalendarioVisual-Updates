@@ -512,8 +512,8 @@
     <string name="help_quick_start_perm_critical_tag">(critico)</string>
     <string name="help_action_open_permissions">Apri Stato dei permessi</string>
     <string name="help_action_open_calendars">Apri Schermata Calendari</string>
-    <string name="help_quick_start_cal_title">Selezione dei calendari</string>
-    <string name="help_quick_start_cal_desc">seleziona il calendario principale (preferito) di Google in cui verranno archiviati i nuovi eventi e gli altri calendari da monitorare.</string>
+    <string name="help_quick_start_cal_title">Calendari</string>
+    <string name="help_quick_start_cal_desc">è necessario selezionare il calendario principale (preferito) di Google in cui verranno archiviati i nuovi eventi e contrassegnare gli altri calendari da monitorare.</string>
     <string name="help_quick_start_ver_title">Verifica</string>
     <string name="help_quick_start_ver_desc">dopo aver concesso le autorizzazioni necessarie, gli eventi del calendario principale di Google apparirà sullo schermo (Lista eventi). Se la lista è vuota, significa che mancano autorizzazioni o non è stato selezionato il calendario principale di Google.</string>
     <string name="help_card_settings_title">Impostazioni e Utilità</string>
@@ -559,7 +559,6 @@
     <string name="help_holidays_work_desc">se sono inclusi calendari di festività ufficiali, consente di contrassegnare come giorno lavorativo qualsiasi data che non sia una festività locale.</string>
     <string name="help_holidays_multi_title">Multiselezione</string>
     <string name="help_holidays_multi_desc">consente di selezionare più elementi per condividerli, salvarli o eliminarli.</string>
-    <string name="help_action_festivos">Apri Gestore festività</string>
 
     <string name="help_card_pdf_title">Generazione PDF</string>
     <string name="help_pdf_content_title">Contenuto</string>
@@ -575,22 +574,15 @@
     <string name="help_wallet_expired_desc">memorizza automaticamente i pass di viaggio la cui data di validità è scaduta. Quando ci sono elementi in questa sezione, il menu in alto include l\'opzione per l\'eliminazione massiva dei pass scaduti.</string>
 
     <string name="permissions_screen_title">Stato dei permessi</string>
-    <string name="permissions_overall_ok">Tutti i permessi sono configurati correttamente.</string>
-    <string name="permissions_overall_pending">Ci sono permessi in sospeso. Tocca gli elementi contrassegnati per garantire il corretto funzionamento del calendario e degli allarmi.</string>
     <string name="permissions_group_essential">Permessi essenziali</string>
     <string name="permissions_group_alarms">Allarmi e Notifiche</string>
     <string name="permissions_group_services">Servizi aggiuntivi</string>
-    <string name="permission_calendar_desc">Necessario per leggere i tuoi appuntamenti Google e salvare nuovi eventi sul dispositivo.</string>
-    <string name="permission_notifications_desc">Mostra avvisi visivi e banner nella barra di stato quando scade un evento.</string>
-    <string name="permission_alarms_desc">Garantisce che allarmi e promemoria suonino con precisione al minuto.</string>
+    <string name="permission_calendar_desc">Necessario per leggere e salvare gli eventi Google dal dispositivo.</string>
+    <string name="permission_notifications_desc">Mostra avvisi visivi e notifiche nella barra di stato.</string>
+    <string name="permission_alarms_desc">Garantisce che gli allarmi suonino con precisione a schermo intero.</string>
     <string name="permission_battery_desc">Impedisce al sistema di bloccare allarmi e attività in background per risparmiare batteria.</string>
-    <string name="permission_drive_desc">Consente di collegare il tuo account per backup automatici in cloud.</string>
-    <string name="permission_install_desc">Consente di verificare e installare direttamente gli aggiornamenti APK dell\'applicazione.</string>
-    <string name="action_grant_permission">Concedi</string>
-    <string name="action_adjust_permission">Regola</string>
-    <string name="action_link_drive">Collega</string>
-    <string name="permissions_banner_complete">Permessi completi</string>
-    <string name="permissions_banner_missing">Permessi mancanti</string>
+    <string name="permission_drive_desc">Garantisce i backup in cloud.</string>
+    <string name="permission_install_desc">Consente di installare direttamente gli aggiornamenti dell\'applicazione.</string>
 </resources>
 
 

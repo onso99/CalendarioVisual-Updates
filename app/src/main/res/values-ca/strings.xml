@@ -512,8 +512,8 @@
     <string name="help_quick_start_perm_critical_tag">(crític)</string>
     <string name="help_action_open_permissions">Obrir Estat de Permisos</string>
     <string name="help_action_open_calendars">Obrir Pantalla Calendaris</string>
-    <string name="help_quick_start_cal_title">Selecció de calendaris</string>
-    <string name="help_quick_start_cal_desc">seleccionar el calendari principal (favorit) de google on s\'emmagatzemaran els nous esdeveniments i quins altres calendaris s\'han de monitoritzar.</string>
+    <string name="help_quick_start_cal_title">Calendaris</string>
+    <string name="help_quick_start_cal_desc">cal seleccionar el calendari principal (favorit) de Google on s\'emmagatzemaran els nous esdeveniments i marcar els altres calendaris que vulguin ser monitoritzats.</string>
     <string name="help_quick_start_ver_title">Verificació</string>
     <string name="help_quick_start_ver_desc">després de concedir els permisos necessaris apareixeran en pantalla (Llista d\'esdeveniments) els esdeveniments del calendari principal de Google. Si la llista apareix buida es deu a que falten permisos per concedir o no s\'ha seleccionat el calendari principal de google.</string>
     <string name="help_card_settings_title">Ajustos i Utilitats</string>
@@ -559,7 +559,6 @@
     <string name="help_holidays_work_desc">si s\'sncorporen calendaris de festius oficials, permet marcar com a dia laborable qualsevol data que no sigui festivitat local.</string>
     <string name="help_holidays_multi_title">Multiselecció</string>
     <string name="help_holidays_multi_desc">permet seleccionar diversos elements per compartir-los, desar-los o esborrar-los.</string>
-    <string name="help_action_festivos">Obrir Gestor de Festius</string>
     <string name="help_card_wallet_title">Cartera (Wallet)</string>
     <string name="help_wallet_events_title">Esdeveniments</string>
     <string name="help_wallet_events_desc">agrupa els passis de viatge, bitllets i entrades importats mitjançant fitxers .pkpass.</string>
@@ -569,22 +568,15 @@
     <string name="help_wallet_expired_desc">emmagatzema de manera automàtica els passis de viatge la data de validesa dels quals ha vençut. Quan hi ha elements en aquesta secció, el menú superior inclou l\'opció d\'esborrat massiu de passis caducats.</string>
 
     <string name="permissions_screen_title">Estat de Permisos</string>
-    <string name="permissions_overall_ok">Tots els permisos estan configurats correctament.</string>
-    <string name="permissions_overall_pending">Hi ha permisos pendents. Toca als elements marcats per garantir el funcionament correcte de l\'agenda i les alarmes.</string>
     <string name="permissions_group_essential">Permisos Essencials</string>
     <string name="permissions_group_alarms">Alarmes i Notificacions</string>
     <string name="permissions_group_services">Serveis Addicionals</string>
-    <string name="permission_calendar_desc">Necessari per llegir les teves cites de Google i desar nous esdeveniments al dispositiu.</string>
-    <string name="permission_notifications_desc">Mostra avisos visuals i alertes a la barra d\'estat quan venç un esdeveniment.</string>
-    <string name="permission_alarms_desc">Garanteix que les alarmes i recordatoris sonin amb precisió exacta de minuts.</string>
+    <string name="permission_calendar_desc">Necessari per llegir i desar els esdeveniments de Google des del dispositiu.</string>
+    <string name="permission_notifications_desc">Mostra avisos visuals i alertes a la barra d\'estat.</string>
+    <string name="permission_alarms_desc">Garanteix que les alarmes sonin amb precisió a pantalla completa.</string>
     <string name="permission_battery_desc">Evita que el sistema congeli les alarmes i tasques en segon pla per estalviar bateria.</string>
-    <string name="permission_drive_desc">Permet vincular el teu compte per a còpies de seguretat automàtiques al núvol.</string>
-    <string name="permission_install_desc">Permet comprovar i instal·lar directament actualitzacions APK de l\'aplicació.</string>
-    <string name="action_grant_permission">Concedir</string>
-    <string name="action_adjust_permission">Ajustar</string>
-    <string name="action_link_drive">Vincular</string>
-    <string name="permissions_banner_complete">Permisos complets</string>
-    <string name="permissions_banner_missing">Falten permisos</string>
+    <string name="permission_drive_desc">Garanteix les còpies de seguretat al núvol.</string>
+    <string name="permission_install_desc">Permet instal·lar directament les actualitzacions de l\'aplicació.</string>
 </resources>
 
 

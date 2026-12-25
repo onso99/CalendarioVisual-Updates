@@ -510,8 +510,8 @@
     <string name="help_quick_start_perm_critical_tag">(kritikoa)</string>
     <string name="help_action_open_permissions">Ireki Baimenen Egoera</string>
     <string name="help_action_open_calendars">Ireki Egutegien Pantaila</string>
-    <string name="help_quick_start_cal_title">Egutegien hautaketa</string>
-    <string name="help_quick_start_cal_desc">hautatu gertaera berriak gordeko diren Google-ko egutegi nagusia (gogokoena) eta monitorizatu beharreko beste egutegi batzuk.</string>
+    <string name="help_quick_start_cal_title">Egutegiak</string>
+    <string name="help_quick_start_cal_desc">gertaera berriak gordeko diren Google-ko egutegi nagusia (gogokoena) hautatu behar da eta monitorizatu nahi diren beste egutegi batzuk markatu.</string>
     <string name="help_quick_start_ver_title">Egiaztapena</string>
     <string name="help_quick_start_ver_desc">beharrezko baimenak eman ondoren, Google-ko egutegi nagusiaren gertaerak pantailan agertuko dira (Gertaera zerrenda). Zerrenda hutsik agertzen bada, baimenak falta direlako edo Google-ko egutegi nagusia hautatu ez delako da.</string>
     <string name="help_card_settings_title">Ezarpenak eta Utilitateak</string>
@@ -557,7 +557,6 @@
     <string name="help_holidays_work_desc">jaiegun ofizialen egutegiak sartzen badira, tokiko jaieguna ez den edozein data lanegun gisa markatzea ahalbidetzen du.</string>
     <string name="help_holidays_multi_title">Multihautaketa</string>
     <string name="help_holidays_multi_desc">hainbat elementu hautatzeko aukera ematen du partekatzeko, gordetzeko edo ezabatzeko.</string>
-    <string name="help_action_festivos">Ireki Jai-egun kudeatzailea</string>
 
     <string name="help_card_pdf_title">PDF Sortzea</string>
     <string name="help_pdf_content_title">Edukia</string>
@@ -573,22 +572,15 @@
     <string name="help_wallet_expired_desc">baliozkotasun-data amaitu zaion bidaia-paseak automatikoki gordetzen ditu. Atal honetan elementuak daudenean, goiko menuak pase iraungiak masiboki ezabatzeko aukera eskaintzen du.</string>
 
     <string name="permissions_screen_title">Baimenen Egoera</string>
-    <string name="permissions_overall_ok">Baimen guztiak behar bezala konfiguratuta daude.</string>
-    <string name="permissions_overall_pending">Zain dauden baimenak daude. Sakatu markatutako elementuetan egutegiaren eta alarmen funtzionamendu egokia bermatzeko.</string>
     <string name="permissions_group_essential">Oinarrizko Baimenak</string>
     <string name="permissions_group_alarms">Alarmak eta Jakinarazpenak</string>
     <string name="permissions_group_services">Zerbitzu Gehigarriak</string>
-    <string name="permission_calendar_desc">Google-ko hitzorduak irakurtzeko eta gailuan gertaera berriak gordetzeko beharrezkoa.</string>
-    <string name="permission_notifications_desc">Gertaera bat amaitzen denean egoera-barran abisu bisualak eta alertak erakusten ditu.</string>
-    <string name="permission_alarms_desc">Alarmak eta abisuak minutuko zehaztasun osoz jotzen dutela bermatzen du.</string>
+    <string name="permission_calendar_desc">Gailutik Google-ko gertaerak irakurri eta gordetzeko beharrezkoa.</string>
+    <string name="permission_notifications_desc">Egoera-barran abisu bisualak eta alertak erakusten ditu.</string>
+    <string name="permission_alarms_desc">Alarmek pantaila osoan zehaztasunez jotzen dutela bermatzen du.</string>
     <string name="permission_battery_desc">Sistemak bateria aurrezteko atzeko planoko alarmak eta zereginak iziztea ekiditen du.</string>
-    <string name="permission_drive_desc">Zure kontua lotzea ahalbidetzen du hodeian babeskopia automatikoak egiteko.</string>
-    <string name="permission_install_desc">Aplikazioaren APK eguneraketak zuzenean egiaztatu eta instalatzea ahalbidetzen du.</string>
-    <string name="action_grant_permission">Eman</string>
-    <string name="action_adjust_permission">Egokitu</string>
-    <string name="action_link_drive">Lotu</string>
-    <string name="permissions_banner_complete">Baimen osoak</string>
-    <string name="permissions_banner_missing">Baimenak falta dira</string>
+    <string name="permission_drive_desc">Hodeiko babeskopiak bermatzen ditu.</string>
+    <string name="permission_install_desc">Aplikazioaren eguneraketak zuzenean instalatzea ahalbidetzen du.</string>
 </resources>
 
 

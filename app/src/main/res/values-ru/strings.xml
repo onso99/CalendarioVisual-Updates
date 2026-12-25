@@ -511,8 +511,8 @@
     <string name="help_quick_start_perm_critical_tag">(критично)</string>
     <string name="help_action_open_permissions">Открыть статус разрешений</string>
     <string name="help_action_open_calendars">Открыть экран календарей</string>
-    <string name="help_quick_start_cal_title">Выбор календарей</string>
-    <string name="help_quick_start_cal_desc">выберите основной (избранный) календарь Google, в котором будут сохраняться новые события, а также другие календари для отслеживания.</string>
+    <string name="help_quick_start_cal_title">Календари</string>
+    <string name="help_quick_start_cal_desc">необходимо выбрать основной (избранный) календарь Google, в котором будут сохраняться новые события, и отметить другие календари для отслеживания.</string>
     <string name="help_quick_start_ver_title">Проверка</string>
     <string name="help_quick_start_ver_desc">после предоставления необходимых разрешений на экране (Список событий) появятся события основного календаря Google. Если список пуст, значит, не хватает разрешений или не выбран основной календарь Google.</string>
     <string name="help_card_settings_title">Настройки и утилиты</string>
@@ -558,7 +558,6 @@
     <string name="help_holidays_work_desc">если включены официальные календари праздников, позволяет отметить любую дату, не являющуюся местным праздником, как рабочий день.</string>
     <string name="help_holidays_multi_title">Множественный выбор</string>
     <string name="help_holidays_multi_desc">позволяет выбрать несколько элементов, чтобы поделиться ими, сохранить или удалить.</string>
-    <string name="help_action_festivos">Открыть Менеджер Праздников</string>
 
     <string name="help_card_pdf_title">Создание PDF</string>
     <string name="help_pdf_content_title">Содержимое</string>
@@ -574,22 +573,15 @@
     <string name="help_wallet_expired_desc">автоматически сохраняет проездные билеты с истекшим сроком действия. Когда в этом разделе есть элементы, верхнее меню включает опцию массового удаления просроченных пропусков.</string>
 
     <string name="permissions_screen_title">Статус разрешений</string>
-    <string name="permissions_overall_ok">Все разрешения настроены правильно.</string>
-    <string name="permissions_overall_pending">Обнаружены ожидающие разрешения. Нажмите на отмеченные пункты, чтобы обеспечить правильную работу календаря и будильников.</string>
     <string name="permissions_group_essential">Основные разрешения</string>
     <string name="permissions_group_alarms">Будильники и уведомления</string>
     <string name="permissions_group_services">Дополнительные службы</string>
-    <string name="permission_calendar_desc">Необходимо для чтения встреч Google и сохранения новых событий на устройстве.</string>
-    <string name="permission_notifications_desc">Отображает визуальные оповещения и баннеры в строке состояния при наступлении события.</string>
-    <string name="permission_alarms_desc">Гарантирует срабатывание будильников и напоминаний с точностью до минуты.</string>
-    <string name="permission_battery_desc">Предотвращает замораживание системой фоновых будильников и задач в режиме энергосбережения.</string>
-    <string name="permission_drive_desc">Позволяет связать ваш аккаунт Google для автоматического резервного копирования в облако.</string>
-    <string name="permission_install_desc">Позволяет напрямую проверять и устанавливать обновления APK приложения.</string>
-    <string name="action_grant_permission">Предоставить</string>
-    <string name="action_adjust_permission">Настроить</string>
-    <string name="action_link_drive">Связать</string>
-    <string name="permissions_banner_complete">Все разрешения предоставлены</string>
-    <string name="permissions_banner_missing">Отсутствуют разрешения</string>
+    <string name="permission_calendar_desc">Необходимо для чтения и сохранения событий Google с устройства.</string>
+    <string name="permission_notifications_desc">Отображает визуальные оповещения и уведомления в строке состояния.</string>
+    <string name="permission_alarms_desc">Гарантирует, что будильники срабатывают точно на весь экран.</string>
+    <string name="permission_battery_desc">Предотвращает замораживание системой фоновых будильников и задач для экономии батареи.</string>
+    <string name="permission_drive_desc">Гарантирует резервное копирование в облако.</string>
+    <string name="permission_install_desc">Позволяет напрямую устанавливать обновления приложения.</string>
 </resources>
 
 
