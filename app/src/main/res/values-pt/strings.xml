@@ -588,6 +588,11 @@
     <string name="duplicate_pass_replace">Substituir</string>
     <string name="duplicate_pass_import_message">Já existe um passe com o nome «%1$s». O que pretende fazer ao importá-lo?</string>
     <string name="duplicate_pass_save_message">Já existe um passe com o nome «%1$s». O que pretende fazer?</string>
+    <string name="widget_color_today_event">Evento de hoje</string>
+    <string name="widget_color_event">Evento</string>
+    <string name="widget_color_background">Fundo</string>
+    <string name="repair_database_title">Reparar a base de dados</string>
+    <string name="repair_database_message">Foi detetada uma inconsistência no arranque. Quer tentar reparar a base de dados?</string>
 </resources>
 
 

@@ -372,11 +372,11 @@
     <string name="show_series_counter">Contador series (1/8)</string>
     <string name="widget_style_screen_title">Estilo del widget</string>
     <string name="widget_style_label">Estilo</string>
-    <string name="widget_color_today_event" tools:ignore="MissingTranslation">Evento Hoy</string>
-    <string name="widget_color_event" tools:ignore="MissingTranslation">Evento</string>
-    <string name="widget_color_background" tools:ignore="MissingTranslation">Fondo</string>
-    <string name="repair_database_title" tools:ignore="MissingTranslation">Reparar base de datos</string>
-    <string name="repair_database_message" tools:ignore="MissingTranslation">Se ha detectado una inconsistencia de inicio. ¿Deseas intentar reparar la base de datos?</string>
+    <string name="widget_color_today_event">Evento Hoy</string>
+    <string name="widget_color_event">Evento</string>
+    <string name="widget_color_background">Fondo</string>
+    <string name="repair_database_title">Reparar base de datos</string>
+    <string name="repair_database_message">Se ha detectado una inconsistencia de inicio. ¿Deseas intentar reparar la base de datos?</string>
     <string name="about_author_name">Onso</string>
     <string name="about_author_year">Onso %1$d</string>
     <string name="about_version">Versión %1$s</string>

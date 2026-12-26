@@ -587,6 +587,11 @@
     <string name="duplicate_pass_replace">Remplacer</string>
     <string name="duplicate_pass_import_message">Un pass nommé « %1$s » existe déjà. Que souhaitez-vous faire lors de son importation ?</string>
     <string name="duplicate_pass_save_message">Un pass nommé « %1$s » existe déjà. Que souhaitez-vous faire ?</string>
+    <string name="widget_color_today_event">Événement du jour</string>
+    <string name="widget_color_event">Événement</string>
+    <string name="widget_color_background">Arrière-plan</string>
+    <string name="repair_database_title">Réparer la base de données</string>
+    <string name="repair_database_message">Une incohérence a été détectée au démarrage. Voulez-vous essayer de réparer la base de données ?</string>
 </resources>
 
 

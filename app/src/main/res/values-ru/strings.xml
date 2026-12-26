@@ -587,6 +587,11 @@
     <string name="duplicate_pass_replace">Заменить</string>
     <string name="duplicate_pass_import_message">Пропуск с названием «%1$s» уже существует. Что сделать при импорте?</string>
     <string name="duplicate_pass_save_message">Пропуск с названием «%1$s» уже существует. Что сделать?</string>
+    <string name="widget_color_today_event">Событие сегодня</string>
+    <string name="widget_color_event">Событие</string>
+    <string name="widget_color_background">Фон</string>
+    <string name="repair_database_title">Восстановить базу данных</string>
+    <string name="repair_database_message">При запуске обнаружено несоответствие. Попробовать восстановить базу данных?</string>
 </resources>
 
 

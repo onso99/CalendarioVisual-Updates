@@ -582,6 +582,16 @@
     <string name="duplicate_pass_replace">Substitueix</string>
     <string name="duplicate_pass_import_message">Ja existeix un passi amb el nom «%1$s». Què vols fer en importar-lo?</string>
     <string name="duplicate_pass_save_message">Ja existeix un passi amb el nom «%1$s». Què vols fer?</string>
+    <string name="widget_color_today_event">Esdeveniment d\'avui</string>
+    <string name="widget_color_event">Esdeveniment</string>
+    <string name="widget_color_background">Fons</string>
+    <string name="repair_database_title">Reparar la base de dades</string>
+    <string name="repair_database_message">S\'ha detectat una incoherència en iniciar-se. Vols provar de reparar la base de dades?</string>
+    <string name="help_card_pdf_title">Generació de PDF</string>
+    <string name="help_pdf_content_title">Contingut</string>
+    <string name="help_pdf_content_desc">S\'inclouen fins a 7 esdeveniments a les cel·les del calendari i notes al peu.</string>
+    <string name="help_pdf_format_title">Format</string>
+    <string name="help_pdf_format_desc">Hi ha dues vistes: horitzontal (per defecte) i vertical, amb la llista de tots els esdeveniments i notes del mes sota el calendari. Es pot alternar entre color i monocrom.</string>
 </resources>
 
 

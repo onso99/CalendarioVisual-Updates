@@ -588,6 +588,11 @@
     <string name="duplicate_pass_replace">Sostituisci</string>
     <string name="duplicate_pass_import_message">Esiste già un pass con il nome «%1$s». Cosa vuoi fare durante l\'importazione?</string>
     <string name="duplicate_pass_save_message">Esiste già un pass con il nome «%1$s». Cosa vuoi fare?</string>
+    <string name="widget_color_today_event">Evento di oggi</string>
+    <string name="widget_color_event">Evento</string>
+    <string name="widget_color_background">Sfondo</string>
+    <string name="repair_database_title">Ripara il database</string>
+    <string name="repair_database_message">È stata rilevata un\'anomalia all\'avvio. Vuoi provare a riparare il database?</string>
 </resources>
 
 

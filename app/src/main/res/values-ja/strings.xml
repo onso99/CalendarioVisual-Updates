@@ -587,6 +587,11 @@
     <string name="duplicate_pass_replace">置き換え</string>
     <string name="duplicate_pass_import_message">「%1$s」という名前のパスはすでに存在します。インポート時の操作を選択してください。</string>
     <string name="duplicate_pass_save_message">「%1$s」という名前のパスはすでに存在します。操作を選択してください。</string>
+    <string name="widget_color_today_event">今日の予定</string>
+    <string name="widget_color_event">予定</string>
+    <string name="widget_color_background">背景</string>
+    <string name="repair_database_title">データベースを修復</string>
+    <string name="repair_database_message">起動時に不整合が検出されました。データベースの修復を試みますか？</string>
 </resources>
 
 

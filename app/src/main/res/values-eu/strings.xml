@@ -586,6 +586,11 @@
     <string name="duplicate_pass_replace">Ordeztu</string>
     <string name="duplicate_pass_import_message">«%1$s» izeneko pasea badago. Zer egin nahi duzu inportatzean?</string>
     <string name="duplicate_pass_save_message">«%1$s» izeneko pasea badago. Zer egin nahi duzu?</string>
+    <string name="widget_color_today_event">Gaurko gertaera</string>
+    <string name="widget_color_event">Gertaera</string>
+    <string name="widget_color_background">Atzeko planoa</string>
+    <string name="repair_database_title">Konpondu datu-basea</string>
+    <string name="repair_database_message">Abiaraztean inkoherentzia bat hauteman da. Datu-basea konpontzen saiatu nahi duzu?</string>
 </resources>
 
 

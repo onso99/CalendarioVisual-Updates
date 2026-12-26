@@ -587,6 +587,11 @@
     <string name="duplicate_pass_replace">Ersetzen</string>
     <string name="duplicate_pass_import_message">Ein Pass mit dem Namen „%1$s“ ist bereits vorhanden. Was möchten Sie beim Import tun?</string>
     <string name="duplicate_pass_save_message">Ein Pass mit dem Namen „%1$s“ ist bereits vorhanden. Was möchten Sie tun?</string>
+    <string name="widget_color_today_event">Heutiges Ereignis</string>
+    <string name="widget_color_event">Ereignis</string>
+    <string name="widget_color_background">Hintergrund</string>
+    <string name="repair_database_title">Datenbank reparieren</string>
+    <string name="repair_database_message">Beim Start wurde eine Inkonsistenz festgestellt. Möchten Sie versuchen, die Datenbank zu reparieren?</string>
 </resources>
 
 

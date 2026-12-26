@@ -582,6 +582,15 @@
     <string name="duplicate_pass_replace">Replace</string>
     <string name="duplicate_pass_import_message">A pass named “%1$s” already exists. What would you like to do when importing it?</string>
     <string name="duplicate_pass_save_message">A pass named “%1$s” already exists. What would you like to do?</string>
+    <string name="widget_color_today_event">Today\'s event</string>
+    <string name="widget_color_event">Event</string>
+    <string name="widget_color_background">Background</string>
+    <string name="repair_database_title">Repair database</string>
+    <string name="repair_database_message">An inconsistency was detected at startup. Would you like to try to repair the database?</string>
+    <string name="help_quick_start_perm_title">System permissions</string>
+    <string name="help_quick_start_perm_desc">Required for the app to read and display events and deliver alarm notifications.</string>
+    <string name="help_quick_start_ver_title">Verification</string>
+    <string name="help_quick_start_ver_desc">After you grant the required permissions, the main screen displays events from your primary Google calendar. If the list is empty, a permission may still be missing, no primary calendar may be selected, or the calendar may have no events to show.</string>
 </resources>
 
 
