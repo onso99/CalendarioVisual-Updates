@@ -583,6 +583,11 @@
     <string name="permission_battery_desc">Evita que o sistema conxele as alarmas e tarefas en segundo plano para aforrar batería.</string>
     <string name="permission_drive_desc">Garante as copias de seguridade na nube.</string>
     <string name="permission_install_desc">Permite instalar directamente as actualizacións da aplicación.</string>
+    <string name="duplicate_pass_title">O pase xa existe</string>
+    <string name="duplicate_pass_create_new">Crear novo</string>
+    <string name="duplicate_pass_replace">Substituír</string>
+    <string name="duplicate_pass_import_message">Xa existe un pase co nome «%1$s». Que queres facer ao importalo?</string>
+    <string name="duplicate_pass_save_message">Xa existe un pase co nome «%1$s». Que queres facer?</string>
 </resources>
 
 

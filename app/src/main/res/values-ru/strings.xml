@@ -582,6 +582,11 @@
     <string name="permission_battery_desc">Предотвращает замораживание системой фоновых будильников и задач для экономии батареи.</string>
     <string name="permission_drive_desc">Гарантирует резервное копирование в облако.</string>
     <string name="permission_install_desc">Позволяет напрямую устанавливать обновления приложения.</string>
+    <string name="duplicate_pass_title">Пропуск уже существует</string>
+    <string name="duplicate_pass_create_new">Создать новый</string>
+    <string name="duplicate_pass_replace">Заменить</string>
+    <string name="duplicate_pass_import_message">Пропуск с названием «%1$s» уже существует. Что сделать при импорте?</string>
+    <string name="duplicate_pass_save_message">Пропуск с названием «%1$s» уже существует. Что сделать?</string>
 </resources>
 
 

@@ -581,6 +581,11 @@
     <string name="permission_battery_desc">Sistemak bateria aurrezteko atzeko planoko alarmak eta zereginak iziztea ekiditen du.</string>
     <string name="permission_drive_desc">Hodeiko babeskopiak bermatzen ditu.</string>
     <string name="permission_install_desc">Aplikazioaren eguneraketak zuzenean instalatzea ahalbidetzen du.</string>
+    <string name="duplicate_pass_title">Pasea dagoeneko badago</string>
+    <string name="duplicate_pass_create_new">Sortu berria</string>
+    <string name="duplicate_pass_replace">Ordeztu</string>
+    <string name="duplicate_pass_import_message">«%1$s» izeneko pasea badago. Zer egin nahi duzu inportatzean?</string>
+    <string name="duplicate_pass_save_message">«%1$s» izeneko pasea badago. Zer egin nahi duzu?</string>
 </resources>
 
 

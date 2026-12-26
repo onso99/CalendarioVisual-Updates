@@ -582,6 +582,11 @@
     <string name="permission_battery_desc">Verhindert, dass das System Hintergrundalarme und -aufgaben zum Energiesparen einfriert.</string>
     <string name="permission_drive_desc">Garantiert Cloud-Backups.</string>
     <string name="permission_install_desc">Ermöglicht die direkte Installation von Anwendungsupdates.</string>
+    <string name="duplicate_pass_title">Pass bereits vorhanden</string>
+    <string name="duplicate_pass_create_new">Neu erstellen</string>
+    <string name="duplicate_pass_replace">Ersetzen</string>
+    <string name="duplicate_pass_import_message">Ein Pass mit dem Namen „%1$s“ ist bereits vorhanden. Was möchten Sie beim Import tun?</string>
+    <string name="duplicate_pass_save_message">Ein Pass mit dem Namen „%1$s“ ist bereits vorhanden. Was möchten Sie tun?</string>
 </resources>
 
 

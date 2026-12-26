@@ -582,6 +582,11 @@
     <string name="permission_battery_desc">Empêche le système de geler les alarmes et tâches en arrière-plan pour économiser la batterie.</string>
     <string name="permission_drive_desc">Garantit les sauvegardes dans le cloud.</string>
     <string name="permission_install_desc">Permet d\'installer directement les mises à jour de l\'application.</string>
+    <string name="duplicate_pass_title">Pass déjà existant</string>
+    <string name="duplicate_pass_create_new">En créer un nouveau</string>
+    <string name="duplicate_pass_replace">Remplacer</string>
+    <string name="duplicate_pass_import_message">Un pass nommé « %1$s » existe déjà. Que souhaitez-vous faire lors de son importation ?</string>
+    <string name="duplicate_pass_save_message">Un pass nommé « %1$s » existe déjà. Que souhaitez-vous faire ?</string>
 </resources>
 
 

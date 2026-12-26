@@ -577,6 +577,11 @@
     <string name="permission_battery_desc">Evita que el sistema congeli les alarmes i tasques en segon pla per estalviar bateria.</string>
     <string name="permission_drive_desc">Garanteix les còpies de seguretat al núvol.</string>
     <string name="permission_install_desc">Permet instal·lar directament les actualitzacions de l\'aplicació.</string>
+    <string name="duplicate_pass_title">El passi ja existeix</string>
+    <string name="duplicate_pass_create_new">Crea\'n un de nou</string>
+    <string name="duplicate_pass_replace">Substitueix</string>
+    <string name="duplicate_pass_import_message">Ja existeix un passi amb el nom «%1$s». Què vols fer en importar-lo?</string>
+    <string name="duplicate_pass_save_message">Ja existeix un passi amb el nom «%1$s». Què vols fer?</string>
 </resources>
 
 

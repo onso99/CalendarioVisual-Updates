@@ -582,6 +582,11 @@
     <string name="permission_battery_desc">バッテリーを節約するために、システムがバックグラウンドのアラームやタスクを停止するのを防ぎます。</string>
     <string name="permission_drive_desc">クラウドバックアップを保証します。</string>
     <string name="permission_install_desc">アプリケーションのアップデートを直接インストールできます。</string>
+    <string name="duplicate_pass_title">パスはすでに存在します</string>
+    <string name="duplicate_pass_create_new">新規作成</string>
+    <string name="duplicate_pass_replace">置き換え</string>
+    <string name="duplicate_pass_import_message">「%1$s」という名前のパスはすでに存在します。インポート時の操作を選択してください。</string>
+    <string name="duplicate_pass_save_message">「%1$s」という名前のパスはすでに存在します。操作を選択してください。</string>
 </resources>
 
 

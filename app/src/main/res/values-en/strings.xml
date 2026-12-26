@@ -577,6 +577,11 @@
     <string name="permission_battery_desc">Prevents the system from freezing background alarms and tasks to save battery.</string>
     <string name="permission_drive_desc">Guarantees cloud backups.</string>
     <string name="permission_install_desc">Allows directly installing application updates.</string>
+    <string name="duplicate_pass_title">Pass already exists</string>
+    <string name="duplicate_pass_create_new">Create new</string>
+    <string name="duplicate_pass_replace">Replace</string>
+    <string name="duplicate_pass_import_message">A pass named “%1$s” already exists. What would you like to do when importing it?</string>
+    <string name="duplicate_pass_save_message">A pass named “%1$s” already exists. What would you like to do?</string>
 </resources>
 
 

@@ -582,6 +582,11 @@
     <string name="permission_battery_desc">防止系统在省电模式下冻结后台闹钟和任务。</string>
     <string name="permission_drive_desc">保证云端备份。</string>
     <string name="permission_install_desc">允许直接安装应用程序更新。</string>
+    <string name="duplicate_pass_title">通行证已存在</string>
+    <string name="duplicate_pass_create_new">新建</string>
+    <string name="duplicate_pass_replace">替换</string>
+    <string name="duplicate_pass_import_message">名为“%1$s”的通行证已存在。导入时要执行什么操作？</string>
+    <string name="duplicate_pass_save_message">名为“%1$s”的通行证已存在。要执行什么操作？</string>
 </resources>
 
 

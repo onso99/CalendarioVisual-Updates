@@ -540,7 +540,7 @@ fun CarteraScreen(
         val passToSave = pendingImportPass!!
         AppDialog(
             onDismissRequest = { showImportDuplicateDialog = false },
-            title = "Pase existente",
+            title = stringResource(R.string.duplicate_pass_title),
             confirmButton = {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     TextButton(
@@ -553,10 +553,10 @@ fun CarteraScreen(
                             context.showToast(R.string.pass_imported_success)
                         }
                     ) {
-                        Text("Crear nuevo", color = CalendarioTheme.colors.cabecera)
+                        Text(stringResource(R.string.duplicate_pass_create_new), color = CalendarioTheme.colors.cabecera)
                     }
                     DialogConfirmButton(
-                        text = "Reemplazar",
+                        text = stringResource(R.string.duplicate_pass_replace),
                         color = Color.Red,
                         onClick = {
                             showImportDuplicateDialog = false
@@ -573,7 +573,7 @@ fun CarteraScreen(
             }
         ) {
             Text(
-                text = "Ya existe un pase con el nombre \"${passToSave.title}\". ¿Qué deseas hacer al importar?",
+                text = stringResource(R.string.duplicate_pass_import_message, passToSave.title),
                 fontSize = 15.sp,
                 color = CalendarioTheme.colors.textSystem
             )
@@ -1787,7 +1787,7 @@ private fun CreatePassScreen(
         val passToSave = pendingPassToSave!!
         AppDialog(
             onDismissRequest = { showDuplicatePassDialog = false },
-            title = "Pase existente",
+            title = stringResource(R.string.duplicate_pass_title),
             confirmButton = {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     TextButton(
@@ -1798,10 +1798,10 @@ private fun CreatePassScreen(
                             onBack()
                         }
                     ) {
-                        Text("Crear nuevo", color = CalendarioTheme.colors.cabecera)
+                        Text(stringResource(R.string.duplicate_pass_create_new), color = CalendarioTheme.colors.cabecera)
                     }
                     DialogConfirmButton(
-                        text = "Reemplazar",
+                        text = stringResource(R.string.duplicate_pass_replace),
                         color = Color.Red,
                         onClick = {
                             showDuplicatePassDialog = false
@@ -1815,7 +1815,7 @@ private fun CreatePassScreen(
             }
         ) {
             Text(
-                text = "Ya existe un pase con el nombre \"${passToSave.title}\". ¿Qué deseas hacer?",
+                text = stringResource(R.string.duplicate_pass_save_message, passToSave.title),
                 fontSize = 15.sp,
                 color = CalendarioTheme.colors.textSystem
             )
