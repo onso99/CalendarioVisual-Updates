@@ -450,13 +450,13 @@ fun EventInfoInlineActions(
             }
             IconButton(onClick = onDelete, modifier = Modifier.size(48.dp)) {
                 Box(
-                    Modifier.size(36.dp).clip(CircleShape).background(MaterialTheme.colorScheme.errorContainer.copy(alpha = if (isAppDark) 0.15f else 0.10f)),
+                    Modifier.size(36.dp).clip(CircleShape).background(MaterialTheme.colorScheme.errorContainer),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         painter = painterResource(id = R.drawable.ic_delete_outlined),
                         contentDescription = stringResource(id = R.string.delete_event),
-                        tint = if (isAppDark) contentColor else MaterialTheme.colorScheme.error,
+                        tint = MaterialTheme.colorScheme.onErrorContainer,
                         modifier = Modifier.size(20.dp)
                     )
                 }

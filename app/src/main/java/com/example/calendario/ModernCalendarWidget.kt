@@ -162,7 +162,7 @@ class ModernCalendarWidget : GlanceAppWidget() {
         val colorProvider = ColorProvider(color)
         
         val locale = LocalContext.current.resources.configuration.locales[0]
-        val dateStr = eventDate.format(AppFormats.dateDayMonth(locale))
+        val dateStr = eventDate.format(AppFormats.dateDayMonthPadded(locale))
         val dayName = eventDate.dayOfWeek.getDisplayName(JTextStyle.SHORT, locale).replaceFirstChar { it.titlecase(locale) }
 
         val baseFontSize = 14f + textBoost

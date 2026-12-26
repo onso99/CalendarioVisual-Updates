@@ -19,6 +19,7 @@ object AppFormats {
     fun dateFull(locale: Locale): DateTimeFormatter = localizedFormatter(locale, "yyyyMMdd")
     fun dateAbbr(locale: Locale): DateTimeFormatter = localizedFormatter(locale, "yyMMdd")
     fun dateDayMonth(locale: Locale): DateTimeFormatter = localizedFormatter(locale, "Md")
+    fun dateDayMonthPadded(locale: Locale): DateTimeFormatter = DateTimeFormatter.ofPattern("dd/MM", locale)
 
     // Formatos combinados
     fun dateTimeWithMinutes(locale: Locale): DateTimeFormatter = localizedFormatter(locale, "yMMMdjm")
