@@ -119,27 +119,23 @@ fun HistoryScreen(onBack: () -> Unit) {
                     .verticalScroll(scrollState)
                     .padding(start = 12.dp, end = 28.dp, top = 16.dp, bottom = 16.dp)
             ) {
-                val annotatedHistory = buildAnnotatedString {
-                    historyText.lineSequence().forEach { line ->
-                        // Buscamos el patrón " - v" o " - V" que separa la fecha de la versión
-                        val sepIndex = line.indexOf(" - v", ignoreCase = true)
-                        if (sepIndex != -1) {
-                            // Buscamos el final de la versiÃ³n (primer espacio tras el "v...")
-                            val endOfVersion = line.indexOf(' ', sepIndex + 4)
-                            if (endOfVersion != -1) {
-                                withStyle(style = SpanStyle(fontWeight = FontWeight.SemiBold)) {
-                                    append(line.substring(0, endOfVersion))
+                val annotatedHistory = remember(historyText) {
+                    buildAnnotatedString {
+                        historyText.lineSequence().forEach { rawLine ->
+                            val result = parseAndFormatHistoryLine(rawLine)
+                            if (result != null) {
+                                val (boldPart, normalPart) = result
+                                if (boldPart.isNotEmpty()) {
+                                    withStyle(style = SpanStyle(fontWeight = FontWeight.SemiBold)) {
+                                        append(boldPart)
+                                    }
                                 }
-                                append(line.substring(endOfVersion))
-                            } else {
-                                withStyle(style = SpanStyle(fontWeight = FontWeight.SemiBold)) {
-                                    append(line)
+                                if (normalPart.isNotEmpty()) {
+                                    append(normalPart)
                                 }
+                                append("\n")
                             }
-                        } else {
-                            append(line)
                         }
-                        append("\n")
                     }
                 }
 
@@ -165,7 +161,7 @@ fun HistoryScreen(onBack: () -> Unit) {
                         .align(Alignment.CenterEnd)
                         .padding(end = 1.dp, top = 8.dp, bottom = 8.dp)
                         .fillMaxHeight()
-                        .width(30.dp) // Area de toque amplia pero visualmente invisible
+                        .width(30.dp)
                         .pointerInput(maxScroll) {
                             detectTapGestures { offset ->
                                 val clickRatio = (offset.y / size.height).coerceIn(0f, 1f)
@@ -181,10 +177,8 @@ fun HistoryScreen(onBack: () -> Unit) {
                             }
                         }
                 ) {
-                    // Pista visual ultra-fina
                     Box(modifier = Modifier.align(Alignment.Center).width(2.dp).fillMaxHeight().clip(CircleShape).background(CalendarioTheme.colors.textSystem.copy(alpha = 0.03f)))
                     
-                    // Mango visual mÃ¡s delgado (3dp)
                     Box(
                         modifier = Modifier
                             .offset { 
@@ -200,5 +194,44 @@ fun HistoryScreen(onBack: () -> Unit) {
                 }
             }
         }
+    }
+}
+
+private fun parseAndFormatHistoryLine(line: String): Pair<String, String>? {
+    val trimmed = line.trim()
+    if (trimmed.isEmpty()) return null
+
+    val dateRegex = Regex("^(\\d{4})-(\\d{2})-(\\d{2})\\s*-\\s*(.*)$")
+    val match = dateRegex.matchEntire(trimmed)
+
+    if (match != null) {
+        val year = match.groupValues[1]
+        val month = match.groupValues[2]
+        val day = match.groupValues[3]
+        val rest = match.groupValues[4].trim()
+
+        val shortYear = if (year.length == 4) year.substring(2) else year
+        val formattedDate = "$day/$month/$shortYear"
+
+        val versionRegex = Regex("^(v[0-9]+(?:\\.[0-9a-zA-Z]+)*)(.*)$", RegexOption.IGNORE_CASE)
+        val versionMatch = versionRegex.matchEntire(rest)
+
+        if (versionMatch != null) {
+            val versionTag = versionMatch.groupValues[1]
+            val description = versionMatch.groupValues[2].trim()
+            val normalText = if (description.isNotEmpty()) " - $formattedDate $description" else " - $formattedDate"
+            return Pair(versionTag, normalText)
+        } else {
+            return Pair("", "$formattedDate - $rest")
+        }
+    } else {
+        val versionRegex = Regex("^(v[0-9]+(?:\\.[0-9a-zA-Z]+)*)(.*)$", RegexOption.IGNORE_CASE)
+        val versionMatch = versionRegex.matchEntire(trimmed)
+        if (versionMatch != null) {
+            val versionTag = versionMatch.groupValues[1]
+            val description = versionMatch.groupValues[2].trim()
+            return Pair(versionTag, if (description.isNotEmpty()) " $description" else "")
+        }
+        return Pair("", trimmed)
     }
 }

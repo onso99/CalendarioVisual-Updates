@@ -64,7 +64,7 @@ extensions.configure<com.android.build.api.dsl.ApplicationExtension> {
         minSdk = 29
         targetSdk = 35
         versionCode = getGitCommitCount()
-        versionName = "3.10.44"
+        versionName = "3.10.45"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "GIT_COMMIT_DATE", "\"${getGitCommitDate()}\"")
@@ -350,8 +350,38 @@ tasks.register("updateGitHistory") {
         
         val output = process.inputStream.bufferedReader().readText()
         if (output.isNotEmpty()) {
-            historyFile.writeText(output)
-            println("Historial actualizado correctamente en assets/history.txt")
+            val dateRegex = Regex("^(\\d{4})-(\\d{2})-(\\d{2})\\s*-\\s*(.*)$")
+            val formattedLines = output.lineSequence().mapNotNull { line ->
+                val trimmed = line.trim()
+                if (trimmed.isEmpty()) return@mapNotNull null
+                val match = dateRegex.matchEntire(trimmed)
+                if (match != null) {
+                    val year = match.groupValues[1]
+                    val month = match.groupValues[2]
+                    val day = match.groupValues[3]
+                    val rest = match.groupValues[4].trim()
+                    val shortYear = if (year.length == 4) year.substring(2) else year
+                    val formattedDate = "$day/$month/$shortYear"
+
+                    if (rest.startsWith("v", ignoreCase = true)) {
+                        val spaceIdx = rest.indexOf(' ')
+                        if (spaceIdx != -1) {
+                            val version = rest.substring(0, spaceIdx)
+                            val desc = rest.substring(spaceIdx + 1).trim()
+                            "$version - $formattedDate $desc"
+                        } else {
+                            "$rest - $formattedDate"
+                        }
+                    } else {
+                        "$rest - $formattedDate"
+                    }
+                } else {
+                    trimmed
+                }
+            }.joinToString("\n")
+
+            historyFile.writeText(formattedLines + "\n")
+            println("Historial actualizado correctamente en assets/history.txt con formato vX.X.XX - DD/MM/YY")
         }
     }
 }
