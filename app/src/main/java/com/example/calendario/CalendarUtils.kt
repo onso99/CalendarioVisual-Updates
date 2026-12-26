@@ -305,7 +305,7 @@ fun deleteEvent(context: Context, event: Festivo) {
             SettingsManager.saveEventAlarmOffset(context, eventId, null)
             SettingsManager.savePeriodColor(context, eventId, null)
 
-            val dateStr = eventDate.format(AppFormats.DateAbbr)
+            val dateStr = eventDate.format(AppFormats.dateAbbr(context.resources.configuration.locales[0]))
             val displayTitle = if (eventTitle.length > 60) eventTitle.take(57) + "..." else eventTitle
             val message = context.getString(R.string.event_deleted_message, dateStr, displayTitle)
             context.showToast(message)

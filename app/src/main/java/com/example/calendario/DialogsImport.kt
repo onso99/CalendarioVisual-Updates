@@ -16,6 +16,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -37,7 +38,8 @@ fun AgendaImportPreviewDialog(
         mutableStateOf(editableCalendars.find { it.id == favoriteCalendarId } ?: editableCalendars.firstOrNull()) 
     }
     var showCalendarDropdown by remember { mutableStateOf(false) }
-    val dateFormatter = remember { AppFormats.DateAbbr }
+    val locale = LocalConfiguration.current.locales[0]
+    val dateFormatter = remember(locale) { AppFormats.dateAbbr(locale) }
 
     AppDialog(
         onDismissRequest = onDismiss,
@@ -127,7 +129,7 @@ fun HolidayImportPreviewDialog(
     onConfirm: (List<HolidayAdjustment>) -> Unit,
     onDismiss: () -> Unit
 ) {
-    val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
+    val locale = LocalConfiguration.current.locales[0]
     var selectedItems by remember { mutableStateOf(adjustments.toSet()) }
     val dateFormatter = remember { AppFormats.dayDateAbbr(locale) }
 

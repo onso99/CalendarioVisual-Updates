@@ -9,6 +9,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -24,7 +25,8 @@ import java.util.Locale
 fun BackupHistoryScreen(onBack: () -> Unit) {
     val context = LocalContext.current
     val history = remember { BackupHistoryManager.loadEntries(context) }
-    val formatter = remember { AppFormats.dateTimeWithMinutes(Locale.getDefault()) }
+    val locale = LocalConfiguration.current.locales[0]
+    val formatter = remember(locale) { AppFormats.dateTimeWithMinutes(locale) }
 
     Scaffold(
         topBar = {

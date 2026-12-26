@@ -55,7 +55,6 @@ import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 
-private val dateFormatter: DateTimeFormatter = AppFormats.DateFull
 private val timeFormatter: DateTimeFormatter = AppFormats.TimeShort
 
 @Composable
@@ -92,6 +91,7 @@ fun AddEventForm(
 ) {
     val configuration = LocalConfiguration.current
     val locale = configuration.locales[0]
+    val dateFormatter = remember(locale) { AppFormats.dateFull(locale) }
     val rowHeight = 50.dp
 
     var isInitialized by remember { mutableStateOf(false) }
@@ -273,7 +273,7 @@ fun AddEventForm(
                         val repetitionText = stringResource(id = repetitionRule.displayNameRes)
                         val recurrenceEndSuffix = when {
                             repeatCount != null && repeatCount > 0 -> " ($repeatCount)"
-                            repeatUntilDate != null -> " ${repeatUntilDate.format(AppFormats.DateAbbr)}"
+                            repeatUntilDate != null -> " ${repeatUntilDate.format(AppFormats.dateAbbr(locale))}"
                             else -> " ${stringResource(id = R.string.repeat_indefinite_short)}"
                         }
                         Row(

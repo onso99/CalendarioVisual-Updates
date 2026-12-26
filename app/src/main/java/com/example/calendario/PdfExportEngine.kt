@@ -11,7 +11,6 @@ import java.io.FileOutputStream
 import java.time.LocalDate
 import java.time.YearMonth
 import java.time.format.TextStyle
-import java.util.Locale
 import kotlin.math.ceil
 
 data class PdfExportOptions(
@@ -43,7 +42,8 @@ object PdfExportEngine {
         val page = pdfDocument.startPage(pageInfo)
         val canvas = page.canvas
 
-        val locale = Locale.getDefault()
+        val locale = context.resources.configuration.locales[0]
+        val dayMonthFormatter = AppFormats.dateDayMonth(locale)
         val monthYearTitle = options.titleText.ifBlank {
             val monthName = options.targetMonth.month.getDisplayName(TextStyle.FULL, locale).replaceFirstChar { it.uppercase(locale) }
             "$monthName ${options.targetMonth.year}"
@@ -247,7 +247,7 @@ object PdfExportEngine {
                         val timeStr = if (options.showEventTimes && !event.isAllDay && event.startTime != null) {
                             "${event.startTime.format(AppFormats.TimeShort)} "
                         } else ""
-                        val rawLine = "${date.format(AppFormats.DateDayMonth)}: $timeStr${event.title}"
+                        val rawLine = "${date.format(dayMonthFormatter)}: $timeStr${event.title}"
                         val lineStr = if (rawLine.length > 46) rawLine.take(43) + "..." else rawLine
                         displayItems.add(false to context.getString(R.string.pdf_bullet_item, lineStr))
                     }

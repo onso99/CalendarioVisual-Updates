@@ -1,5 +1,6 @@
 package com.example.calendario
 
+import android.text.format.DateFormat
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
@@ -11,24 +12,21 @@ object AppFormats {
     // Patrones estándar
     val TimeShort: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm")
     val TimeWithSeconds: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss")
-    
-    val DateFull: DateTimeFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy")
-    val DateAbbr: DateTimeFormatter = DateTimeFormatter.ofPattern("d/M/yy")
-    val DateDayMonth: DateTimeFormatter = DateTimeFormatter.ofPattern("dd/MM")
-    
-    // Formatos combinados
-    fun dateTimeWithMinutes(locale: Locale): DateTimeFormatter = 
-        DateTimeFormatter.ofPattern("dd MMM yyyy, HH:mm", locale)
-    
-    fun dateTimeShort(locale: Locale): DateTimeFormatter = 
-        DateTimeFormatter.ofPattern("dd/MM/yy HH:mm", locale)
 
-    // Formatos con nombre de día/mes (Requieren Locale para traducciones)
-    fun dayDateAbbr(locale: Locale): DateTimeFormatter = 
-        DateTimeFormatter.ofPattern("EEE, d MMM yyyy", locale)
-        
-    fun monthYear(locale: Locale): DateTimeFormatter = 
-        DateTimeFormatter.ofPattern("MMMM yyyy", locale)
+    private fun localizedFormatter(locale: Locale, skeleton: String): DateTimeFormatter =
+        DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, skeleton), locale)
+
+    fun dateFull(locale: Locale): DateTimeFormatter = localizedFormatter(locale, "yyyyMMdd")
+    fun dateAbbr(locale: Locale): DateTimeFormatter = localizedFormatter(locale, "yyMMdd")
+    fun dateDayMonth(locale: Locale): DateTimeFormatter = localizedFormatter(locale, "Md")
+
+    // Formatos combinados
+    fun dateTimeWithMinutes(locale: Locale): DateTimeFormatter = localizedFormatter(locale, "yMMMdjm")
+    fun dateTimeShort(locale: Locale): DateTimeFormatter = localizedFormatter(locale, "yyMdjm")
+
+    // Formatos con nombre de día/mes
+    fun dayDateAbbr(locale: Locale): DateTimeFormatter = localizedFormatter(locale, "EEEyMMMd")
+    fun monthYear(locale: Locale): DateTimeFormatter = localizedFormatter(locale, "yMMMM")
 
     // Formatos técnicos para ICS/Exportación
     val IcsDateTime: DateTimeFormatter = DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmss'Z'")

@@ -268,7 +268,7 @@ fun SearchScreen(
             ) {
                 val isAlways = timeShortcut == "ALWAYS"
                 val dateAlpha = if (isAlways) 0.3f else 1f
-                val dateFmt = AppFormats.DateAbbr
+                val dateFmt = AppFormats.dateAbbr(locale)
                 
                 TextButton(onClick = { showStartDatePicker = true }, enabled = !isAlways) {
                     Text(startDate.format(dateFmt), color = CalendarioTheme.colors.textSystem.copy(alpha = dateAlpha), fontSize = 16.sp, fontWeight = FontWeight.Medium)

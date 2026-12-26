@@ -37,6 +37,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -168,6 +169,7 @@ fun AddEventScreen(
     eventsByDate: Map<LocalDate, List<Festivo>>
 ) {
     val context = LocalContext.current
+    val locale = LocalConfiguration.current.locales[0]
     val defaultAlarmOffset = remember { SettingsManager.getDefaultAlarmOffset(context) }
 
     val notificationPermissionLauncher = rememberLauncherForActivityResult(
@@ -625,7 +627,7 @@ fun AddEventScreen(
             SaveEventError.TITLE_EMPTY -> Triple(stringResource(R.string.error), stringResource(R.string.title_empty_error), false)
             SaveEventError.END_BEFORE_START -> Triple(stringResource(R.string.error), stringResource(R.string.end_time_before_start_time_error), false)
             SaveEventError.LANES_FULL -> {
-                val dateStr = conflictingDate?.format(AppFormats.DateFull) ?: ""
+                val dateStr = conflictingDate?.format(AppFormats.dateFull(locale)) ?: ""
                 Triple(stringResource(R.string.error), stringResource(R.string.lanes_full_error, dateStr), false)
             }
         }

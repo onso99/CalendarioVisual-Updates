@@ -635,7 +635,7 @@ fun HolidayManagerScreen(
 
     if (adjustmentToDelete != null) {
         val toDelete = adjustmentToDelete!!
-        val dateStr = toDelete.date.format(AppFormats.DateAbbr)
+        val dateStr = toDelete.date.format(AppFormats.dateAbbr(LocalConfiguration.current.locales[0]))
         val holidayDeletedMsg = stringResource(id = R.string.holiday_deleted_message, dateStr, toDelete.title)
 
         AppDialog(

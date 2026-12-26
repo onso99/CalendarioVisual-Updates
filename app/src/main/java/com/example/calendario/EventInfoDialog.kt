@@ -68,7 +68,7 @@ fun EventDetailsContent(
             fontWeight = FontWeight.Normal
         )
 
-        val dateStr = event.date.format(AppFormats.DateFull)
+        val dateStr = event.date.format(AppFormats.dateFull(LocalConfiguration.current.locales[0]))
         val timeStr = if (event.isAllDay) {
             stringResource(id = R.string.all_day_switch)
         } else if (event.startTime != null && event.endTime != null) {
