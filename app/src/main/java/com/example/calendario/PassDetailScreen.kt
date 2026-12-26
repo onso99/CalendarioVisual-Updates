@@ -73,6 +73,16 @@ fun PassDetailScreen(
     val context = LocalContext.current
     val clipboard = LocalClipboard.current
     val scope = rememberCoroutineScope()
+    val copyBarcodeCode: (String) -> Unit = { code ->
+        scope.launch {
+            clipboard.setClipEntry(
+                androidx.compose.ui.platform.ClipEntry(
+                    android.content.ClipData.newPlainText("barcode", code)
+                )
+            )
+        }
+        context.showToast(R.string.copied_to_clipboard_msg)
+    }
     val activity = context as? Activity
     var isBarcodeExpanded by remember(pass.id) { mutableStateOf(false) }
     var showPassJson by remember(pass.id) { mutableStateOf(false) }
@@ -569,16 +579,7 @@ fun PassDetailScreen(
                                     )
                                 }
                                 IconButton(
-                                    onClick = {
-                                        scope.launch {
-                                            clipboard.setClipEntry(
-                                                androidx.compose.ui.platform.ClipEntry(
-                                                    android.content.ClipData.newPlainText("barcode", codeToDisplay)
-                                                )
-                                            )
-                                        }
-                                        context.showToast(R.string.copied_to_clipboard_msg)
-                                    },
+                                    onClick = { copyBarcodeCode(codeToDisplay) },
                                     modifier = Modifier.size(32.dp)
                                 ) {
                                     Icon(
@@ -710,16 +711,7 @@ fun PassDetailScreen(
                                     )
                                 }
                                 IconButton(
-                                    onClick = {
-                                        scope.launch {
-                                            clipboard.setClipEntry(
-                                                androidx.compose.ui.platform.ClipEntry(
-                                                    android.content.ClipData.newPlainText("barcode", codeToDisplay)
-                                                )
-                                            )
-                                        }
-                                        context.showToast(R.string.copied_to_clipboard_msg)
-                                    },
+                                    onClick = { copyBarcodeCode(codeToDisplay) },
                                     modifier = Modifier.size(32.dp)
                                 ) {
                                     Icon(

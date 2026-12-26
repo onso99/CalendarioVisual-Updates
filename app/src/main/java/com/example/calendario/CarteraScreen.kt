@@ -538,46 +538,25 @@ fun CarteraScreen(
 
     if (showImportDuplicateDialog && pendingImportPass != null) {
         val passToSave = pendingImportPass!!
-        AppDialog(
+        DuplicatePassDialog(
+            message = stringResource(R.string.duplicate_pass_import_message, passToSave.title),
             onDismissRequest = { showImportDuplicateDialog = false },
-            title = stringResource(R.string.duplicate_pass_title),
-            confirmButton = {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    TextButton(
-                        onClick = {
-                            showImportDuplicateDialog = false
-                            val newPass = passToSave.copy(id = java.util.UUID.randomUUID().toString())
-                            PassManager.savePassForceNew(context, newPass)
-                            passes = PassManager.getSavedPasses(context)
-                            pendingImportPass = null
-                            context.showToast(R.string.pass_imported_success)
-                        }
-                    ) {
-                        Text(stringResource(R.string.duplicate_pass_create_new), color = CalendarioTheme.colors.cabecera)
-                    }
-                    DialogConfirmButton(
-                        text = stringResource(R.string.duplicate_pass_replace),
-                        color = Color.Red,
-                        onClick = {
-                            showImportDuplicateDialog = false
-                            PassManager.savePass(context, passToSave)
-                            passes = PassManager.getSavedPasses(context)
-                            pendingImportPass = null
-                            context.showToast(R.string.pass_imported_success)
-                        }
-                    )
-                }
+            onCreateNew = {
+                showImportDuplicateDialog = false
+                val newPass = passToSave.copy(id = java.util.UUID.randomUUID().toString())
+                PassManager.savePassForceNew(context, newPass)
+                passes = PassManager.getSavedPasses(context)
+                pendingImportPass = null
+                context.showToast(R.string.pass_imported_success)
             },
-            dismissButton = {
-                DialogDismissButton(onDismiss = { showImportDuplicateDialog = false })
+            onReplace = {
+                showImportDuplicateDialog = false
+                PassManager.savePass(context, passToSave)
+                passes = PassManager.getSavedPasses(context)
+                pendingImportPass = null
+                context.showToast(R.string.pass_imported_success)
             }
-        ) {
-            Text(
-                text = stringResource(R.string.duplicate_pass_import_message, passToSave.title),
-                fontSize = 15.sp,
-                color = CalendarioTheme.colors.textSystem
-            )
-        }
+        )
     }
 }
 
@@ -603,6 +582,38 @@ private fun DeletePassDialog(
     ) {
         Text(
             text = stringResource(id = R.string.delete_pass_confirm, passTitle),
+            fontSize = 15.sp,
+            color = CalendarioTheme.colors.textSystem
+        )
+    }
+}
+
+@Composable
+private fun DuplicatePassDialog(
+    message: String,
+    onDismissRequest: () -> Unit,
+    onCreateNew: () -> Unit,
+    onReplace: () -> Unit
+) {
+    AppDialog(
+        onDismissRequest = onDismissRequest,
+        title = stringResource(R.string.duplicate_pass_title),
+        confirmButton = {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                TextButton(onClick = onCreateNew) {
+                    Text(stringResource(R.string.duplicate_pass_create_new), color = CalendarioTheme.colors.cabecera)
+                }
+                DialogConfirmButton(
+                    text = stringResource(R.string.duplicate_pass_replace),
+                    color = Color.Red,
+                    onClick = onReplace
+                )
+            }
+        },
+        dismissButton = { DialogDismissButton(onDismiss = onDismissRequest) }
+    ) {
+        Text(
+            text = message,
             fontSize = 15.sp,
             color = CalendarioTheme.colors.textSystem
         )
@@ -1785,41 +1796,20 @@ private fun CreatePassScreen(
 
     if (showDuplicatePassDialog && pendingPassToSave != null) {
         val passToSave = pendingPassToSave!!
-        AppDialog(
+        DuplicatePassDialog(
+            message = stringResource(R.string.duplicate_pass_save_message, passToSave.title),
             onDismissRequest = { showDuplicatePassDialog = false },
-            title = stringResource(R.string.duplicate_pass_title),
-            confirmButton = {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    TextButton(
-                        onClick = {
-                            showDuplicatePassDialog = false
-                            val newPass = passToSave.copy(id = java.util.UUID.randomUUID().toString())
-                            PassManager.savePassForceNew(context, newPass)
-                            onBack()
-                        }
-                    ) {
-                        Text(stringResource(R.string.duplicate_pass_create_new), color = CalendarioTheme.colors.cabecera)
-                    }
-                    DialogConfirmButton(
-                        text = stringResource(R.string.duplicate_pass_replace),
-                        color = Color.Red,
-                        onClick = {
-                            showDuplicatePassDialog = false
-                            onSave(passToSave)
-                        }
-                    )
-                }
+            onCreateNew = {
+                showDuplicatePassDialog = false
+                val newPass = passToSave.copy(id = java.util.UUID.randomUUID().toString())
+                PassManager.savePassForceNew(context, newPass)
+                onBack()
             },
-            dismissButton = {
-                DialogDismissButton(onDismiss = { showDuplicatePassDialog = false })
+            onReplace = {
+                showDuplicatePassDialog = false
+                onSave(passToSave)
             }
-        ) {
-            Text(
-                text = stringResource(R.string.duplicate_pass_save_message, passToSave.title),
-                fontSize = 15.sp,
-                color = CalendarioTheme.colors.textSystem
-            )
-        }
+        )
     }
 }
 

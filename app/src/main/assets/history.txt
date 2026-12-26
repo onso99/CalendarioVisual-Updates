@@ -1,3 +1,4 @@
+v3.10.46.4 - 26/12/26 Corrección: Formatos numéricos de fecha fijos
 v3.10.46.3 - 26/12/26 Corrección: Frase española incrustada en una fecha compartida
 v3.10.46.2 - 26/12/26 Corrección: Recursos definidos en español, pero ausentes en las traducciones
 v3.10.46.1 - 26/12/26 Corrección: Textos españoles escritos directamente en la interfaz

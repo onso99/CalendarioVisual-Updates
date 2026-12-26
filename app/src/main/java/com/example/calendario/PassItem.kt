@@ -225,12 +225,12 @@ fun PassItem.generateCalendarPassData(context: Context): CalendarPassData {
             try {
                 val odt = java.time.OffsetDateTime.parse(depVal)
                 dateStr = odt.toLocalDate().toString()
-                timeStr = odt.toLocalTime().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"))
+                timeStr = odt.toLocalTime().format(AppFormats.TimeShort)
             } catch (_: Exception) {
                 try {
                     val ldt = java.time.LocalDateTime.parse(depVal.substringBefore("Z"))
                     dateStr = ldt.toLocalDate().toString()
-                    timeStr = ldt.toLocalTime().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"))
+                    timeStr = ldt.toLocalTime().format(AppFormats.TimeShort)
                 } catch (_: Exception) {}
             }
         }
@@ -238,11 +238,11 @@ fun PassItem.generateCalendarPassData(context: Context): CalendarPassData {
         if (arrVal.isNotBlank()) {
             try {
                 val odt = java.time.OffsetDateTime.parse(arrVal)
-                endTimeStr = odt.toLocalTime().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"))
+                endTimeStr = odt.toLocalTime().format(AppFormats.TimeShort)
             } catch (_: Exception) {
                 try {
                     val ldt = java.time.LocalDateTime.parse(arrVal.substringBefore("Z"))
-                    endTimeStr = ldt.toLocalTime().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"))
+                    endTimeStr = ldt.toLocalTime().format(AppFormats.TimeShort)
                 } catch (_: Exception) {}
             }
         }
@@ -253,7 +253,7 @@ fun PassItem.generateCalendarPassData(context: Context): CalendarPassData {
                 try {
                     val odt = java.time.OffsetDateTime.parse(relVal)
                     dateStr = odt.toLocalDate().toString()
-                    timeStr = odt.toLocalTime().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"))
+                    timeStr = odt.toLocalTime().format(AppFormats.TimeShort)
                 } catch (_: Exception) {}
             }
         }
