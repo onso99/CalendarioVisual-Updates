@@ -1,3 +1,4 @@
+v3.10.46.2 - 26/12/26 Corrección: Recursos definidos en español, pero ausentes en las traducciones
 v3.10.46.1 - 26/12/26 Corrección: Textos españoles escritos directamente en la interfaz
 v3.10.45 - 26/12/26 Historial reformado
 v3.10.44 - 26/12/26 Pantalla Permisos: Nuevo texto en las tarjetas de permisos

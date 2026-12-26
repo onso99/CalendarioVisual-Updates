@@ -13,7 +13,7 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
-import java.util.Locale
+import java.time.format.FormatStyle
 
 object IcsHelper {
 
@@ -48,7 +48,10 @@ object IcsHelper {
                 context.getString(
                     R.string.ics_share_event_text,
                     event.title,
-                    event.date.format(DateTimeFormatter.ofPattern("EEEE, d 'de' MMMM", Locale.getDefault()))
+                    event.date.format(
+                        DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL)
+                            .withLocale(context.resources.configuration.locales[0])
+                    )
                 )
             } else {
                 shareMultipleMessage ?: context.getString(R.string.events_of_calendar)
