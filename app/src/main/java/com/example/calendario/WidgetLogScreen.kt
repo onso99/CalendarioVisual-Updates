@@ -143,7 +143,7 @@ fun LogScreen(onBack: () -> Unit) {
                                     Icon(
                                         Icons.Default.Delete,
                                         contentDescription = null,
-                                        tint = Color.Red
+                                        tint = MaterialTheme.colorScheme.error
                                     )
                                 },
                                 onClick = {

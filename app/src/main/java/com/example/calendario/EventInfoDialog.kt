@@ -242,7 +242,7 @@ fun ReadOnlyEventDialog(
                         onDismissRequest()
                         onRemoveFromHistory(festivo)
                     },
-                    colors = ButtonDefaults.textButtonColors(contentColor = Color.Red)
+                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)
                 ) {
                     Text(stringResource(id = R.string.delete))
                 }
@@ -331,7 +331,7 @@ fun EventInfoDialog(
                 DialogConfirmButton(
                     text = stringResource(id = R.string.delete),
                     onClick = onConfirmDelete,
-                    color = Color.Red
+                    color = MaterialTheme.colorScheme.error
                 )
             } else {
                 DialogConfirmButton(
@@ -364,7 +364,7 @@ fun EventInfoDialog(
                 if (isRecurring) {
                     Text(
                         text = stringResource(id = R.string.confirm_recurring_deletion_message),
-                        color = Color.Red.copy(alpha = 0.85f),
+                        color = MaterialTheme.colorScheme.error.copy(alpha = 0.85f),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Medium,
                         modifier = Modifier.fillMaxWidth()
@@ -450,13 +450,13 @@ fun EventInfoInlineActions(
             }
             IconButton(onClick = onDelete, modifier = Modifier.size(48.dp)) {
                 Box(
-                    Modifier.size(36.dp).clip(CircleShape).background(Color.Red.copy(alpha = if (isAppDark) 0.15f else 0.10f)),
+                    Modifier.size(36.dp).clip(CircleShape).background(MaterialTheme.colorScheme.errorContainer.copy(alpha = if (isAppDark) 0.15f else 0.10f)),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         painter = painterResource(id = R.drawable.ic_delete_outlined),
                         contentDescription = stringResource(id = R.string.delete_event),
-                        tint = if (isAppDark) contentColor else Color(0xFFD32F2F),
+                        tint = if (isAppDark) contentColor else MaterialTheme.colorScheme.error,
                         modifier = Modifier.size(20.dp)
                     )
                 }

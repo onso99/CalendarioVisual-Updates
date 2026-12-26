@@ -312,7 +312,7 @@ fun MonthlyEventList(
                                                     if (festivo.hasIncident) {
                                                         Text(
                                                             text = " *",
-                                                            color = Color.Red,
+                                                            color = MaterialTheme.colorScheme.error,
                                                             fontWeight = FontWeight.Bold,
                                                             fontSize = 18.sp,
                                                             modifier = Modifier.padding(start = 4.dp)

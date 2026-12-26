@@ -24,6 +24,7 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.outlined.NotificationsActive
 import androidx.compose.material.icons.outlined.NotificationsOff
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -220,7 +221,7 @@ fun DayEventsDialog(
                         showDeleteEventConfirmation = false
                         onDeleteEvent(selectedEvent)
                     },
-                    color = Color.Red
+                    color = MaterialTheme.colorScheme.error
                 )
             } else {
                 DialogConfirmButton(
@@ -253,7 +254,7 @@ fun DayEventsDialog(
                 if (isRecurring) {
                     Text(
                         text = stringResource(id = R.string.confirm_recurring_deletion_message),
-                        color = Color.Red.copy(alpha = 0.85f),
+                        color = MaterialTheme.colorScheme.error.copy(alpha = 0.85f),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Medium,
                         modifier = Modifier.fillMaxWidth()
@@ -344,7 +345,7 @@ fun DayEventsDialog(
                                 if (festivo.hasIncident) {
                                     Text(
                                         text = " *",
-                                        color = Color.Red,
+                                        color = MaterialTheme.colorScheme.error,
                                         fontWeight = FontWeight.Bold,
                                         fontSize = 20.sp,
                                         modifier = Modifier.padding(start = 4.dp)
@@ -392,7 +393,7 @@ fun DayEventsDialog(
                                     showDeleteNoteConfirmation = false
                                     showNoteField = false
                                 },
-                                colors = ButtonDefaults.textButtonColors(contentColor = Color.Red)
+                                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)
                             ) {
                                 Text(stringResource(id = R.string.delete))
                             }
@@ -422,7 +423,7 @@ fun DayEventsDialog(
                                 },
                                 modifier = Modifier.size(24.dp)
                             ) {
-                                Icon(Icons.Default.Delete, stringResource(id = R.string.delete), tint = Color.Red, modifier = Modifier.size(20.dp))
+                                Icon(Icons.Default.Delete, stringResource(id = R.string.delete), tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(20.dp))
                             }
 
                             Spacer(Modifier.weight(1f))

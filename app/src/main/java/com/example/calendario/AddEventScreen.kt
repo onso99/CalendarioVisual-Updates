@@ -22,6 +22,7 @@ import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDefaults
 import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.SelectableDates
@@ -413,7 +414,7 @@ fun AddEventScreen(
         bannerMessage = bannerMessage,
         isBannerVisible = bannerMessage != null,
         bannerIcon = Icons.Default.Warning,
-        bannerIconColor = Color.Red,
+        bannerIconColor = MaterialTheme.colorScheme.error,
         actions = {
             if (hasChanges || isImported) {
                 IconButton(onClick = saveAction) { Icon(Icons.Default.Check, stringResource(id = R.string.save)) }
@@ -688,7 +689,7 @@ fun AddEventScreen(
                 DialogConfirmButton(
                     text = stringResource(id = R.string.discard),
                     onClick = { showDiscardChangesDialog = false; onBackPress() },
-                    color = Color.Red
+                    color = MaterialTheme.colorScheme.error
                 )
             },
             dismissButton = { DialogDismissButton(onDismiss = { showDiscardChangesDialog = false }) }

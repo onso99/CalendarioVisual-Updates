@@ -46,6 +46,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -302,7 +303,7 @@ fun HolidayManagerScreen(
                             )
                             DropdownMenuItem(
                                 text = { Text(stringResource(id = R.string.delete_past_holidays), color = CalendarioTheme.colors.textSystem) },
-                                leadingIcon = { Icon(painter = painterResource(id = R.drawable.ic_delete_outlined), contentDescription = null, tint = Color.Red) },
+                                leadingIcon = { Icon(painter = painterResource(id = R.drawable.ic_delete_outlined), contentDescription = null, tint = MaterialTheme.colorScheme.error) },
                                 onClick = {
                                     showHolidayMenu = false
                                     showDeletePastDialog = true
@@ -654,7 +655,7 @@ fun HolidayManagerScreen(
                         resetForm()
                         adjustmentToDelete = null
                     },
-                    color = Color.Red
+                    color = MaterialTheme.colorScheme.error
                 )
             },
             dismissButton = { DialogDismissButton(onDismiss = { adjustmentToDelete = null }) }
@@ -680,7 +681,7 @@ fun HolidayManagerScreen(
             confirmButton = {
                 DialogConfirmButton(
                     text = stringResource(id = R.string.delete),
-                    color = Color.Red,
+                    color = MaterialTheme.colorScheme.error,
                     onClick = {
                         showDeletePastDialog = false
                         val current = SettingsManager.getHolidayAdjustments(context).toMutableList()

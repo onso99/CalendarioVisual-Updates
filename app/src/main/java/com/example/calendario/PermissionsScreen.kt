@@ -39,6 +39,13 @@ import com.google.android.gms.common.api.Scope
 import com.google.api.services.drive.DriveScopes
 
 @Composable
+fun permissionStatusColor(status: OverallPermissionPointStatus): Color = when (status) {
+    OverallPermissionPointStatus.ERROR -> MaterialTheme.colorScheme.error
+    OverallPermissionPointStatus.WARNING -> Color(0xFFFFAB00)
+    OverallPermissionPointStatus.GRANTED -> Color(0xFF00E676)
+}
+
+@Composable
 fun PermissionsScreen(
     onBackPress: () -> Unit
 ) {
@@ -69,7 +76,7 @@ fun PermissionsScreen(
     val driveStatus = remember(trigger) { PermissionChecker.getGoogleDriveStatus(context) }
     val batteryStatus = remember(trigger) { PermissionChecker.getBatteryOptimizationStatus(context) }
     val installStatus = remember(trigger) { PermissionChecker.getInstallPackagesStatus(context) }
-    val overallColor = remember(trigger) { PermissionChecker.getOverallPermissionPointColor(context) }
+    val overallStatus = remember(trigger) { PermissionChecker.getOverallPermissionPointStatus(context) }
 
     val handleFix: (String) -> Unit = { type ->
         when (type) {
@@ -144,11 +151,7 @@ fun PermissionsScreen(
                     .padding(end = 16.dp)
                     .size(10.dp)
                     .background(
-                        color = when (overallColor) {
-                            Color.Green, Color(0xFF4CAF50) -> Color(0xFF00E676)
-                            Color.Red -> Color(0xFFFF1744)
-                            else -> Color(0xFFFFAB00)
-                        },
+                        color = permissionStatusColor(overallStatus),
                         shape = CircleShape
                     )
             )

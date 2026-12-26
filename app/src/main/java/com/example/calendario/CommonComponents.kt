@@ -601,7 +601,7 @@ fun CleaningAssistantDialog(
             if (uiState.cleaningCandidates.isNotEmpty()) {
                 DialogConfirmButton(
                     text = stringResource(id = R.string.delete_all_events_option).substringBefore(" "),
-                    color = Color.Red,
+                    color = MaterialTheme.colorScheme.error,
                     onClick = onDeleteAll
                 )
             }
@@ -739,7 +739,7 @@ private fun InternalCleaningCandidateRow(
             Text(item.date.format(fmt), fontSize = 11.sp, color = CalendarioTheme.colors.textSystem.copy(alpha = 0.6f))
         }
         IconButton(onClick = onDelete, modifier = Modifier.size(32.dp)) {
-            Icon(Icons.Default.Delete, null, tint = Color.Red.copy(alpha = 0.6f), modifier = Modifier.size(18.dp))
+            Icon(Icons.Default.Delete, null, tint = MaterialTheme.colorScheme.error.copy(alpha = 0.6f), modifier = Modifier.size(18.dp))
         }
     }
 }

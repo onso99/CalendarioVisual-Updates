@@ -310,7 +310,7 @@ fun BackupScreen(
                                 showUnlinkAccountDialog = false 
                             } 
                         }, 
-                        color = Color.Red
+                        color = MaterialTheme.colorScheme.error
                     ) 
                 }, 
                 dismissButton = { DialogDismissButton(onDismiss = { showUnlinkAccountDialog = false }) }

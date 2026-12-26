@@ -92,7 +92,7 @@ fun StartupRecoveryDialog(
                 Text(
                     text = lastCrashMessage,
                     fontSize = 12.sp,
-                    color = Color.Red.copy(alpha = 0.8f)
+                    color = MaterialTheme.colorScheme.error.copy(alpha = 0.8f)
                 )
             }
         }

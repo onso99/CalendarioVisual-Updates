@@ -423,7 +423,7 @@ fun SearchScreen(
                         selectedItems = emptySet()
                         showDeleteConfirmDialog = false
                     },
-                    color = Color.Red
+                    color = MaterialTheme.colorScheme.error
                 )
             },
             dismissButton = { DialogDismissButton(onDismiss = { showDeleteConfirmDialog = false }) }

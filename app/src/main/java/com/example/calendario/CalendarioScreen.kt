@@ -299,9 +299,9 @@ fun CalendarioScreen(
         }
     }
 
-    val permissionPointColor by remember(permissionsUpdateTrigger) {
+    val permissionStatus by remember(permissionsUpdateTrigger) {
         derivedStateOf {
-            PermissionChecker.getOverallPermissionPointColor(context)
+            PermissionChecker.getOverallPermissionPointStatus(context)
         }
     }
 
@@ -1060,7 +1060,7 @@ fun CalendarioScreen(
                                         modifier = Modifier
                                             .padding(horizontal = 4.dp)
                                             .size(8.dp)
-                                            .background(permissionPointColor, CircleShape)
+                                            .background(permissionStatusColor(permissionStatus), CircleShape)
                                     )
                                 }
                             }

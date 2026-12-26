@@ -274,7 +274,7 @@ fun CarteraScreen(
                     if (passes.any { it.isExpired() }) {
                         DropdownMenuItem(
                             text = { Text(stringResource(id = R.string.delete_expired_menu_title), color = CalendarioTheme.colors.textSystem) },
-                            leadingIcon = { Icon(painter = painterResource(id = R.drawable.ic_delete_outlined), contentDescription = null, tint = Color.Red) },
+                            leadingIcon = { Icon(painter = painterResource(id = R.drawable.ic_delete_outlined), contentDescription = null, tint = MaterialTheme.colorScheme.error) },
                             onClick = {
                                 showWalletMenu = false
                                 showDeleteExpiredDialog = true
@@ -499,7 +499,7 @@ fun CarteraScreen(
             confirmButton = {
                 DialogConfirmButton(
                     text = stringResource(id = R.string.delete),
-                    color = Color.Red,
+                    color = MaterialTheme.colorScheme.error,
                     onClick = {
                         showDeleteExpiredDialog = false
                         val expiredList = passes.filter { it.isExpired() }
@@ -572,7 +572,7 @@ private fun DeletePassDialog(
         confirmButton = {
             DialogConfirmButton(
                 text = stringResource(id = R.string.delete),
-                color = Color.Red,
+                color = MaterialTheme.colorScheme.error,
                 onClick = onConfirm
             )
         },
@@ -605,7 +605,7 @@ private fun DuplicatePassDialog(
                 }
                 DialogConfirmButton(
                     text = stringResource(R.string.duplicate_pass_replace),
-                    color = Color.Red,
+                    color = MaterialTheme.colorScheme.error,
                     onClick = onReplace
                 )
             }
@@ -874,7 +874,7 @@ private fun PassCardItem(
                 text = stringResource(id = R.string.pass_expired).uppercase(),
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Black,
-                color = Color.Red.copy(alpha = 0.40f),
+                color = MaterialTheme.colorScheme.error.copy(alpha = 0.40f),
                 letterSpacing = 2.sp,
                 modifier = Modifier.rotate(-8f)
             )
@@ -1171,7 +1171,7 @@ private fun PassPresentationEditorScreen(
             confirmButton = {
                 DialogConfirmButton(
                     text = stringResource(id = R.string.discard),
-                    color = Color.Red,
+                    color = MaterialTheme.colorScheme.error,
                     onClick = {
                         showDiscardChangesDialog = false
                         cancelAction()
@@ -1715,7 +1715,7 @@ private fun CreatePassScreen(
                                     Icon(
                                         painter = painterResource(id = R.drawable.ic_delete_outlined),
                                         contentDescription = stringResource(id = R.string.delete),
-                                        tint = Color.Red,
+                                        tint = MaterialTheme.colorScheme.error,
                                         modifier = Modifier.size(20.dp)
                                     )
                                 }
@@ -1754,7 +1754,7 @@ private fun CreatePassScreen(
             confirmButton = {
                 DialogConfirmButton(
                     text = stringResource(id = R.string.discard),
-                    color = Color.Red,
+                    color = MaterialTheme.colorScheme.error,
                     onClick = {
                         showDiscardChangesDialog = false
                         onBack()

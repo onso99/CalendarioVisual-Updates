@@ -15,6 +15,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowLeft
 import androidx.compose.material.icons.automirrored.filled.ArrowRight
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
@@ -222,7 +223,7 @@ fun ConfirmDeleteDialog(
                 confirmText = stringResource(id = R.string.delete),
                 onConfirm = onConfirm,
                 onDismiss = onDismissRequest,
-                confirmColor = Color.Red
+                confirmColor = MaterialTheme.colorScheme.error
             )
         }
     ) {
@@ -256,7 +257,7 @@ fun ConfirmDeleteDialog(
             if (isRecurring) {
                 Text(
                     text = stringResource(id = R.string.confirm_recurring_deletion_message),
-                    color = Color.Red.copy(alpha = 0.85f),
+                    color = MaterialTheme.colorScheme.error.copy(alpha = 0.85f),
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Medium,
                     modifier = Modifier.fillMaxWidth(),
@@ -287,7 +288,7 @@ fun WarningDialog(
                 dismissText = dismissText,
                 onConfirm = onConfirm,
                 onDismiss = onDismissRequest,
-                confirmColor = Color.Red
+                confirmColor = MaterialTheme.colorScheme.error
             )
         }
     ) {

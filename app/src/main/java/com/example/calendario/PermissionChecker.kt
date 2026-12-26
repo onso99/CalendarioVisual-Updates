@@ -10,7 +10,6 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.PowerManager
 import android.util.Log
-import androidx.compose.ui.graphics.Color
 import androidx.core.content.ContextCompat
 import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.api.services.drive.DriveScopes
@@ -19,6 +18,12 @@ import com.google.android.gms.common.api.Scope
 enum class PermissionStatus {
     GRANTED,
     DENIED
+}
+
+enum class OverallPermissionPointStatus {
+    ERROR,
+    WARNING,
+    GRANTED
 }
 
 object PermissionChecker {
@@ -91,7 +96,7 @@ object PermissionChecker {
         }
     }
 
-    fun getOverallPermissionPointColor(context: Context): Color {
+    fun getOverallPermissionPointStatus(context: Context): OverallPermissionPointStatus {
         val calStatus = getCalendarStatus(context)
         val notifStatus = getNotificationsStatus(context)
         val alarmStatus = getAlarmsStatus(context)
@@ -100,13 +105,13 @@ object PermissionChecker {
         val installStatus = getInstallPackagesStatus(context)
 
         return when {
-            calStatus == PermissionStatus.DENIED -> Color.Red
+            calStatus == PermissionStatus.DENIED -> OverallPermissionPointStatus.ERROR
             notifStatus == PermissionStatus.DENIED ||
             alarmStatus == PermissionStatus.DENIED ||
             driveStatus == PermissionStatus.DENIED ||
             batteryStatus == PermissionStatus.DENIED ||
-            installStatus == PermissionStatus.DENIED -> Color(0xFFFFA500)
-            else -> Color.Green
+            installStatus == PermissionStatus.DENIED -> OverallPermissionPointStatus.WARNING
+            else -> OverallPermissionPointStatus.GRANTED
         }
     }
 }

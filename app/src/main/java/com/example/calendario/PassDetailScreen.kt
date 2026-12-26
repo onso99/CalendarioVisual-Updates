@@ -249,7 +249,7 @@ fun PassDetailScreen(
                         }
                         DropdownMenuItem(
                             text = { Text(stringResource(id = R.string.delete_pass_menu_title), color = CalendarioTheme.colors.textSystem) },
-                            leadingIcon = { Icon(painter = painterResource(id = R.drawable.ic_delete_outlined), contentDescription = null, tint = Color.Red) },
+                            leadingIcon = { Icon(painter = painterResource(id = R.drawable.ic_delete_outlined), contentDescription = null, tint = MaterialTheme.colorScheme.error) },
                             onClick = {
                                 showPassMenu = false
                                 showDeleteConfirmation = true
@@ -598,7 +598,7 @@ fun PassDetailScreen(
                             text = stringResource(id = R.string.pass_expired).uppercase(),
                             fontSize = 32.sp,
                             fontWeight = FontWeight.Black,
-                            color = Color.Red.copy(alpha = 0.40f),
+                            color = MaterialTheme.colorScheme.error.copy(alpha = 0.40f),
                             letterSpacing = 4.sp,
                             modifier = Modifier.rotate(-8f)
                         )
@@ -860,7 +860,7 @@ fun PassDetailScreen(
             confirmButton = {
                 DialogConfirmButton(
                     text = stringResource(id = R.string.delete),
-                    color = Color.Red,
+                    color = MaterialTheme.colorScheme.error,
                     onClick = {
                         showDeleteConfirmation = false
                         onDeletePass(pass.id)

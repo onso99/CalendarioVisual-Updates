@@ -248,8 +248,8 @@ fun SettingsScreen(
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
-    val permissionPointColor = remember(permissionsUpdateTrigger) {
-        PermissionChecker.getOverallPermissionPointColor(context)
+    val permissionStatus = remember(permissionsUpdateTrigger) {
+        PermissionChecker.getOverallPermissionPointStatus(context)
     }
 
     if (showPermissionsScreen) {
@@ -267,7 +267,7 @@ fun SettingsScreen(
                 Row(modifier = Modifier.fillMaxWidth().height(52.dp).clickable { showPermissionsScreen = true }.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(stringResource(id = R.string.system_permissions), color = CalendarioTheme.colors.textSystem, fontSize = 16.sp)
                     Spacer(modifier = Modifier.weight(1f))
-                    Box(modifier = Modifier.size(10.dp).background(permissionPointColor, CircleShape))
+                    Box(modifier = Modifier.size(10.dp).background(permissionStatusColor(permissionStatus), CircleShape))
                 }
                 HorizontalDivider(color = CalendarioTheme.colors.settingsBackground, thickness = 1.dp)
 

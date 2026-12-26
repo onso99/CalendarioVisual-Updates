@@ -241,7 +241,7 @@ fun AlarmScreen(title: String, onStop: () -> Unit, onSnooze: () -> Unit) {
                 modifier = Modifier
                     .weight(1f)
                     .height(80.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = Color.Red),
+                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
                 shape = RoundedCornerShape(16.dp),
             ) {
                 Text(stringResource(id = R.string.stop_alarm), fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Color.White)
