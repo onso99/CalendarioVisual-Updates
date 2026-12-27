@@ -653,6 +653,10 @@ private fun PassCardItem(
             themeCardBg
         }
     }
+    val reorderBaseColor =
+        if (cardBg == Color.Transparent) CalendarioTheme.colors.fondoSecciones else cardBg
+    val reorderOverlayColor = reorderBaseColor.getContrastColor(Color.White)
+    val reorderIconColor = if (reorderOverlayColor == Color.White) Color.Black else Color.White
     val isTrip = pass.isTripPass()
     val selectedCardField = remember(pass.rawJsonData, pass.cardDisplayFieldId) {
         pass.cardDisplayFieldId?.let { selectedId ->
@@ -832,7 +836,7 @@ private fun PassCardItem(
                         .fillMaxHeight()
                         .clip(RoundedCornerShape(8.dp))
                         .background(
-                            (if (cardBg == Color.Transparent) CalendarioTheme.colors.fondoSecciones else cardBg).copy(alpha = 0.90f)
+                            reorderOverlayColor.copy(alpha = 0.7f)
                         ),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(0.dp)
@@ -848,7 +852,7 @@ private fun PassCardItem(
                             Icon(
                                 imageVector = Icons.Default.ArrowUpward,
                                 contentDescription = stringResource(id = R.string.move_pass_up),
-                                tint = cardTextColor,
+                                tint = reorderIconColor,
                                 modifier = Modifier.size(20.dp)
                             )
                         }
@@ -858,7 +862,7 @@ private fun PassCardItem(
                             modifier = Modifier
                                 .fillMaxHeight(0.6f)
                                 .width(1.dp),
-                            color = cardTextColor.copy(alpha = 0.2f)
+                            color = reorderIconColor.copy(alpha = 0.2f)
                         )
                     }
                     if (onMoveDown != null) {
@@ -872,7 +876,7 @@ private fun PassCardItem(
                             Icon(
                                 imageVector = Icons.Default.ArrowDownward,
                                 contentDescription = stringResource(id = R.string.move_pass_down),
-                                tint = cardTextColor,
+                                tint = reorderIconColor,
                                 modifier = Modifier.size(20.dp)
                             )
                         }
