@@ -159,14 +159,15 @@ fun CalendarioScreen(
     var showStartupRecoveryDialog by remember { mutableStateOf(SettingsManager.hasStartupCrashFlag(context)) }
     var lastCrashMessage by remember { mutableStateOf(SettingsManager.getLastCrashMessage(context)) }
     var isRepairingDatabase by remember { mutableStateOf(false) }
-    var selectedMainEvents by remember { mutableStateOf(setOf<Festivo>()) }
+    var selectedMainEvents by remember { mutableStateOf(mapOf<String, Festivo>()) }
     
     LaunchedEffect(uiState.eventsByDate) {
         if (selectedMainEvents.isNotEmpty()) {
-            val allCurrentEvents = uiState.eventsByDate.values.flatten()
-            selectedMainEvents = selectedMainEvents.filter { sel ->
-                allCurrentEvents.any { it.adn == sel.adn }
-            }.toSet()
+            val currentAdns = uiState.eventsByDate.values
+                .asSequence()
+                .flatMap { it.asSequence() }
+                .mapTo(mutableSetOf()) { it.adn }
+            selectedMainEvents = selectedMainEvents.filterKeys { it in currentAdns }
         }
     }
 
@@ -557,15 +558,15 @@ fun CalendarioScreen(
             onDismissRequest = { showDeleteSelectionDialog = false },
             onConfirm = {
                 scope.launch {
-                    selectedMainEvents.forEach { event ->
+                    selectedMainEvents.values.forEach { event ->
                         deleteEvent(context, event)
                     }
-                    selectedMainEvents = emptySet()
+                    selectedMainEvents = emptyMap()
                     viewModel.refreshData()
                 }
                 showDeleteSelectionDialog = false
             },
-            title = if (selectedMainEvents.size == 1) selectedMainEvents.first().title else stringResource(R.string.events_count, selectedMainEvents.size)
+            title = if (selectedMainEvents.size == 1) selectedMainEvents.values.first().title else stringResource(R.string.events_count, selectedMainEvents.size)
         )
     }
 
@@ -1108,7 +1109,7 @@ fun CalendarioScreen(
                                     horizontalArrangement = Arrangement.Start
                                 ) {
                                     if (isMainSelectionMode) {
-                                        IconButton(onClick = { selectedMainEvents = emptySet() }) {
+                                        IconButton(onClick = { selectedMainEvents = emptyMap() }) {
                                             Icon(
                                                 painter = painterResource(id = R.drawable.ic_close_outlined),
                                                 contentDescription = stringResource(id = R.string.close),
@@ -1189,7 +1190,7 @@ fun CalendarioScreen(
                                 ) {
                                     if (isMainSelectionMode) {
                                         IconButton(onClick = {
-                                            CvoHelper.shareAgendaPackage(context, selectedMainEvents.toList(), emptyList())
+                                            CvoHelper.shareAgendaPackage(context, selectedMainEvents.values.toList(), emptyList())
                                         }) {
                                             Icon(painter = painterResource(id = R.drawable.ic_share_outlined), contentDescription = null, tint = Color.White)
                                         }
@@ -1348,11 +1349,15 @@ fun CalendarioScreen(
                                     today = today,
                                     onEventClick = onEventClickHandler,
                                     onEventLongClick = { festivo ->
-                                        val set = selectedMainEvents.toMutableSet()
-                                        if (set.contains(festivo)) set.remove(festivo) else set.add(festivo)
-                                        selectedMainEvents = set
+                                        val updatedSelection = selectedMainEvents.toMutableMap()
+                                        if (updatedSelection.containsKey(festivo.adn)) {
+                                            updatedSelection.remove(festivo.adn)
+                                        } else {
+                                            updatedSelection[festivo.adn] = festivo
+                                        }
+                                        selectedMainEvents = updatedSelection
                                     },
-                                    selectedEvents = selectedMainEvents,
+                                    selectedEvents = selectedMainEvents.keys,
                                     availableCalendars = uiState.availableCalendars,
                                     workingDayDates = uiState.workingDayDates
                                 )

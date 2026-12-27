@@ -52,7 +52,7 @@ fun MonthlyEventList(
     today: LocalDate,
     onEventClick: (Festivo) -> Unit,
     onEventLongClick: (Festivo) -> Unit = {},
-    selectedEvents: Set<Festivo> = emptySet(),
+    selectedEvents: Set<String> = emptySet(),
     availableCalendars: List<CalendarInfo>,
     workingDayDates: Set<LocalDate> = emptySet()
 ) {
@@ -135,7 +135,7 @@ fun MonthlyEventList(
                                         verticalAlignment = Alignment.CenterVertically,
                                         modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)
                                     ) {
-                                        val isSelected = selectedEvents.contains(festivo)
+                                        val isSelected = festivo.adn in selectedEvents
                                         Row(
                                             modifier = Modifier
                                                 .fillMaxWidth()
