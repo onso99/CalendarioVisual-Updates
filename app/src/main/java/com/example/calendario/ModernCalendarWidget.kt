@@ -45,6 +45,7 @@ import androidx.glance.state.GlanceStateDefinition
 import androidx.glance.state.PreferencesGlanceStateDefinition
 import androidx.datastore.preferences.core.Preferences
 import com.google.gson.Gson
+import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.format.TextStyle as JTextStyle
 
@@ -161,9 +162,14 @@ class ModernCalendarWidget : GlanceAppWidget() {
         val color = if (isToday) todayColor else defaultColor
         val colorProvider = ColorProvider(color)
         
-        val locale = LocalContext.current.resources.configuration.locales[0]
+        val context = LocalContext.current
+        val locale = context.resources.configuration.locales[0]
+        val systemFontScale = context.resources.configuration.fontScale.coerceAtLeast(1f)
         val dateStr = eventDate.format(AppFormats.dateDayMonthPadded(locale))
         val dayName = eventDate.dayOfWeek.getDisplayName(JTextStyle.SHORT, locale).replaceFirstChar { it.titlecase(locale) }
+        val maxDayNameLength = DayOfWeek.entries.maxOf { dayOfWeek ->
+            dayOfWeek.getDisplayName(JTextStyle.SHORT, locale).replaceFirstChar { it.titlecase(locale) }.length
+        }
 
         val baseFontSize = 14f + textBoost
         val (dayF, dateF, gapF) = when(fontFamilyStr) {
@@ -173,9 +179,15 @@ class ModernCalendarWidget : GlanceAppWidget() {
             else -> Triple(1.08f, 1.0f, 0.45f)
         }
 
-        val dayWidth = (baseFontSize * 3.0f * dayF).dp
-        val dateWidth = (baseFontSize * 4.1f * dateF).dp
-        val columnGap = (baseFontSize * 0.16f * gapF).dp
+        val dayWidthEm = if (fontFamilyStr == WidgetConstants.FONT_FAMILY_MONOSPACE) {
+            maxDayNameLength.toFloat()
+        } else {
+            maxOf(2.0f, maxDayNameLength * 0.64f)
+        }
+        val dayWidth = (baseFontSize * systemFontScale * dayWidthEm * dayF).dp
+        val dateWidthEm = maxOf(3.5f, dateStr.length * 0.72f)
+        val dateWidth = (baseFontSize * systemFontScale * dateWidthEm * dateF).dp
+        val columnGap = (baseFontSize * systemFontScale * 0.12f * gapF).dp
 
         Row(modifier = GlanceModifier.fillMaxWidth().padding(horizontal = 2.dp, vertical = 1.dp).clickable(clickAction), verticalAlignment = Alignment.CenterVertically) {
             Text(
@@ -191,7 +203,7 @@ class ModernCalendarWidget : GlanceAppWidget() {
                 style = TextStyle(color = colorProvider, fontSize = baseFontSize.sp, fontFamily = fontFamily, fontWeight = fontWeight, textAlign = TextAlign.Center),
                 maxLines = 1
             )
-            Spacer(modifier = GlanceModifier.width(columnGap * 1.4f))
+            Spacer(modifier = GlanceModifier.width(columnGap * 1.2f))
             val timePart = event.startTimeStr?.let { "${it.substring(0, 5)} " } ?: ""
             val agePart = event.age?.let { " ($it)" } ?: ""
             val progressPart = if (event.isLongPeriod) " (${event.currentDay}/${event.totalDays})" else ""
