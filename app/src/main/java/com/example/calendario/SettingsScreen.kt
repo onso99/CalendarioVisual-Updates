@@ -42,6 +42,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -251,6 +255,13 @@ fun SettingsScreen(
     val permissionStatus = remember(permissionsUpdateTrigger) {
         PermissionChecker.getOverallPermissionPointStatus(context)
     }
+    val permissionStatusDescription = stringResource(
+        id = when (permissionStatus) {
+            OverallPermissionPointStatus.ERROR -> R.string.permissions_overall_error_a11y
+            OverallPermissionPointStatus.WARNING -> R.string.permissions_overall_warning_a11y
+            OverallPermissionPointStatus.GRANTED -> R.string.permissions_overall_granted_a11y
+        }
+    )
 
     if (showPermissionsScreen) {
         PermissionsScreen(onBackPress = { showPermissionsScreen = false })
@@ -264,7 +275,15 @@ fun SettingsScreen(
         Column(modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp)) {
             SectionTitle(text = stringResource(id = R.string.general), isFirst = true)
             Column(modifier = Modifier.clip(RoundedCornerShape(16.dp)).background(getThemeCardBackground())) {
-                Row(modifier = Modifier.fillMaxWidth().height(52.dp).clickable { showPermissionsScreen = true }.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(52.dp)
+                        .clickable { showPermissionsScreen = true }
+                        .semantics { stateDescription = permissionStatusDescription }
+                        .padding(horizontal = 16.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
                     Text(stringResource(id = R.string.system_permissions), color = CalendarioTheme.colors.textSystem, fontSize = 16.sp)
                     Spacer(modifier = Modifier.weight(1f))
                     Box(modifier = Modifier.size(10.dp).background(permissionStatusColor(permissionStatus), CircleShape))
@@ -473,37 +492,55 @@ fun SettingsScreen(
                             .clickable { showAboutDetailDialog = true }
                     )
                     
-                    Icon(
-                        imageVector = Icons.Default.BugReport, 
-                        contentDescription = null, 
-                        tint = if (loggingEnabledInternal) CalendarioTheme.colors.textSystem else Color.Gray.copy(alpha = 0.4f), 
+                    val debugLogsStateDescription = stringResource(
+                        id = if (loggingEnabledInternal) {
+                            R.string.debug_logs_a11y_enabled
+                        } else {
+                            R.string.debug_logs_a11y_disabled
+                        }
+                    )
+                    val debugLogsAccessibilityLabel = stringResource(R.string.debug_logs_a11y_label)
+                    Box(
                         modifier = Modifier
-                            .size(24.dp)
+                            .size(48.dp)
                             .combinedClickable(
-                                onClick = { 
-                                    if (loggingEnabledInternal) onLogClick() 
-                                    else { 
+                                role = Role.Button,
+                                onClick = {
+                                    if (loggingEnabledInternal) onLogClick()
+                                    else {
                                         debugClickCount++
-                                        if (debugClickCount >= 7) { 
+                                        if (debugClickCount >= 7) {
                                             haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                                             loggingEnabledInternal = true
                                             LogCollector.setLoggingEnabled(context, true)
-                                            debugClickCount = 0 
-                                        } 
-                                    } 
+                                            debugClickCount = 0
+                                        }
+                                    }
                                 },
-                                onLongClick = { 
-                                    if (loggingEnabledInternal) { 
+                                onLongClick = {
+                                    if (loggingEnabledInternal) {
                                         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                                         loggingEnabledInternal = false
                                         LogCollector.setLoggingEnabled(context, false)
-                                        debugClickCount = 0 
-                                    } 
+                                        debugClickCount = 0
+                                    }
                                 },
                                 indication = null,
                                 interactionSource = remember { MutableInteractionSource() }
                             )
-                    )
+                            .semantics {
+                                contentDescription = debugLogsAccessibilityLabel
+                                stateDescription = debugLogsStateDescription
+                            },
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.BugReport,
+                            contentDescription = null,
+                            tint = if (loggingEnabledInternal) CalendarioTheme.colors.textSystem else Color.Gray.copy(alpha = 0.4f),
+                            modifier = Modifier.size(24.dp)
+                        )
+                    }
                 }
 
                 HorizontalDivider(color = CalendarioTheme.colors.settingsBackground, thickness = 1.dp)

@@ -177,6 +177,12 @@
     <string name="guardar_label">Save</string>
 
     <string name="system_permissions">System permissions</string>
+    <string name="permissions_overall_error_a11y">Calendar permission is missing.</string>
+    <string name="permissions_overall_warning_a11y">One or more additional permissions are missing.</string>
+    <string name="permissions_overall_granted_a11y">All permissions are granted.</string>
+    <string name="debug_logs_a11y_label">Debug logs</string>
+    <string name="debug_logs_a11y_disabled">Off. Tap seven times to enable logging.</string>
+    <string name="debug_logs_a11y_enabled">On. Tap to open logs; long press to disable logging.</string>
     <string name="calendar_permission_label">Calendar</string>
     <string name="notifications_permission_label">Notifications</string>
     <string name="alarms_permission_label">Alarms</string>
@@ -210,6 +216,7 @@
     <string name="restore_total_confirmation">Total restore of notes, alarms, themes, and preferences.</string>
     <string name="backup_section_title_label">Backup</string>
     <string name="data_center_screen_title">System Utilities</string>
+    <string name="data_center_menu_label">Utilities</string>
     <string name="wallet_title">Wallet</string>
     <string name="wallet_presentation_saved">Presentation saved</string>
     <string name="pass_expired">EXPIRED</string>
@@ -246,7 +253,7 @@
     <string name="delete_expired_dialog_title">Delete expired passes</string>
     <string name="delete_expired_confirm">Do you want to delete all expired passes?</string>
     <string name="expired_passes_deleted_msg">Expired passes deleted</string>
-    <string name="import_pass_button">Import pass (.pkpass / .cvo)</string>
+    <string name="import_pass_button">Import pass</string>
     <string name="delete_pass_title">Delete pass</string>
     <string name="delete_pass_confirm">Delete pass \"%1$s\"?</string>
     <string name="pass_deleted_msg">Pass deleted</string>
@@ -345,7 +352,6 @@
     <string name="lang_ru">Russian (Русский)</string>
     <string name="lang_zh">Chinese (中文)</string>
     <string name="lang_ja">Japanese (日本語)</string>
-    <string name="other_calendars">All calendars</string>
     <string name="monthly_view">Monthly</string>
     <string name="yearly_view">Yearly</string>
     <string name="file_saved_successfully">File saved successfully</string>

@@ -177,6 +177,12 @@
     <string name="guardar_label">Gardar</string>
 
     <string name="system_permissions">Permisos do sistema</string>
+    <string name="permissions_overall_error_a11y">Falta o permiso do calendario.</string>
+    <string name="permissions_overall_warning_a11y">Falta polo menos un dos permisos adicionais.</string>
+    <string name="permissions_overall_granted_a11y">Todos os permisos están concedidos.</string>
+    <string name="debug_logs_a11y_label">Rexistros de depuración</string>
+    <string name="debug_logs_a11y_disabled">Desactivados. Toca sete veces para activar os rexistros.</string>
+    <string name="debug_logs_a11y_enabled">Activados. Toca para abrir os rexistros; mantén premido para desactivalos.</string>
     <string name="calendar_permission_label">Calendario</string>
     <string name="notifications_permission_label">Notificacións</string>
     <string name="alarms_permission_label">Alarmas</string>
@@ -210,6 +216,7 @@
     <string name="restore_total_confirmation">Restauración total de notas, alarmas, temas e preferencias.</string>
     <string name="backup_section_title_label">Copia de seguridade</string>
     <string name="data_center_screen_title">Utilidades do sistema</string>
+    <string name="data_center_menu_label">Utilidades</string>
     <string name="wallet_title">Cartera</string>
 
 
@@ -249,7 +256,7 @@
     <string name="delete_expired_dialog_title">Eliminar pases caducados</string>
     <string name="delete_expired_confirm">Desexas eliminar todos os pases caducados?</string>
     <string name="expired_passes_deleted_msg">Pases caducados eliminados</string>
-    <string name="import_pass_button">Importar pase (.pkpass / .cvo)</string>
+    <string name="import_pass_button">Importar pase</string>
     <string name="delete_pass_title">Eliminar pase</string>
     <string name="delete_pass_confirm">Eliminar o pase \"%1$s\"?</string>
     <string name="pass_deleted_msg">Pase eliminado</string>
@@ -348,7 +355,6 @@
     <string name="lang_ru">Ruso (Русский)</string>
     <string name="lang_zh">Chinés (中文)</string>
     <string name="lang_ja">Xaponés (日本語)</string>
-    <string name="other_calendars">Todos os calendarios</string>
     <string name="monthly_view">Mensual</string>
     <string name="yearly_view">Anual</string>
     <string name="file_saved_successfully">Ficheiro gardado con éxito</string>

@@ -177,6 +177,12 @@
     <string name="guardar_label">Desar</string>
 
     <string name="system_permissions">Permisos del sistema</string>
+    <string name="permissions_overall_error_a11y">Falta el permís del calendari.</string>
+    <string name="permissions_overall_warning_a11y">Falta almenys un dels permisos addicionals.</string>
+    <string name="permissions_overall_granted_a11y">Tots els permisos estan concedits.</string>
+    <string name="debug_logs_a11y_label">Registres de depuració</string>
+    <string name="debug_logs_a11y_disabled">Desactivats. Toca set vegades per activar els registres.</string>
+    <string name="debug_logs_a11y_enabled">Activats. Toca per obrir els registres; mantén premut per desactivar-los.</string>
     <string name="calendar_permission_label">Calendari</string>
     <string name="notifications_permission_label">Notificacions</string>
     <string name="alarms_permission_label">Alarmes</string>
@@ -210,6 +216,7 @@
     <string name="restore_total_confirmation">Restauració total de notes, alarmes, temes i preferències.</string>
     <string name="backup_section_title_label">Còpia de seguretat</string>
     <string name="data_center_screen_title">Utilitats del sistema</string>
+    <string name="data_center_menu_label">Utilitats</string>
     <string name="wallet_title">Cartera</string>
 
 
@@ -249,7 +256,7 @@
     <string name="delete_expired_dialog_title">Elimina els passis caducats</string>
     <string name="delete_expired_confirm">Vols eliminar tots els passis caducats?</string>
     <string name="expired_passes_deleted_msg">Passis caducats eliminats</string>
-    <string name="import_pass_button">Importa el passi (.pkpass / .cvo)</string>
+    <string name="import_pass_button">Importa el passi</string>
     <string name="delete_pass_title">Elimina el passi</string>
     <string name="delete_pass_confirm">Eliminar el passi \"%1$s\"?</string>
     <string name="pass_deleted_msg">Passi eliminat</string>
@@ -348,7 +355,6 @@
     <string name="lang_ru">Rus (Русский)</string>
     <string name="lang_zh">Xinès (中文)</string>
     <string name="lang_ja">Japonès (日本語)</string>
-    <string name="other_calendars">Tots els calendaris</string>
     <string name="monthly_view">Mensual</string>
     <string name="yearly_view">Anual</string>
     <string name="file_saved_successfully">Arxiu desat correctament</string>

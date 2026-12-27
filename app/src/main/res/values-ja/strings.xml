@@ -176,6 +176,12 @@
     <string name="guardar_label">保存</string>
 
     <string name="system_permissions">システム権限</string>
+    <string name="permissions_overall_error_a11y">カレンダーの権限がありません。</string>
+    <string name="permissions_overall_warning_a11y">追加の権限が1つ以上ありません。</string>
+    <string name="permissions_overall_granted_a11y">すべての権限が許可されています。</string>
+    <string name="debug_logs_a11y_label">デバッグログ</string>
+    <string name="debug_logs_a11y_disabled">オフ。ログを有効にするには7回タップしてください。</string>
+    <string name="debug_logs_a11y_enabled">オン。タップしてログを開き、長押しして無効にします。</string>
     <string name="calendar_permission_label">カレンダー</string>
     <string name="notifications_permission_label">通知</string>
     <string name="alarms_permission_label">アラーム</string>
@@ -209,6 +215,7 @@
     <string name="restore_total_confirmation">メモ、アラーム、テーマ、設定の完全な復元。</string>
     <string name="backup_section_title_label">バックアップ</string>
     <string name="data_center_screen_title">システムユーティリティ</string>
+    <string name="data_center_menu_label">ユーティリティ</string>
     <string name="wallet_title">ウォレット</string>
 
 
@@ -248,7 +255,7 @@
     <string name="delete_expired_dialog_title">期限切れのパスを削除</string>
     <string name="delete_expired_confirm">期限切れのパスをすべて削除しますか？</string>
     <string name="expired_passes_deleted_msg">期限切れのパスを削除しました</string>
-    <string name="import_pass_button">パスをインポート (.pkpass / .cvo)</string>
+    <string name="import_pass_button">パスをインポート</string>
     <string name="delete_pass_title">パスを削除</string>
     <string name="delete_pass_confirm">パス「%1$s」を削除しますか？</string>
     <string name="pass_deleted_msg">パスを削除しました</string>
@@ -347,7 +354,6 @@
     <string name="lang_ru">ロシア語 (Русский)</string>
     <string name="lang_zh">中国語 (中文)</string>
     <string name="lang_ja">日本語</string>
-    <string name="other_calendars">すべてのカレンダー</string>
     <string name="monthly_view">月間</string>
     <string name="yearly_view">年間</string>
     <string name="file_saved_successfully">ファイルが正常に保存されました</string>

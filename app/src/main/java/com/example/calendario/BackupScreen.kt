@@ -23,9 +23,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -36,7 +39,7 @@ import com.google.android.gms.common.api.Scope
 import com.google.api.services.drive.DriveScopes
 import java.time.Instant
 import java.time.ZoneId
-import java.util.Locale
+import kotlin.math.roundToLong
 
 enum class ActionStatus {
     IDLE,
@@ -193,44 +196,78 @@ fun BackupScreen(
                     HorizontalDivider(color = CalendarioTheme.colors.settingsBackground, thickness = 1.dp)
                     
                     // --- FILA ÚLTIMA COPIA ---
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(52.dp)
-                            .clickable { onHistoryClick() }
-                            .padding(horizontal = 16.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            stringResource(id = R.string.last_backup_label), 
-                            color = CalendarioTheme.colors.textSystem, 
-                            fontSize = 16.sp,
-                            modifier = Modifier.weight(1f)
-                        )
-                        
-                        val lastStr = if (lastBackupTimestamp == 0L) {
-                            stringResource(R.string.never)
-                        } else {
-                            AppFormats.dateTimeShort(locale).withZone(ZoneId.systemDefault()).format(Instant.ofEpochMilli(lastBackupTimestamp))
-                        }
-                        
-                        val sizeStr = if (lastBackupSize > 0) {
-                            if (lastBackupSize < 1024 * 1024) {
-                                " %.2fKB".format(Locale.US, lastBackupSize / 1024.0)
-                            } else {
-                                " %.2fMB".format(Locale.US, lastBackupSize / (1024.0 * 1024.0))
-                            }
-                        } else ""
+                    val lastStr = if (lastBackupTimestamp == 0L) {
+                        stringResource(R.string.never)
+                    } else {
+                        AppFormats.dateTimeShort(locale).withZone(ZoneId.systemDefault()).format(Instant.ofEpochMilli(lastBackupTimestamp))
+                    }
+                    val sizeStr = if (lastBackupSize > 0) {
+                        " ${((lastBackupSize / 1024.0).roundToLong()).coerceAtLeast(1L)}KB"
+                    } else ""
+                    val lastBackupLabel = stringResource(id = R.string.last_backup_label)
+                    val backupDetails = "$lastStr$sizeStr"
 
-                        Text(
-                            text = "$lastStr$sizeStr", 
-                            color = CalendarioTheme.colors.textSystem, 
-                            fontSize = 13.sp,
-                            fontWeight = FontWeight.Normal,
-                            textAlign = TextAlign.End,
-                            maxLines = 1, 
-                            overflow = TextOverflow.Ellipsis
-                        )
+                    BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+                        val textMeasurer = rememberTextMeasurer()
+                        val labelWidth = textMeasurer.measure(
+                            text = lastBackupLabel,
+                            style = TextStyle(fontSize = 16.sp)
+                        ).size.width
+                        val detailsWidth = textMeasurer.measure(
+                            text = backupDetails,
+                            style = TextStyle(fontSize = 13.sp, fontWeight = FontWeight.Normal)
+                        ).size.width
+                        val availableTextWidth = with(LocalDensity.current) {
+                            (maxWidth - 40.dp).toPx()
+                        }
+                        val useStackedLayout = (labelWidth + detailsWidth) > availableTextWidth
+                        val rowModifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { onHistoryClick() }
+
+                        if (useStackedLayout) {
+                            Column(
+                                modifier = rowModifier
+                                    .heightIn(min = 52.dp)
+                                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                                verticalArrangement = Arrangement.Center
+                            ) {
+                                Text(
+                                    text = lastBackupLabel,
+                                    color = CalendarioTheme.colors.textSystem,
+                                    fontSize = 16.sp
+                                )
+                                Text(
+                                    text = backupDetails,
+                                    color = CalendarioTheme.colors.textSystem,
+                                    fontSize = 13.sp,
+                                    fontWeight = FontWeight.Normal
+                                )
+                            }
+                        } else {
+                            Row(
+                                modifier = rowModifier
+                                    .height(52.dp)
+                                    .padding(horizontal = 16.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    text = lastBackupLabel,
+                                    color = CalendarioTheme.colors.textSystem,
+                                    fontSize = 16.sp,
+                                    modifier = Modifier.weight(1f)
+                                )
+                                Text(
+                                    text = backupDetails,
+                                    color = CalendarioTheme.colors.textSystem,
+                                    fontSize = 13.sp,
+                                    fontWeight = FontWeight.Normal,
+                                    textAlign = TextAlign.End,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                        }
                     }
                     
                     HorizontalDivider(color = CalendarioTheme.colors.settingsBackground, thickness = 1.dp)

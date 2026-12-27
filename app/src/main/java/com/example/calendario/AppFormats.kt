@@ -28,6 +28,7 @@ object AppFormats {
     // Formatos con nombre de día/mes
     fun dayDateAbbr(locale: Locale): DateTimeFormatter = localizedFormatter(locale, "EEEyMMMd")
     fun monthYear(locale: Locale): DateTimeFormatter = localizedFormatter(locale, "yMMMM")
+    fun monthYearAbbr(locale: Locale): DateTimeFormatter = localizedFormatter(locale, "yMMM")
 
     // Formatos técnicos para ICS/Exportación
     val IcsDateTime: DateTimeFormatter = DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmss'Z'")

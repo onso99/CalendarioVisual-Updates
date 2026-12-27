@@ -1752,7 +1752,7 @@ private fun CreatePassScreen(
                         ) {
                             Icon(
                                 painter = painterResource(id = R.drawable.ic_folder_open_custom),
-                                contentDescription = stringResource(R.string.import_pass_button),
+                                contentDescription = stringResource(R.string.logo_option),
                                 tint = CalendarioTheme.colors.cabecera,
                                 modifier = Modifier.size(20.dp)
                             )

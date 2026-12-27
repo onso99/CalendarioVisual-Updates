@@ -32,7 +32,6 @@
     <string name="repeat_on_date">Hasta la fecha</string>
     <string name="repeat_after">Repeticiones</string>
 
-    <string name="other_calendars">Todos los calendarios</string>
     <string name="monthly_view">Mensual</string>
     <string name="yearly_view" tools:ignore="Typos">Anual</string>
     <string name="long_period_switch">Periodo largo</string>
@@ -186,6 +185,12 @@
     <string name="cargar_label">Cargar</string>
     <string name="guardar_label">Guardar</string>
     <string name="system_permissions">Permisos del sistema</string>
+    <string name="permissions_overall_error_a11y">Falta el permiso del calendario.</string>
+    <string name="permissions_overall_warning_a11y">Falta al menos uno de los permisos adicionales.</string>
+    <string name="permissions_overall_granted_a11y">Todos los permisos están concedidos.</string>
+    <string name="debug_logs_a11y_label">Registros de depuración</string>
+    <string name="debug_logs_a11y_disabled">Desactivados. Toca siete veces para activar los registros.</string>
+    <string name="debug_logs_a11y_enabled">Activados. Toca para abrir los registros; mantén pulsado para desactivarlos.</string>
     <string name="calendar_permission_label">Calendario</string>
     <string name="notifications_permission_label">Notificaciones</string>
     <string name="alarms_permission_label">Alarmas</string>
@@ -223,6 +228,7 @@
 
     <string name="backup_section_title_label">Copia de seguridad</string>
     <string name="data_center_screen_title">Utilidades de sistema</string>
+    <string name="data_center_menu_label">Utilidades</string>
     <string name="wallet_title">Cartera</string>
     <string name="wallet_presentation_saved">Presentación guardada</string>
     <string name="pass_expired">CADUCADO</string>
@@ -259,7 +265,7 @@
     <string name="delete_expired_dialog_title">Eliminar pases caducados</string>
     <string name="delete_expired_confirm">¿Deseas eliminar todos los pases caducados?</string>
     <string name="expired_passes_deleted_msg">Pases caducados eliminados</string>
-    <string name="import_pass_button">Importar pase (.pkpass / .cvo)</string>
+    <string name="import_pass_button">Importar pase</string>
     <string name="delete_pass_title">Eliminar pase</string>
     <string name="delete_pass_confirm">¿Eliminar el pase \"%1$s\"?</string>
     <string name="pass_deleted_msg">Pase eliminado</string>

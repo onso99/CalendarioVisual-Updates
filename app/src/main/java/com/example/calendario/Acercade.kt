@@ -39,7 +39,7 @@ object AboutInfo {
     }
 
     fun getFormattedDate(): String {
-        val formatter = AppFormats.monthYear(Locale.getDefault())
+        val formatter = AppFormats.monthYearAbbr(Locale.getDefault())
         return RELEASE_DATE.format(formatter).replaceFirstChar { 
             if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString() 
         }

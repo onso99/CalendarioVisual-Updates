@@ -962,7 +962,7 @@ fun CalendarioScreen(
                         )
                     } else {
                         NavigationDrawerItem(
-                            label = { Text(stringResource(id = R.string.other_calendars)) },
+                            label = { Text(stringResource(id = R.string.calendars)) },
                             selected = false,
                             onClick = { 
                                 showManageCalendarsScreen = true
@@ -1005,7 +1005,7 @@ fun CalendarioScreen(
                     )
 
                     NavigationDrawerItem(
-                        label = { Text(stringResource(id = R.string.data_center_screen_title)) },
+                        label = { Text(stringResource(id = R.string.data_center_menu_label)) },
                         selected = false,
                         onClick = { 
                             showBackupScreen = true

@@ -176,6 +176,12 @@
     <string name="guardar_label">Сохранить</string>
 
     <string name="system_permissions">Системные разрешения</string>
+    <string name="permissions_overall_error_a11y">Отсутствует разрешение на доступ к календарю.</string>
+    <string name="permissions_overall_warning_a11y">Отсутствует одно или несколько дополнительных разрешений.</string>
+    <string name="permissions_overall_granted_a11y">Все разрешения предоставлены.</string>
+    <string name="debug_logs_a11y_label">Журналы отладки</string>
+    <string name="debug_logs_a11y_disabled">Выключены. Нажмите семь раз, чтобы включить ведение журналов.</string>
+    <string name="debug_logs_a11y_enabled">Включены. Нажмите, чтобы открыть журналы; нажмите и удерживайте, чтобы отключить их.</string>
     <string name="calendar_permission_label">Календарь</string>
     <string name="notifications_permission_label">Уведомления</string>
     <string name="alarms_permission_label">Будильники</string>
@@ -209,6 +215,7 @@
     <string name="restore_total_confirmation">Полное восстановление заметок, будильников, тем и настроек.</string>
     <string name="backup_section_title_label">Резервная копия</string>
     <string name="data_center_screen_title">Системные утилиты</string>
+    <string name="data_center_menu_label">Утилиты</string>
     <string name="wallet_title">Кошелёк</string>
 
 
@@ -248,7 +255,7 @@
     <string name="delete_expired_dialog_title">Удалить истёкшие пропуски</string>
     <string name="delete_expired_confirm">Удалить все истёкшие пропуски?</string>
     <string name="expired_passes_deleted_msg">Истёкшие пропуски удалены</string>
-    <string name="import_pass_button">Импортировать пропуск (.pkpass / .cvo)</string>
+    <string name="import_pass_button">Импортировать пропуск</string>
     <string name="delete_pass_title">Удалить пропуск</string>
     <string name="delete_pass_confirm">Удалить пропуск \"%1$s\"?</string>
     <string name="pass_deleted_msg">Пропуск удален</string>
@@ -347,7 +354,6 @@
     <string name="lang_ru">Русский</string>
     <string name="lang_zh">Китайский (中文)</string>
     <string name="lang_ja">Японский (日本語)</string>
-    <string name="other_calendars">Все календари</string>
     <string name="monthly_view">Ежемесячно</string>
     <string name="yearly_view">Ежегодно</string>
     <string name="file_saved_successfully">Файл успешно сохранен</string>

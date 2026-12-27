@@ -176,6 +176,12 @@
     <string name="guardar_label">Speichern</string>
 
     <string name="system_permissions">Systemberechtigungen</string>
+    <string name="permissions_overall_error_a11y">Die Kalenderberechtigung fehlt.</string>
+    <string name="permissions_overall_warning_a11y">Mindestens eine zusätzliche Berechtigung fehlt.</string>
+    <string name="permissions_overall_granted_a11y">Alle Berechtigungen wurden erteilt.</string>
+    <string name="debug_logs_a11y_label">Debug-Protokolle</string>
+    <string name="debug_logs_a11y_disabled">Aus. Siebenmal tippen, um die Protokollierung zu aktivieren.</string>
+    <string name="debug_logs_a11y_enabled">Ein. Tippen, um die Protokolle zu öffnen; zum Deaktivieren lange drücken.</string>
     <string name="calendar_permission_label">Kalender</string>
     <string name="notifications_permission_label">Benachrichtigungen</string>
     <string name="alarms_permission_label">Alarme</string>
@@ -209,6 +215,7 @@
     <string name="restore_total_confirmation">Vollständige Wiederherstellung von Notizen, Alarmen, Themen und Einstellungen.</string>
     <string name="backup_section_title_label">Sicherungskopie</string>
     <string name="data_center_screen_title">Systemprogramme</string>
+    <string name="data_center_menu_label">Dienstprogramme</string>
     <string name="wallet_title">Wallet</string>
 
 
@@ -248,7 +255,7 @@
     <string name="delete_expired_dialog_title">Abgelaufene Pässe löschen</string>
     <string name="delete_expired_confirm">Möchten Sie alle abgelaufenen Pässe löschen?</string>
     <string name="expired_passes_deleted_msg">Abgelaufene Pässe gelöscht</string>
-    <string name="import_pass_button">Pass importieren (.pkpass / .cvo)</string>
+    <string name="import_pass_button">Pass importieren</string>
     <string name="delete_pass_title">Pass löschen</string>
     <string name="delete_pass_confirm">Pass \"%1$s\" löschen?</string>
     <string name="pass_deleted_msg">Pass gelöscht</string>
@@ -347,7 +354,6 @@
     <string name="lang_ru">Russisch (Русский)</string>
     <string name="lang_zh">Chinesisch (中文)</string>
     <string name="lang_ja">Japanisch (日本語)</string>
-    <string name="other_calendars">Alle Kalender</string>
     <string name="monthly_view">Monatlich</string>
     <string name="yearly_view">Jährlich</string>
     <string name="file_saved_successfully">Datei erfolgreich gespeichert</string>

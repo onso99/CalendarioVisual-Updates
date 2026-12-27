@@ -176,6 +176,12 @@
     <string name="guardar_label">保存</string>
 
     <string name="system_permissions">系统权限</string>
+    <string name="permissions_overall_error_a11y">缺少日历权限。</string>
+    <string name="permissions_overall_warning_a11y">缺少一项或多项其他权限。</string>
+    <string name="permissions_overall_granted_a11y">所有权限均已授予。</string>
+    <string name="debug_logs_a11y_label">调试日志</string>
+    <string name="debug_logs_a11y_disabled">已关闭。点按七次以启用日志记录。</string>
+    <string name="debug_logs_a11y_enabled">已启用。点按以打开日志；长按以关闭日志记录。</string>
     <string name="calendar_permission_label">日历</string>
     <string name="notifications_permission_label">通知</string>
     <string name="alarms_permission_label">闹钟</string>
@@ -209,6 +215,7 @@
     <string name="restore_total_confirmation">完全还原便签、闹钟、主题和偏好设置。</string>
     <string name="backup_section_title_label">备份</string>
     <string name="data_center_screen_title">系统实用程序</string>
+    <string name="data_center_menu_label">实用工具</string>
     <string name="wallet_title">钱包</string>
 
 
@@ -248,7 +255,7 @@
     <string name="delete_expired_dialog_title">删除已过期的通行证</string>
     <string name="delete_expired_confirm">确定要删除所有已过期的通行证吗？</string>
     <string name="expired_passes_deleted_msg">已过期的通行证已删除</string>
-    <string name="import_pass_button">导入通行证 (.pkpass / .cvo)</string>
+    <string name="import_pass_button">导入通行证</string>
     <string name="delete_pass_title">删除通行证</string>
     <string name="delete_pass_confirm">确定要删除通行证“%1$s”吗？</string>
     <string name="pass_deleted_msg">通行证已删除</string>
@@ -347,7 +354,6 @@
     <string name="lang_ru">俄语 (Русский)</string>
     <string name="lang_zh">中文</string>
     <string name="lang_ja">日语 (日本語)</string>
-    <string name="other_calendars">所有日历</string>
     <string name="monthly_view">月视图</string>
     <string name="yearly_view">年视图</string>
     <string name="file_saved_successfully">文件保存成功</string>
