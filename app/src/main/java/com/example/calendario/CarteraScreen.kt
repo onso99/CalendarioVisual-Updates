@@ -53,6 +53,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.calendario.ui.theme.CalendarioTheme
 
+private data class WalletPassGroups(
+    val expiredPasses: List<PassItem>,
+    val tripPasses: List<PassItem>,
+    val cardPasses: List<PassItem>,
+    val hasExpiredPasses: Boolean
+)
+
 @Composable
 fun CarteraScreen(
     onBackPress: () -> Unit,
@@ -73,6 +80,19 @@ fun CarteraScreen(
     var showImportDuplicateDialog by remember { mutableStateOf(false) }
     var pendingImportPass by remember { mutableStateOf<PassItem?>(null) }
     var reorderPassId by remember { mutableStateOf<String?>(null) }
+
+    val passGroups = remember(passes) {
+        val (expired, active) = passes.partition { it.isExpired() }
+        val (tripPasses, cardPasses) = active.partition { it.isTripPass() }
+        WalletPassGroups(
+            expiredPasses = expired.sortedByDescending {
+                it.getParsedExpiryDate()?.toEpochDay() ?: Long.MIN_VALUE
+            },
+            tripPasses = tripPasses.sortedBy { it.headerValue ?: it.title },
+            cardPasses = cardPasses,
+            hasExpiredPasses = expired.isNotEmpty()
+        )
+    }
 
     var infoMessage by remember { mutableStateOf<String?>(null) }
     val hintMsg = stringResource(id = R.string.long_press_to_move_passes)
@@ -271,7 +291,7 @@ fun CarteraScreen(
                             }
                         }
                     )
-                    if (passes.any { it.isExpired() }) {
+                    if (passGroups.hasExpiredPasses) {
                         DropdownMenuItem(
                             text = { Text(stringResource(id = R.string.delete_expired_menu_title), color = CalendarioTheme.colors.textSystem) },
                             leadingIcon = { Icon(painter = painterResource(id = R.drawable.ic_delete_outlined), contentDescription = null, tint = MaterialTheme.colorScheme.error) },
@@ -365,16 +385,9 @@ fun CarteraScreen(
                     }
                 }
             } else {
-                val (expired, active) = passes.partition { it.isExpired() }
-                val (trips, cards) = active.partition { it.isTripPass() }
-                val sortedTrips = trips.sortedBy { it.headerValue ?: it.title }
-                val expiredPasses = remember(expired) {
-                    expired.sortedByDescending { it.getParsedExpiryDate()?.toString() ?: it.title }
-                }
-                var localCards by remember(active) { mutableStateOf(cards) }
-                LaunchedEffect(active) {
-                    localCards = active.filter { !it.isTripPass() }
-                }
+                val sortedTrips = passGroups.tripPasses
+                val expiredPasses = passGroups.expiredPasses
+                var localCards by remember(passGroups.cardPasses) { mutableStateOf(passGroups.cardPasses) }
 
                 LazyColumn(
                     modifier = Modifier
@@ -502,8 +515,7 @@ fun CarteraScreen(
                     color = MaterialTheme.colorScheme.error,
                     onClick = {
                         showDeleteExpiredDialog = false
-                        val expiredList = passes.filter { it.isExpired() }
-                        expiredList.forEach { pass ->
+                        passGroups.expiredPasses.forEach { pass ->
                             PassManager.deletePass(context, pass.id)
                         }
                         passes = PassManager.getSavedPasses(context)
