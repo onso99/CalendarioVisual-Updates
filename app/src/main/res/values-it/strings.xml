@@ -102,7 +102,7 @@
     <string name="header_background">Intestazione</string>
     <string name="screen_background">Schermate</string>
     <string name="sundays_and_holidays">Domeniche/Festivi</string>
-    <string name="today_highlight_list">Eventi di oggi</string>
+    <string name="today_highlight_list">Eventi del giorno</string>
     <string name="birthdays">Compleanni</string>
     <string name="event_1">Evento-1</string>
     <string name="event_2">Evento-2</string>
@@ -195,6 +195,7 @@
     <string name="include_wallet_in_backup">Includi Portafoglio</string>
     <string name="restaurar_label">Ripristina</string>
     <string name="sincronizar_label">Sincronizza</string>
+    <string name="create_backup_label">Crea backup</string>
     <string name="link_google_account">Collega account Google</string>
     <string name="account_linked_success">Account collegato con successo</string>
     <string name="account_linked_error">Errore durante il collegamento dell\'account</string>
@@ -215,7 +216,7 @@
     <string name="confirm_restore_title">Conferma ripristino</string>
     <string name="restore_total_confirmation">Ripristino totale di note, allarmi, temi e preferenze.</string>
     <string name="backup_section_title_label">Copia di sicurezza</string>
-    <string name="data_center_screen_title">Utilità di sistema</string>
+    <string name="data_center_screen_title">Utilità</string>
     <string name="data_center_menu_label">Utilità</string>
     <string name="wallet_title">Portafoglio</string>
 
@@ -286,7 +287,7 @@
     <string name="drive_label">Drive</string>
     <string name="database_section_label">Strumenti locali</string>
     <string name="optimize_data">Ottimizza dati</string>
-    <string name="import_cvo_option_label">Importa file .cvo</string>
+    <string name="import_files_option_label">Importa file</string>
     <string name="check_updates_label">Cerca aggiornamenti</string>
     <string name="checking_updates">Ricerca aggiornamenti in corso…</string>
     <string name="app_up_to_date">Applicazione aggiornata all\'ultima versione.</string>
@@ -378,8 +379,8 @@
     <string name="special_events">Eventi speciali</string>
     <string name="festivities_section_title">Festività</string>
     <string name="highlights_section_title">In evidenza</string>
-    <string name="today_cell_background">Oggi</string>
-    <string name="others_cell_label">Trasparenza altri</string>
+    <string name="today_cell_background">Cella di oggi</string>
+    <string name="others_cell_label">Opacità altri giorni</string>
     <string name="hint_long_press_multiselect">Premi a lungo per la multi-selezione</string>
     <string name="show_series_counter">Contatore serie (1/8)</string>
     <string name="widget_style_screen_title">Stile del widget</string>

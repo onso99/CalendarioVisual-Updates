@@ -108,7 +108,7 @@
     <string name="header_background">Cabecera</string>
     <string name="screen_background">Pantallas</string>
     <string name="sundays_and_holidays">Domingos/Festivos</string>
-    <string name="today_highlight_list">Eventos de hoy</string>
+    <string name="today_highlight_list">Eventos del día</string>
     <string name="birthdays">Cumpleaños</string>
     <string name="event_1">Evento-1</string>
     <string name="event_2">Evento-2</string>
@@ -203,6 +203,7 @@
     <string name="include_wallet_in_backup">Incluir Cartera</string>
     <string name="restaurar_label">Restaurar</string>
     <string name="sincronizar_label">Sincronizar</string>
+    <string name="create_backup_label">Crear copia</string>
     <string name="link_google_account">Vincular cuenta de Google</string>
     <string name="account_linked_success">Cuenta vinculada con éxito</string>
     <string name="account_linked_error">Error al vincular la cuenta</string>
@@ -227,7 +228,7 @@
     <string name="confirm_delete_adjustment">¿Deseas eliminar este ajuste? Se restaurará el estado original del calendario.</string>
 
     <string name="backup_section_title_label">Copia de seguridad</string>
-    <string name="data_center_screen_title">Utilidades de sistema</string>
+    <string name="data_center_screen_title">Utilidades</string>
     <string name="data_center_menu_label">Utilidades</string>
     <string name="wallet_title">Cartera</string>
     <string name="wallet_presentation_saved">Presentación guardada</string>
@@ -302,10 +303,10 @@
     <string name="special_events">Eventos especiales</string>
     <string name="festivities_section_title">Festividades</string>
     <string name="highlights_section_title">Destacados</string>
-    <string name="today_cell_background">Hoy</string>
+    <string name="today_cell_background">Celda de hoy</string>
     <string name="today_border_color">Borde de Hoy</string>
-    <string name="others_cell_label">Transparencia de Otros</string>
-    <string name="import_cvo_option_label">Importar archivo .cvo</string>
+    <string name="others_cell_label">Opacidad otros días</string>
+    <string name="import_files_option_label">Importar archivos</string>
     <string name="check_updates_label">Buscar actualizaciones</string>
     <string name="checking_updates">Buscando actualizaciones…</string>
     <string name="app_up_to_date">Aplicación actualizada a la última versión.</string>

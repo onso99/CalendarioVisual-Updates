@@ -102,7 +102,7 @@
     <string name="header_background">Заголовок</string>
     <string name="screen_background">Экраны</string>
     <string name="sundays_and_holidays">Вскр/Праздники</string>
-    <string name="today_highlight_list">События сегодня</string>
+    <string name="today_highlight_list">События дня</string>
     <string name="birthdays">Дни рождения</string>
     <string name="event_1">Событие-1</string>
     <string name="event_2">Событие-2</string>
@@ -194,6 +194,7 @@
     <string name="include_wallet_in_backup">Включить кошелёк</string>
     <string name="restaurar_label">Восстановить</string>
     <string name="sincronizar_label">Синхронизировать</string>
+    <string name="create_backup_label">Создать резервную копию</string>
     <string name="link_google_account">Связать с аккаунтом Google</string>
     <string name="account_linked_success">Аккаунт успешно связан</string>
     <string name="account_linked_error">Ошибка при привязке аккаунта</string>
@@ -214,7 +215,7 @@
     <string name="confirm_restore_title">Подтвердите восстановление</string>
     <string name="restore_total_confirmation">Полное восстановление заметок, будильников, тем и настроек.</string>
     <string name="backup_section_title_label">Резервная копия</string>
-    <string name="data_center_screen_title">Системные утилиты</string>
+    <string name="data_center_screen_title">Утилиты</string>
     <string name="data_center_menu_label">Утилиты</string>
     <string name="wallet_title">Кошелёк</string>
 
@@ -285,7 +286,7 @@
     <string name="drive_label">Drive</string>
     <string name="database_section_label">Локальные инструменты</string>
     <string name="optimize_data">Оптимизировать данные</string>
-    <string name="import_cvo_option_label">Импортировать файл .cvo</string>
+    <string name="import_files_option_label">Импортировать файлы</string>
     <string name="check_updates_label">Проверить обновления</string>
     <string name="checking_updates">Проверка обновлений…</string>
     <string name="app_up_to_date">Приложение обновлено до последней версии.</string>
@@ -377,8 +378,8 @@
     <string name="special_events">Специальные события</string>
     <string name="festivities_section_title">Праздники</string>
     <string name="highlights_section_title">Избранное</string>
-    <string name="today_cell_background">Сегодня</string>
-    <string name="others_cell_label">Прозрачность других</string>
+    <string name="today_cell_background">Ячейка сегодняшнего дня</string>
+    <string name="others_cell_label">Непрозрачность других дней</string>
     <string name="hint_long_press_multiselect">Долгое нажатие для выбора нескольких</string>
     <string name="show_series_counter">Счетчик серий (1/8)</string>
     <string name="widget_style_screen_title">Стиль виджета</string>

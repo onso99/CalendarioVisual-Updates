@@ -273,7 +273,7 @@ fun BackupScreen(
                     HorizontalDivider(color = CalendarioTheme.colors.settingsBackground, thickness = 1.dp)
 
                     BackupActionRow(
-                        text = stringResource(id = R.string.sincronizar_label),
+                        text = stringResource(id = R.string.create_backup_label),
                         enabled = !isSyncing,
                         onClick = {
                             viewModel.syncHistoryToDrive(context) { result ->
@@ -317,7 +317,7 @@ fun BackupScreen(
             SectionTitle(text = stringResource(id = R.string.database_section_label))
             Column(modifier = Modifier.clip(RoundedCornerShape(16.dp)).background(getThemeCardBackground())) {
                 BackupActionRow(
-                    text = stringResource(id = R.string.import_cvo_option_label),
+                    text = stringResource(id = R.string.import_files_option_label),
                     onClick = { importCvoLauncher.launch(arrayOf("*/*")) }
                 )
 

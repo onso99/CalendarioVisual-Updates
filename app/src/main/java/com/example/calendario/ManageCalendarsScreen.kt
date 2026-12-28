@@ -5,11 +5,9 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Refresh
@@ -265,13 +263,21 @@ fun ManageCalendarsScreen(
                                         .padding(start = 20.dp, end = 16.dp, top = 12.dp, bottom = 12.dp),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    Box(
-                                        modifier = Modifier
-                                            .size(10.dp)
-                                            .clip(CircleShape)
-                                            .background(Color(cal.color))
+                                    Checkbox(
+                                        checked = isSelected,
+                                        onCheckedChange = { checked ->
+                                            if (!isFavorite) {
+                                                currentIds = if (checked) currentIds + cal.id else currentIds - cal.id
+                                            }
+                                        },
+                                        enabled = !isFavorite,
+                                        colors = CheckboxDefaults.colors(
+                                            checkedColor = CalendarioTheme.colors.cabecera,
+                                            uncheckedColor = CalendarioTheme.colors.textSystem.copy(alpha = 0.6f),
+                                            disabledCheckedColor = CalendarioTheme.colors.cabecera
+                                        )
                                     )
-                                    Spacer(modifier = Modifier.width(10.dp))
+                                    Spacer(modifier = Modifier.width(8.dp))
 
                                     Row(
                                         modifier = Modifier.weight(1f),
@@ -279,7 +285,7 @@ fun ManageCalendarsScreen(
                                     ) {
                                         Text(
                                             text = cal.displayName, 
-                                            fontWeight = if (isFavorite) FontWeight.Bold else if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
+                                            fontWeight = if (isFavorite) FontWeight.Bold else FontWeight.Normal,
                                             fontSize = 14.sp,
                                             color = if (isFavorite) CalendarioTheme.colors.cabecera else CalendarioTheme.colors.textSystem,
                                             maxLines = 2,
@@ -300,13 +306,6 @@ fun ManageCalendarsScreen(
                                     if (isFavorite) {
                                         Icon(
                                             imageVector = Icons.Default.Star,
-                                            contentDescription = null,
-                                            tint = CalendarioTheme.colors.cabecera,
-                                            modifier = Modifier.size(22.dp)
-                                        )
-                                    } else if (isSelected) {
-                                        Icon(
-                                            imageVector = Icons.Default.Check,
                                             contentDescription = null,
                                             tint = CalendarioTheme.colors.cabecera,
                                             modifier = Modifier.size(22.dp)

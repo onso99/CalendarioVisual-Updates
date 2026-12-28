@@ -102,7 +102,7 @@
     <string name="header_background">Capçalera</string>
     <string name="screen_background">Pantalles</string>
     <string name="sundays_and_holidays">Diumenges/Festius</string>
-    <string name="today_highlight_list">Esdeveniments d\'avui</string>
+    <string name="today_highlight_list">Esdeveniments del dia</string>
     <string name="birthdays">Aniversaris</string>
     <string name="event_1">Esdeveniment-1</string>
     <string name="event_2">Esdeveniment-2</string>
@@ -195,6 +195,7 @@
     <string name="include_wallet_in_backup">Incloure Cartera</string>
     <string name="restaurar_label">Restaurar</string>
     <string name="sincronizar_label">Sincronitzar</string>
+    <string name="create_backup_label">Crear còpia</string>
     <string name="link_google_account">Vincular compte de Google</string>
     <string name="account_linked_success">Compte vinculat amb èxit</string>
     <string name="account_linked_error">Error en vincular el compte</string>
@@ -215,7 +216,7 @@
     <string name="confirm_restore_title">Confirmar restauració</string>
     <string name="restore_total_confirmation">Restauració total de notes, alarmes, temes i preferències.</string>
     <string name="backup_section_title_label">Còpia de seguretat</string>
-    <string name="data_center_screen_title">Utilitats del sistema</string>
+    <string name="data_center_screen_title">Utilitats</string>
     <string name="data_center_menu_label">Utilitats</string>
     <string name="wallet_title">Cartera</string>
 
@@ -287,7 +288,7 @@
     <string name="drive_label">Drive</string>
     <string name="database_section_label">Eines locals</string>
     <string name="optimize_data">Optimitzar dades</string>
-    <string name="import_cvo_option_label">Importar fitxer .cvo</string>
+    <string name="import_files_option_label">Importar fitxers</string>
     <string name="check_updates_label">Cerca actualitzacions</string>
     <string name="checking_updates">Cercant actualitzacions…</string>
     <string name="app_up_to_date">Aplicació actualitzada a la darrera versió.</string>
@@ -378,8 +379,8 @@
     <string name="special_events">Esdeveniments especials</string>
     <string name="festivities_section_title">Festivitats</string>
     <string name="highlights_section_title">Destacats</string>
-    <string name="today_cell_background">Avui</string>
-    <string name="others_cell_label">Transparència d\'altres</string>
+    <string name="today_cell_background">Cel·la d\'avui</string>
+    <string name="others_cell_label">Opacitat d\'altres dies</string>
     <string name="hint_long_press_multiselect">Manté premut per a selecció múltiple</string>
     <string name="show_series_counter">Comptador sèries (1/8)</string>
     <string name="widget_style_screen_title">Estil del widget</string>

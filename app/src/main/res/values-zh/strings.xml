@@ -102,7 +102,7 @@
     <string name="header_background">标题</string>
     <string name="screen_background">屏幕</string>
     <string name="sundays_and_holidays">周日/节假日</string>
-    <string name="today_highlight_list">今日事件</string>
+    <string name="today_highlight_list">当天事件</string>
     <string name="birthdays">生日</string>
     <string name="event_1">事件-1</string>
     <string name="event_2">事件-2</string>
@@ -194,6 +194,7 @@
     <string name="include_wallet_in_backup">包含钱包</string>
     <string name="restaurar_label">恢复</string>
     <string name="sincronizar_label">同步</string>
+    <string name="create_backup_label">创建备份</string>
     <string name="link_google_account">关联 Google 账号</string>
     <string name="account_linked_success">账号关联成功</string>
     <string name="account_linked_error">关联账号出错</string>
@@ -214,7 +215,7 @@
     <string name="confirm_restore_title">确认恢复</string>
     <string name="restore_total_confirmation">完全还原便签、闹钟、主题和偏好设置。</string>
     <string name="backup_section_title_label">备份</string>
-    <string name="data_center_screen_title">系统实用程序</string>
+    <string name="data_center_screen_title">实用工具</string>
     <string name="data_center_menu_label">实用工具</string>
     <string name="wallet_title">钱包</string>
 
@@ -285,7 +286,7 @@
     <string name="drive_label">Drive</string>
     <string name="database_section_label">本地工具</string>
     <string name="optimize_data">优化数据</string>
-    <string name="import_cvo_option_label">导入 .cvo 文件</string>
+    <string name="import_files_option_label">导入文件</string>
     <string name="check_updates_label">检查更新</string>
     <string name="checking_updates">正在检查更新…</string>
     <string name="app_up_to_date">您的应用已是最新版本。</string>
@@ -377,8 +378,8 @@
     <string name="special_events">特别事件</string>
     <string name="festivities_section_title">节庆</string>
     <string name="highlights_section_title">亮点</string>
-    <string name="today_cell_background">今天</string>
-    <string name="others_cell_label">其他透明度</string>
+    <string name="today_cell_background">今日单元格</string>
+    <string name="others_cell_label">其他日期的不透明度</string>
     <string name="hint_long_press_multiselect">长按进行多选</string>
     <string name="show_series_counter">系列计数器 (1/8)</string>
     <string name="widget_style_screen_title">小部件样式</string>

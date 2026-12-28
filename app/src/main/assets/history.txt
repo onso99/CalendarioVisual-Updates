@@ -1,3 +1,4 @@
+v3.10.50 - 28/12/26 Cambios en la pantalla Calendarios. Actualización de etiquetas
 v3.10.49 - 27/12/26 Widget: ajuste de espacios para fuentes grandes
 v3.10.48 - 27/12/26 Adaptación de etiquetas para ajustes de sistema con fuentes grandes
 v3.10.47 - 27/12/26 Cartera: flechas de movimiento con opacidad 0.7f

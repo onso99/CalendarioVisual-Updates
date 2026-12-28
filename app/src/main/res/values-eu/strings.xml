@@ -102,7 +102,7 @@
     <string name="header_background">Goiburukoa</string>
     <string name="screen_background">Pantailak</string>
     <string name="sundays_and_holidays">Igandeak/Jaiegunak</string>
-    <string name="today_highlight_list">Gaurko gertaerak</string>
+    <string name="today_highlight_list">Eguneko gertaerak</string>
     <string name="birthdays">Urtebetetzeak</string>
     <string name="event_1">1-Gertaera</string>
     <string name="event_2">2-Gertaera</string>
@@ -193,6 +193,7 @@
     <string name="include_wallet_in_backup">Kartera sartu</string>
     <string name="restaurar_label">Berrezarri</string>
     <string name="sincronizar_label">Sinkronizatu</string>
+    <string name="create_backup_label">Sortu babeskopia</string>
     <string name="link_google_account">Lotu Google kontua</string>
     <string name="account_linked_success">Kontua ongi lotu da</string>
     <string name="account_linked_error">Errorea kontua lotzean</string>
@@ -213,7 +214,7 @@
     <string name="confirm_restore_title">Berrezarpena berretsi</string>
     <string name="restore_total_confirmation">Ohar, alarma, gai eta hobespenen berreskuratze osoa.</string>
     <string name="backup_section_title_label">Babes-kopia</string>
-    <string name="data_center_screen_title">Sistema-erabilerraztasunak</string>
+    <string name="data_center_screen_title">Tresnak</string>
     <string name="data_center_menu_label">Tresnak</string>
     <string name="wallet_title">Zorroa</string>
 
@@ -284,7 +285,7 @@
     <string name="drive_label">Drive</string>
     <string name="database_section_label">Tokiko tresnak</string>
     <string name="optimize_data">Datuak optimizatu</string>
-    <string name="import_cvo_option_label">Inportatu .cvo fitxategia</string>
+    <string name="import_files_option_label">Inportatu fitxategiak</string>
     <string name="check_updates_label">Eguneratzeak bilatu</string>
     <string name="checking_updates">Eguneratzeak bilatzen…</string>
     <string name="app_up_to_date">Aplikazioa azken bertsiora eguneratuta dago.</string>
@@ -376,8 +377,8 @@
     <string name="special_events">Ekitaldi bereziak</string>
     <string name="festivities_section_title">Jaialdiak</string>
     <string name="highlights_section_title">Nabarmenduak</string>
-    <string name="today_cell_background">Gaur</string>
-    <string name="others_cell_label">Besteen gardentasuna</string>
+    <string name="today_cell_background">Gaurko gelaxka</string>
+    <string name="others_cell_label">Beste egunetako opakutasuna</string>
     <string name="hint_long_press_multiselect">Sakatu luze aukera anitzeko</string>
     <string name="show_series_counter">Serie kontagailua (1/8)</string>
     <string name="widget_style_screen_title">Widget-aren estiloa</string>

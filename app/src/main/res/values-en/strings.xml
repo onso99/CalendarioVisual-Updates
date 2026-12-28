@@ -102,7 +102,7 @@
     <string name="header_background">Header</string>
     <string name="screen_background">Screens</string>
     <string name="sundays_and_holidays">Sundays/Holidays</string>
-    <string name="today_highlight_list">Today\'s events</string>
+    <string name="today_highlight_list">Events for the day</string>
     <string name="birthdays">Birthdays</string>
     <string name="event_1">Event-1</string>
     <string name="event_2">Event-2</string>
@@ -195,6 +195,7 @@
     <string name="include_wallet_in_backup">Include Wallet</string>
     <string name="restaurar_label">Restore</string>
     <string name="sincronizar_label">Sync</string>
+    <string name="create_backup_label">Create backup</string>
     <string name="link_google_account">Link Google account</string>
     <string name="account_linked_success">Account linked successfully</string>
     <string name="account_linked_error">Error linking account</string>
@@ -215,7 +216,7 @@
     <string name="confirm_restore_title">Confirm restoration</string>
     <string name="restore_total_confirmation">Total restore of notes, alarms, themes, and preferences.</string>
     <string name="backup_section_title_label">Backup</string>
-    <string name="data_center_screen_title">System Utilities</string>
+    <string name="data_center_screen_title">Utilities</string>
     <string name="data_center_menu_label">Utilities</string>
     <string name="wallet_title">Wallet</string>
     <string name="wallet_presentation_saved">Presentation saved</string>
@@ -283,7 +284,7 @@
     <string name="drive_label">Drive</string>
     <string name="database_section_label">Local Tools</string>
     <string name="optimize_data">Optimize data</string>
-    <string name="import_cvo_option_label">Import .cvo file</string>
+    <string name="import_files_option_label">Import files</string>
     <string name="check_updates_label">Check for updates</string>
     <string name="checking_updates">Checking for updates…</string>
     <string name="app_up_to_date">App is up to date.</string>
@@ -375,8 +376,8 @@
     <string name="special_events">Special events</string>
     <string name="festivities_section_title">Festivities</string>
     <string name="highlights_section_title">Highlights</string>
-    <string name="today_cell_background">Today</string>
-    <string name="others_cell_label">Others transparency</string>
+    <string name="today_cell_background">Today\'s cell</string>
+    <string name="others_cell_label">Opacity of other days</string>
     <string name="hint_long_press_multiselect">Long press for multi-selection</string>
     <string name="show_series_counter">Series counter (1/8)</string>
     <string name="widget_style_screen_title">Widget style</string>

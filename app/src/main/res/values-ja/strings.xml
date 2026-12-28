@@ -102,7 +102,7 @@
     <string name="header_background">ヘッダー</string>
     <string name="screen_background">画面</string>
     <string name="sundays_and_holidays">日曜・祝日</string>
-    <string name="today_highlight_list">今日のイベント</string>
+    <string name="today_highlight_list">当日のイベント</string>
     <string name="birthdays">誕生日</string>
     <string name="event_1">イベント-1</string>
     <string name="event_2">イベント-2</string>
@@ -194,6 +194,7 @@
     <string name="include_wallet_in_backup">ウォレットを含める</string>
     <string name="restaurar_label">復元</string>
     <string name="sincronizar_label">同期</string>
+    <string name="create_backup_label">バックアップを作成</string>
     <string name="link_google_account">Googleアカウントを連携</string>
     <string name="account_linked_success">連携に成功しました</string>
     <string name="account_linked_error">連携エラーが発生しました</string>
@@ -214,7 +215,7 @@
     <string name="confirm_restore_title">復元の確認</string>
     <string name="restore_total_confirmation">メモ、アラーム、テーマ、設定の完全な復元。</string>
     <string name="backup_section_title_label">バックアップ</string>
-    <string name="data_center_screen_title">システムユーティリティ</string>
+    <string name="data_center_screen_title">ユーティリティ</string>
     <string name="data_center_menu_label">ユーティリティ</string>
     <string name="wallet_title">ウォレット</string>
 
@@ -285,7 +286,7 @@
     <string name="drive_label">Drive</string>
     <string name="database_section_label">ローカルツール</string>
     <string name="optimize_data">データを最適化</string>
-    <string name="import_cvo_option_label">.cvoファイルをインポート</string>
+    <string name="import_files_option_label">ファイルをインポート</string>
     <string name="check_updates_label">更新を確認</string>
     <string name="checking_updates">更新を確認中…</string>
     <string name="app_up_to_date">アプリは最新バージョンです。</string>
@@ -377,8 +378,8 @@
     <string name="special_events">特別なイベント</string>
     <string name="festivities_section_title">祝祭日</string>
     <string name="highlights_section_title">ハイライト</string>
-    <string name="today_cell_background">今日</string>
-    <string name="others_cell_label">その他の透明度</string>
+    <string name="today_cell_background">今日のセル</string>
+    <string name="others_cell_label">他の日の不透明度</string>
     <string name="hint_long_press_multiselect">長押しで複数選択</string>
     <string name="show_series_counter">シリーズカウンター (1/8)</string>
     <string name="widget_style_screen_title">ウィジェットのスタイル</string>
